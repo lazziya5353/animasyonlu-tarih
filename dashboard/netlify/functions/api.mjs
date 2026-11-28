@@ -54,6 +54,19 @@ const validSlug = (s) => /^[a-z0-9-]{1,60}$/.test(s || "");
 
 // Quiz Stüdyo: format şemaları (panel, bu fonksiyon ve scripts/quiz_taslak.py aynı dosyayı kullanır)
 import QSEMA from "../../quiz/semalar.json" with { type: "json" };
+import * as BK from "../../banka.mjs";
+// Soru Bankası: data/soru_bankasi.json (repo); okuma/yazma bu fonksiyondan, video bitince kullanılanlar işaretlenir
+const BANKA = "data/soru_bankasi.json";
+const bankaMetin = (B) => JSON.stringify(B).replace(/\},\{/g, "},\n{");
+async function bankaYaz(degistir, mesaj) { // okur → degistir(B) (false dönerse yazmaz) → yazar; çakışmada bir kez yeniden dener
+  for (let d = 0; d < 2; d++) {
+    const B = (await readJson(BANKA).catch(() => null)) || { surum: 1, sorular: [] };
+    const r = degistir(B); if (r === false) return { B, yazildi: false };
+    try { await writeFile(BANKA, Buffer.from(bankaMetin(B)).toString("base64"), mesaj); return { B, yazildi: true, r }; }
+    catch (e) { if (d || !/409|sha/i.test(String(e.message))) throw e; }
+  }
+}
+const bankaBitti = new Set(); // sıcak örnekte bir kez
 const QFORMAT = Object.keys(QSEMA).filter((k) => !QSEMA[k].eski), QTUM = Object.keys(QSEMA);
 const quizAyirIstem = (fmt, metin, yerel, tema) => `Kullanıcı Türkçe bir ${tema === "spor" ? "spor tarihi" : "tarih"} quizi için soruları serbest biçimde yapıştırdı. Bunları '${QSEMA[fmt].ad}' formatının şemasına dönüştür.
 KURALLAR: Kullanıcının verdiği soru sayısını AYNEN koru (soru ekleme/çıkarma yok). Kullanıcının soru ve cevap metinlerini değiştirme; sadece bölüp alanlara yerleştir. Eksik alanları sen taslakla: 4 seçenekli formatlarda seçenek yoksa doğru cevaba yakın, makul 3 çeldirici yaz; alt_bilgi/düzeltme/söyleyen yoksa kısa ve kesin doğru bir bilgi yaz; koordinat gerekiyorsa gerçek koordinatı yaz. Zorluk verilmemişse 'orta'. Format kuralları: ${QSEMA[fmt].kurallar}
@@ -426,6 +439,8 @@ export default async (req) => {
         const kotu = Q.find((q) => !q.soru || !q.cevap || up(q.cevap)[0] !== up(q.harf)); if (kotu) return json({ hata: `${kotu.harf || "?"}: cevap bu harfle başlamalı ve soru boş olmamalı` }, 400);
         const slug = await quizSiradaki(`her-harfe-${tema}`), n = slug.split("-").pop();
         const sc = await quizEskiScript("her-harfe", slug, tema, Q, "", n, ""); if (sc.hata) return json({ hata: sc.hata }, 400);
+        const bIds = (Array.isArray(b.sorular) ? b.sorular : []).map((q) => String(q.banka_id || "")).filter((x) => /^[a-z]{1,3}\d{1,6}$/.test(x)).slice(0, 40);
+        if (bIds.length) sc.banka_ids = bIds;
         sc.kaynak = "hizli-studyo"; sc.ses_secimi = ses; sc.cevap_oku = b.cevap_oku !== false; // Hayır: cevap sessiz (satir_ses/harici_ses/harf_quiz)
         const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"] };
         if (APL[tema].includes(b.arka_plan) && APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
@@ -457,12 +472,37 @@ export default async (req) => {
           o.adim = cur; return json(o);
         }
         if (run.conclusion === "success" && a("video.mp4")) {
+          if (!bankaBitti.has(b.slug)) { // video bitti → bu quizde kullanılan banka soruları "kullanildi" (idempotent: zaten işaretliyse yazmaz)
+            const tema = sc?.tema === "spor" ? "spor" : "tarih", Qs = sorulanCikar(b.slug, sc || {}).map((x) => ({ harf: x.harf, a: x.a }));
+            await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc?.banka_ids || [], Qs); return d.length ? d : false; }, `Soru bankası: ${b.slug} soruları kullanıldı`).then(() => bankaBitti.add(b.slug)).catch(() => {});
+          }
           return json({ ...o, asama: "bitti", mp4: a("video.mp4"), kapak: a("kapak.jpg"), aciklama: sc?.aciklama || "", hashtagler: sc?.hashtagler || "" });
         }
         const j = ((await ghJson(`/repos/${REPO}/actions/runs/${run.id}/jobs`).catch(() => ({}))).jobs || [])[0];
         let hata = [];
         if (j) { const lg = await gh(`/repos/${REPO}/actions/jobs/${j.id}/logs`).catch(() => null); if (lg?.ok) { const t = (await lg.text()).slice(-200000); hata = [...new Set(t.split("\n").map((x) => x.replace(/^\S+Z\s/, "")).filter((x) => /^(HATA|::error::)/.test(x)).map((x) => x.replace(/^::error::/, "")))].slice(-4); if (!hata.length) hata = qHataOzet(t); } }
         return json({ ...o, asama: "hata", hata_adim: j?.steps?.find((x) => x.conclusion === "failure")?.name || null, hata });
+      }
+      case "banka_oku": {
+        const B = (await readJson(BANKA).catch(() => null)) || { surum: 1, sorular: [] };
+        return json({ banka: B });
+      }
+      case "banka_ekle": { // Excel/CSV satırları: [{harf, donem, soru, cevap, alt, zorluk}] → yeni sorular kullanilmamis; birebir tekrar eklenmez, yakın tekrar işaretlenir
+        const sayfa = b.sayfa === "spor" ? "spor" : "tarih";
+        const R = (Array.isArray(b.satirlar) ? b.satirlar : []).slice(0, 3000).map((r) => ({ harf: String(r.harf || ""), donem: String(r.donem || ""), soru: String(r.soru || ""), cevap: String(r.cevap || ""), alt: String(r.alt || ""), zorluk: String(r.zorluk || "") }));
+        if (!R.length) return json({ hata: "Satır yok" }, 400);
+        const [proje, rels] = await Promise.all([sorulanlar(), ghJson(`/repos/${REPO}/releases?per_page=100`).catch(() => [])]);
+        const yayinda = new Set(rels.map((r) => r.tag_name).filter((t) => t.startsWith("video-")).map((t) => t.slice(6)));
+        const eski = proje.filter((x) => yayinda.has(x.kaynak)); let ozet;
+        await bankaYaz((B) => { const r = BK.bankayaEkle(B, R, sayfa, eski); ozet = r.ozet; if (!ozet.eklenen) return false; Object.assign(B, r.banka); }, `Soru bankası: ${R.length} satır içe aktarıldı (${sayfa})`);
+        return json({ ok: true, ozet });
+      }
+      case "banka_isaretle": { // elle: kullanildi / kullanilmamis / supheli aç-kapa
+        const ids = new Set((Array.isArray(b.ids) ? b.ids : []).map(String).slice(0, 100)), d = String(b.durum || "");
+        if (!ids.size || !["kullanildi", "kullanilmamis", "supheli", "supheli_degil"].includes(d)) return json({ hata: "Geçersiz istek" }, 400);
+        const { r } = await bankaYaz((B) => { const L = B.sorular.filter((x) => ids.has(x.id)); if (!L.length) return false;
+          for (const x of L) { if (d === "supheli") x.supheli = true; else if (d === "supheli_degil") x.supheli = false; else { x.durum = d; x.kullanildigi_quiz = d === "kullanildi" ? String(b.quiz || "elle").slice(0, 60) : null; } } return L.length; }, `Soru bankası: ${ids.size} soru → ${d}`);
+        return json({ ok: true, n: r || 0 });
       }
       case "studyo_sorulanlar": {
         const [proje, kayit, rels] = await Promise.all([sorulanlar(), (async () => studyoStore().get("studyo_sorulanlar", { type: "json" }))().catch(() => null), ghJson(`/repos/${REPO}/releases?per_page=100`).catch(() => [])]);

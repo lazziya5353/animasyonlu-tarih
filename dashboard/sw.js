@@ -1,4 +1,4 @@
-// panel sürümü: 2026-11-29a (hızlı stüdyo: "Cevapları da seslendir" Evet/Hayır)
+// panel sürümü: 2026-11-29b (hızlı stüdyo: Soru Bankası)
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => self.clients.claim());
 self.addEventListener("fetch", () => {});

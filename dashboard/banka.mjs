@@ -1,0 +1,168 @@
+// Soru Bankası ortak mantığı: panel (hizli-studyo.html), Netlify fonksiyonu (api.mjs) ve testler aynı dosyayı kullanır.
+// Banka: data/soru_bankasi.json → { surum, guncelleme, sorular: [{ id, sayfa, harf, donem, soru, cevap, kisa, alt, zorluk, durum, kullanildigi_quiz, supheli, notlar, tekrar }] }
+export const ABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
+export const up = (s) => String(s ?? '').toLocaleUpperCase('tr-TR');
+export const norm = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ğışçöü ]/g, ' ').replace(/\s+/g, ' ').trim();
+const kok = (s) => norm(s).split(' ').filter((x) => x.length > 2).map((x) => x.slice(0, 5));
+export function benzer(a, b) { const A = new Set(kok(a)), B = new Set(kok(b)); if (!A.size || !B.size) return 0; let k = 0; A.forEach((x) => B.has(x) && k++); return k / Math.min(A.size, B.size); }
+const temiz = (s, n = 300) => String(s ?? '').replace(/[|\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const ZOR = { kolay: 'Kolay', orta: 'Orta', zor: 'Zor' };
+export const zorlukNorm = (z) => ZOR[norm(z).replace('ı', 'i').split(' ')[0]] || (/zor/i.test(z) ? 'Zor' : /kolay/i.test(z) ? 'Kolay' : 'Orta');
+export const ilkHarf = (s) => up(String(s || '').replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, ''))[0] || '';
+
+// göbek cevabı: 16 karakterden uzun ve 3+ kelimeyse ilk + son kelime (kural 30); 2 kelimelik uzun cevabı renderer tek satıra sığdırır
+export function kisaCevap(c) {
+  c = temiz(c, 60).replace(/[.]+$/, ''); const w = c.split(/\s+/);
+  return c.length > 16 && w.length >= 3 ? `${w[0]} ${w[w.length - 1]}` : c;
+}
+
+// ham satır → banka öğesi (id yok). Harf cevapla uyuşmazsa şüpheli.
+export function ogeYap(r, sayfa) {
+  const cevap = temiz(r.cevap, 60).replace(/[.]+$/, ''), soru = temiz(r.soru), h0 = up(temiz(r.harf, 2)).slice(0, 1);
+  const harf = h0 || ilkHarf(cevap); const notlar = [];
+  let kisa = temiz(r.kisa || '', 30) || kisaCevap(cevap);
+  if (ilkHarf(kisa) !== harf) kisa = kisaCevap(cevap);
+  if (ilkHarf(cevap) !== harf) notlar.push(`harf ${harf} ama cevap "${cevap}" ile başlıyor`);
+  let alt = temiz(r.alt, 90);
+  if (kisa !== cevap && !norm(alt).includes(norm(cevap))) alt = alt ? `${cevap} · ${alt}` : cevap;
+  return { sayfa: sayfa === 'spor' ? 'spor' : 'tarih', harf, donem: temiz(r.donem, 40), soru, cevap, kisa, alt, zorluk: zorlukNorm(r.zorluk || 'Orta'), durum: 'kullanilmamis', kullanildigi_quiz: null, supheli: notlar.length > 0, notlar: notlar.join('; ') };
+}
+
+// iki soru aynı mı? (aynı sayfa + aynı harf + aynı cevap ve benzer soru → birebir tekrar; yalnızca aynı cevap → yakın tekrar)
+export function tekrarTuru(a, b) {
+  if (a.sayfa !== b.sayfa) return null;
+  const ca = norm(a.cevap), cb = norm(b.cevap), ayniCevap = ca && ca === cb, bz = benzer(a.soru, b.soru);
+  if (ayniCevap && (bz >= 0.6 || norm(a.soru) === norm(b.soru))) return 'birebir';
+  if (ayniCevap) return 'cevap';
+  if (bz >= 0.8 && kok(a.soru).length >= 4 && ilkHarf(a.cevap) === ilkHarf(b.cevap)) return 'soru';
+  return null;
+}
+
+// yayınlanmış quizlerde sorulmuş mu? eski: [{q, a, harf?, kaynak}]
+export function sorulmusMu(o, eski) {
+  const c = norm(o.cevap), k = norm(o.kisa);
+  for (const x of eski || []) {
+    const xa = norm(String(x.a || '').replace(/[.]+$/, ''));
+    if (xa && xa.length >= 3 && (xa === c || xa === k) && (!x.harf || x.harf === o.harf)) return x;
+    if (x.q && benzer(o.soru, x.q) >= 0.75 && kok(o.soru).length >= 3 && (!xa || xa.split(' ')[0] === c.split(' ')[0])) return x;
+  }
+  return null;
+}
+
+// yeni satırları bankaya ekle (yerinde değil, yeni banka döner). Birebir tekrarlar eklenmez, yakın tekrarlar "tekrar" ile işaretlenir.
+export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAtla = true } = {}) {
+  const B = { surum: 1, sorular: [], ...(banka || {}) }; B.sorular = [...(B.sorular || [])];
+  const on = onEk || (sayfa === 'spor' ? 's' : 't');
+  let no = B.sorular.reduce((m, x) => Math.max(m, +(String(x.id).match(/(\d+)$/)?.[1] || 0)), 0);
+  const ozet = { okunan: 0, eklenen: 0, atlanan: 0, tekrar: 0, supheli: 0, kullanildi: 0, bos: 0 };
+  for (const r of satirlar || []) {
+    ozet.okunan++;
+    const o = ogeYap(r, sayfa); if (!o.soru || !o.cevap || !o.harf) { ozet.bos++; continue; }
+    let birebir = null, yakin = null;
+    for (const x of B.sorular) { const t = tekrarTuru(o, x); if (t === 'birebir') { birebir = x; break; } if (t && !yakin) yakin = x; }
+    if (birebir && birebirAtla) { ozet.atlanan++; continue; }
+    if (birebir) yakin = birebir;
+    o.id = on + String(++no).padStart(4, '0');
+    if (yakin) { o.tekrar = yakin.id; o.notlar = [o.notlar, `aynı cevap/benzer soru: ${yakin.id}`].filter(Boolean).join('; '); ozet.tekrar++; }
+    const s = sorulmusMu(o, eski); if (s) { o.durum = 'kullanildi'; o.kullanildigi_quiz = s.kaynak || 'önceki quiz'; ozet.kullanildi++; }
+    if (o.supheli) ozet.supheli++;
+    B.sorular.push(o); ozet.eklenen++;
+  }
+  B.guncelleme = new Date().toISOString().slice(0, 10);
+  return { banka: B, ozet };
+}
+
+// ───────── süre tahmini (kural 32: Ahmet 0,0627 sn/karakter @+15%, tempo 1,1) ─────────
+export const SN_KAR = 0.0627 / 1.1, MAX = 177;
+export const kar = (s) => String(s || '').replace(/\d+/g, (d) => 'x'.repeat(d.length * 3)).length;
+export const giris = (tema) => (tema === 'spor' ? 'Her harfe bir spor sorusu! Hazır mısın?' : 'Her harfe bir tarih sorusu! Hazır mısın?');
+export const kapanis = (tema) => `Kaçını bildin? Yorumlara yaz, animasyon ${tema === 'spor' ? "spor'u" : "tarih'i"} takip et.`;
+export const soruSure = (q, co = true) => (kar(`${q.harf} harfi. ${q.soru}`) + (co ? kar((q.cevap ?? q.kisa) + '.') : 0)) * SN_KAR;
+export function toplamSure(L, { sikis = false, co = true, tema = 'tarih' } = {}) {
+  const k = sikis ? 1.2 : 1, h = sikis ? 0.3 : 0.5;
+  const kon = (kar(giris(tema)) + kar(kapanis(tema))) * SN_KAR + L.reduce((a, q) => a + soruSure(q, co), 0);
+  return kon / k + 0.2 + L.length * (3 + (co ? h + 0.25 : 1.2)) + 1.0;
+}
+
+// ───────── "Bankadan doldur" ─────────
+// adaylar: kullanılmamış, şüphesiz, sayfa + filtreler; haric(o) true dönerse (ör. yayınlanmış quizde sorulmuş) atlanır
+export function adaylar(banka, { sayfa = 'tarih', donem = '', zorluk = '', haric } = {}) {
+  const S = (banka?.sorular || []);
+  const kullanilmisCevap = new Set(S.filter((x) => x.durum === 'kullanildi' && x.sayfa === sayfa).map((x) => norm(x.cevap)));
+  return S.filter((x) => x.sayfa === sayfa && x.durum !== 'kullanildi' && !x.supheli && !kullanilmisCevap.has(norm(x.cevap))
+    && (!donem || x.donem === donem) && (!zorluk || (zorluk === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === zorluk)) && !(haric && haric(x)));
+}
+const sq = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap });
+// rnd: 0..1 üreteci (testte sabit tohum). Zor en çok maxZor. Sonra süre sığmazsa uzun soruları aynı harfin kısalarıyla değiştirir.
+export function doldur(banka, opt = {}) {
+  const { maxZor = 4, rnd = Math.random, co = true, tema = opt.sayfa || 'tarih', harfler } = opt;
+  const A = adaylar(banka, opt), byH = {};
+  A.forEach((x) => (byH[x.harf] ||= []).push(x));
+  const bankaH = new Set((banka?.sorular || []).filter((x) => x.sayfa === (opt.sayfa || 'tarih')).map((x) => x.harf));
+  const secim = [], eksik = [], cevaplar = new Set(); let zor = 0;
+  for (const h of (harfler || ABC.split(''))) {
+    const L = (byH[h] || []).filter((x) => !cevaplar.has(norm(x.cevap)));
+    if (!L.length) { if (harfler || bankaH.has(h)) eksik.push(h); continue; }
+    let P = L.filter((x) => x.zorluk !== 'Zor' || zor < maxZor);
+    if (!P.length) P = L;
+    const w = P.map((x) => (x.zorluk === 'Zor' ? 1 : 3)), t = w.reduce((a, b) => a + b, 0); let r = rnd() * t, i = 0;
+    while (i < P.length - 1 && (r -= w[i]) > 0) i++;
+    const o = P[i]; secim.push(o); cevaplar.add(norm(o.cevap)); if (o.zorluk === 'Zor') zor++;
+  }
+  const s = sigdir(banka, secim, opt);
+  return { secim: s.secim, eksik, degisen: s.degisen, sure: s.sure, fazla: s.fazla };
+}
+// süre MAX-1'i aşarsa: en çok kazanç sağlayan harfi aynı harfin daha kısa sorusuyla değiştir; harf atılmaz
+export function sigdir(banka, secim, opt = {}) {
+  const { co = true, tema = opt.sayfa || 'tarih', maxZor = 4 } = opt, lim = (opt.max || MAX) - 1;
+  const A = adaylar(banka, opt); let L = [...secim], degisen = 0;
+  const sure = (X) => toplamSure(X.map(sq), { sikis: true, co, tema });
+  for (let tur = 0; tur < 40 && sure(L) > lim; tur++) {
+    let en = null;
+    const zorSay = L.filter((x) => x.zorluk === 'Zor').length;
+    L.forEach((x, i) => {
+      const kullanilan = new Set(L.filter((_, j) => j !== i).map((y) => norm(y.cevap)));
+      for (const y of A) {
+        if (y.harf !== x.harf || y.id === x.id || kullanilan.has(norm(y.cevap))) continue;
+        if (y.zorluk === 'Zor' && x.zorluk !== 'Zor' && zorSay >= maxZor) continue;
+        const kaz = soruSure(sq(x), co) - soruSure(sq(y), co);
+        if (kaz > 0.15 && (!en || kaz > en.kaz)) en = { i, y, kaz };
+      }
+    });
+    if (!en) break;
+    L[en.i] = en.y; degisen++;
+  }
+  // hâlâ sığmıyorsa kaç soru fazla (kullanıcı çıkarır; kendiliğinden atılmaz)
+  let fazla = 0; if (sure(L) > lim) { const B = [...L].sort((a, b) => soruSure(sq(b), co) - soruSure(sq(a), co)); let X = [...L]; while (X.length && sure(X) > lim) { X = X.filter((x) => x !== B[fazla]); fazla++; } }
+  return { secim: L, degisen, sure: sure(L), fazla };
+}
+// 🔄 Değiştir: aynı harften başka kullanılmamış soru (listede olmayan cevap); kisa=true ise daha kısa olanı tercih eder
+export function degistir(banka, mevcut, listedeCevaplar, opt = {}) {
+  const { rnd = Math.random, kisa = false, co = true } = opt;
+  const L = adaylar(banka, opt).filter((x) => x.harf === mevcut.harf && x.id !== mevcut.id && !listedeCevaplar.has(norm(x.cevap)));
+  if (!L.length) return null;
+  if (kisa) { const m = L.filter((x) => soruSure(sq(x), co) < soruSure(sq(mevcut), co) - 0.15).sort((a, b) => soruSure(sq(a), co) - soruSure(sq(b), co)); return m[0] || null; }
+  return L[Math.floor(rnd() * L.length)];
+}
+
+// sayılar: sayfa başına ve harf başına kullanılmamış / kullanılmış / şüpheli
+export function sayilar(banka, sayfa) {
+  const out = { kullanilmamis: 0, kullanildi: 0, supheli: 0, harf: {} };
+  for (const x of banka?.sorular || []) {
+    if (x.sayfa !== sayfa) continue; const h = (out.harf[x.harf] ||= { kullanilmamis: 0, kullanildi: 0, supheli: 0 });
+    if (x.durum === 'kullanildi') { out.kullanildi++; h.kullanildi++; } else if (x.supheli) { out.supheli++; h.supheli++; } else { out.kullanilmamis++; h.kullanilmamis++; }
+  }
+  return out;
+}
+
+// video bitti → kullanılan banka öğeleri "kullanildi" (idempotent). ids: script.json'daki banka_ids; sorular: [{harf, a}] (yapıştırılan sorular da eşleşir)
+export function kullanildiIsaretle(banka, slug, tema, ids = [], sorular = []) {
+  const I = new Set(ids), deg = [];
+  const eslesen = (x) => I.has(x.id) || sorular.some((q) => (!q.harf || q.harf === x.harf) && q.a && [norm(x.cevap), norm(x.kisa)].includes(norm(String(q.a).replace(/[.]+$/, ''))));
+  for (const x of banka?.sorular || []) {
+    if (x.sayfa !== tema || !eslesen(x)) continue;
+    if (x.durum === 'kullanildi' && x.kullanildigi_quiz) continue;
+    x.durum = 'kullanildi'; x.kullanildigi_quiz = slug; deg.push(x.id);
+  }
+  return deg;
+}
