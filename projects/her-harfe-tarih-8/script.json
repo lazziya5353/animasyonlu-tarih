@@ -1,0 +1,527 @@
+{
+ "baslik": "Her Harfe Bir Tarih Sorusu 8",
+ "hook": "HER HARFE BİR TARİH SORUSU",
+ "slug": "her-harfe-tarih-8",
+ "tema": "tarih",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir tarih sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. 2022 FIFA Dünya Kupası'nı kazanan ülke hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ARJANTİN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. 2014'te TSK envanterine giren ünlü insansız hava aracı hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BAYRAKTAR TB2."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. Habeşistan'da Müslümanları savunan ve Mute'de şehit olan sahabi kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CAFER-İ TAYYAR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "D harfi. Eski Türk boylarının eşya ve hayvan işaretleme simgesi nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "DAMGA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. 2013'te ABD'nin küresel dinleme programlarını ifşa eden kişi kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "EDWARD SNOWDEN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. Ankara Savaşı sonrası Osmanlı'daki 11 yıllık taht boşluğu dönemi nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "FETRET DEVRİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Kavimler Göçü'nde Hun baskısıyla Roma'ya giren Avrupa kavimleri hangileridir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "GERMENLER."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. 627'de Medine çevresine çukurlar kazılarak kazanılan savaş hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HENDEK SAVAŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "K harfi. 2005'te New Orleans'ı sular altında bırakan yıkıcı kasırga hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "KATRİNA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. MÖ 200'de Mete Han'ın Baideng'de kuşattığı Çin imparatoru kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "LİU BANG."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. Uygurların benimsediği, et yemeyi yasaklayan din hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MANİHEİZM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. Müttefiklerin 6 Haziran 1944'te Batı Avrupa'ya yaptığı çıkarma hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "NORMANDİYA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. 1945'te Pasifik'in en kanlı kara savaşının yaşandığı Japon adası hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OKİNAWA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ö harfi. Eski Türklerde hükümdar tahtına ne ad verilir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÖRGEN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "P harfi. Müttefiklerin 1945'te Almanya'nın geleceğini kararlaştırdığı son konferans hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "POTSDAM KONFERANSI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. 1981-1989 arasında görev yapan ABD başkanı kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "REAGAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Eski Türklerde ordu komutanına verilen unvan nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SUBAŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ş harfi. Osmanlı'da İslam fıkhına dayanan temel hukuk sistemine ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ŞERİ HUKUK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. İslam tarihi ve tefsir eserleriyle tanınan Abbasi tarihçisi kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TABERİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. İslam astronomlarının yıldız konumlarını ölçmek için kullandığı alet nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "USTURLAP."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Yorumlara yaz"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir tarih sorusu! Hazır mısın?\nA harfi. 2022 FIFA Dünya Kupası'nı kazanan ülke hangisidir?\nARJANTİN.\nB harfi. 2014'te TSK envanterine giren ünlü insansız hava aracı hangisidir?\nBAYRAKTAR TB2.\nC harfi. Habeşistan'da Müslümanları savunan ve Mute'de şehit olan sahabi kimdir?\nCAFER-İ TAYYAR.\nD harfi. Eski Türk boylarının eşya ve hayvan işaretleme simgesi nedir?\nDAMGA.\nE harfi. 2013'te ABD'nin küresel dinleme programlarını ifşa eden kişi kimdir?\nEDWARD SNOWDEN.\nF harfi. Ankara Savaşı sonrası Osmanlı'daki 11 yıllık taht boşluğu dönemi nedir?\nFETRET DEVRİ.\nG harfi. Kavimler Göçü'nde Hun baskısıyla Roma'ya giren Avrupa kavimleri hangileridir?\nGERMENLER.\nH harfi. 627'de Medine çevresine çukurlar kazılarak kazanılan savaş hangisidir?\nHENDEK SAVAŞI.\nK harfi. 2005'te New Orleans'ı sular altında bırakan yıkıcı kasırga hangisidir?\nKATRİNA.\nL harfi. MÖ 200'de Mete Han'ın Baideng'de kuşattığı Çin imparatoru kimdir?\nLİU BANG.\nM harfi. Uygurların benimsediği, et yemeyi yasaklayan din hangisidir?\nMANİHEİZM.\nN harfi. Müttefiklerin 6 Haziran 1944'te Batı Avrupa'ya yaptığı çıkarma hangisidir?\nNORMANDİYA.\nO harfi. 1945'te Pasifik'in en kanlı kara savaşının yaşandığı Japon adası hangisidir?\nOKİNAWA.\nÖ harfi. Eski Türklerde hükümdar tahtına ne ad verilir?\nÖRGEN.\nP harfi. Müttefiklerin 1945'te Almanya'nın geleceğini kararlaştırdığı son konferans hangisidir?\nPOTSDAM KONFERANSI.\nR harfi. 1981-1989 arasında görev yapan ABD başkanı kimdir?\nREAGAN.\nS harfi. Eski Türklerde ordu komutanına verilen unvan nedir?\nSUBAŞI.\nŞ harfi. Osmanlı'da İslam fıkhına dayanan temel hukuk sistemine ne denir?\nŞERİ HUKUK.\nT harfi. İslam tarihi ve tefsir eserleriyle tanınan Abbasi tarihçisi kimdir?\nTABERİ.\nU harfi. İslam astronomlarının yıldız konumlarını ölçmek için kullandığı alet nedir?\nUSTURLAP.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "alt_bilgi": {
+  "A": "2022 · Katar",
+  "B": "2014 · Savunma sanayi",
+  "C": "629 · Mute",
+  "D": "Eski Türk Kültürü",
+  "E": "2013 · NSA sızıntısı",
+  "F": "1402-1413 · Osmanlı",
+  "G": "375 · Kavimler Göçü",
+  "H": "627 · Medine",
+  "K": "2005 · ABD",
+  "L": "MÖ 200 · Asya Hun",
+  "M": "762 · Bögü Kağan",
+  "N": "6 Haziran 1944",
+  "O": "Nisan-Haziran 1945",
+  "Ö": "Eski Türk Teşkilatı",
+  "P": "Temmuz-Ağustos 1945",
+  "R": "1981-1989 dönemi",
+  "S": "Eski Türk Ordusu",
+  "Ş": "Osmanlı Hukuk Sistemi",
+  "T": "839-923 · Bağdat",
+  "U": "İslam Bilimi"
+ },
+ "aciklama": "",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "ses_secimi": "kendi",
+ "ses_modu": "kendi",
+ "tempo": 1
+}
