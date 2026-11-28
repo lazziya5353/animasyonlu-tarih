@@ -1,0 +1,216 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir tarih sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.45
+  },
+  {
+   "satir": "A harfi. iki bin yirmi iki FIFA Dünya Kupası'nı kazanan ülke hangisidir?",
+   "bas": 2.7,
+   "bit": 6.44
+  },
+  {
+   "satir": "ARJANTİN.",
+   "bas": 6.69,
+   "bit": 7.41
+  },
+  {
+   "satir": "B harfi. iki bin on dörtte TSK envanterine giren ünlü insansız hava aracı hangisidir?",
+   "bas": 7.66,
+   "bit": 13.11
+  },
+  {
+   "satir": "BAYRAKTAR TBiki.",
+   "bas": 13.36,
+   "bit": 14.4
+  },
+  {
+   "satir": "C harfi. Habeşistan'da Müslümanları savunan ve Mute'de şehit olan sahabi kimdir?",
+   "bas": 14.65,
+   "bit": 19.07
+  },
+  {
+   "satir": "CAFER-İ TAYYAR.",
+   "bas": 19.32,
+   "bit": 20.25
+  },
+  {
+   "satir": "D harfi. Eski Türk boylarının eşya ve hayvan işaretleme simgesi nedir?",
+   "bas": 20.5,
+   "bit": 24.73
+  },
+  {
+   "satir": "DAMGA.",
+   "bas": 24.98,
+   "bit": 25.56
+  },
+  {
+   "satir": "E harfi. iki bin on üçte ABD'nin küresel dinleme programlarını ifşa eden kişi kimdir?",
+   "bas": 25.81,
+   "bit": 31.27
+  },
+  {
+   "satir": "EDWARD SNOWDEN.",
+   "bas": 31.52,
+   "bit": 32.49
+  },
+  {
+   "satir": "F harfi. Ankara Savaşı sonrası Osmanlı'daki on bir yıllık taht boşluğu dönemi nedir?",
+   "bas": 32.74,
+   "bit": 37.3
+  },
+  {
+   "satir": "FETRET DEVRİ.",
+   "bas": 37.55,
+   "bit": 38.33
+  },
+  {
+   "satir": "G harfi. Kavimler Göçü'nde Hun baskısıyla Roma'ya giren Avrupa kavimleri hangileridir?",
+   "bas": 38.58,
+   "bit": 43.23
+  },
+  {
+   "satir": "GERMENLER.",
+   "bas": 43.48,
+   "bit": 44.27
+  },
+  {
+   "satir": "H harfi. altı yüz yirmi yedide Medine çevresine çukurlar kazılarak kazanılan savaş hangisidir?",
+   "bas": 44.52,
+   "bit": 49.45
+  },
+  {
+   "satir": "HENDEK SAVAŞI.",
+   "bas": 49.7,
+   "bit": 50.58
+  },
+  {
+   "satir": "K harfi. iki bin beşte New Orleans'ı sular altında bırakan yıkıcı kasırga hangisidir?",
+   "bas": 50.83,
+   "bit": 55.31
+  },
+  {
+   "satir": "KATRİNA.",
+   "bas": 55.56,
+   "bit": 56.13
+  },
+  {
+   "satir": "L harfi. Milattan önce iki yüzde Mete Han'ın Baideng'de kuşattığı Çin imparatoru kimdir?",
+   "bas": 56.38,
+   "bit": 61.09
+  },
+  {
+   "satir": "LİU BANG.",
+   "bas": 61.34,
+   "bit": 62.2
+  },
+  {
+   "satir": "M harfi. Uygurların benimsediği, et yemeyi yasaklayan din hangisidir?",
+   "bas": 62.45,
+   "bit": 66.47
+  },
+  {
+   "satir": "MANİHEİZM.",
+   "bas": 66.72,
+   "bit": 67.53
+  },
+  {
+   "satir": "N harfi. Müttefiklerin altı Haziran bin dokuz yüz kırk dörtte Batı Avrupa'ya yaptığı çıkarma hangisidir?",
+   "bas": 67.78,
+   "bit": 73.11
+  },
+  {
+   "satir": "NORMANDİYA.",
+   "bas": 73.36,
+   "bit": 74.16
+  },
+  {
+   "satir": "O harfi. bin dokuz yüz kırk beşte Pasifik'in en kanlı kara savaşının yaşandığı Japon adası hangisidir?",
+   "bas": 74.41,
+   "bit": 79.62
+  },
+  {
+   "satir": "OKİNAWA.",
+   "bas": 79.87,
+   "bit": 80.48
+  },
+  {
+   "satir": "Ö harfi. Eski Türklerde hükümdar tahtına ne ad verilir?",
+   "bas": 80.73,
+   "bit": 83.99
+  },
+  {
+   "satir": "ÖRGEN.",
+   "bas": 84.24,
+   "bit": 84.78
+  },
+  {
+   "satir": "P harfi. Müttefiklerin bin dokuz yüz kırk beşte Almanya'nın geleceğini kararlaştırdığı son konferans hangisidir?",
+   "bas": 85.03,
+   "bit": 90.79
+  },
+  {
+   "satir": "POTSDAM KONFERANSI.",
+   "bas": 91.04,
+   "bit": 92.26
+  },
+  {
+   "satir": "R harfi. bin dokuz yüz seksen bir-bin dokuz yüz seksen dokuz arasında görev yapan ABD başkanı kimdir?",
+   "bas": 92.51,
+   "bit": 98.68
+  },
+  {
+   "satir": "REAGAN.",
+   "bas": 98.93,
+   "bit": 99.48
+  },
+  {
+   "satir": "S harfi. Eski Türklerde ordu komutanına verilen unvan nedir?",
+   "bas": 99.73,
+   "bit": 103.41
+  },
+  {
+   "satir": "SUBAŞI.",
+   "bas": 103.66,
+   "bit": 104.29
+  },
+  {
+   "satir": "Ş harfi. Osmanlı'da İslam fıkhına dayanan temel hukuk sistemine ne denir?",
+   "bas": 104.54,
+   "bit": 108.82
+  },
+  {
+   "satir": "ŞERİ HUKUK.",
+   "bas": 109.07,
+   "bit": 109.74
+  },
+  {
+   "satir": "T harfi. İslam tarihi ve tefsir eserleriyle tanınan Abbasi tarihçisi kimdir?",
+   "bas": 109.99,
+   "bit": 114.49
+  },
+  {
+   "satir": "TABERİ.",
+   "bas": 114.74,
+   "bit": 115.23
+  },
+  {
+   "satir": "U harfi. İslam astronomlarının yıldız konumlarını ölçmek için kullandığı alet nedir?",
+   "bas": 115.48,
+   "bit": 119.92
+  },
+  {
+   "satir": "USTURLAP.",
+   "bas": 120.17,
+   "bit": 120.74
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+   "bas": 120.99,
+   "bit": 124.34
+  }
+ ]
+}
