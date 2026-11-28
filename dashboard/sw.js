@@ -1,4 +1,4 @@
-// panel sürümü: 2026-11-28f (hızlı stüdyo tek akış: yapıştır → sayfa → ses → oluştur, canlı durum + indirme)
+// panel sürümü: 2026-11-28g (hızlı stüdyo: isteğe bağlı görünüm — arka plan seçimi + 4 animasyon)
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => self.clients.claim());
 self.addEventListener("fetch", () => {});

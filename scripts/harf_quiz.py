@@ -33,7 +33,102 @@ def arkaplan_kare(src, t, dur, kb):
     w, h = int(src.width/z), int(src.height/z); x, y = (src.width - w)//2, (src.height - h)//2
     return src.crop((x, y, x+w, y+h)).resize((W, H), Image.BILINEAR)
 
-def base(bg=None):
+# --- istege bagli gorsel ekler (script.json "arka_plan" + "efektler"); hepsi kapaliyken goruntu eskisiyle AYNI
+ARKA_PLANLAR = {"tarih": ["harita", "parsomen", "osmanli", "tas"], "spor": ["varsayilan", "stadyum", "cim", "tribun", "gradyan"]}
+def _gurultu(seed, olcek, guc):
+    import numpy as np
+    r = np.random.default_rng(seed); n = r.random((H//olcek + 2, W//olcek + 2)).astype(np.float32)
+    im = Image.fromarray((n*255).astype("uint8")).resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(olcek/2))
+    return (np.asarray(im, np.float32)/255 - 0.5)*guc
+def arka_plan_ciz(ad):
+    """Prosedurel (kodla cizilen) arka planlar: gradyan/desen/gurultu, telifsiz, logo yok. Koyu tutulur, metin okunur kalir.
+    None doner = temanin varsayilan zemini (tarih 'harita', spor 'varsayilan')."""
+    import numpy as np
+    if ad in (None, "", "harita", "varsayilan"): return None
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.sqrt(((xx - CX)/W)**2 + ((yy - CY)/H)**2)   # merkezden uzaklik (vinyet)
+    def rgb(a): return Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGB")
+    def renk(c0, c1, t): t = np.clip(t, 0, 1)[..., None]; return np.array(c0, np.float32)*(1 - t) + np.array(c1, np.float32)*t
+    if ad == "parsomen":   # koyu kahve parsomen: lekeli gurultu + kenar yanigi
+        t = 0.55 - r*1.1 + _gurultu(3, 90, 0.5) + _gurultu(4, 12, 0.12)
+        a = renk((12, 8, 5), (62, 44, 24), t)
+    elif ad == "osmanli":  # koyu zemin uzerinde soluk sekiz koseli yildiz deseni (geometrik, kodla)
+        a = renk((10, 8, 6), (44, 30, 16), 0.7 - r*1.3 + _gurultu(5, 120, 0.25))
+        m = Image.new("L", (W, H), 0); md = ImageDraw.Draw(m); s = 120
+        for gy in range(-1, H//s + 2):
+            for gx in range(-1, W//s + 2):
+                x, y = gx*s + (s//2 if gy % 2 else 0), gy*s
+                for rot in (0, 45):
+                    pts = [(x + 34*math.cos(math.radians(rot + 90*k)), y + 34*math.sin(math.radians(rot + 90*k))) for k in range(4)]
+                    md.polygon(pts, outline=255)
+                md.ellipse((x-6, y-6, x+6, y+6), outline=255)
+        m = np.asarray(m.filter(ImageFilter.GaussianBlur(0.8)), np.float32)/255
+        a = a + m[..., None]*np.array(GOLD, np.float32)*0.16*np.clip(0.5 + r, 0, 1)[..., None]
+    elif ad == "tas":      # koyu tas: iri ve ince gurultu, gri-kahve
+        t = 0.45 - r*0.9 + _gurultu(6, 60, 0.45) + _gurultu(7, 6, 0.18)
+        a = renk((9, 9, 9), (52, 48, 42), t)
+    elif ad == "stadyum":  # tepeden yumusak projektor huzmeleri
+        a = renk((3, 10, 8), (10, 40, 30), 0.6 - r*1.2)
+        for lx in (140, 540, 940):
+            ang = np.abs(np.arctan2(xx - lx, yy + 200)); beam = np.clip(1 - ang/0.22, 0, 1)**2*np.clip(1 - yy/H, 0, 1)
+            a = a + beam[..., None]*np.array((70, 90, 80), np.float32)*0.55
+            a = a + (np.exp(-((xx - lx)**2 + (yy + 30)**2)/(2*60**2)))[..., None]*120
+    elif ad == "cim":      # cim saha: koyu yesil seritler + orta saha cizgisi/daire (soluk)
+        band = ((yy // 160) % 2).astype(np.float32)
+        a = renk((5, 22, 13), (16, 56, 34), 0.75 - r*1.3 + band*0.12 + _gurultu(8, 4, 0.08))
+        m = Image.new("L", (W, H), 0); md = ImageDraw.Draw(m)
+        md.line((0, CY, W, CY), fill=255, width=5); md.ellipse((CX-300, CY-300, CX+300, CY+300), outline=255, width=5)
+        a = a + (np.asarray(m.filter(ImageFilter.GaussianBlur(1.5)), np.float32)/255)[..., None]*28
+    elif ad == "tribun":   # tribun: alttan yukari sira sira bulanik kalabalik noktalari
+        a = renk((4, 10, 8), (12, 36, 28), 0.6 - r*1.1)
+        m = Image.new("L", (W, H), 0); md = ImageDraw.Draw(m); rg = __import__("random").Random(9)
+        for row in range(26):
+            y = 470 + row*55
+            for _ in range(46): x = rg.randint(0, W); rr = rg.randint(6, 11); md.ellipse((x-rr, y-rr, x+rr, y+rr), fill=rg.randint(60, 200))
+            md.line((0, y + 18, W, y + 18), fill=90, width=3)
+        m = np.asarray(m.filter(ImageFilter.GaussianBlur(5)), np.float32)/255
+        a = a + m[..., None]*np.array((40, 70, 58), np.float32)*np.clip(r*1.6, 0.25, 1)[..., None]
+    elif ad == "gradyan":  # koyu yesil gradyan: ustten alta, merkezde hafif isik
+        a = renk((2, 6, 5), (14, 52, 38), 1 - yy/H*0.6 - r*0.9)
+    else: return None
+    return rgb(a)
+
+def baslik_katman():
+    lay = Image.new("RGBA", (W, 470), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    def ct(y, t, f, c, sp=0):
+        if sp:
+            ws = [d.textlength(ch, font=f) for ch in t]; x = CX - (sum(ws) + sp*(len(t)-1))/2
+            for ch, w in zip(t, ws): d.text((x, y), ch, font=f, fill=c, anchor="ls"); x += w + sp
+        else: d.text((CX, y), t, font=f, fill=c, anchor="ms")
+    ct(235, "HER HARFE BİR", F("Montserrat-900", 44), WHITE, 9)
+    ct(340, TEMA["baslik"], F("Cinzel-700", 92), GOLD)
+    ct(408, "kaçını bileceksin?", F("Montserrat-700", 38), (225, 210, 190))
+    return lay
+
+class Parcacik:
+    """Yavas suzulen soluk isik/toz parcaciklari (arka planda, yazilarin altinda)."""
+    def __init__(self, n=46):
+        import random; rg = random.Random(11)
+        self.p = [(rg.uniform(0, W), rg.uniform(0, H), rg.uniform(1.5, 4.5), rg.uniform(8, 22), rg.uniform(0, 6.28), rg.uniform(0.25, 0.6)) for _ in range(n)]
+    def ciz(self, im, t):
+        d = ImageDraw.Draw(im, "RGBA")
+        for x, y, r, v, ph, al in self.p:
+            yy = (y - v*t) % H; xx = x + 18*math.sin(t*0.3 + ph)
+            if yy < 440 or yy > 1770: continue   # baslik ve hesap adinin ustune gelmez
+            a = int(255*al*(0.55 + 0.45*math.sin(t*1.3 + ph))*0.5)
+            for k, f in ((2.4, 0.25), (1, 1)): rr = r*k; d.ellipse((xx-rr, yy-rr, xx+rr, yy+rr), fill=GOLD + (int(a*f),))
+
+def parilti(im, p):
+    """Cevap acilinca ~0.6 sn: gobek etrafinda disari sacilan kivilcimlar (cevap yazisinin ALTINDA cizilir)."""
+    import random; rg = random.Random(5); d = ImageDraw.Draw(im, "RGBA"); e = 1 - (1 - p)**2; a = int(255*(1 - p)**1.2)
+    for k in range(34):
+        ang = rg.uniform(0, 6.283); r0 = rg.uniform(120, 200); r1 = r0 + rg.uniform(90, 190); rr = r0 + (r1 - r0)*e
+        x, y = CX + rr*math.cos(ang), CY + 40 + rr*math.sin(ang)*0.8; s = rg.uniform(3, 7)*(1 - 0.5*p)
+        c = (GOLD if k % 3 else WHITE) + (a,)
+        if k % 2: d.polygon([(x, y-s*2.2), (x+s*0.6, y), (x, y+s*2.2), (x-s*0.6, y)], fill=c); d.polygon([(x-s*2.2, y), (x, y+s*0.6), (x+s*2.2, y), (x, y-s*0.6)], fill=c)
+        else: d.ellipse((x-s, y-s, x+s, y+s), fill=c)
+
+def base(bg=None, baslik=True):
     if bg is not None: im = bg.copy()
     else:
         im = Image.new("RGB", (W, H), TEMA["zemin"])
@@ -41,6 +136,8 @@ def base(bg=None):
         g = g.filter(ImageFilter.GaussianBlur(260))
         im = Image.composite(Image.new("RGB", (W, H), TEMA["isik"]), im, g)
     d = ImageDraw.Draw(im)
+    if not baslik:
+        d.text((CX, 1820), TEMA["hesap"], font=F("Montserrat-700", 34), fill=WHITE, anchor="ms"); return im
     def ct(y, t, f, c, sp=0):
         if sp:
             ws = [d.textlength(ch, font=f) for ch in t]; x = CX - (sum(ws) + sp*(len(t)-1))/2
@@ -77,11 +174,16 @@ def zor_etiket(d, x, y):
     d.rounded_rectangle((x - w/2, y + RR + 15, x + w/2, y + RR + 37), 11, fill=ZOR_RENK, outline=GOLD, width=1)
     d.text((x, y + RR + 26), "ZOR", font=f, fill=(250, 235, 210), anchor="mm")
 
-def ring(d, letters, done, cur, pulse=0, prog=None, zor=()):
+def ring(d, letters, done, cur, pulse=0, prog=None, zor=(), pop=None):
     lf = F("Montserrat-900", 34); n = len(letters)
     for i, L in enumerate(letters):
         x, y = pos(i, n)
         if i in zor: zor_etiket(d, x, y)
+        if pop is not None and i == pop[0] and i in done:  # "Harf pop": yumusak buyuyup geri doner, renk vurgudan yesile gecer
+            p = pop[1]; R2 = RR*(1 + 0.2*math.sin(math.pi*p)); m = lambda a, b: tuple(int(a[j] + (b[j] - a[j])*p) for j in range(3))
+            d.ellipse((x-R2, y-R2, x+R2, y+R2), fill=m(GOLD, (40, 120, 70)), outline=m(WHITE, (80, 190, 120)), width=4)
+            d.text((x, y+2), L, font=F("Montserrat-900", int(34*R2/RR)), fill=WHITE if p > 0.35 else (20, 14, 8), anchor="mm")
+            continue
         if i in done: d.ellipse((x-RR, y-RR, x+RR, y+RR), fill=(40, 120, 70), outline=(80, 190, 120), width=4)
         else: d.ellipse((x-RR, y-RR, x+RR, y+RR), fill=(16, 11, 7), outline=GOLD, width=3)
         d.text((x, y+2), L, font=lf, fill=WHITE, anchor="mm")
@@ -193,7 +295,13 @@ def main():
         if not os.path.exists(yol): sys.exit(f"HATA: arkaplan bulunamadi: {yol}")
         BGSRC = arkaplan_hazirla(yol)
     KB = bool(SJ.get("arkaplan_kenburns")) and BGSRC is not None
+    EF = SJ.get("efektler") or {}; EF = {k: bool(EF.get(k)) for k in ("parilti", "harf_pop", "parcacik", "baslik_giris")}
+    APL = SJ.get("arka_plan") if SJ.get("arka_plan") in ARKA_PLANLAR.get(SJ.get("tema") or "tarih", []) else None
+    if BGSRC is None and APL: BGSRC = arka_plan_ciz(APL)
+    if APL: print("arka plan:", APL, "| efektler:", ",".join(k for k, v in EF.items() if v) or "yok")
+    PAR = Parcacik() if EF["parcacik"] else None
     B = base(arkaplan_kare(BGSRC, 0, 1, False) if BGSRC is not None else None)
+    if EF["baslik_giris"]: B0 = base(arkaplan_kare(BGSRC, 0, 1, False) if BGSRC is not None else None, baslik=False); BL = baslik_katman()
     if a.kapak:
         im = B.copy(); d = ImageDraw.Draw(im); ring(d, letters, set(range(n)), None)
         d.text((CX, 1010), "KAÇINI", font=F("Cinzel-700", 104), fill=GOLD, anchor="ms")
@@ -326,7 +434,13 @@ def main():
     for fi in range(int(dur*FPS)):
         t = fi / FPS
         if KB and fi % 2 == 0: B = base(arkaplan_kare(BGSRC, t, dur, True))
-        im = B.copy(); d = ImageDraw.Draw(im)
+        if EF["baslik_giris"] and t < 0.9:  # "Baslik girisi": baslik yukaridan kayarak belirir (0.9 sn)
+            e = min(1, t/0.9); e = 1 - (1 - e)**3; im = B0.copy().convert("RGBA"); bl = BL.copy()
+            bl.putalpha(bl.getchannel("A").point(lambda v: int(v*e))); dy = int(60*(1 - e)); im.alpha_composite(bl.crop((0, dy, W, 470)), (0, 0))
+            im = im.convert("RGB")
+        else: im = B.copy()
+        if PAR: PAR.ciz(im, t)
+        d = ImageDraw.Draw(im)
         if t >= outro:
             ring(d, letters, set(range(n)), None, zor=ZOR)
             center(im, None, n, "", "ZORLARIN KAÇINI BİLDİN?" if ZOR else "KAÇINI BİLDİN?", f"{len(ZOR)} ZOR SORU · YORUMLARA YAZ" if ZOR else "YORUMLARA YAZ", min(1, (t-outro)/0.3), 1)
@@ -336,7 +450,9 @@ def main():
         else:
             cur = max(i for i, e in enumerate(ev) if t >= e[0]); qs, qe, as_, ae, gone = ev[cur]
             ansv = t >= as_; done = set(range(cur + (1 if ansv else 0)))
-            ring(d, letters, done, cur, 0 if ansv else int(3*math.sin(t*8)), zor=ZOR)
+            ring(d, letters, done, cur, 0 if ansv else int(3*math.sin(t*8)), zor=ZOR,
+                 pop=(cur, (t - as_)/0.4) if EF["harf_pop"] and ansv and t < as_ + 0.4 else None)
+            if EF["parilti"] and ansv and t < as_ + 0.6: parilti(im, (t - as_)/0.6)
             if qe <= t < as_:  # sessiz bekleme: kirmizi yay 12'den saat yonunde dolar
                 r2 = 392; dd = ImageDraw.Draw(im)
                 dd.arc((CX-r2, CY-r2, CX+r2, CY+r2), -90, -90 + 360*min(1, (t-qe)/(as_-qe)), fill=(200, 60, 50), width=6)

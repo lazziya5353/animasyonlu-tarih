@@ -427,6 +427,10 @@ export default async (req) => {
         const slug = await quizSiradaki(`her-harfe-${tema}`), n = slug.split("-").pop();
         const sc = await quizEskiScript("her-harfe", slug, tema, Q, "", n, ""); if (sc.hata) return json({ hata: sc.hata }, 400);
         sc.kaynak = "hizli-studyo"; sc.ses_secimi = ses;
+        const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"] };
+        if (APL[tema].includes(b.arka_plan) && APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
+        const ef = Object.fromEntries(["parilti", "harf_pop", "parcacik", "baslik_giris"].filter((k) => b.efektler && b.efektler[k] === true).map((k) => [k, true]));
+        if (Object.keys(ef).length) sc.efektler = ef;
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });
         await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${ses})`);
