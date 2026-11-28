@@ -112,6 +112,24 @@ export function doldur(banka, opt = {}) {
   const s = sigdir(banka, secim, opt);
   return { secim: s.secim, eksik, degisen: s.degisen, sure: s.sure, fazla: s.fazla };
 }
+// n harf seç (alfabe sırası): önce kullanılmamışı olmayan/az olan harfler atlanır, sonra atlamalar eşit yayılır; A ve Z korunur
+export function harfSec(banka, n, opt = {}) {
+  const byH = {}; adaylar(banka, opt).forEach((x) => (byH[x.harf] = (byH[x.harf] || 0) + 1));
+  let H = ABC.split('').filter((h) => byH[h]); n = Math.max(1, Math.round(n));
+  if (H.length <= n) return H;
+  let k = H.length - n; const kor = (h) => h === 'A' || h === 'Z';
+  const az = H.filter((h) => !kor(h) && byH[h] < 3).sort((a, b) => byH[a] - byH[b]).slice(0, k);
+  H = H.filter((h) => !az.includes(h)); k -= az.length;
+  if (k > 0) { const orta = H.filter((h) => !kor(h)), at = new Set(); for (let i = 0; i < k && i < orta.length; i++) at.add(orta[Math.floor((i + 0.5) * orta.length / k)]); H = H.filter((h) => !at.has(h)); }
+  return H.slice(0, n);
+}
+// sayi: 5–26 ya da 'oto' (sığan en fazla). Sığmazsa enFazla: sığan en büyük sayı
+export function doldurSayi(banka, opt = {}) {
+  const { sayi = 'oto', rnd = Math.random } = opt, tum = harfSec(banka, 99, opt).length;
+  const dene = (n) => { const r = doldur(banka, { ...opt, rnd, harfler: harfSec(banka, n, opt) }); r.eksik = []; return r; };
+  if (sayi !== 'oto') { const r = dene(+sayi); if (r.fazla) { let m = +sayi - 1; while (m >= 5 && dene(m).fazla) m--; r.enFazla = Math.max(m, 0); } return r; }
+  let son = null; for (let n = tum; n >= 5; n--) { son = dene(n); if (!son.fazla) return son; } return son || dene(tum);
+}
 // süre MAX-1'i aşarsa: en çok kazanç sağlayan harfi aynı harfin daha kısa sorusuyla değiştir; harf atılmaz
 export function sigdir(banka, secim, opt = {}) {
   const { co = true, tema = opt.sayfa || 'tarih', maxZor = 4 } = opt, lim = (opt.max || MAX) - 1;

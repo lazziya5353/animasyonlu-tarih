@@ -101,7 +101,7 @@
       <label>Zorluk<select id="bk-zorluk"><option value="">Karışık (en çok 4 Zor)</option><option value="kolay-orta">Kolay + Orta</option><option value="Kolay">Kolay</option><option value="Orta">Orta</option><option value="Zor">Zor</option></select></label>
       <label>Durum (liste)<select id="bk-durum"><option value="kullanilmamis">Kullanılmamış</option><option value="kullanildi">Kullanılmış</option><option value="supheli">Şüpheli</option></select></label>
     </div>
-    <button id="bk-doldur" class="btn2">📥 Bankadan doldur</button>
+    <label class="mut">Soru sayısı <select id="bk-sayi"><option value="oto">Otomatik (2:57'ye sığan en fazla)</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option></select></label> <button id="bk-doldur" class="btn2">📥 Bankadan doldur</button>
     <div id="bk-mesaj" class="mut" style="margin-top:6px"></div>
     <details style="margin-top:8px"><summary>Bankadaki sorular (filtreye göre)</summary><div id="bk-liste"></div></details>
     <details style="margin-top:8px" id="bk-yukle-kutu"><summary>📄 Excel / CSV yükle (bankaya yeni soru ekle)</summary>
@@ -432,10 +432,10 @@ function metinYaz() { $('metin').value = S.Q.map((q) => [q.harf, q.soru, q.cevap
 function bkDoldur() {
   if (!S.banka) return;
   if (S.Q.length && !confirm('Mevcut soru listesi bankadan gelen sorularla değiştirilsin mi?')) return;
-  const r = BK.doldur(S.banka, bkOpt());
+  const r = BK.doldurSayi(S.banka, { ...bkOpt(), sayi: $('bk-sayi').value });
   S.Q = r.secim.map(bkSatir).sort((a, b) => BK.ABC.indexOf(a.harf) - BK.ABC.indexOf(b.harf)); metinYaz(); ciz();
   $('bk-mesaj').innerHTML = `✓ ${r.secim.length} soru (her harfe bir) bankadan geldi, ${r.secim.filter((x) => x.zorluk === 'Zor').length} Zor.` + (r.degisen ? ` ${r.degisen} uzun soru süre için aynı harfin kısa sorusuyla değişti.` : '') +
-    (r.eksik.length ? ` <b>Bu filtrede sorusu kalmayan harf:</b> ${r.eksik.map(esc).join(', ')}.` : '') + (r.fazla ? ` <b style="color:#ffb4ad">En kısa sorularla bile ~${r.fazla} soru fazla</b> — aşağıda çıkarmak istediklerini işaretle.` : '');
+    (r.eksik.length ? ` <b>Bu filtrede sorusu kalmayan harf:</b> ${r.eksik.map(esc).join(', ')}.` : '') + (r.enFazla != null ? ` <b style="color:#ffb4ad">⚠️ ${esc($('bk-sayi').value)} soru en kısa sorularla bile 2:57'ye sığmıyor — en fazla ${r.enFazla} soru sığar.</b>` : '') + (r.fazla ? ` <b style="color:#ffb4ad">En kısa sorularla bile ~${r.fazla} soru fazla</b> — aşağıda çıkarmak istediklerini işaretle.` : '');
 }
 function bkDegistir(i) {
   const q = S.Q[i], dig = new Set(S.Q.filter((_, j) => j !== i).map((x) => BK.norm(x.tam || x.cevap)));

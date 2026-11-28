@@ -63,3 +63,12 @@ const say = BK.sayilar(B, "tarih"); assert.equal(say.kullanilmamis + say.kullani
 const az = Object.entries(say.harf).sort((a, b) => a[1].kullanilmamis - b[1].kullanilmamis).slice(0, 6).map(([h, v]) => `${h}:${v.kullanilmamis}`);
 console.log("sayılar:", say.kullanilmamis, "kullanılmamış,", say.kullanildi, "kullanılmış,", say.supheli, "şüpheli; en az:", az.join(" "));
 console.log("TAMAM");
+// soru sayısı: harfSec / doldurSayi
+const h10 = BK.harfSec(B, 10, { sayfa: "tarih" });
+assert.equal(h10.length, 10); assert.equal(h10[0], "A"); assert.equal(h10.at(-1), "Z");
+assert.deepEqual(h10, [...h10].sort((a, b) => BK.ABC.indexOf(a) - BK.ABC.indexOf(b)), "alfabe sırası");
+for (const n of [5, 12, 18]) { const r = BK.doldurSayi(B, { sayfa: "tarih", sayi: n, rnd }); assert.equal(r.secim.length, n); assert.ok(!r.fazla); }
+const oto = BK.doldurSayi(B, { sayfa: "tarih", sayi: "oto", rnd }); assert.ok(!oto.fazla);
+const r26 = BK.doldurSayi(B, { sayfa: "tarih", sayi: 26, rnd });
+if (r26.fazla) assert.ok(r26.enFazla >= oto.secim.length - 1 && r26.enFazla < 26);
+console.log("oto:", oto.secim.length, "soru, süre", oto.sure.toFixed(0), "· 26 →", r26.fazla ? `sığmaz, en fazla ${r26.enFazla}` : "sığar");
