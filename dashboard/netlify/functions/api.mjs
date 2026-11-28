@@ -109,12 +109,16 @@ async function quizEskiScript(fmt, slug, tema, Q, baslik, n, girisOzel) {
     sorular: Q.map((q) => ({ zorluk: ["kolay", "orta", "zor"].includes(q.zorluk) ? q.zorluk : "orta", soru: t(q.soru), cevap: up(q.cevap), acik_harfler: t(q.acik_harfler), alt_bilgi: t(q.alt_bilgi), ...(q.cevap_okunus ? { cevap_okunus: t(q.cevap_okunus) } : {}) })) };
   const S = Q.map((q) => ({ ...q, harf: up(q.harf || t(q.cevap)[0]) })).sort((a, b) => TR_ABC.indexOf(a.harf) - TR_ABC.indexOf(b.harf));
   if (new Set(S.map((q) => q.harf)).size !== S.length) return { hata: "Her harf bir kez kullanılmalı" };
-  const giris = girisOzel || (tema === "spor" ? "Her harfe bir spor sorusu! Bakalım kaçını bileceksin?" : "Her harfe bir tarih sorusu! Bakalım kaçını bileceksin?");
+  const giris = girisOzel || (tema === "spor" ? "Her harfe bir spor sorusu! Hazır mısın?" : "Her harfe bir tarih sorusu! Hazır mısın?");
+  const stil34 = "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n";
   const sahne = (l, z) => ({ lines: [l], big: "", sub: "", label: "QUIZ", fx: [], image: "images/bg.jpg", prompt: "quiz", ...(z ? { zorluk: z } : {}) });
   const sah = [sahne(giris)]; for (const q of S) { sah.push(sahne(`${q.harf} harfi. ${t(q.soru)}`, q.zorluk)); sah.push(sahne(`${t(q.cevap).replace(/[.]+$/, "")}.`)); }
-  sah.push(sahne("Kaçını bildin? Yorumlara yaz."));
-  return { baslik: t(baslik) || `Her Harfe Bir ${tema === "spor" ? "Spor" : "Tarih"} Sorusu ${n}`, hook: `HER HARFE BİR ${tema === "spor" ? "SPOR" : "TARİH"} SORUSU`, slug, tema, map_region: "anadolu", sahneler: sah, ses_modu: "satir", finale: "", maps: [], cards: [],
-    eras: [{ name: "QUIZ", from: 0, to: 45 }], outro: { title: "KAÇINI BİLDİN?", line: "Yorumlara yaz" }, konu: "Harf quiz", tarih: "", durum: "onaylandi", kaynak: "panel", sade: true, ses_stil: stil,
+  sah.push(sahne(`Kaçını bildin? Yorumlara yaz, animasyon ${tema === "spor" ? "spor'u" : "tarih'i"} takip et.`));
+  // quiz 3/4 birebir: Gemini Charon tek istek (kota yoksa quiz.yml Edge'e düşer), 3-2-1 yok, düşünme 3 sn SABİT, cevap ~1,6 sn;
+  // 177 sn'ye sığmazsa harf_quiz.py sesi hızlandırır (en çok x1.35), düşünmeyi kısaltmaz. quiz_hazirla.py sayıları yazıya çevirir + açıklama.
+  return { baslik: t(baslik) || `Her Harfe Bir ${tema === "spor" ? "Spor" : "Tarih"} Sorusu ${n}`, hook: `HER HARFE BİR ${tema === "spor" ? "SPOR" : "TARİH"} SORUSU`, slug, tema, map_region: "anadolu", sahneler: sah, otomatik: true,
+    geri_sayim: false, dusunme: 3, bekleme: 0.5, zor_ek: 0, dusunme_sabit: true, finale: "", maps: [], cards: [],
+    eras: [{ name: "QUIZ", from: 0, to: 45 }], outro: { title: "KAÇINI BİLDİN?", line: "Yorumlara yaz" }, konu: "Harf quiz", tarih: "", durum: "onaylandi", kaynak: "panel", sade: true, ses_stil: stil34,
     seslendirme_metni: sah.map((x) => x.lines[0]).join("\n"), alt_bilgi: Object.fromEntries(S.map((q) => [q.harf, t(q.alt_bilgi)])), aciklama: "", hashtagler: [], kaynaklar: [], kontrol_notlari: [] };
 }
 
@@ -414,9 +418,51 @@ export default async (req) => {
         if (!r || !r.ok) return json({ hata: "Google bu anahtarı kabul etmedi (API key not valid)" }, 400);
         await st.set("gemini_anahtar", igSifrele(k)); gKeyOnb = null; return json({ ok: true });
       }
+      case "studyo_olustur": { // Hızlı Stüdyo TEK akış: sorular -> projects/her-harfe-<tema>-<n>/script.json -> quiz.yml (kendi seste ses yüklenince başlar)
+        const tema = b.tema === "spor" ? "spor" : "tarih", ses = ["ahmet", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet";
+        const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => ({ harf: String(q.harf || "").trim(), soru: String(q.soru || "").replace(/\s+/g, " ").trim().slice(0, 300), cevap: String(q.cevap || "").replace(/\s+/g, " ").trim().slice(0, 60), alt_bilgi: String(q.alt || "").replace(/\s+/g, " ").trim().slice(0, 90) }));
+        if (Q.length < 4) return json({ hata: "En az 4 soru gerekli" }, 400);
+        const up = (x) => x.toLocaleUpperCase("tr");
+        const kotu = Q.find((q) => !q.soru || !q.cevap || up(q.cevap)[0] !== up(q.harf)); if (kotu) return json({ hata: `${kotu.harf || "?"}: cevap bu harfle başlamalı ve soru boş olmamalı` }, 400);
+        const slug = await quizSiradaki(`her-harfe-${tema}`), n = slug.split("-").pop();
+        const sc = await quizEskiScript("her-harfe", slug, tema, Q, "", n, ""); if (sc.hata) return json({ hata: sc.hata }, 400);
+        sc.kaynak = "hizli-studyo"; sc.ses_secimi = ses;
+        if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
+        if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });
+        await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${ses})`);
+        await baslikYaz(slug, sc.baslik).catch(() => {});
+        if (ses === "kendi") return json({ ok: true, slug, ses_bekliyor: true, satir: sc.sahneler.length });
+        await dispatch("quiz", { slug }); qListeOnbellek.v = null;
+        return json({ ok: true, slug });
+      }
+      case "studyo_durum": { // panel her ~20 sn sorar: sırada / ses / video / kontrol / bitti / hata
+        if (!validSlug(b.slug) || !b.slug.startsWith("her-harfe-")) return json({ hata: "Geçersiz proje" }, 400);
+        const [runs, rel, sc, kon] = await Promise.all([
+          ghJson(`/repos/${REPO}/actions/workflows/quiz.yml/runs?per_page=30`).then((r) => r.workflow_runs || []).catch(() => []),
+          ghJson(`/repos/${REPO}/releases/tags/video-${b.slug}`).catch(() => null),
+          readJson(`projects/${b.slug}/script.json`).catch(() => null), readJson(`projects/${b.slug}/kontrol.json`).catch(() => null)]);
+        const run = runs.filter((r) => (r.display_title || "").endsWith(`· ${b.slug}`)).sort((x, y) => new Date(y.created_at) - new Date(x.created_at))[0];
+        const a = (nm) => rel?.assets?.find((x) => x.name === nm)?.browser_download_url || null;
+        const o = { slug: b.slug, asama: "sirada", run: run ? { status: run.status, conclusion: run.conclusion, url: run.html_url } : null, uyarilar: kon?.uyarilar || [], sure: kon?.sure ?? null, ses_motoru: kon?.ses || null };
+        if (!run) { o.asama = sc?.ses_modu === "kendi" && !sc?.ses_yuklendi ? "ses_bekliyor" : "sirada"; return json(o); }
+        if (run.status !== "completed") {
+          const j = ((await ghJson(`/repos/${REPO}/actions/runs/${run.id}/jobs`).catch(() => ({}))).jobs || [])[0], st = j?.steps || [];
+          const cur = st.find((x) => x.status === "in_progress")?.name || "";
+          o.asama = run.status === "queued" || !cur ? "sirada" : /^Ses/.test(cur) ? "ses" : /Video/.test(cur) ? "video" : /kontrol/i.test(cur) ? "kontrol" : /Release|Kontrol sonu/.test(cur) ? "yukleniyor" : "hazirlik";
+          o.adim = cur; return json(o);
+        }
+        if (run.conclusion === "success" && a("video.mp4")) {
+          return json({ ...o, asama: "bitti", mp4: a("video.mp4"), kapak: a("kapak.jpg"), aciklama: sc?.aciklama || "", hashtagler: sc?.hashtagler || "" });
+        }
+        const j = ((await ghJson(`/repos/${REPO}/actions/runs/${run.id}/jobs`).catch(() => ({}))).jobs || [])[0];
+        let hata = [];
+        if (j) { const lg = await gh(`/repos/${REPO}/actions/jobs/${j.id}/logs`).catch(() => null); if (lg?.ok) { const t = (await lg.text()).slice(-200000); hata = [...new Set(t.split("\n").map((x) => x.replace(/^\S+Z\s/, "")).filter((x) => /^(HATA|::error::)/.test(x)).map((x) => x.replace(/^::error::/, "")))].slice(-4); if (!hata.length) hata = qHataOzet(t); } }
+        return json({ ...o, asama: "hata", hata_adim: j?.steps?.find((x) => x.conclusion === "failure")?.name || null, hata });
+      }
       case "studyo_sorulanlar": {
-        const [proje, kayit] = await Promise.all([sorulanlar(), studyoStore().get("studyo_sorulanlar", { type: "json" }).catch(() => null)]);
-        return json({ proje, studyo: kayit || [] });
+        const [proje, kayit, rels] = await Promise.all([sorulanlar(), (async () => studyoStore().get("studyo_sorulanlar", { type: "json" }))().catch(() => null), ghJson(`/repos/${REPO}/releases?per_page=100`).catch(() => [])]);
+        const yayinda = rels.map((r) => r.tag_name).filter((t) => t.startsWith("video-")).map((t) => t.slice(6)); // yalnızca videosu çıkmış projeler "sorulmuş" sayılır
+        return json({ proje, studyo: kayit || [], yayinda });
       }
       case "studyo_kaydet": {
         const yeni = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 60).map((x) => ({ q: String(x.q || "").slice(0, 300), a: String(x.a || "").slice(0, 80), harf: String(x.harf || "").slice(0, 2), t: new Date().toISOString().slice(0, 10) })).filter((x) => x.a);
@@ -695,7 +741,7 @@ export default async (req) => {
           const slug = await quizSiradaki(fmt === "her-harfe" ? `her-harfe-${tema}` : tema === "spor" ? "harflerden-bul-spor" : "harflerden-bul");
           const n = slug.split("-").pop(), sc = await quizEskiScript(fmt, slug, tema, Q, b.baslik, n, giris);
           if (sc.hata) return json({ hata: sc.hata }, 400);
-          if (b.hizli) { sc.kaynak = "hizli-studyo"; if (SESLER.includes(b.ses)) sc.ses = b.ses; for (const k of ["dusunme", "bekleme"]) if (+b[k] > 0) sc[k] = Math.min(6, Math.max(1, +b[k])); }
+          if (b.hizli) { sc.kaynak = "hizli-studyo"; if (fmt !== "her-harfe") for (const k of ["dusunme", "bekleme"]) if (+b[k] > 0) sc[k] = Math.min(6, Math.max(1, +b[k])); }
           if (fmt === "her-harfe" && b.ses_harici) { // dış ses: sayfada onaylanan segment sınırları (sn) -> segmentler.json; sessizlik tespiti yapılmaz
             const G = Array.isArray(b.segmentler) ? b.segmentler : [], L = sc.sahneler.length;
             if (G.length !== L || G.some((x) => !(+x.bas >= 0 && +x.bit >= +x.bas))) return json({ hata: `Segment sayısı ${G.length}, ${L} olmalı` }, 400);

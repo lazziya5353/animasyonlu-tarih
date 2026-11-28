@@ -6,6 +6,8 @@ Her sahne satiri icin ayri istek; sonuc projects/<slug>/audio/<hash>.wav olarak 
 """
 import base64, hashlib, json, os, subprocess, sys, time, urllib.request, urllib.error
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sayi_yazi import metni_yaziya
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 24000
@@ -75,7 +77,9 @@ def main(slug):
     os.makedirs(os.path.join(P, "audio"), exist_ok=True)
     parcalar, seg, t, yeni = [], [], 0.0, 0
     for i, sh in enumerate(S["sahneler"]):
-        satir = sh["lines"][0].strip(); stil = (STIL_GIRIS if i == 0 else STIL) if motor != "edge" else f"edge{hiz}"
+        satir = sh["lines"][0].strip()
+        if S.get("otomatik"): satir = metni_yaziya(satir)  # sayilar yaziyla (kural 1), TTS rakami yanlis okumasin
+        stil = (STIL_GIRIS if i == 0 else STIL) if motor != "edge" else f"edge{hiz}"
         h = hashlib.sha256(f"{ses}|{stil}|{satir}".encode()).hexdigest()[:20]; yol = os.path.join(P, "audio", h + ".wav")
         if os.path.exists(yol):
             a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", yol, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout, "<i2").astype(np.float32) / 32768

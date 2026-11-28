@@ -1,4 +1,4 @@
-// panel sürümü: 2026-11-28d (hızlı stüdyo: tek satır cevap, filigran başlık dışında, eşit harfler, okuma bitmeden geri sayım yok)
+// panel sürümü: 2026-11-28f (hızlı stüdyo tek akış: yapıştır → sayfa → ses → oluştur, canlı durum + indirme)
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => self.clients.claim());
 self.addEventListener("fetch", () => {});

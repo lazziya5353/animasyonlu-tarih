@@ -341,7 +341,7 @@ def main():
                 r2 = 392; dd = ImageDraw.Draw(im)
                 dd.arc((CX-r2, CY-r2, CX+r2, CY+r2), -90, -90 + 360*min(1, (t-qe)/(as_-qe)), fill=(200, 60, 50), width=6)
             bg = im.copy()
-            if qe <= t < as_ and SJ.get("geri_sayim", True):  # buyuk geri sayim rakami (3-2-1), sorunun altinda, halkanin icinde
+            if qe <= t < as_ and SJ.get("geri_sayim", False):  # buyuk geri sayim rakami (3-2-1), sorunun altinda, halkanin icinde
                 kal = as_ - t; rk = str(max(1, math.ceil(kal))); fz = 1 - (math.ceil(kal) - kal)
                 cf = F("Cinzel-700", int(110 + 20*max(0, fz - 0.8)/0.2)); ImageDraw.Draw(im).text((CX, 1215), rk, font=cf, fill=GOLD, anchor="mm")
             if ansv:

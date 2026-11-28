@@ -2,6 +2,8 @@
   harici_ses.py hazirla <slug>   -> projects/<slug>/ses_harici.* varsa (parcaliysa birlestirir) ffmpeg ile ses.wav yapar
                                     (mono, 24000 Hz, loudnorm). Cikis kodu 0 = dis ses kullanildi, 3 = dis ses yok.
   harici_ses.py hata <kontrol.log> -> kontrol bekcisi dustuyse Turkce hata satirini basar.
+  harici_ses.py bol <slug>       -> "Kendi sesim" (Hizli Studyo): ses.wav'i ~1 sn'lik sessizliklerden 2n+2 satira boler
+                                    (giris, her harf icin soru + cevap, kapanis) -> segmentler.json. Sayi tutmazsa HATA + supheli harfler.
 """
 import glob, os, re, subprocess, sys
 
@@ -38,6 +40,50 @@ def hata(log):
     print(f"::error::Yüklenen ses metinle eşleşmiyor: {x}. sorudan sonra kayma var")
     print(f"Yüklenen ses metinle eşleşmiyor: {x}. sorudan sonra kayma var")
 
+def bol(slug):
+    import json
+    import numpy as np
+    d = os.path.join("projects", slug); S = json.load(open(os.path.join(d, "script.json")))
+    L = [x["lines"][0] for x in S["sahneler"]]; E = len(L)
+    etiket = ["giriş"] + [f"{L[1+2*i].split(' harfi.')[0]} {t}" for i in range((E-2)//2) for t in ("sorusu", "cevabı")] + ["kapanış"]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(d, "ses.wav"), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32); k = 160; fr = np.sqrt((a[:len(a)//k*k].reshape(-1, k)**2).mean(1))
+    esik = max(10**(-45/20), np.percentile(fr[fr > 0], 30) * 0.5) if (fr > 0).any() else 1e-4; q = fr < esik
+    sil, j = [], 0   # 10 ms kareler; >= 0.45 sn sessizlik = satir arasi
+    while j < len(q):
+        if q[j]:
+            e = j
+            while e < len(q) and q[e]: e += 1
+            if j > 0 and e < len(q) and e - j >= 45: sil.append((j, e))
+            j = e
+        else: j += 1
+    ses = np.where(~q)[0]
+    if not len(ses): print("HATA: Yüklenen ses dosyası sessiz"); return 1
+    bas, son = ses[0], ses[-1] + 1
+    sil = [g for g in sil if g[0] > bas and g[1] < son]
+    fazla = len(sil) + 1 - E
+    if fazla > 0:   # fazla bosluk (satir ici nefes): en kisa bosluklar birlestirilir
+        sil = sorted(sorted(sil, key=lambda g: g[1] - g[0])[fazla:])
+        print(f"uyari: {fazla} kısa duraklama satır içi sayıldı")
+    if len(sil) + 1 != E:
+        # supheli satirlar: beklenen (karakter orani) ile bulunan sure karsilastirilir, ilk sapan satir bildirilir
+        top = son - bas; ch = [len(x) for x in L]; oran = top / sum(ch)
+        bul = [g[0] for g in sil] + [son]; t0 = bas; sup = []
+        for i, b in enumerate(bul):
+            if i >= E: break
+            bek = ch[i] * oran
+            if (b - t0) > 1.6 * bek or (b - t0) < 0.5 * bek: sup.append(etiket[i])
+            t0 = b
+            if len(sup) >= 3: break
+        print(f"::error::Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı (giriş + {(E-2)//2} soru ve cevap + kapanış). Satırlar arasında ~1 sn sessizlik bırak.")
+        print(f"HATA: Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı. Şüpheli yer: {', '.join(sup) or 'baştan kontrol et'}")
+        return 1
+    sinir = [bas] + [x for g in sil for x in g] + [son]
+    seg = [{"satir": L[i], "bas": round(max(0, sinir[2*i] - 4) * 0.01, 3), "bit": round(min(len(fr), sinir[2*i+1] + 8) * 0.01, 3)} for i in range(E)]
+    json.dump({"kaynak": "kendi-ses", "segmentler": seg}, open(os.path.join(d, "segmentler.json"), "w"), ensure_ascii=False, indent=1)
+    print(f"kendi ses: {E} satır ayrıldı -> segmentler.json"); return 0
+
 if __name__ == "__main__":
+    if sys.argv[1] == "bol": sys.exit(bol(sys.argv[2]))
     if sys.argv[1] == "hazirla": sys.exit(hazirla(sys.argv[2]))
     if sys.argv[1] == "hata": hata(sys.argv[2])

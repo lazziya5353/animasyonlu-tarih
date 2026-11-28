@@ -95,6 +95,48 @@ def main(v, script, bekci_ac=False):
         def krem(fr): return (np.abs(fr - [225, 210, 190]).sum(2) < 40)[1150:1750].sum()
         if krem(frame(v, x["cevap_bit"] + 0.3)) - krem(frame(v, x["soru_bit"] + 1.0)) < 150: hata.append(f"{L}: alt bilgi satiri gorunmuyor")
     print(json.dumps({"sure": round(va, 1), "hatalar": hata}, ensure_ascii=False, indent=1))
+    if UYARI_JSON:  # Hizli Studyo: kontroller kosuyu DURDURMAZ, harf harf Turkce uyari olarak panele gider; tek sert sinir 177 sn
+        U = uyarilar(hata, T)
+        json.dump({"sure": round(va, 1), "uyarilar": U, "ham": hata[:60]}, open(UYARI_JSON, "w"), ensure_ascii=False, indent=1)
+        print("panel uyarilari:", *U, sep="\n  ")
+        if va > 177.5: print(f"HATA: Video {va:.1f} sn, sınır 177 sn"); return 1
+        return 0
     return 1 if hata else 0
 
-if __name__ == "__main__": sys.exit(main(sys.argv[1], sys.argv[2], "--bekci" in sys.argv[3:]))
+UYARI_JSON = None
+def uyarilar(hata, T):
+    """ham kontrol satirlarini kullanicinin anlayacagi, harf basina tek Turkce uyariya cevirir"""
+    harfler = [x["harf"] for x in T]; out = {}
+    def ekle(L, m): out.setdefault(L, []).append(m) if m not in out.get(L, []) else None
+    for h in hata:
+        m = re.match(r"^bekci (soru|cevap) (\d+) \((.+?)\)", h)
+        if m: ekle(m.group(3), f"{m.group(3)} sesi {'soruya' if m.group(1) == 'soru' else 'cevaba'} benzemiyor, dinle"); continue
+        if h.startswith("bekci giris"): ekle("giriş", "Giriş cümlesinin sesi metne benzemiyor, dinle"); continue
+        if h.startswith("bekci: whisper"): ekle("genel", "Ses otomatik dinlenemedi (Whisper yüklenemedi); videoyu bir kez dinle"); continue
+        m = re.match(r"^(\S+) (soru|cevap): (.*)$", h)
+        if m and m.group(1) in harfler:
+            L, tip, d = m.groups(); ne = "sorusu" if tip == "soru" else "cevabı"
+            if "ses yok" in d: ekle(L, f"{L} {ne} sessiz görünüyor, dinle")
+            elif "ic durak" in d: ekle(L, f"{L} {ne} içinde uzun duraklama var")
+            elif "sizma" in d: ekle(L, f"{L} sorusunda cevap duyuluyor olabilir, dinle")
+            else: ekle(L, f"{L} sesi {'soruya' if tip == 'soru' else 'cevaba'} benzemiyor, dinle")
+            continue
+        m = re.match(r"^(\S+): (.*)$", h)
+        if m and m.group(1) in harfler:
+            L, d = m.groups()
+            ekle(L, f"{L}: alt bilgi görünmüyor" if "alt bilgi" in d else f"{L}: yazı harf balonuna değiyor, kareye bak" if "balon" in d else f"{L}: {d}"); continue
+        if h.startswith("kayma"): ekle("genel", "Ses ile görüntü süresi farklı (" + h + ")"); continue
+        if h.startswith("sure"): ekle("genel", "Süre: " + h); continue
+        ekle("genel", h)
+    sira = ["genel", "giriş"] + harfler
+    return [m for k in sorted(out, key=lambda k: sira.index(k) if k in sira else 99) for m in out[k]]
+
+if __name__ == "__main__":
+    if "--uyari" in sys.argv: UYARI_JSON = sys.argv[sys.argv.index("--uyari") + 1]
+    try: rc = main(sys.argv[1], sys.argv[2], "--bekci" in sys.argv[3:])
+    except SystemExit: raise
+    except Exception as e:
+        if not UYARI_JSON: raise
+        import traceback; traceback.print_exc()
+        json.dump({"sure": None, "uyarilar": [f"Otomatik kontrol çalışamadı ({type(e).__name__}); videoyu bir kez izle"]}, open(UYARI_JSON, "w"), ensure_ascii=False); rc = 0
+    sys.exit(rc)
