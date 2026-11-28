@@ -228,7 +228,7 @@ function toplamSure(L, sikis) { // sikis: renderer'ın otomatik sıkıştırmas�
   const k = sikis ? 1.2 : 1, h = sikis ? 0.3 : 0.5;
   const kon = (kar(GIRIS()) + kar(KAPANIS())) * SN_KAR + L.reduce((a, q) => a + soruSure(q), 0);
   // Hayır: cevap sesi yok, cevap ekranda sabit ~1,6 sn (harf_quiz.py: sessiz parça + 0,3 bekleme + 0,25 kararma)
-  return kon / k + 0.2 + L.length * (3 + (cevapOku() ? h + 0.25 : 1.6)) + 1.0;
+  return kon / k + 0.2 + L.length * (3 + (cevapOku() ? h + 0.25 : 1.2)) + 1.0;
 }
 const aktif = () => S.Q.filter((q) => !q.cik);
 
