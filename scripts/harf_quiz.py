@@ -136,6 +136,24 @@ def center(im, k, n, q, ans, hint, a_alpha, a_scale):
         im.paste(lay, (ox, oy), lay)
         for b in lb: KUTU.append((int(ox + b[0]*a_scale), int(oy + b[1]*a_scale), int(ox + b[2]*a_scale + 1), int(oy + b[3]*a_scale + 1)))
 
+def sikistir(sg, SR):
+    """Toplu seste (Gemini tek istek) satir basi/sonu sessizligini kirp (40 ms on, 80 ms son pay) ve satir ici
+    0.2 sn'den uzun duraklari 0.12 sn'ye indir: konusma hizi degismeden ~20 sn kazanir (dusunme_sabit projeleri)."""
+    import numpy as np
+    k = SR//100; fr = np.sqrt((sg[:len(sg)//k*k].reshape(-1, k)**2).mean(1)) if len(sg) >= k else np.zeros(0)
+    ses = np.where(fr > 10**(-40/20))[0]
+    if not len(ses): return sg
+    a, b = max(0, ses[0] - 4), min(len(fr), ses[-1] + 1 + 8); fr = fr[a:b]; sg = sg[a*k:b*k]
+    q = fr < 10**(-42/20); out, son, j = [], 0, 0
+    while j < len(q):
+        if q[j]:
+            e = j
+            while e < len(q) and q[e]: e += 1
+            if e - j > 20 and j > 0 and e < len(q): out.append(sg[son*k:(j + 6)*k]); son = e - 6
+            j = e
+        else: j += 1
+    return np.concatenate(out + [sg[son*k:]])
+
 TR = str.maketrans("iı", "İI")
 def up(t): return t.translate(TR).upper()
 
@@ -264,6 +282,7 @@ def main():
             ins = [g for g in sil35 if g[0] > s0 + 0.05 and g[1] < s1 - 0.05 and g[1] - g[0] > 0.4]
             for g in reversed(ins):
                 c0 = int((g[0] - s0 + 0.125)*SR); c1 = int((g[1] - s0 - 0.125)*SR); sg = np.concatenate([sg[:c0], sg[c1:]])
+            if SJ.get("dusunme_sabit"): sg = sikistir(sg, SR)
             f = min(240, len(sg)//2); r = np.linspace(0, 1, f, dtype=np.float32); sg[:f] *= r; sg[len(sg)-f:] *= r[::-1]
             segs.append(sg)
     # sure siniri 177 sn (2:57): once bekleme, sonra ZOR ek suresi, sonra dusunme suresi (en az 2 sn) kisalir
