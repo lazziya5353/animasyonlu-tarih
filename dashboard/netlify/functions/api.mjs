@@ -44,6 +44,16 @@ async function readJson(path) {
   const r = await gh(`/repos/${REPO}/contents/${path}`, { accept: "application/vnd.github.raw" });
   return r.ok ? r.json() : null;
 }
+// Büyük JSON (soru bankası): raw (≤100 MB) → olmazsa git blob API (contents API 1 MB üstünde içerik vermez). Hata nedenini fırlatır.
+async function readJsonBuyuk(path) {
+  const r = await gh(`/repos/${REPO}/contents/${path}`, { accept: "application/vnd.github.raw" });
+  if (r.ok) { const t = await r.text(); try { return JSON.parse(t); } catch { throw new Error(`${path} bozuk JSON (${t.length} bayt)`); } }
+  if (r.status === 404) return null;
+  const m = await gh(`/repos/${REPO}/contents/${path}`); if (!m.ok) throw new Error(`GitHub ${r.status}/${m.status}: ${path} okunamadı`);
+  const sha = (await m.json()).sha, bl = await gh(`/repos/${REPO}/git/blobs/${sha}`, { accept: "application/vnd.github.raw" });
+  if (!bl.ok) throw new Error(`GitHub blob ${bl.status}: ${path} okunamadı`);
+  return JSON.parse(await bl.text());
+}
 async function writeFile(path, contentB64, message) {
   const cur = await gh(`/repos/${REPO}/contents/${path}`);
   const sha = cur.ok ? (await cur.json()).sha : undefined;
@@ -60,12 +70,18 @@ const BANKA = "data/soru_bankasi.json";
 const bankaMetin = (B) => JSON.stringify(B).replace(/\},\{/g, "},\n{");
 async function bankaYaz(degistir, mesaj) { // okur → degistir(B) (false dönerse yazmaz) → yazar; çakışmada bir kez yeniden dener
   for (let d = 0; d < 2; d++) {
-    const B = (await readJson(BANKA).catch(() => null)) || { surum: 1, sorular: [] };
+    const B = (await readJsonBuyuk(BANKA)) || { surum: 1, sorular: [] }; // okunamazsa YAZMA (bankayı boşla ezme)
     const r = degistir(B); if (r === false) return { B, yazildi: false };
     try { await writeFile(BANKA, Buffer.from(bankaMetin(B)).toString("base64"), mesaj); return { B, yazildi: true, r }; }
     catch (e) { if (d || !/409|sha/i.test(String(e.message))) throw e; }
   }
 }
+const OZEL_DIR = "dashboard/arkaplan/ozel";
+function ozelJpg(x) { // base64 JPG doğrula (FFD8 başlığı, ≤ 600 KB) → temiz base64 ya da null
+  const t = String(x || "").replace(/^data:image\/jpeg;base64,/, ""); if (!t || t.length > 820000) return null;
+  const B = Buffer.from(t, "base64"); return B.length > 1000 && B[0] === 0xff && B[1] === 0xd8 ? B.toString("base64") : null;
+}
+const ozelAd = (tema, ad) => `${tema}-${(String(ad || "").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "resim")}-${Date.now().toString(36).slice(-5)}.jpg`;
 const bankaBitti = new Set(); // sıcak örnekte bir kez
 const QFORMAT = Object.keys(QSEMA).filter((k) => !QSEMA[k].eski), QTUM = Object.keys(QSEMA);
 const quizAyirIstem = (fmt, metin, yerel, tema) => `Kullanıcı Türkçe bir ${tema === "spor" ? "spor tarihi" : "tarih"} quizi için soruları serbest biçimde yapıştırdı. Bunları '${QSEMA[fmt].ad}' formatının şemasına dönüştür.
@@ -444,13 +460,21 @@ export default async (req) => {
         sc.kaynak = "hizli-studyo"; sc.ses_secimi = ses; sc.cevap_oku = b.cevap_oku !== false; // Hayır: cevap sessiz (satir_ses/harici_ses/harf_quiz)
         const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"] };
         if (APL[tema].includes(b.arka_plan) && APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
+        const OZ = b.arka_plan === "ozel" || b.kapak?.arka_plan === "ozel" ? ozelJpg(b.ozel_arka?.jpg) : null; // kendi arka planım: 1080x1920 JPG (tarayıcıda kırpılmış, karartmasız)
+        if ((b.arka_plan === "ozel" || b.kapak?.arka_plan === "ozel") && !OZ) return json({ hata: "Kendi arka plan resmi okunamadı (JPG, en çok ~600 KB)" }, 400);
+        if (OZ) {
+          await writeFile(`projects/${slug}/arka_plan.jpg`, OZ, `Hızlı Stüdyo: ${slug} kendi arka planı`);
+          sc.karartma = Math.round(Math.min(0.9, Math.max(0, Number(b.ozel_arka.karartma ?? 0.45))) * 100) / 100;
+          if (b.arka_plan === "ozel") sc.arka_plan = "ozel";
+          if (b.ozel_arka.kaydet) { const ad = ozelAd(tema, b.ozel_arka.ad); await writeFile(`${OZEL_DIR}/${ad}`, OZ, `Arka plan kütüphanesi: ${ad}`).catch(() => {}); }
+        }
         const ef = Object.fromEntries(["parilti", "harf_pop", "parcacik", "baslik_giris"].filter((k) => b.efektler && b.efektler[k] === true).map((k) => [k, true]));
         if (Object.keys(ef).length) sc.efektler = ef;
         if (b.kapak && typeof b.kapak === "object") { // Kapak kartı → quiz_kapak.py (panel önizlemesiyle aynı çizim)
           const K = b.kapak, t = (x, m) => String(x || "").replace(/\s+/g, " ").trim().slice(0, m);
           const bolum = /^\d+\.\s*BÖLÜM$/i.test(t(K.bolum, 20)) ? `${Number(n) || t(K.bolum, 20).split(".")[0]}. BÖLÜM` : t(K.bolum, 20);
           sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum, renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: K.halka !== false };
-          if (APL[tema].includes(K.arka_plan)) sc.kapak.arka_plan = K.arka_plan;
+          if (APL[tema].includes(K.arka_plan) || (K.arka_plan === "ozel" && OZ)) sc.kapak.arka_plan = K.arka_plan;
         }
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });
@@ -489,9 +513,26 @@ export default async (req) => {
         if (j) { const lg = await gh(`/repos/${REPO}/actions/jobs/${j.id}/logs`).catch(() => null); if (lg?.ok) { const t = (await lg.text()).slice(-200000); hata = [...new Set(t.split("\n").map((x) => x.replace(/^\S+Z\s/, "")).filter((x) => /^(HATA|::error::)/.test(x)).map((x) => x.replace(/^::error::/, "")))].slice(-4); if (!hata.length) hata = qHataOzet(t); } }
         return json({ ...o, asama: "hata", hata_adim: j?.steps?.find((x) => x.conclusion === "failure")?.name || null, hata });
       }
+      case "arkaplan_liste": { // kendi arka planlar kütüphanesi (dashboard/arkaplan/ozel/<tema>-<ad>.jpg)
+        const tema = b.tema === "spor" ? "spor" : "tarih";
+        const L = await ghJson(`/repos/${REPO}/contents/${OZEL_DIR}`).catch(() => []);
+        return json({ liste: (Array.isArray(L) ? L : []).filter((x) => x.type === "file" && x.name.startsWith(tema + "-") && x.name.endsWith(".jpg")).map((x) => ({ ad: x.name, boyut: x.size })) });
+      }
+      case "arkaplan_al": {
+        if (!/^(tarih|spor)-[a-z0-9-]{1,40}\.jpg$/.test(b.ad || "")) return json({ hata: "Geçersiz ad" }, 400);
+        const r = await gh(`/repos/${REPO}/contents/${OZEL_DIR}/${b.ad}`, { accept: "application/vnd.github.raw" });
+        if (!r.ok) return json({ hata: `Resim alınamadı (${r.status})` }, 404);
+        return json({ jpg: Buffer.from(await r.arrayBuffer()).toString("base64") });
+      }
+      case "arkaplan_sil": {
+        if (!/^(tarih|spor)-[a-z0-9-]{1,40}\.jpg$/.test(b.ad || "")) return json({ hata: "Geçersiz ad" }, 400);
+        const m = await ghJson(`/repos/${REPO}/contents/${OZEL_DIR}/${b.ad}`);
+        await ghJson(`/repos/${REPO}/contents/${OZEL_DIR}/${b.ad}`, { method: "DELETE", body: JSON.stringify({ message: `Arka plan kütüphanesi: ${b.ad} silindi`, sha: m.sha }) });
+        return json({ ok: true });
+      }
       case "banka_oku": {
-        const B = (await readJson(BANKA).catch(() => null)) || { surum: 1, sorular: [] };
-        return json({ banka: B });
+        try { const B = (await readJsonBuyuk(BANKA)) || { surum: 1, sorular: [] }; return json({ banka: B }); }
+        catch (e) { return json({ hata: e.message }, 502); }
       }
       case "banka_ekle": { // Excel/CSV satırları: [{harf, donem, soru, cevap, alt, zorluk}] → yeni sorular kullanilmamis; birebir tekrar eklenmez, yakın tekrar işaretlenir
         const sayfa = b.sayfa === "spor" ? "spor" : "tarih";

@@ -3,8 +3,9 @@
   publish = "dashboard"
   functions = "dashboard/netlify/functions"
   command = "echo panel hazır"
+  # Kendi arka plan kütüphanesi (dashboard/arkaplan/ozel) API ile okunur, yayın gerektirmez.
   # Ajanlar her rapor/projede repoya yazar; panel kodu değişmedikçe Netlify yeniden yayınlamasın (kredi tasarrufu)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- dashboard/ netlify.toml package.json"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- dashboard/ ':!dashboard/arkaplan/ozel' netlify.toml package.json"
 
 [[headers]]
   for = "/*"

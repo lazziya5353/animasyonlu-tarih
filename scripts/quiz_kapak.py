@@ -33,7 +33,7 @@ def kapak(script, out, bolum=None):
     if K:
         GOLD = harf_quiz.GOLD = hex2rgb(str(K.get("renk") or ""), GOLD)
         tema = SJ.get("tema") or "tarih"; apl = K.get("arka_plan", SJ.get("arka_plan"))
-        bg = harf_quiz.arka_plan_ciz(apl) if apl in harf_quiz.ARKA_PLANLAR.get(tema, []) else None
+        bg = harf_quiz.ozel_arka_plan(script, SJ, pay=1.0) if apl == "ozel" else harf_quiz.arka_plan_ciz(apl) if apl in harf_quiz.ARKA_PLANLAR.get(tema, []) else None
         im = base(bg, baslik=False); d = ImageDraw.Draw(im)
         if K.get("halka", True): ring(d, letters, set(range(n)), None)
     else:

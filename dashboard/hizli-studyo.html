@@ -23,6 +23,8 @@
   .apl { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
   .apl button { flex: 0 0 auto; width: 84px; padding: 4px; border-radius: 10px; border: 2px solid var(--cizgi); background: #0000; color: var(--yazi); font-size: 11px; cursor: pointer; }
   .apl button img { width: 100%; border-radius: 6px; display: block; margin-bottom: 3px; }
+  .apl button { position: relative; } .apl .sil { position: absolute; top: -4px; right: -4px; width: 22px; height: 22px; border-radius: 50%; background: #c0392b; color: #fff; font-size: 13px; line-height: 22px; text-align: center; }
+  .apl .ekle { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 160px; border-style: dashed; }
   .apl button.on { border-color: var(--v); background: var(--v2); }
   .efk { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 14px; }
   .sec button.on { border-color: var(--v); background: var(--v2); }
@@ -71,13 +73,16 @@
   .bk-harfler button.on { outline: 2px solid var(--v); }
   .bk-filtre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
   .bk-filtre label { font-size: 11px; color: var(--mut); }
-  select { width: 100%; background: #0008; color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 8px; padding: 7px; font: inherit; font-size: 13px; }
+  html { color-scheme: dark; } /* Windows Chrome: açılır liste koyu çizilsin (yoksa beyaz zemine krem yazı = seçenekler görünmez) */
+  option, optgroup { background: #17130f; color: #f5efe6; }
+  select { width: 100%; background: #0d0b09; color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 8px; padding: 7px; font: inherit; font-size: 13px; }
   .btn2 { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--v); background: var(--v2); color: var(--yazi); font-weight: 800; font-size: 15px; cursor: pointer; }
   .bk-oge { border-bottom: 1px solid var(--cizgi); padding: 6px 0; font-size: 13px; display: grid; grid-template-columns: 26px 1fr auto; gap: 6px; align-items: center; }
   .bk-oge .n { color: #f0c955; font-size: 12px; }
   .rozet { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #ffffff14; color: var(--mut); }
   .bk-dol { display: grid; grid-template-columns: minmax(150px, 1fr) 1.4fr; gap: 8px; align-items: end; margin-top: 4px; }
   .bk-sayi-kutu { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 800; color: var(--v); }
+  .bk-hata { background: #3a1210; border: 2px solid #e0574f; color: #ffd2cc; border-radius: 10px; padding: 10px; font-size: 14px; }
   .bk-sayi-kutu select { border: 2px solid var(--v); font-size: 15px; font-weight: 700; padding: 10px 8px; color: var(--yazi); }
   .oniz { display: grid; grid-template-columns: 270px 1fr; gap: 12px; align-items: start; }
   @media (max-width: 560px) { .oniz { grid-template-columns: 1fr; justify-items: center; } }
@@ -163,6 +168,11 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
     <h2><span class="no">✦</span> Görünüm <small class="mut">(isteğe bağlı, süre değişmez)</small></h2>
     <div class="mut" style="margin-bottom:6px">Arka plan</div>
     <div class="apl" id="apl"></div>
+    <input type="file" id="ozel-dosya" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="gizli">
+    <div id="ozel-kutu" class="gizli" style="margin-top:8px">
+      <label class="mut" style="display:flex;align-items:center;gap:8px">🌓 Karartma <input type="range" id="ozel-kar" min="0" max="80" value="45" style="flex:1"> <b id="ozel-kar-y">%45</b></label>
+      <div class="mut" id="ozel-bilgi"></div>
+    </div>
     <div class="mut" style="margin:10px 0 6px">Animasyonlar</div>
     <div class="efk">
       <label><input type="checkbox" data-ef="parilti"> Cevap parıltısı</label>
@@ -173,12 +183,12 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
   </div>
 
   <div class="kart" id="oniz-kart">
-    <h2>👁 Önizleme <small class="mut">(giriş + ilk 3 soru, ses yok, süreler tahmini)</small></h2>
+    <h2>👁 Önizleme <small class="mut">(tüm video: giriş, bütün sorular, kapanış · ses yok, süreler tahmini)</small></h2>
     <div class="oniz">
       <canvas id="oniz" width="540" height="960"></canvas>
       <div>
         <div class="mut">Seçtiğin sayfa, arka plan ve animasyonlarla videonun nasıl görüneceği. Seçenek değişince hemen güncellenir.</div>
-        <div class="kont"><button class="kucuk" id="oz-oynat">⏸ Durdur</button><button class="kucuk" id="oz-bas">⏮ Baştan</button><button class="kucuk" id="oz-cevap">✨ Cevap anı</button></div>
+        <div class="kont"><button class="kucuk" id="oz-oynat">⏸ Durdur</button><button class="kucuk" id="oz-bas">⏮ Baştan</button><button class="kucuk" id="oz-cevap">✨ Cevap anı</button><select id="oz-sec" style="flex:1;min-width:140px;padding:6px"></select></div>
         <input type="range" id="oz-zaman" min="0" max="1000" value="0" style="margin-top:8px">
         <div class="mut" id="oz-bilgi"></div>
       </div>
@@ -381,11 +391,43 @@ function secimKur(id, key, cb) {
 const APL = { tarih: [['harita', 'Eski harita'], ['parsomen', 'Parşömen'], ['osmanli', 'Osmanlı motifi'], ['tas', 'Koyu taş']],
   spor: [['varsayilan', 'Varsayılan'], ['stadyum', 'Stadyum ışıkları'], ['cim', 'Çim saha'], ['tribun', 'Tribün'], ['gradyan', 'Koyu yeşil gradyan']] };
 S.apl = { tarih: 'harita', spor: 'varsayilan' };
+// ➕ Kendi arka planım: tarayıcıda 1080x1920 kapla-kırp → JPG (q 0,85, ≤ ~400 KB); karartma video/kapakta çizilir (resim karartmasız saklanır)
+S.ozel = { tarih: null, spor: null }; S.ozelKut = { tarih: null, spor: null }; S.karartma = 0.45;
 function aplCiz() {
-  $('apl').innerHTML = APL[S.tema].map(([v, ad]) => `<button data-apl="${v}" class="${S.apl[S.tema] === v ? 'on' : ''}"><img src="arkaplan/${S.tema}-${v}.jpg" alt="">${ad}</button>`).join('');
+  const O = S.ozel[S.tema], K = S.ozelKut[S.tema] || [];
+  const kut = K.filter((x) => !O || x.ad !== O.ad).map((x) => `<button data-ozkut="${esc(x.ad)}"><img src="${x.url || 'icon.svg'}" alt="" style="aspect-ratio:9/16;object-fit:cover">Kayıtlı<span class="sil" data-ozsil="${esc(x.ad)}" title="Kütüphaneden sil">×</span></button>`).join('');
+  $('apl').innerHTML = `<button class="ekle" data-ozekle="1">➕<br>Kendi arka planım</button>` + APL[S.tema].map(([v, ad]) => `<button data-apl="${v}" class="${S.apl[S.tema] === v ? 'on' : ''}"><img src="arkaplan/${S.tema}-${v}.jpg" alt="">${ad}</button>`).join('') +
+    (O ? `<button data-apl="ozel" class="${S.apl[S.tema] === 'ozel' ? 'on' : ''}"><img src="${O.url}" alt="" style="aspect-ratio:9/16;object-fit:cover">Kendi resmim</button>` : '') + kut;
+  $('ozel-kutu').classList.toggle('gizli', S.apl[S.tema] !== 'ozel'); if (typeof kpSecenekler === 'function' && S.kp) kpSecenekler();
+  $('ozel-bilgi').textContent = O ? `${O.kb} KB · 1080×1920 · ${O.kut ? 'kütüphaneden' : 'Oluştur\'a basınca projeye ve kütüphaneye kaydedilir'}` : '';
 }
-$('apl').addEventListener('click', (e) => { const b = e.target.closest('[data-apl]'); if (!b) return; S.apl[S.tema] = b.dataset.apl; aplCiz(); });
-function temaUygula() { aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); }
+async function ozelResim(url) { const im = new Image(); im.src = url; await im.decode(); return im; }
+async function ozelUygula(O) { S.ozel[S.tema] = O; S.apl[S.tema] = 'ozel'; OZ.ozelAyarla(await ozelResim(O.url), S.karartma); kpImza = ''; aplCiz(); }
+async function ozelDosya(f) {
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type) && !/\.(jpe?g|png|webp)$/i.test(f.name)) { alert('Resim JPG, PNG ya da WEBP olmalı'); return; }
+  const bm = await createImageBitmap(f), c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+  const s0 = Math.max(1080 / bm.width, 1920 / bm.height), w = bm.width * s0, h = bm.height * s0, x = c.getContext('2d');
+  x.imageSmoothingQuality = 'high'; x.drawImage(bm, (1080 - w) / 2, (1920 - h) / 2, w, h);
+  let b64 = '', q = 0.85; for (; q >= 0.5; q -= 0.08) { b64 = c.toDataURL('image/jpeg', q).split(',')[1]; if (b64.length * 0.75 <= 400 * 1024) break; }
+  await ozelUygula({ jpg: b64, url: 'data:image/jpeg;base64,' + b64, kb: Math.round(b64.length * 0.75 / 1024), ad: f.name.replace(/\.[^.]+$/, ''), kut: false });
+}
+async function ozelKutYukle(tema) {
+  try { const L = (await api('arkaplan_liste', { tema })).liste || []; S.ozelKut[tema] = L.map((x) => ({ ad: x.ad })); if (tema === S.tema) aplCiz();
+    for (const x of S.ozelKut[tema]) { try { const j = await api('arkaplan_al', { ad: x.ad }); x.jpg = j.jpg; x.url = 'data:image/jpeg;base64,' + j.jpg; if (tema === S.tema) aplCiz(); } catch {} }
+  } catch (e) { console.warn('arka plan kütüphanesi', e.message); }
+}
+$('ozel-dosya').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) ozelDosya(f).catch((er) => alert('Resim açılamadı: ' + er.message)); };
+$('ozel-kar').oninput = async (e) => { S.karartma = e.target.value / 100; $('ozel-kar-y').textContent = '%' + e.target.value; const O = S.ozel[S.tema]; if (O) { OZ.ozelAyarla(await ozelResim(O.url), S.karartma); kpImza = ''; } };
+$('apl').addEventListener('click', async (e) => {
+  const sil = e.target.closest('[data-ozsil]'); if (sil) { e.stopPropagation(); const ad = sil.dataset.ozsil; if (!confirm('Bu arka plan kütüphaneden silinsin mi?')) return;
+    try { await api('arkaplan_sil', { ad }); S.ozelKut[S.tema] = (S.ozelKut[S.tema] || []).filter((x) => x.ad !== ad); aplCiz(); } catch (er) { alert('Silinemedi: ' + er.message); } return; }
+  if (e.target.closest('[data-ozekle]')) { $('ozel-dosya').click(); return; }
+  const k = e.target.closest('[data-ozkut]'); if (k) { const x = (S.ozelKut[S.tema] || []).find((y) => y.ad === k.dataset.ozkut); if (x?.jpg) ozelUygula({ jpg: x.jpg, url: x.url, kb: Math.round(x.jpg.length * 0.75 / 1024), ad: x.ad, kut: true }); return; }
+  const b = e.target.closest('[data-apl]'); if (!b) return; S.apl[S.tema] = b.dataset.apl;
+  if (b.dataset.apl === 'ozel' && S.ozel[S.tema]) OZ.ozelAyarla(await ozelResim(S.ozel[S.tema].url), S.karartma);
+  kpImza = ''; aplCiz();
+});
+function temaUygula() { const O = S.ozel[S.tema]; if (O) ozelResim(O.url).then((im) => { OZ.ozelAyarla(im, S.karartma); kpImza = ''; }); else OZ.ozelAyarla(null); aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); }
 secimKur('sayfa', 'tema', temaUygula);
 secimKur('cevapoku', 'cevapoku', ciz);
 secimKur('ses', 'ses', () => { $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); sureCiz(); });
@@ -393,6 +435,7 @@ $('dosya').addEventListener('change', sureCiz);
 document.addEventListener('click', (e) => { const id = e.target.dataset.kopya; if (!id) return; navigator.clipboard.writeText($(id).value).then(() => { e.target.textContent = 'Kopyalandı ✓'; setTimeout(() => (e.target.textContent = 'Kopyala'), 1500); }); });
 
 // ───────── 4. Oluştur → GitHub ─────────
+const ozelGerek = () => (S.apl[S.tema] === 'ozel' || kapakAyar().arka_plan === 'ozel') && !!S.ozel[S.tema];
 const dosyaB64 = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
 $('olustur').addEventListener('click', async () => {
   if ($('olustur').disabled) return;
@@ -400,7 +443,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), kapak: kapakAyar(), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt, banka_id: q.banka_id || undefined })) });
+    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad } } : {}), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt, banka_id: q.banka_id || undefined })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a'].includes(ext)) throw new Error('Ses dosyası mp3, wav ya da m4a olmalı');
@@ -454,10 +497,22 @@ $('gecmis').addEventListener('click', (e) => { const s = e.target.dataset.izle; 
 // ───────── 📚 Soru Bankası ─────────
 const DURUM_AD = { kullanilmamis: 'kullanılmamış', kullanildi: 'kullanılmış' };
 async function bankaYukle() {
-  try { S.banka = (await api('banka_oku')).banka; S.bkHarita = new Map(S.banka.sorular.map((x) => [x.harf + '|' + x.soru, x.id])); }
-  catch (e) { S.banka = null; $('bk-say').textContent = 'yüklenemedi: ' + e.message; }
-  bkCiz(); ciz();
+  $('bk-say').textContent = 'yükleniyor…'; S.bankaHata = '';
+  try {
+    const j = await api('banka_oku'); if (!j.banka || !Array.isArray(j.banka.sorular)) throw new Error(j.hata || 'sunucu boş yanıt döndü');
+    S.banka = j.banka; S.bkHarita = new Map(S.banka.sorular.map((x) => [x.harf + '|' + x.soru, x.id])); $('bk-mesaj').innerHTML = '';
+  } catch (e) { S.banka = null; S.bankaHata = e.message; $('bk-say').textContent = 'yüklenemedi'; bkHataGoster(); }
+  try { bkCiz(); } catch (e) { console.error(e); } ciz();
 }
+function bkHataGoster() {
+  $('bk-mesaj').innerHTML = `<div class="bk-hata">⛔ Soru bankası yüklenemedi: <b>${esc(S.bankaHata || 'bilinmeyen hata')}</b>. Soru sayısını seçebilirsin; banka yüklenince <b>Bankadan doldur</b> çalışır. <button class="kucuk" id="bk-tekrar">↻ Tekrar dene</button></div>`;
+}
+document.addEventListener('click', (e) => { if (e.target.id === 'bk-tekrar') bankaYukle(); });
+$('bk-sayi').addEventListener('change', () => { // seçici bankadan bağımsız: her zaman açık; banka hazırsa ve liste boş/bankadan geldiyse hemen doldurur
+  if (!S.banka) { bkHataGoster(); return; }
+  if (!S.Q.length || S.Q.every((q) => q.banka_id)) { S.bkSessiz = true; bkDoldur(); S.bkSessiz = false; }
+  else $('bk-mesaj').innerHTML = `Soru sayısı: <b>${esc($('bk-sayi').selectedOptions[0].textContent)}</b> — listeyi bu sayıyla değiştirmek için <b>📥 Bankadan doldur</b>'a bas.`;
+});
 const bkOpt = () => ({ sayfa: S.tema, donem: $('bk-donem').value, zorluk: $('bk-zorluk').value, maxZor: 4, co: cevapOku(), tema: S.tema,
   haric: (x) => !!tekrarBul({ harf: x.harf, soru: x.soru, cevap: x.kisa, tam: x.cevap }) });
 const bkVarMi = (q) => BK.adaylar(S.banka, { ...bkOpt(), haric: null }).some((x) => x.harf === q.harf && x.id !== q.banka_id);
@@ -481,8 +536,8 @@ function bkListe() {
 const bkSatir = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap, alt: o.alt || '', banka_id: o.id, tamam: false });
 function metinYaz() { $('metin').value = S.Q.map((q) => [q.harf, q.soru, q.cevap, q.alt].map((x) => String(x || '').replace(/\|/g, '/')).join(' | ')).join('\n'); }
 function bkDoldur() {
-  if (!S.banka) return;
-  if (S.Q.length && !confirm('Mevcut soru listesi bankadan gelen sorularla değiştirilsin mi?')) return;
+  if (!S.banka) { bkHataGoster(); return; }
+  if (S.Q.length && !S.bkSessiz && !confirm('Mevcut soru listesi bankadan gelen sorularla değiştirilsin mi?')) return;
   const r = BK.doldurSayi(S.banka, { ...bkOpt(), sayi: $('bk-sayi').value });
   S.Q = r.secim.map(bkSatir).sort((a, b) => BK.ABC.indexOf(a.harf) - BK.ABC.indexOf(b.harf)); metinYaz(); ciz();
   $('bk-mesaj').innerHTML = `✓ ${r.secim.length} soru (her harfe bir) bankadan geldi, ${r.secim.filter((x) => x.zorluk === 'Zor').length} Zor.` + (r.degisen ? ` ${r.degisen} uzun soru süre için aynı harfin kısa sorusuyla değişti.` : '') +
@@ -599,25 +654,31 @@ const ORNEK = { tarih: [{ harf: 'A', soru: "Türkiye Cumhuriyeti'nin başkenti h
   spor: [{ harf: 'A', soru: '2002 Dünya Kupası finalinde Brezilya kime karşı oynadı?', cevap: 'Almanya', alt: '2-0 · Yokohama' }, { harf: 'B', soru: 'Hangi takım 2014 Dünya Kupası yarı finalinde 7-1 yenildi?', cevap: 'Brezilya', alt: 'Belo Horizonte' }, { harf: 'C', soru: "Real Madrid'in efsane kalecisi kimdir?", cevap: 'Casillas', alt: 'Iker Casillas' }] };
 const OZC = $('oniz'), ozx = OZC.getContext('2d'); ozx.scale(0.5, 0.5);
 const OD = { t: 0, oyna: true, son: performance.now() };
-function ozKur() {
-  const A0 = aktif().filter((q) => q.soru && q.cevap), A = A0.length ? A0 : ORNEK[S.tema], Q = A.slice(0, 3), co = cevapOku();
-  const giris = kar(GIRIS()) * SN_KAR + 0.2, ev = []; let t = giris;
-  for (const q of Q) { const qe = t + kar(`${q.harf} harfi. ${q.soru}`) * SN_KAR, as_ = qe + 3, ae = as_ + (co ? kar(q.cevap + '.') * SN_KAR : 0.65), gone = ae + (co ? 0.75 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
-  return { tema: S.tema, apl: S.apl[S.tema], ef: efSec(), Q, ev, letters: A.map((q) => q.harf), outro: t, son: t + 2.5, ornek: !A0.length };
+function ozKur() { // TÜM sorular; süreler = süre tahmini (toplamSure ile aynı; 177 sn aşılırsa renderer'ın sıkıştırması)
+  const A0 = aktif().filter((q) => q.soru && q.cevap), A = A0.length ? A0 : ORNEK[S.tema], co = cevapOku();
+  const im = S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.harf, q.soru, q.cevap, q.alt])) + '|' + S.apl[S.tema] + '|' + JSON.stringify(efSec());
+  if (OZK && OZK.im === im) return OZK;
+  const sik = toplamSure(A, false) > MAX, k = sik ? 1.2 : 1, h = sik ? 0.3 : 0.5;
+  const ev = []; let t = kar(GIRIS()) * SN_KAR / k + 0.2;
+  for (const q of A) { const qe = t + kar(`${q.harf} harfi. ${q.soru}`) * SN_KAR / k, as_ = qe + 3, ae = as_ + (co ? kar(q.cevap + '.') * SN_KAR / k : 0.65), gone = ae + (co ? h + 0.25 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
+  return (OZK = { im, tema: S.tema, apl: S.apl[S.tema], ef: efSec(), Q: A, ev, letters: A.map((q) => q.harf), outro: t, son: t + kar(KAPANIS()) * SN_KAR / k + 1.0, ornek: !A0.length });
 }
+let OZK = null;
 let OZO = null;
 function ozDongu(now) {
   const dt = Math.min(0.1, (now - OD.son) / 1000); OD.son = now; OZO = ozKur();
   if (OD.oyna) { OD.t += dt; if (OD.t > OZO.son) OD.t = 0; }
   OD.t = Math.min(OD.t, OZO.son);
   try { OZ.kare(ozx, OZO, OD.t); } catch (e) { console.error(e); }
-  $('oz-zaman').value = Math.round(OD.t / OZO.son * 1000);
-  $('oz-bilgi').textContent = `${OD.t.toFixed(1)} / ${OZO.son.toFixed(1)} sn` + (OZO.ornek ? ' · örnek sorular (liste boş)' : ` · ${OZO.letters.length} harfli halka`);
+  if (document.activeElement !== $('oz-zaman')) $('oz-zaman').value = Math.round(OD.t / OZO.son * 1000);
+  if ($('oz-sec').dataset.im !== OZO.im) { $('oz-sec').dataset.im = OZO.im; $('oz-sec').innerHTML = '<option value="">Soru seç…</option><option value="-1">Giriş</option>' + OZO.Q.map((q, i) => `<option value="${i}">${esc(q.harf)} · ${esc(String(q.soru).slice(0, 40))}</option>`).join('') + '<option value="99">Kapanış</option>'; }
+  $('oz-bilgi').textContent = `${OD.t.toFixed(1)} / ${OZO.son.toFixed(1)} sn` + (OZO.ornek ? ' · örnek sorular (liste boş)' : ` · ${OZO.letters.length} soru`) + (() => { let c = -1; OZO.ev.forEach((e, i) => { if (OD.t >= e[0]) c = i; }); return OD.t >= OZO.outro ? ' · kapanış' : c >= 0 ? ` · ${OZO.Q[c].harf} (${c + 1}/${OZO.Q.length})` : ' · giriş'; })();
   kapakKontrol(); requestAnimationFrame(ozDongu);
 }
 $('oz-oynat').onclick = () => { OD.oyna = !OD.oyna; $('oz-oynat').textContent = OD.oyna ? '⏸ Durdur' : '▶ Oynat'; };
 $('oz-bas').onclick = () => { OD.t = 0; OD.oyna = true; $('oz-oynat').textContent = '⏸ Durdur'; };
-$('oz-cevap').onclick = () => { const e = (OZO || ozKur()).ev[0]; OD.t = e[2] + 0.35; OD.oyna = false; $('oz-oynat').textContent = '▶ Oynat'; };
+$('oz-cevap').onclick = () => { const O = OZO || ozKur(); let c = 0; O.ev.forEach((x, i) => { if (OD.t >= x[0]) c = i; }); const e = O.ev[c]; OD.t = e[2] + 0.35; OD.oyna = false; $('oz-oynat').textContent = '▶ Oynat'; };
+$('oz-sec').onchange = (e) => { const v = e.target.value; if (v === '') return; const O = OZO || ozKur(); OD.t = v === '-1' ? 0 : v === '99' ? O.outro : O.ev[+v][0]; OD.oyna = true; $('oz-oynat').textContent = '⏸ Durdur'; e.target.value = ''; };
 $('oz-zaman').oninput = (e) => { OD.t = e.target.value / 1000 * (OZO || ozKur()).son; OD.oyna = false; $('oz-oynat').textContent = '▶ Oynat'; };
 
 const KP_RENK = { tarih: [['#e8c478', 'Altın'], ['#f5e6c8', 'Krem'], ['#e25846', 'Kırmızı'], ['#ffffff', 'Beyaz']], spor: [['#5ee0b5', 'Yeşil'], ['#f0c955', 'Sarı'], ['#ff8c3c', 'Turuncu'], ['#ffffff', 'Beyaz']] };
@@ -625,7 +686,7 @@ S.kp = { elle: {}, renk: {}, apl: {}, halka: true };
 const kpVars = () => ({ baslik: `HER HARFE BİR ${S.tema === 'spor' ? 'SPOR' : 'TARİH'} SORUSU`, kanca: `${OZO ? OZO.letters.length : aktif().length || 22} SORU · KAÇINI BİLECEKSİN?`, bolum: S.sonNo?.[S.tema] ? `${S.sonNo[S.tema] + 1}. BÖLÜM` : '' });
 function kpAlanlar() { const v = kpVars(); for (const k of ['baslik', 'kanca', 'bolum']) { const e = S.kp.elle[S.tema + k], d = e != null ? e : v[k]; if ($('kp-' + k).value !== d && document.activeElement !== $('kp-' + k)) $('kp-' + k).value = d; } }
 function kpSecenekler() {
-  $('kp-apl').innerHTML = `<option value="">Videodakiyle aynı</option>` + APL[S.tema].map(([v, ad]) => `<option value="${v}" ${S.kp.apl[S.tema] === v ? 'selected' : ''}>${ad}</option>`).join('');
+  $('kp-apl').innerHTML = `<option value="">Videodakiyle aynı</option>` + APL[S.tema].map(([v, ad]) => `<option value="${v}" ${S.kp.apl[S.tema] === v ? 'selected' : ''}>${ad}</option>`).join('') + (S.ozel[S.tema] ? `<option value="ozel" ${S.kp.apl[S.tema] === 'ozel' ? 'selected' : ''}>Kendi resmim</option>` : '');
   const r = S.kp.renk[S.tema] || KP_RENK[S.tema][0][0];
   $('kp-renk').innerHTML = KP_RENK[S.tema].map(([h, ad]) => `<button type="button" title="${ad}" data-renk="${h}" style="background:${h}" class="${h === r ? 'on' : ''}"></button>`).join('');
 }
@@ -651,7 +712,7 @@ $('kp-indir').onclick = () => {
 OZ.fontlariYukle().then(() => { kpImza = ''; });
 
 if (!TOKEN) document.querySelector('.sar').insertAdjacentHTML('afterbegin', '<div class="kart" style="border-color:#e0574f">Önce <a href="./">panele</a> giriş yap.</div>');
-temaUygula(); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
+temaUygula(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 const son = localStorage.getItem('hs_son'); if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); }
 </script>

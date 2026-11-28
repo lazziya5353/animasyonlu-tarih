@@ -46,7 +46,15 @@ function isikCiz(ctx, x, y, r0, sig, renk, guc) { // PIL: dolu daire (r0) + Gaus
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 const BG = new Map();
+// "ozel": kullanıcının yüklediği 1080x1920 resim + karartma (harf_quiz.py ozel_arka_plan ile aynı: siyah katman, opaklık = karartma)
+let OZEL = null;
+export function ozelAyarla(kaynak, karartma = 0.45) {
+  if (!kaynak) { OZEL = null; return; }
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.drawImage(kaynak, 0, 0, W, H); x.fillStyle = `rgba(0,0,0,${clip(+karartma || 0, 0, 0.9)})`; x.fillRect(0, 0, W, H); OZEL = c;
+}
 export function arkaPlan(tema, ad) {
+  if (ad === 'ozel') { if (OZEL) return OZEL; ad = ''; }
   const k = tema + '|' + (ad || ''); if (BG.has(k)) return BG.get(k);
   const T = TEMALAR[tema], c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
   const varsay = !ad || ad === 'harita' || ad === 'varsayilan';

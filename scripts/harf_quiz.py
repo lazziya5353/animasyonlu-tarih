@@ -27,6 +27,17 @@ def arkaplan_hazirla(yol):
     im = ImageOps.fit(Image.open(yol).convert("RGB"), (int(W*1.08), int(H*1.08)), Image.LANCZOS)
     return ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(6))).enhance(0.38)
 
+def ozel_arka_plan(script_yolu, SJ, pay=1.04):
+    """Hizli Studyo "Kendi arka planim": script.json "arka_plan": "ozel" + "karartma" (0-0.9, varsayilan 0.45) ->
+    ayni klasordeki arka_plan.jpg kapla-kirp, siyah katmanla karartilir (panel onizlemesiyle ayni formul: renk*(1-karartma)).
+    pay: arkaplan_kare %4 orta kirpim yaptigi icin resim 1.04 buyuk hazirlanir (kare = resmin tamami)."""
+    from PIL import ImageOps
+    yol = os.path.join(os.path.dirname(os.path.abspath(script_yolu)), "arka_plan.jpg")
+    if not os.path.exists(yol): sys.exit(f"HATA: arka_plan 'ozel' ama resim yok: {yol}")
+    k = min(0.9, max(0.0, float(SJ.get("karartma", 0.45) or 0)))
+    im = ImageOps.fit(Image.open(yol).convert("RGB"), (round(W*pay), round(H*pay)), Image.LANCZOS)
+    return Image.blend(im, Image.new("RGB", im.size, (0, 0, 0)), k)
+
 def arkaplan_kare(src, t, dur, kb):
     """Cok yavas Ken Burns: sure boyunca %0 -> %8 yakinlasma (kb kapaliysa sabit orta kirpim)."""
     z = 1.0 + (0.08*min(1, t/max(dur, 1)) if kb else 0.04)
@@ -297,6 +308,7 @@ def main():
     KB = bool(SJ.get("arkaplan_kenburns")) and BGSRC is not None
     EF = SJ.get("efektler") or {}; EF = {k: bool(EF.get(k)) for k in ("parilti", "harf_pop", "parcacik", "baslik_giris")}
     APL = SJ.get("arka_plan") if SJ.get("arka_plan") in ARKA_PLANLAR.get(SJ.get("tema") or "tarih", []) else None
+    if BGSRC is None and SJ.get("arka_plan") == "ozel": BGSRC = ozel_arka_plan(a.script, SJ); print("arka plan: ozel (kendi resmi), karartma", SJ.get("karartma", 0.45))
     if BGSRC is None and APL: BGSRC = arka_plan_ciz(APL)
     if APL: print("arka plan:", APL, "| efektler:", ",".join(k for k, v in EF.items() if v) or "yok")
     PAR = Parcacik() if EF["parcacik"] else None
