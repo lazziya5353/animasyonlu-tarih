@@ -1,0 +1,246 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir spor sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.43
+  },
+  {
+   "satir": "A harfi. iki bin beş Şampiyonlar Ligi finali hangi stadyumda oynandı?",
+   "bas": 2.68,
+   "bit": 6.38
+  },
+  {
+   "satir": "Atatürk Olimpiyat.",
+   "bas": 6.63,
+   "bit": 7.67
+  },
+  {
+   "satir": "B harfi. iki bin onda şampiyon olan Anadolu kulübü hangisi?",
+   "bas": 7.92,
+   "bit": 11.28
+  },
+  {
+   "satir": "Bursaspor.",
+   "bas": 11.53,
+   "bit": 12.3
+  },
+  {
+   "satir": "C harfi. iki bin UEFA finalinde penaltılarda devleşen kaleci kim?",
+   "bas": 12.55,
+   "bit": 16.33
+  },
+  {
+   "satir": "Claudio Taffarel.",
+   "bas": 16.58,
+   "bit": 17.58
+  },
+  {
+   "satir": "D harfi. Galatasaray'da topuk golüyle tanınan Fildişili kim?",
+   "bas": 17.83,
+   "bit": 21.22
+  },
+  {
+   "satir": "Didier Drogba.",
+   "bas": 21.47,
+   "bit": 22.44
+  },
+  {
+   "satir": "F harfi. Galatasaray'a UEFA Kupası'nı kazandıran hoca kim?",
+   "bas": 22.69,
+   "bit": 26.22
+  },
+  {
+   "satir": "Fatih Terim.",
+   "bas": 26.47,
+   "bit": 27.22
+  },
+  {
+   "satir": "G harfi. Avrupa'da kupa kazanan tek Türk futbol kulübü hangisi?",
+   "bas": 27.47,
+   "bit": 31.21
+  },
+  {
+   "satir": "Galatasaray.",
+   "bas": 31.46,
+   "bit": 32.2
+  },
+  {
+   "satir": "H harfi. Süper Lig'in en golcü futbolcusu kim?",
+   "bas": 32.45,
+   "bit": 35.32
+  },
+  {
+   "satir": "Hakan Şükür.",
+   "bas": 35.57,
+   "bit": 36.39
+  },
+  {
+   "satir": "İ harfi. iki bin ikide Senegal'e altın golü atan kim?",
+   "bas": 36.64,
+   "bit": 39.63
+  },
+  {
+   "satir": "İlhan Mansız.",
+   "bas": 39.88,
+   "bit": 40.8
+  },
+  {
+   "satir": "J harfi. Fenerbahçe'ye iki bin yirmi üçte kupa kazandıran Portekizli hoca kim?",
+   "bas": 41.05,
+   "bit": 45.52
+  },
+  {
+   "satir": "Jorge Jesus.",
+   "bas": 45.77,
+   "bit": 46.59
+  },
+  {
+   "satir": "K harfi. İki kez Türkiye Kupası kazanan Körfez ekibi hangisi?",
+   "bas": 46.84,
+   "bit": 50.37
+  },
+  {
+   "satir": "Kocaelispor.",
+   "bas": 50.62,
+   "bit": 51.49
+  },
+  {
+   "satir": "L harfi. Ordinaryüs lakaplı Fenerbahçe efsanesi kim?",
+   "bas": 51.74,
+   "bit": 55.17
+  },
+  {
+   "satir": "Lefter.",
+   "bas": 55.42,
+   "bit": 56.02
+  },
+  {
+   "satir": "M harfi. Taçsız Kral lakaplı Galatasaray efsanesi kim?",
+   "bas": 56.27,
+   "bit": 59.71
+  },
+  {
+   "satir": "Metin Oktay.",
+   "bas": 59.96,
+   "bit": 60.76
+  },
+  {
+   "satir": "N harfi. EURO iki bin sekizde Çekya'ya iki gol atan kim?",
+   "bas": 61.01,
+   "bit": 64.36
+  },
+  {
+   "satir": "Nihat Kahveci.",
+   "bas": 64.61,
+   "bit": 65.56
+  },
+  {
+   "satir": "O harfi. Başakşehir'i şampiyon yapan hoca kim?",
+   "bas": 65.81,
+   "bit": 68.58
+  },
+  {
+   "satir": "Okan Buruk.",
+   "bas": 68.83,
+   "bit": 69.53
+  },
+  {
+   "satir": "R harfi. yüz yirmi milli maçla uzun yıllar rekortmen kalecimiz kim?",
+   "bas": 69.78,
+   "bit": 73.71
+  },
+  {
+   "satir": "Rüştü Reçber.",
+   "bas": 73.96,
+   "bit": 74.82
+  },
+  {
+   "satir": "S harfi. Beşiktaş'ta hem oyuncu hem hoca olarak şampiyon olan kim?",
+   "bas": 75.07,
+   "bit": 79.06
+  },
+  {
+   "satir": "Sergen Yalçın.",
+   "bas": 79.31,
+   "bit": 80.36
+  },
+  {
+   "satir": "Ş harfi. Türkiye'yi iki bin ikide dünya üçüncüsü yapan hoca kim?",
+   "bas": 80.61,
+   "bit": 84.29
+  },
+  {
+   "satir": "Şenol Güneş.",
+   "bas": 84.54,
+   "bit": 85.39
+  },
+  {
+   "satir": "T harfi. İstanbul dışından ilk şampiyon kulüp hangisi?",
+   "bas": 85.64,
+   "bit": 89.02
+  },
+  {
+   "satir": "Trabzonspor.",
+   "bas": 89.27,
+   "bit": 90.16
+  },
+  {
+   "satir": "U harfi. EURO iki bin sekizde Almanya'ya ilk golümüzü atan kim?",
+   "bas": 90.41,
+   "bit": 94.04
+  },
+  {
+   "satir": "Uğur Boral.",
+   "bas": 94.29,
+   "bit": 94.94
+  },
+  {
+   "satir": "Ü harfi. iki bin iki Dünya Kupası'nda mohikan saçıyla tanınan milli sağ bekimiz kimdir?",
+   "bas": 95.19,
+   "bit": 99.71
+  },
+  {
+   "satir": "Ümit Davala.",
+   "bas": 99.96,
+   "bit": 100.71
+  },
+  {
+   "satir": "V harfi. Yıllarca Fenerbahçe kalesini koruyan milli kalecimiz kim?",
+   "bas": 100.96,
+   "bit": 104.84
+  },
+  {
+   "satir": "Volkan Demirel.",
+   "bas": 105.09,
+   "bit": 106.01
+  },
+  {
+   "satir": "Y harfi. Trabzonspor altyapısından çıkıp Lille'le şampiyon olan kim?",
+   "bas": 106.26,
+   "bit": 110.36
+  },
+  {
+   "satir": "Yusuf Yazıcı.",
+   "bas": 110.61,
+   "bit": 111.5
+  },
+  {
+   "satir": "Z harfi. İlk resmi milli maçımızda ilk golü atan kim?",
+   "bas": 111.75,
+   "bit": 115.18
+  },
+  {
+   "satir": "Zeki Rıza Sporel.",
+   "bas": 115.43,
+   "bit": 116.64
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon spor'u takip et.",
+   "bas": 116.89,
+   "bit": 120.2
+  }
+ ]
+}
