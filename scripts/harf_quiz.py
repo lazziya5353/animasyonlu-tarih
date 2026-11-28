@@ -312,7 +312,9 @@ def main():
     SEGY = os.path.join(os.path.dirname(os.path.abspath(a.script)), "segmentler.json")
     SEG = json.load(open(SEGY))["segmentler"] if os.path.exists(SEGY) else None
     if SEG is not None:
-        if len(SEG) != 2*n + 2: sys.exit(f"HATA: segmentler.json {len(SEG)} satır içeriyor, {2*n + 2} olmalı (giriş + {n} soru/cevap + kapanış)")
+        CO = SJ.get("cevap_oku", True) is not False   # Hizli Studyo "Cevaplari da seslendir": Hayir = cevap sessiz
+        bek = 2*n + 2 if CO else n + 2
+        if len(SEG) != bek: sys.exit(f"HATA: segmentler.json {len(SEG)} satır içeriyor, {bek} olmalı (giriş + {n} soru{'/cevap' if CO else ''} + kapanış)")
         a.tempo = float(SJ.get("tempo") or 1.12)
     a.pause = float(SJ.get("dusunme") or a.pause); a.hold = float(SJ.get("bekleme") or a.hold)
     # --- sesi sessizliklerle 2n+2 parcaya bol
@@ -326,6 +328,9 @@ def main():
             if len(sg) < 480: sg = np.zeros(int(0.3*SR), np.float32)
             f = min(240, len(sg)//2); r = np.linspace(0, 1, f, dtype=np.float32); sg[:f] *= r; sg[len(sg)-f:] *= r[::-1]
             segs.append(sg)
+        if not CO:  # cevap sesi yok: her sorudan sonra sessiz cevap parcasi; ekranda cevap ~1.6 sn kalir (sessiz + bekleme + 0.25 kararma)
+            a.hold = 0.3; sess = np.zeros(int(max(0.3, 1.6 - a.hold - 0.25)*SR), np.float32)
+            segs = [segs[0]] + [x for q in segs[1:-1] for x in (q, sess.copy())] + [segs[-1]]
     else:
         fr = np.sqrt((au[:len(au)//480*480].reshape(-1, 480)**2).mean(1)); q = fr < 10**(-42/20); sil = []; j = 0
         while j < len(q):  # kendi enerji tabanli sessizlik tespiti (10 ms kare, -42 dB, >=80 ms)

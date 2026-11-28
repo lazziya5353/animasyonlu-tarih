@@ -76,7 +76,10 @@ def main(slug):
     hiz = S.get("ses_hizi", "+0%")
     os.makedirs(os.path.join(P, "audio"), exist_ok=True)
     parcalar, seg, t, yeni = [], [], 0.0, 0
-    for i, sh in enumerate(S["sahneler"]):
+    sah = S["sahneler"]; N = len(sah)
+    if S.get("cevap_oku", True) is False:  # "Cevaplari da seslendir: Hayir": cevap satirlari (2, 4, ...) seslendirilmez
+        sah = [x for i, x in enumerate(sah) if i == 0 or i == N - 1 or i % 2 == 1]
+    for i, sh in enumerate(sah):
         satir = sh["lines"][0].strip()
         if S.get("otomatik"): satir = metni_yaziya(satir)  # sayilar yaziyla (kural 1), TTS rakami yanlis okumasin
         stil = (STIL_GIRIS if i == 0 else STIL) if motor != "edge" else f"edge{hiz}"
@@ -87,7 +90,7 @@ def main(slug):
             a = kirp(edge_tts(satir, ses, hiz) if motor == "edge" else tts(satir, ses, stil)); yeni += 1
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", yol], input=(np.clip(a, -1, 1)*32767).astype("<i2").tobytes(), check=True)
         a = ic_durak(a)
-        print(f"{i+1}/{len(S['sahneler'])} {len(a)/SR:.2f} sn · {satir[:60]}")
+        print(f"{i+1}/{len(sah)} {len(a)/SR:.2f} sn · {satir[:60]}")
         seg.append({"satir": satir, "bas": round(t, 3), "bit": round(t + len(a)/SR, 3)})
         parcalar += [a, np.zeros(int(0.25*SR), np.float32)]; t += len(a)/SR + 0.25
     A = np.concatenate(parcalar)

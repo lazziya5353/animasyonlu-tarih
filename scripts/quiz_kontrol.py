@@ -34,7 +34,7 @@ def bekci(v, S, T, wm, seg=False):
     for k in range(1, len(T) + 1):  # HER soru kendi kart metniyle (kural 22)
         if k <= len(T): x = T[k-1]; parca.append((f"soru {k} ({x['harf']})", x["soru_t"], x["soru_bit"], S["sahneler"][1+2*(k-1)]["lines"][0]))
         else: h.append(f"bekci: {k}. soru yok")
-    for k, x in enumerate(T):  # cevaplar: kisa (1-3 kelime), yalnizca uyari olarak yazdirilir
+    for k, x in enumerate(T if S.get("cevap_oku", True) is not False else []):  # cevaplar: kisa (1-3 kelime), yalnizca uyari olarak yazdirilir
         parca.append((f"cevap {k+1} ({x['harf']})", max(0, x["cevap_t"] - 0.1), x["cevap_bit"] + 0.15, S["sahneler"][2+2*k]["lines"][0]))
     for ad, t0, t1, metin in parca:
         txt = " ".join(s.text for s in wm.transcribe(pcm(v, t0, t1), language="tr")[0])
@@ -76,7 +76,7 @@ def main(v, script, bekci_ac=False):
     if bekci_ac: hata += bekci(v, S, T, wm, seg)
     for x in T:
         L = x["harf"]
-        for tip, t0, t1 in (("soru", x["soru_t"], x["soru_bit"]), ("cevap", x["cevap_t"], x["cevap_bit"])):
+        for tip, t0, t1 in (("soru", x["soru_t"], x["soru_bit"]), ("cevap", x["cevap_t"], x["cevap_bit"]))[:1 if S.get("cevap_oku", True) is False else 2]:  # cevap_oku=false: cevap sessiz
             a = pcm(v, t0, t1)
             if len(a) == 0 or np.sqrt((a**2).mean()) < 0.005: hata.append(f"{L} {tip}: ses yok")
             elif max_pause(a) > 0.4: hata.append(f"{L} {tip}: {max_pause(a):.2f} sn ic durak")

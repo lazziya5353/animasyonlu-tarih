@@ -426,13 +426,14 @@ export default async (req) => {
         const kotu = Q.find((q) => !q.soru || !q.cevap || up(q.cevap)[0] !== up(q.harf)); if (kotu) return json({ hata: `${kotu.harf || "?"}: cevap bu harfle başlamalı ve soru boş olmamalı` }, 400);
         const slug = await quizSiradaki(`her-harfe-${tema}`), n = slug.split("-").pop();
         const sc = await quizEskiScript("her-harfe", slug, tema, Q, "", n, ""); if (sc.hata) return json({ hata: sc.hata }, 400);
-        sc.kaynak = "hizli-studyo"; sc.ses_secimi = ses;
+        sc.kaynak = "hizli-studyo"; sc.ses_secimi = ses; sc.cevap_oku = b.cevap_oku !== false; // Hayır: cevap sessiz (satir_ses/harici_ses/harf_quiz)
         const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"] };
         if (APL[tema].includes(b.arka_plan) && APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
         const ef = Object.fromEntries(["parilti", "harf_pop", "parcacik", "baslik_giris"].filter((k) => b.efektler && b.efektler[k] === true).map((k) => [k, true]));
         if (Object.keys(ef).length) sc.efektler = ef;
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });
+        if (ses === "gemini" && !sc.cevap_oku) Object.assign(sc, { ses_modu: "satir", ses_motoru: "gemini" }); // cevapsız ses satır satır olmalı (tek istek cevapları da okur)
         await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${ses})`);
         await baslikYaz(slug, sc.baslik).catch(() => {});
         if (ses === "kendi") return json({ ok: true, slug, ses_bekliyor: true, satir: sc.sahneler.length });

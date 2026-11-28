@@ -3,7 +3,7 @@
                                     (mono, 24000 Hz, loudnorm). Cikis kodu 0 = dis ses kullanildi, 3 = dis ses yok.
   harici_ses.py hata <kontrol.log> -> kontrol bekcisi dustuyse Turkce hata satirini basar.
   harici_ses.py bol <slug>       -> "Kendi sesim" (Hizli Studyo): ses.wav'i ~1 sn'lik sessizliklerden 2n+2 satira boler
-                                    (giris, her harf icin soru + cevap, kapanis) -> segmentler.json. Sayi tutmazsa HATA + supheli harfler.
+                                    (giris, her harf icin soru [+ cevap, cevap_oku true ise], kapanis) -> segmentler.json. Sayi tutmazsa HATA + supheli harfler.
 """
 import glob, os, re, subprocess, sys
 
@@ -44,8 +44,11 @@ def bol(slug):
     import json
     import numpy as np
     d = os.path.join("projects", slug); S = json.load(open(os.path.join(d, "script.json")))
-    L = [x["lines"][0] for x in S["sahneler"]]; E = len(L)
-    etiket = ["giriş"] + [f"{L[1+2*i].split(' harfi.')[0]} {t}" for i in range((E-2)//2) for t in ("sorusu", "cevabı")] + ["kapanış"]
+    L0 = [x["lines"][0] for x in S["sahneler"]]; N = (len(L0) - 2)//2
+    co = S.get("cevap_oku", True) is not False   # Hayir: yalniz giris + sorular + kapanis kaydedilir (1 + N + 1)
+    tip = ("sorusu", "cevabı") if co else ("sorusu",)
+    L = [L0[0]] + [L0[1+2*i+j] for i in range(N) for j in range(len(tip))] + [L0[-1]]; E = len(L)
+    etiket = ["giriş"] + [f"{L0[1+2*i].split(' harfi.')[0]} {t}" for i in range(N) for t in tip] + ["kapanış"]
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(d, "ses.wav"), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32); k = 160; fr = np.sqrt((a[:len(a)//k*k].reshape(-1, k)**2).mean(1))
     esik = max(10**(-45/20), np.percentile(fr[fr > 0], 30) * 0.5) if (fr > 0).any() else 1e-4; q = fr < esik
@@ -62,6 +65,10 @@ def bol(slug):
     bas, son = ses[0], ses[-1] + 1
     sil = [g for g in sil if g[0] > bas and g[1] < son]
     fazla = len(sil) + 1 - E
+    if fazla >= max(2, N//2) and sorted(g[1] - g[0] for g in sil)[fazla - 1] >= 70:  # cok fazla UZUN bosluk = fazla satir okunmus
+        print(f"::error::Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı." + ("" if co else " Cevapları da seslendir = Hayır seçili, cevapları okuma."))
+        print(f"HATA: Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı (fazla satır){'' if co else '; cevaplar okunmuş olabilir'}")
+        return 1
     if fazla > 0:   # fazla bosluk (satir ici nefes): en kisa bosluklar birlestirilir
         sil = sorted(sorted(sil, key=lambda g: g[1] - g[0])[fazla:])
         print(f"uyari: {fazla} kısa duraklama satır içi sayıldı")
@@ -75,7 +82,7 @@ def bol(slug):
             if (b - t0) > 1.6 * bek or (b - t0) < 0.5 * bek: sup.append(etiket[i])
             t0 = b
             if len(sup) >= 3: break
-        print(f"::error::Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı (giriş + {(E-2)//2} soru ve cevap + kapanış). Satırlar arasında ~1 sn sessizlik bırak.")
+        print(f"::error::Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı (giriş + {N} soru{' ve cevap' if co else ''} + kapanış). Satırlar arasında ~1 sn sessizlik bırak.")
         print(f"HATA: Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı. Şüpheli yer: {', '.join(sup) or 'baştan kontrol et'}")
         return 1
     sinir = [bas] + [x for g in sil for x in g] + [son]

@@ -96,8 +96,13 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <button data-v="gemini">✨ Gemini<small>günlük ücretsiz kota var</small></button>
       <button data-v="kendi">🎧 Kendi sesim<small>Clipchamp / ElevenLabs dosyası</small></button>
     </div>
+    <div class="etiket" style="margin-top:10px">Cevapları da seslendir</div>
+    <div class="sec" id="cevapoku">
+      <button data-v="evet" class="on">Evet<small>cevap açılınca okunur</small></button>
+      <button data-v="hayir">Hayır<small>cevap sessiz görünür, video kısalır</small></button>
+    </div>
     <div id="kendi-kutu" class="gizli" style="margin-top:10px">
-      <div class="mut">Aşağıdaki satırları sırayla oku, <b>her satır arasında ~1 sn sessizlik</b> bırak. Tek dosya yükle (mp3 / wav / m4a).</div>
+      <div class="mut">Aşağıdaki satırları sırayla oku (her satır ayrı cümle), <b>satırlar arasında ~1 sn boşluk bırak</b>. <span id="satir-say"></span> Tek dosya yükle (mp3 / wav / m4a).</div>
       <div class="kopya" style="margin-top:6px"><textarea id="okunacak" readonly></textarea><button class="kucuk" data-kopya="okunacak">Kopyala</button></div>
       <input type="file" id="dosya" accept="audio/*,.mp3,.wav,.m4a" style="margin-top:8px" />
     </div>
@@ -149,7 +154,7 @@ const up = (s) => String(s || '').toLocaleUpperCase('tr-TR');
 const ABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 const MAX = 177;
 
-const S = { tema: new URLSearchParams(location.search).get('tema') === 'spor' ? 'spor' : 'tarih', ses: 'ahmet', Q: [], eski: null, yayinda: [], izle: null };
+const S = { tema: new URLSearchParams(location.search).get('tema') === 'spor' ? 'spor' : 'tarih', ses: 'ahmet', cevapoku: 'evet', Q: [], eski: null, yayinda: [], izle: null };
 
 // ───────── 1. yapıştırılan metni sorulara ayır ─────────
 function ayir(metin) {
@@ -213,13 +218,17 @@ function tekrarBul(q) {
 // ───────── 3. süre tahmini (Ahmet: 6b/6c ölçümü 0,0627 sn/karakter @+15%, tempo 1,1) ─────────
 const SN_KAR = 0.0627 / 1.1;
 const kar = (s) => String(s || '').replace(/\d+/g, (d) => 'x'.repeat(d.length * 3)).length;
-function soruSure(q) { return (kar(`${q.harf} harfi. ${q.soru}`) + kar(q.cevap + '.')) * SN_KAR; }
+const cevapOku = () => S.cevapoku !== 'hayir';
+function soruSure(q) { return (kar(`${q.harf} harfi. ${q.soru}`) + (cevapOku() ? kar(q.cevap + '.') : 0)) * SN_KAR; }
+// Kendi sesim: okunacak satırlar (giriş, her soru "X harfi. soru" [+ cevap yalnız Evet'te], kapanış) = harici_ses.py bol beklentisi
+function okunacakSatirlar(L, co) { return [GIRIS(), ...L.flatMap((q) => co ? [`${q.harf} harfi. ${q.soru}`, `${q.cevap}.`] : [`${q.harf} harfi. ${q.soru}`]), KAPANIS()]; }
 const GIRIS = () => (S.tema === 'spor' ? 'Her harfe bir spor sorusu! Hazır mısın?' : 'Her harfe bir tarih sorusu! Hazır mısın?');
 const KAPANIS = () => `Kaçını bildin? Yorumlara yaz, animasyon ${S.tema === 'spor' ? "spor'u" : "tarih'i"} takip et.`;
 function toplamSure(L, sikis) { // sikis: renderer'ın otomatik sıkıştırması (ses en çok ~x1.2 hızlanır, bekleme 0,3)
   const k = sikis ? 1.2 : 1, h = sikis ? 0.3 : 0.5;
   const kon = (kar(GIRIS()) + kar(KAPANIS())) * SN_KAR + L.reduce((a, q) => a + soruSure(q), 0);
-  return kon / k + 0.2 + L.length * (3 + h + 0.25) + 1.0;
+  // Hayır: cevap sesi yok, cevap ekranda sabit ~1,6 sn (harf_quiz.py: sessiz parça + 0,3 bekleme + 0,25 kararma)
+  return kon / k + 0.2 + L.length * (3 + (cevapOku() ? h + 0.25 : 1.6)) + 1.0;
 }
 const aktif = () => S.Q.filter((q) => !q.cik);
 
@@ -246,11 +255,12 @@ function ciz() {
       <div class="satir2"><div><div class="etiket">Göbekte cevap</div><input type="text" data-k="cevap" value="${esc(q.cevap)}"></div><div><div class="etiket">Alt bilgi</div><input type="text" data-k="alt" value="${esc(q.alt)}"></div></div>
       ${q.hata ? `<div class="uyar kirmizi">⛔ ${esc(q.hata)}</div>` : ''}
       ${t && !q.cik ? `<div class="uyar">⚠️ daha önce sorulmuş (${esc(quizAdi(t.kaynak))}: “${esc(t.a)}”) <button class="kucuk" data-is="cik">Çıkar</button><button class="kucuk" data-is="tamam">Yine de kullan</button></div>` : ''}
-      <div class="alt"><span>~${soruSure(q).toFixed(1)} sn ses + 3 sn düşünme</span><label class="cikar"><input type="checkbox" data-is="cikT" ${q.cik ? 'checked' : ''}> çıkar</label></div>
+      <div class="alt"><span>~${soruSure(q).toFixed(1)} sn ses + 3 sn düşünme${cevapOku() ? '' : ' + 1,6 sn sessiz cevap'}</span><label class="cikar"><input type="checkbox" data-is="cikT" ${q.cik ? 'checked' : ''}> çıkar</label></div>
     </div>`;
   }).join('') + (S.eskiHata ? `<div class="mut">Tekrar kontrolü yapılamadı: ${esc(S.eskiHata)}</div>` : '');
   sureCiz();
-  $('okunacak').value = [GIRIS(), ...aktif().flatMap((q) => [`${q.harf} harfi. ${q.soru}`, `${q.cevap}.`]), KAPANIS()].join('\n');
+  const OS = okunacakSatirlar(aktif(), cevapOku()); $('okunacak').value = OS.join('\n');
+  $('satir-say').textContent = `${OS.length} satır olmalı.`;
 }
 function sureCiz() {
   const A = aktif(), el = $('sure'), btn = $('olustur'), engel = [];
@@ -292,6 +302,7 @@ function aplCiz() {
 $('apl').addEventListener('click', (e) => { const b = e.target.closest('[data-apl]'); if (!b) return; S.apl[S.tema] = b.dataset.apl; aplCiz(); });
 function temaUygula() { aplCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); }
 secimKur('sayfa', 'tema', temaUygula);
+secimKur('cevapoku', 'cevapoku', ciz);
 secimKur('ses', 'ses', () => { $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); sureCiz(); });
 $('dosya').addEventListener('change', sureCiz);
 document.addEventListener('click', (e) => { const id = e.target.dataset.kopya; if (!id) return; navigator.clipboard.writeText($(id).value).then(() => { e.target.textContent = 'Kopyalandı ✓'; setTimeout(() => (e.target.textContent = 'Kopyala'), 1500); }); });
@@ -304,7 +315,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, arka_plan: S.apl[S.tema], efektler: Object.fromEntries([...document.querySelectorAll('[data-ef]')].map((x) => [x.dataset.ef, x.checked])), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt })) });
+    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: Object.fromEntries([...document.querySelectorAll('[data-ef]')].map((x) => [x.dataset.ef, x.checked])), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a'].includes(ext)) throw new Error('Ses dosyası mp3, wav ya da m4a olmalı');

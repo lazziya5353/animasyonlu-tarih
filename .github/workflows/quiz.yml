@@ -51,7 +51,11 @@ jobs:
           elif [ "$MOD" = "kendi" ]; then echo "HATA: Kendi sesim seçildi ama ses dosyası yüklenmemiş"; exit 1
           elif [ "$MOD" = "satir" ]; then
             # satir satir TTS: her satir ayri istek, audio/ altinda onbellek, sinirlar segmentler.json
-            python scripts/satir_ses.py "$SLUG"; python -c "import json,sys;s=json.load(open(sys.argv[1]));print(('Edge TTS '+s.get('ses','tr-TR-AhmetNeural')) if s.get('ses_motoru')=='edge' else 'Gemini '+s.get('ses','Charon')+' (satır satır)')" $P/script.json > "$P/ses.motor"
+            # cevap_oku=false ise cevap satirlari seslendirilmez (giris + sorular + kapanis); Gemini satir hatasinda Edge'e duser
+            python scripts/satir_ses.py "$SLUG" || { echo "UYARI: Gemini satir sesi uretilemedi -> Edge TTS"; echo "Gemini sesi üretilemedi; video Ahmet sesiyle yapıldı" > "$P/ses.uyari"
+              python -c "import json,sys;p=sys.argv[1];s=json.load(open(p));s.update(ses_motoru='edge',ses='tr-TR-AhmetNeural',ses_hizi='+15%',tempo=1.1);json.dump(s,open(p,'w'),ensure_ascii=False,indent=1)" $P/script.json
+              python scripts/satir_ses.py "$SLUG"; }
+            python -c "import json,sys;s=json.load(open(sys.argv[1]));print(('Edge TTS '+s.get('ses','tr-TR-AhmetNeural')) if s.get('ses_motoru')=='edge' else 'Gemini '+s.get('ses','Charon')+' (satır satır)')" $P/script.json > "$P/ses.motor"
             git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
             git add "projects/$SLUG/audio" "projects/$SLUG/segmentler.json"; git commit -m "Quiz satır sesleri: $SLUG" && (git pull --rebase -q; git push) || true
           elif [ "$SES" = "1" ] || [ ! -f "$P/ses.wav" ] || [ "$(cat $P/ses.kaynak 2>/dev/null)" != "$OZ" ]; then
