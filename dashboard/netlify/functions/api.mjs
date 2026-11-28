@@ -35,7 +35,7 @@ const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(Strin
 async function gh(path, opts = {}) {
   const r = await fetch(GH + path, {
     ...opts,
-    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: opts.accept || "application/vnd.github+json", "x-github-api-version": "2022-11-28", ...(opts.headers || {}) },
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: opts.accept || "application/vnd.github+json", ...(opts.body ? { "content-type": "application/json" } : {}), "x-github-api-version": "2022-11-28", ...(opts.headers || {}) },
   });
   return r;
 }
