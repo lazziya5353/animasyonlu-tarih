@@ -446,6 +446,12 @@ export default async (req) => {
         if (APL[tema].includes(b.arka_plan) && APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
         const ef = Object.fromEntries(["parilti", "harf_pop", "parcacik", "baslik_giris"].filter((k) => b.efektler && b.efektler[k] === true).map((k) => [k, true]));
         if (Object.keys(ef).length) sc.efektler = ef;
+        if (b.kapak && typeof b.kapak === "object") { // Kapak kartı → quiz_kapak.py (panel önizlemesiyle aynı çizim)
+          const K = b.kapak, t = (x, m) => String(x || "").replace(/\s+/g, " ").trim().slice(0, m);
+          const bolum = /^\d+\.\s*BÖLÜM$/i.test(t(K.bolum, 20)) ? `${Number(n) || t(K.bolum, 20).split(".")[0]}. BÖLÜM` : t(K.bolum, 20);
+          sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum, renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: K.halka !== false };
+          if (APL[tema].includes(K.arka_plan)) sc.kapak.arka_plan = K.arka_plan;
+        }
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });
         if (ses === "gemini" && !sc.cevap_oku) Object.assign(sc, { ses_modu: "satir", ses_motoru: "gemini" }); // cevapsız ses satır satır olmalı (tek istek cevapları da okur)

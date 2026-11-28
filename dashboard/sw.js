@@ -1,7 +1,17 @@
-// panel sürümü: 2026-11-29c (hızlı stüdyo: soru sayısı seçici)
+// panel sürümü: 2026-11-29d (hızlı stüdyo: önizleme + kapak, ağ-öncelikli önbellek)
+// HTML/JS/CSS her zaman AĞDAN istenir (cache: "no-store" → telefonda/PWA'da eski sayfa kalmaz); ağ yoksa son kopya gösterilir.
+const CACHE = "panel-2026-11-29d";
 self.addEventListener("install", (e) => self.skipWaiting());
-self.addEventListener("activate", (e) => self.clients.claim());
-self.addEventListener("fetch", () => {});
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("fetch", (e) => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api") || u.pathname.startsWith("/.netlify")) return;
+  if (!(r.mode === "navigate" || /\.(html|m?js|css|webmanifest)$/.test(u.pathname) || u.pathname.endsWith("/"))) return;
+  e.respondWith(fetch(r, { cache: "no-store" }).then((res) => {
+    if (res.ok) { const k = res.clone(); caches.open(CACHE).then((c) => c.put(r, k)).catch(() => {}); }
+    return res;
+  }).catch(() => caches.match(r).then((m) => m || Response.error())));
+});
 // telefona bildirim: video hazır, iş hata verdi vs.
 self.addEventListener("push", (e) => {
   let d = {}; try { d = e.data.json(); } catch { d = { baslik: "Animasyon Tarih", metin: e.data?.text() || "" }; }

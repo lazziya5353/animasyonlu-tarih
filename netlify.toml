@@ -14,3 +14,17 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Panel sayfaları/kodu her açılışta yeniden doğrulanır (eski HTML telefonda kalmasın)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/*.mjs"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "no-cache"

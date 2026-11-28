@@ -76,6 +76,21 @@
   .bk-oge { border-bottom: 1px solid var(--cizgi); padding: 6px 0; font-size: 13px; display: grid; grid-template-columns: 26px 1fr auto; gap: 6px; align-items: center; }
   .bk-oge .n { color: #f0c955; font-size: 12px; }
   .rozet { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #ffffff14; color: var(--mut); }
+  .bk-dol { display: grid; grid-template-columns: minmax(150px, 1fr) 1.4fr; gap: 8px; align-items: end; margin-top: 4px; }
+  .bk-sayi-kutu { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 800; color: var(--v); }
+  .bk-sayi-kutu select { border: 2px solid var(--v); font-size: 15px; font-weight: 700; padding: 10px 8px; color: var(--yazi); }
+  .oniz { display: grid; grid-template-columns: 270px 1fr; gap: 12px; align-items: start; }
+  @media (max-width: 560px) { .oniz { grid-template-columns: 1fr; justify-items: center; } }
+  .oniz canvas { width: 270px; height: 480px; border-radius: 12px; border: 1px solid var(--cizgi); background: #000; display: block; }
+  .oniz .kont { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .oniz input[type=range] { width: 100%; }
+  .kirp { display: flex; gap: 10px; margin-top: 8px; align-items: flex-end; }
+  .kirp canvas { width: auto; border-radius: 8px; border: 1px solid var(--cizgi); }
+  .kp-renk { display: flex; gap: 6px; flex-wrap: wrap; }
+  .kp-renk button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #0000; cursor: pointer; }
+  .kp-renk button.on { border-color: #fff; outline: 2px solid var(--v); }
+  .kp-form { display: grid; gap: 8px; }
+  .kp-form label { font-size: 12px; color: var(--mut); display: grid; gap: 3px; }
 </style>
 </head>
 <body>
@@ -101,7 +116,10 @@
       <label>Zorluk<select id="bk-zorluk"><option value="">Karışık (en çok 4 Zor)</option><option value="kolay-orta">Kolay + Orta</option><option value="Kolay">Kolay</option><option value="Orta">Orta</option><option value="Zor">Zor</option></select></label>
       <label>Durum (liste)<select id="bk-durum"><option value="kullanilmamis">Kullanılmamış</option><option value="kullanildi">Kullanılmış</option><option value="supheli">Şüpheli</option></select></label>
     </div>
-    <label class="mut">Soru sayısı <select id="bk-sayi"><option value="oto">Otomatik (2:57'ye sığan en fazla)</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option></select></label> <button id="bk-doldur" class="btn2">📥 Bankadan doldur</button>
+    <div class="bk-dol">
+      <label class="bk-sayi-kutu">🔢 Soru sayısı<select id="bk-sayi"><option value="oto">Otomatik (2:57'ye sığan)</option><option value="5">5 soru</option><option value="6">6 soru</option><option value="7">7 soru</option><option value="8">8 soru</option><option value="9">9 soru</option><option value="10">10 soru</option><option value="11">11 soru</option><option value="12">12 soru</option><option value="13">13 soru</option><option value="14">14 soru</option><option value="15">15 soru</option><option value="16">16 soru</option><option value="17">17 soru</option><option value="18">18 soru</option><option value="19">19 soru</option><option value="20">20 soru</option><option value="21">21 soru</option><option value="22">22 soru</option><option value="23">23 soru</option><option value="24">24 soru</option><option value="25">25 soru</option><option value="26">26 soru</option></select></label>
+      <button id="bk-doldur" class="btn2">📥 Bankadan doldur</button>
+    </div>
     <div id="bk-mesaj" class="mut" style="margin-top:6px"></div>
     <details style="margin-top:8px"><summary>Bankadaki sorular (filtreye göre)</summary><div id="bk-liste"></div></details>
     <details style="margin-top:8px" id="bk-yukle-kutu"><summary>📄 Excel / CSV yükle (bankaya yeni soru ekle)</summary>
@@ -154,6 +172,37 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
     </div>
   </div>
 
+  <div class="kart" id="oniz-kart">
+    <h2>👁 Önizleme <small class="mut">(giriş + ilk 3 soru, ses yok, süreler tahmini)</small></h2>
+    <div class="oniz">
+      <canvas id="oniz" width="540" height="960"></canvas>
+      <div>
+        <div class="mut">Seçtiğin sayfa, arka plan ve animasyonlarla videonun nasıl görüneceği. Seçenek değişince hemen güncellenir.</div>
+        <div class="kont"><button class="kucuk" id="oz-oynat">⏸ Durdur</button><button class="kucuk" id="oz-bas">⏮ Baştan</button><button class="kucuk" id="oz-cevap">✨ Cevap anı</button></div>
+        <input type="range" id="oz-zaman" min="0" max="1000" value="0" style="margin-top:8px">
+        <div class="mut" id="oz-bilgi"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kart" id="kapak-kart">
+    <h2>🖼 Kapak <small class="mut">(videoyla birlikte kapak.jpg bu ayarlarla üretilir)</small></h2>
+    <div class="oniz">
+      <canvas id="kapak" width="540" height="960"></canvas>
+      <div class="kp-form">
+        <label>Başlık<input type="text" id="kp-baslik" maxlength="60"></label>
+        <label>Büyük kanca satırı (" · " öncesi küçük beyaz satır olur)<input type="text" id="kp-kanca" maxlength="60"></label>
+        <label>Bölüm (boş = yazma)<input type="text" id="kp-bolum" maxlength="20" placeholder="ör. 7. BÖLÜM"></label>
+        <label>Arka plan<select id="kp-apl"></select></label>
+        <label>Vurgu rengi<div class="kp-renk" id="kp-renk"></div></label>
+        <label class="cikar" style="display:flex;font-size:14px"><input type="checkbox" id="kp-halka" checked> Harf halkasını göster</label>
+        <div class="mut">Instagram ızgarasında görünen orta kısım:</div>
+        <div class="kirp"><div><canvas id="kp-45" width="216" height="270" style="height:135px"></canvas><div class="mut">4:5</div></div><div><canvas id="kp-11" width="216" height="216" style="height:108px"></canvas><div class="mut">1:1</div></div></div>
+        <button class="btn2" id="kp-indir">⬇️ Kapağı indir (JPG 1080×1920)</button>
+      </div>
+    </div>
+  </div>
+
   <div class="kart">
     <h2><span class="no">4</span> Oluştur</h2>
     <div id="sure" class="sure">Soru yok</div>
@@ -177,6 +226,7 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
 
 <script type="module">
 import * as BK from './banka.mjs';
+import * as OZ from './onizleme.mjs';
 const $ = (id) => document.getElementById(id);
 const TOKEN = localStorage.getItem('at_token') || '';
 async function api(action, body = {}) {
@@ -335,7 +385,7 @@ function aplCiz() {
   $('apl').innerHTML = APL[S.tema].map(([v, ad]) => `<button data-apl="${v}" class="${S.apl[S.tema] === v ? 'on' : ''}"><img src="arkaplan/${S.tema}-${v}.jpg" alt="">${ad}</button>`).join('');
 }
 $('apl').addEventListener('click', (e) => { const b = e.target.closest('[data-apl]'); if (!b) return; S.apl[S.tema] = b.dataset.apl; aplCiz(); });
-function temaUygula() { aplCiz(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); }
+function temaUygula() { aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); }
 secimKur('sayfa', 'tema', temaUygula);
 secimKur('cevapoku', 'cevapoku', ciz);
 secimKur('ses', 'ses', () => { $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); sureCiz(); });
@@ -350,7 +400,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: Object.fromEntries([...document.querySelectorAll('[data-ef]')].map((x) => [x.dataset.ef, x.checked])), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt, banka_id: q.banka_id || undefined })) });
+    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), kapak: kapakAyar(), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt, banka_id: q.banka_id || undefined })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a'].includes(ext)) throw new Error('Ses dosyası mp3, wav ya da m4a olmalı');
@@ -393,7 +443,8 @@ function sonucGoster(d) {
 }
 async function gecmisYukle() {
   try {
-    const L = ((await api('quiz_liste')).quizler || []).filter((q) => q.slug.startsWith('her-harfe-')).slice(0, 8);
+    const T0 = ((await api('quiz_liste')).quizler || []).filter((q) => q.slug.startsWith('her-harfe-')), L = T0.slice(0, 8);
+    S.sonNo = {}; T0.forEach((q) => { const m = q.slug.match(/her-harfe-(tarih|spor)-(\d+)$/); if (m) S.sonNo[m[1]] = Math.max(S.sonNo[m[1]] || 0, +m[2]); });
     $('gecmis').innerHTML = L.map((q) => `<div><span>${q.tema === 'spor' ? '⚽' : '🏛️'} ${esc(q.baslik)} <span class="mut">(${q.soru} soru)</span></span><span>${q.mp4 ? `<a href="${esc(q.mp4)}" target="_blank" rel="noopener">indir</a> · ` : ''}<a href="#" data-izle="${esc(q.slug)}">durum</a></span></div>`).join('') || 'Henüz yok';
   } catch (e) { $('gecmis').textContent = 'Liste alınamadı: ' + e.message; }
 }
@@ -542,8 +593,66 @@ $('bk-ekle').addEventListener('click', async () => {
   $('bk-ekle').disabled = false;
 });
 
+// ───────── 👁 Önizleme + 🖼 Kapak (onizleme.mjs = harf_quiz.py / quiz_kapak.py çizimi) ─────────
+const efSec = () => Object.fromEntries([...document.querySelectorAll('[data-ef]')].map((x) => [x.dataset.ef, x.checked]));
+const ORNEK = { tarih: [{ harf: 'A', soru: "Türkiye Cumhuriyeti'nin başkenti hangi şehirdir?", cevap: 'Ankara', alt: '13 Ekim 1923' }, { harf: 'B', soru: "Osmanlı'nın ilk başkenti olan şehir hangisidir?", cevap: 'Bursa', alt: '1326 · Orhan Bey' }, { harf: 'C', soru: '1923 yılında ilan edilen yönetim biçimi nedir?', cevap: 'Cumhuriyet', alt: '29 Ekim 1923' }],
+  spor: [{ harf: 'A', soru: '2002 Dünya Kupası finalinde Brezilya kime karşı oynadı?', cevap: 'Almanya', alt: '2-0 · Yokohama' }, { harf: 'B', soru: 'Hangi takım 2014 Dünya Kupası yarı finalinde 7-1 yenildi?', cevap: 'Brezilya', alt: 'Belo Horizonte' }, { harf: 'C', soru: "Real Madrid'in efsane kalecisi kimdir?", cevap: 'Casillas', alt: 'Iker Casillas' }] };
+const OZC = $('oniz'), ozx = OZC.getContext('2d'); ozx.scale(0.5, 0.5);
+const OD = { t: 0, oyna: true, son: performance.now() };
+function ozKur() {
+  const A0 = aktif().filter((q) => q.soru && q.cevap), A = A0.length ? A0 : ORNEK[S.tema], Q = A.slice(0, 3), co = cevapOku();
+  const giris = kar(GIRIS()) * SN_KAR + 0.2, ev = []; let t = giris;
+  for (const q of Q) { const qe = t + kar(`${q.harf} harfi. ${q.soru}`) * SN_KAR, as_ = qe + 3, ae = as_ + (co ? kar(q.cevap + '.') * SN_KAR : 0.65), gone = ae + (co ? 0.75 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
+  return { tema: S.tema, apl: S.apl[S.tema], ef: efSec(), Q, ev, letters: A.map((q) => q.harf), outro: t, son: t + 2.5, ornek: !A0.length };
+}
+let OZO = null;
+function ozDongu(now) {
+  const dt = Math.min(0.1, (now - OD.son) / 1000); OD.son = now; OZO = ozKur();
+  if (OD.oyna) { OD.t += dt; if (OD.t > OZO.son) OD.t = 0; }
+  OD.t = Math.min(OD.t, OZO.son);
+  try { OZ.kare(ozx, OZO, OD.t); } catch (e) { console.error(e); }
+  $('oz-zaman').value = Math.round(OD.t / OZO.son * 1000);
+  $('oz-bilgi').textContent = `${OD.t.toFixed(1)} / ${OZO.son.toFixed(1)} sn` + (OZO.ornek ? ' · örnek sorular (liste boş)' : ` · ${OZO.letters.length} harfli halka`);
+  kapakKontrol(); requestAnimationFrame(ozDongu);
+}
+$('oz-oynat').onclick = () => { OD.oyna = !OD.oyna; $('oz-oynat').textContent = OD.oyna ? '⏸ Durdur' : '▶ Oynat'; };
+$('oz-bas').onclick = () => { OD.t = 0; OD.oyna = true; $('oz-oynat').textContent = '⏸ Durdur'; };
+$('oz-cevap').onclick = () => { const e = (OZO || ozKur()).ev[0]; OD.t = e[2] + 0.35; OD.oyna = false; $('oz-oynat').textContent = '▶ Oynat'; };
+$('oz-zaman').oninput = (e) => { OD.t = e.target.value / 1000 * (OZO || ozKur()).son; OD.oyna = false; $('oz-oynat').textContent = '▶ Oynat'; };
+
+const KP_RENK = { tarih: [['#e8c478', 'Altın'], ['#f5e6c8', 'Krem'], ['#e25846', 'Kırmızı'], ['#ffffff', 'Beyaz']], spor: [['#5ee0b5', 'Yeşil'], ['#f0c955', 'Sarı'], ['#ff8c3c', 'Turuncu'], ['#ffffff', 'Beyaz']] };
+S.kp = { elle: {}, renk: {}, apl: {}, halka: true };
+const kpVars = () => ({ baslik: `HER HARFE BİR ${S.tema === 'spor' ? 'SPOR' : 'TARİH'} SORUSU`, kanca: `${OZO ? OZO.letters.length : aktif().length || 22} SORU · KAÇINI BİLECEKSİN?`, bolum: S.sonNo?.[S.tema] ? `${S.sonNo[S.tema] + 1}. BÖLÜM` : '' });
+function kpAlanlar() { const v = kpVars(); for (const k of ['baslik', 'kanca', 'bolum']) { const e = S.kp.elle[S.tema + k], d = e != null ? e : v[k]; if ($('kp-' + k).value !== d && document.activeElement !== $('kp-' + k)) $('kp-' + k).value = d; } }
+function kpSecenekler() {
+  $('kp-apl').innerHTML = `<option value="">Videodakiyle aynı</option>` + APL[S.tema].map(([v, ad]) => `<option value="${v}" ${S.kp.apl[S.tema] === v ? 'selected' : ''}>${ad}</option>`).join('');
+  const r = S.kp.renk[S.tema] || KP_RENK[S.tema][0][0];
+  $('kp-renk').innerHTML = KP_RENK[S.tema].map(([h, ad]) => `<button type="button" title="${ad}" data-renk="${h}" style="background:${h}" class="${h === r ? 'on' : ''}"></button>`).join('');
+}
+function kapakAyar() {
+  return { baslik: $('kp-baslik').value.trim(), kanca: $('kp-kanca').value.trim(), bolum: $('kp-bolum').value.trim(), renk: S.kp.renk[S.tema] || KP_RENK[S.tema][0][0],
+    halka: $('kp-halka').checked, arka_plan: S.kp.apl[S.tema] || S.apl[S.tema] };
+}
+const kpObje = () => ({ ...kapakAyar(), tema: S.tema, letters: (OZO || ozKur()).letters, nz: 0 });
+let kpImza = '';
+function kapakKontrol() {
+  kpAlanlar(); const o = kpObje(), im = JSON.stringify(o); if (im === kpImza) return; kpImza = im;
+  const c = $('kapak'), x = c.getContext('2d'); x.setTransform(0.5, 0, 0, 0.5, 0, 0); OZ.kapakCiz(x, o);
+  const kirp = (id, h) => { const k = $(id), kx = k.getContext('2d'); kx.drawImage(c, 0, (960 - h / 2) / 2 * 1, 540, h / 2, 0, 0, k.width, k.height); };
+  kirp('kp-45', 1350); kirp('kp-11', 1080);
+}
+['kp-baslik', 'kp-kanca', 'kp-bolum'].forEach((id) => $(id).addEventListener('input', () => { S.kp.elle[S.tema + id.slice(3)] = $(id).value; }));
+$('kp-apl').onchange = (e) => { S.kp.apl[S.tema] = e.target.value; };
+$('kp-renk').onclick = (e) => { const b = e.target.closest('[data-renk]'); if (!b) return; S.kp.renk[S.tema] = b.dataset.renk; kpSecenekler(); };
+$('kp-indir').onclick = () => {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; OZ.kapakCiz(c.getContext('2d'), kpObje());
+  c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `kapak-${S.tema}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/jpeg', 0.93);
+};
+OZ.fontlariYukle().then(() => { kpImza = ''; });
+
 if (!TOKEN) document.querySelector('.sar').insertAdjacentHTML('afterbegin', '<div class="kart" style="border-color:#e0574f">Önce <a href="./">panele</a> giriş yap.</div>');
-temaUygula(); eskiYukle(); gecmisYukle(); bankaYukle();
+temaUygula(); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 const son = localStorage.getItem('hs_son'); if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); }
 </script>
 </body>
