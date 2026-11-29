@@ -458,6 +458,7 @@ function sureCiz() {
   if (S.ses === 'kendi' && !$('dosya').files[0]) engel.push('ses dosyanı yükle');
   if (S.gonderiliyor) engel.push('gönderiliyor…');
   $('engel').textContent = engel.length ? 'Önce: ' + engel.join(' · ') : 'Hazır. Video ~10-15 dakikada hazırlanır.';
+  if (t.length) { const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'kucuk'; b2.style.marginLeft = '8px'; b2.textContent = '✓ Sarıları yine de kullan'; b2.onclick = () => { t.forEach((q) => { q.tamam = true; }); ciz(); sureCiz(); }; $('engel').appendChild(b2); }
   btn.disabled = !!engel.length;
 }
 $('liste').addEventListener('input', (e) => {
