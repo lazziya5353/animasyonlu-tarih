@@ -437,7 +437,7 @@ async function iletisimGonder(req, b) {
     x.harf = BK.up(T(b.harf, 2)).slice(0, 1) || BK.ilkHarf(x.cevap); if (!BK.ABC.includes(x.harf)) x.harf = BK.ilkHarf(x.cevap);
     x.gonderen = b.anonim ? "anonim" : BK.gonderenNorm(b.gonderen) || "anonim";
     let tk = null; try { const V = await ilTekrarVeri(); tk = BK.oneriTekrar(x, { ...V, oneriler: (await ilListe()).filter((y) => y.tur === "soru") }); } catch {}
-    if (tk) { x.durum = "daha_once_sorulmus"; x.not = tk.tur === "quiz" ? "Bu soru daha önce bir quizde soruldu." : tk.tur === "oneri" ? "Bu soru daha önce önerildi." : "Bu soru zaten soru bankamızda var."; x.tekrar = tk.kaynak; }
+    if (tk) { x.durum = "daha_once_sorulmus"; x.not = tk.tur === "quiz" ? "Bu soru daha önce bir quizde soruldu." : tk.tur === "oneri" ? "Bu soru daha önce önerildi." : "Bu soru zaten soru bankamızda var."; x.tekrar = tk.kaynak; if (tk.eslesen) x.tekrar_eslesen = tk.eslesen; }
     else x.durum = "inceleniyor";
   } else if (tur === "mesaj") {
     x.isim = b.anonim ? "" : T(b.isim, 40); x.mesaj = T(b.mesaj, 1500); if (x.mesaj.length < 2) return json({ hata: "Mesaj boş" }, 400); x.durum = "yeni";
@@ -446,7 +446,7 @@ async function iletisimGonder(req, b) {
     if (!x.firma || x.mesaj.length < 2) return json({ hata: "Firma adı ve mesaj gerekli" }, 400); x.durum = "yeni";
   }
   let kod; for (let i = 0; i < 5; i++) { kod = ilKod(); if (!(await st.get("k/" + kod).catch(() => null))) break; }
-  x.kod = kod; rl.push(simdi);
+  x.kod = kod; x.gecmis = [{ zaman: x.zaman, olay: "gonderildi", metin: x.durum === "daha_once_sorulmus" ? "Otomatik kontrol: " + (x.tekrar || "tekrar") : "" }]; rl.push(simdi);
   await Promise.all([st.setJSON("k/" + kod, x), st.setJSON("rl/" + ipH, rl)]); ilOnb = null;
   if (tur !== "soru" || x.durum === "inceleniyor") bildirimGonder(tur === "soru" ? "💡 Yeni soru önerisi" : tur === "reklam" ? "📢 Reklam / iş birliği" : "✉️ Yeni mesaj", tur === "soru" ? `${x.harf}: ${x.soru}`.slice(0, 100) : (x.firma ? x.firma + ": " : "") + x.mesaj.slice(0, 90), "/gelen.html").catch(() => {});
   return json({ ok: true, kod, durum: x.durum, not: x.not || "" });
@@ -510,20 +510,27 @@ export default async (req) => {
         if (!r || !r.ok) return json({ hata: "Google bu anahtarı kabul etmedi (API key not valid)" }, 400);
         await st.set("gemini_anahtar", igSifrele(k)); gKeyOnb = null; return json({ ok: true });
       }
-      case "iletisim_sayac": { const L = await ilListe(); return json({ mesaj_yeni: L.filter((x) => x.tur !== "soru" && x.durum === "yeni").length, oneri_bekleyen: L.filter((x) => x.tur === "soru" && x.durum === "inceleniyor").length }); }
+      case "iletisim_sayac": { // okunmamış: mesaj/reklam "yeni", öneri "inceleniyor" + yönetici henüz açmamış (goruldu yok)
+        const L = await ilListe(), say = (f) => L.filter(f).length;
+        const o = { mesaj_yeni: say((x) => x.tur === "mesaj" && x.durum === "yeni"), reklam_yeni: say((x) => x.tur === "reklam" && x.durum === "yeni"), oneri_yeni: say((x) => x.tur === "soru" && x.durum === "inceleniyor" && !x.goruldu), oneri_bekleyen: say((x) => x.tur === "soru" && x.durum === "inceleniyor") };
+        return json({ ...o, toplam: o.mesaj_yeni + o.reklam_yeni + o.oneri_yeni });
+      }
       case "iletisim_liste": { // admin: tüm kayıtlar (telefon dahil, yalnız panelde)
         const L = await ilListe(); const tur = b.tur === "soru" ? ["soru"] : ["mesaj", "reklam"];
         return json({ liste: L.filter((x) => tur.includes(x.tur)).sort((a, c) => (c.zaman || "").localeCompare(a.zaman || "")).map(({ ip, ...x }) => x) });
       }
       case "oneri_liste": { // Hızlı Stüdyo çekmecesi: bekleyen + bankaya eklenen öneriler (telefon/ip yok)
         const L = (await ilListe()).filter((x) => x.tur === "soru" && ["inceleniyor", "bankaya_eklendi"].includes(x.durum));
-        return json({ liste: L.map((x) => ({ kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, gonderen: x.gonderen, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman })) });
+        return json({ liste: L.map((x) => ({ kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, gonderen: x.gonderen, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman, goruldu: !!x.goruldu, not: x.not || "", tekrar: x.tekrar || "", tekrar_eslesen: x.tekrar_eslesen || null, gecmis: x.gecmis || [] })) });
       }
       case "iletisim_guncelle": { // admin: okundu / cevap / öneri düzenle / reddet / daha önce sorulmuş / bankaya ekle
         const st = ilStore(), kod = String(b.kod || "").toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(kod)) return json({ hata: "Geçersiz kod" }, 400);
         const x = await st.get("k/" + kod, { type: "json" }); if (!x) return json({ hata: "Kayıt yok" }, 404);
-        const T = (v, m) => ilTemiz(v, m), is = String(b.is || "");
-        if (x.tur === "soru") {
+        const T = (v, m) => ilTemiz(v, m), is = String(b.is || ""), once = x.durum;
+        if (is === "goruldu") { // detay penceresi açıldı → rozet düşer (durum değişmez)
+          if (x.tur === "soru") { if (x.goruldu) { const { ip, ...o } = x; return json({ ok: true, kayit: o }); } x.goruldu = new Date().toISOString(); }
+          else if (x.durum === "yeni") x.durum = "okundu"; else { const { ip, ...o } = x; return json({ ok: true, kayit: o }); }
+        } else if (x.tur === "soru") {
           if (b.soru != null) x.soru = T(b.soru, 200) || x.soru; if (b.cevap != null) x.cevap = T(b.cevap, 60) || x.cevap;
           if (b.harf != null) x.harf = BK.up(T(b.harf, 2)).slice(0, 1) || BK.ilkHarf(x.cevap); if (b.alt != null) x.alt = T(b.alt, 120);
           if (is === "reddet") { x.durum = "reddedildi"; x.not = T(b.not, 300); }
@@ -540,7 +547,12 @@ export default async (req) => {
           if (is === "okundu" && x.durum === "yeni") x.durum = "okundu";
           if (is === "cevap") { const c = T(b.cevap, 1500); if (!c) return json({ hata: "Cevap boş" }, 400); x.cevap_admin = c; x.cevap_zaman = new Date().toISOString(); x.durum = "cevaplandi"; }
         }
-        x.guncelleme = new Date().toISOString(); await st.setJSON("k/" + kod, x); ilOnb = null;
+        x.guncelleme = new Date().toISOString();
+        const OLAY = { okundu: "okundu", goruldu: x.tur === "soru" ? "goruldu" : "okundu", cevap: "cevap", reddet: "reddedildi", tekrar: "daha_once_sorulmus", geri: "beklemeye_alindi", bankaya_ekle: "bankaya_eklendi" };
+        if (OLAY[is] && !(is === "okundu" && once !== "yeni")) x.gecmis = [...(x.gecmis || []), { zaman: x.guncelleme, olay: OLAY[is], metin: is === "cevap" ? x.cevap_admin : (["reddet", "tekrar", "bankaya_ekle"].includes(is) ? x.not || "" : "") }].slice(-50);
+        else if (!is) x.gecmis = [...(x.gecmis || []), { zaman: x.guncelleme, olay: "duzenlendi", metin: "" }].slice(-50);
+        if (x.tur === "soru" && is && is !== "goruldu" && !x.goruldu) x.goruldu = x.guncelleme;
+        await st.setJSON("k/" + kod, x); ilOnb = null;
         const { ip, ...o } = x; return json({ ok: true, kayit: o });
       }
       case "studyo_olustur": { // Hızlı Stüdyo TEK akış: sorular -> projects/her-harfe-<tema>-<n>/script.json -> quiz.yml (kendi seste ses yüklenince başlar)

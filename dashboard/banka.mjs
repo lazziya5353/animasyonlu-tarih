@@ -200,10 +200,10 @@ export function gonderenNorm(s) {
 export function oneriTekrar(o, { banka, yedek, eski = [], oneriler = [] } = {}) {
   const x = ogeYap({ harf: o.harf, soru: o.soru, cevap: o.cevap }, 'tarih');
   for (const [B, ad] of [[banka, 'soru bankası'], [yedek, 'yedek banka']]) for (const y of B?.sorular || []) {
-    const t = tekrarTuru(x, y); if (t === 'birebir' || t === 'soru' || (t === 'cevap' && benzer(x.soru, y.soru) >= 0.4)) return { tur: 'banka', kaynak: `${ad} ${y.id}` };
+    const t = tekrarTuru(x, y); if (t === 'birebir' || t === 'soru' || (t === 'cevap' && benzer(x.soru, y.soru) >= 0.4)) return { tur: 'banka', kaynak: `${ad} ${y.id}`, eslesen: { harf: y.harf, soru: y.soru, cevap: y.cevap } };
   }
-  const s = sorulmusMu(x, eski); if (s) return { tur: 'quiz', kaynak: s.kaynak || 'önceki quiz' };
-  for (const y of oneriler) { if (y.durum === 'reddedildi') continue; const t = tekrarTuru(x, { sayfa: 'tarih', soru: y.soru, cevap: y.cevap }); if (t === 'birebir' || t === 'soru') return { tur: 'oneri', kaynak: `öneri ${y.kod}` }; }
+  const s = sorulmusMu(x, eski); if (s) return { tur: 'quiz', kaynak: s.kaynak || 'önceki quiz', eslesen: { harf: s.harf || '', soru: s.q || '', cevap: s.a || '' } };
+  for (const y of oneriler) { if (y.durum === 'reddedildi') continue; const t = tekrarTuru(x, { sayfa: 'tarih', soru: y.soru, cevap: y.cevap }); if (t === 'birebir' || t === 'soru') return { tur: 'oneri', kaynak: `öneri ${y.kod}`, eslesen: { harf: y.harf, soru: y.soru, cevap: y.cevap } }; }
   return null;
 }
 // video açıklaması (caption): bölüm (kapakla aynı), kapak kancası, soru + ZOR sayısı, soru önerenlere teşekkür, iletişim linki

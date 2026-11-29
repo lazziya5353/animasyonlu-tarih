@@ -1,0 +1,73 @@
+/* Panel temaları (tema.js <html data-tema="…"> koyar; "altin" = mevcut görünüm, değişken ezilmez).
+   İki değişken ailesi: style.css (--bg --card --card2 --line --txt --mut --gold) ve gelen/hızlı stüdyo (--bg --kart --cizgi --yazi --mut --v --v2).
+   --on-v: vurgu renginin üstündeki yazı, --giris: input/select zemini, --desen: sayfa arka plan deseni. */
+:root { --on-v: #1a1407; --giris: #0b0907; --rozet: #c43028; --ok-bg: #12351f; --red-bg: #3a1210; }
+
+html[data-tema="mavi"] { color-scheme: dark;
+  --bg: #070b16; --card: #0e1424; --card2: #151d33; --line: #23304d; --txt: #e6ecf7; --mut: #93a0ba; --gold: #8fb8ff; --wait: #d7b46a;
+  --kart: #0e1424; --cizgi: #23304d; --yazi: #e6ecf7; --v: #8fb8ff; --v2: #1a2a4d; --on-v: #06101f; --giris: #0a1020;
+  --desen: radial-gradient(1px 1px at 20px 30px, #ffffff55 50%, #0000 51%), radial-gradient(1px 1px at 90px 120px, #ffffff33 50%, #0000 51%), radial-gradient(1.5px 1.5px at 160px 60px, #bcd4ff44 50%, #0000 51%), radial-gradient(ellipse at 70% -10%, #1d3a7a55, #0000 60%);
+  --desen-boy: 200px 200px, 200px 200px, 200px 200px, 100% 100%; }
+
+html[data-tema="osmanli"] { color-scheme: dark;
+  --bg: #12060a; --card: #1d0c12; --card2: #2a1219; --line: #4a2430; --txt: #f6ebdc; --mut: #c1a594; --gold: #e9bf62;
+  --kart: #1d0c12; --cizgi: #4a2430; --yazi: #f6ebdc; --v: #e9bf62; --v2: #3d1a14; --on-v: #1a0d04; --giris: #14070b;
+  --desen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e9bf62' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M32 4l8 20 20 8-20 8-8 20-8-20-20-8 20-8z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0l12 12M64 0L52 12M0 64l12-12M64 64L52 52'/%3E%3C/g%3E%3C/svg%3E");
+  --desen-boy: 64px 64px; }
+
+html[data-tema="parsomen"] { color-scheme: light;
+  --bg: #efe3c8; --card: #f8f0dc; --card2: #eadbb8; --line: #c8b48a; --txt: #2b1d0e; --mut: #6b5737; --gold: #7a4a12; --ok: #1d7a4e; --run: #2550a8; --err: #b3261e; --wait: #8a5a00;
+  --kart: #f8f0dc; --cizgi: #c8b48a; --yazi: #2b1d0e; --v: #7a4a12; --v2: #ecd9ad; --on-v: #fff8ea; --giris: #fffaf0; --ok-bg: #d6efdc; --red-bg: #f6d9d4;
+  --desen: radial-gradient(ellipse at 50% 40%, #0000 55%, #8a6a3a22 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --desen-boy: 100% 100%, 160px 160px; }
+
+html[data-tema="harita"] { color-scheme: dark;
+  --bg: #0a0b0c; --card: #141516ee; --card2: #1d1f21; --line: #34363a; --txt: #f1ece2; --mut: #a9a397; --gold: #e3c27e;
+  --kart: #141516ee; --cizgi: #34363a; --yazi: #f1ece2; --v: #e3c27e; --v2: #362c18; --on-v: #1a1407; --giris: #0c0d0e;
+  --desen: linear-gradient(#0a0b0cb8, #0a0b0cd0), url("arkaplan/ozel/tarih-dunya-haritasi.jpg");
+  --desen-boy: cover, cover; }
+
+html[data-tema="zumrut"] { color-scheme: dark;
+  --bg: #05100c; --card: #0b1a14; --card2: #11261d; --line: #1e3b2f; --txt: #e6f4ec; --mut: #8fb3a2; --gold: #5ee0b5;
+  --kart: #0b1a14; --cizgi: #1e3b2f; --yazi: #e6f4ec; --v: #5ee0b5; --v2: #0f3428; --on-v: #03140d; --giris: #07130e;
+  --desen: repeating-linear-gradient(90deg, #ffffff05 0 60px, #0000 60px 120px), radial-gradient(ellipse at 50% 0, #1f6a4a44, #0000 60%);
+  --desen-boy: auto, 100% 100%; }
+
+html[data-tema]:not([data-tema="altin"]) body { background-color: var(--bg); background-image: var(--desen, none); background-size: var(--desen-boy, auto); background-attachment: fixed; }
+/* hızlı stüdyo spor sayfası: kendi yeşilini korur, Parşömen'de açık kalır */
+html[data-tema="parsomen"] body.spor { --v: #1b6b4f; --v2: #d3eadc; --bg: #e7ecdc; --kart: #f5f8ee; --cizgi: #b7c8a8; }
+
+/* ortak okunabilirlik: girişler, seçenekler, vurgu düğmeleri (tema seçiliyse) */
+html[data-tema]:not([data-tema="altin"]) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select) { background-color: var(--giris) !important; color: var(--yazi, var(--txt)) !important; border-color: var(--cizgi, var(--line)); }
+html[data-tema]:not([data-tema="altin"]) :is(option, optgroup) { background: var(--kart, var(--card)) !important; color: var(--yazi, var(--txt)) !important; }
+html[data-tema]:not([data-tema="altin"]) ::placeholder { color: var(--mut); opacity: .8; }
+html[data-tema]:not([data-tema="altin"]) :is(button.gold, .btn.gold, .segm button.on, .toast) { background: var(--gold); border-color: var(--gold); color: var(--on-v); }
+html[data-tema]:not([data-tema="altin"]) :is(.btn, .indir, .no, .on-ac, .adimlar div.ok) { color: var(--on-v); }
+html[data-tema]:not([data-tema="altin"]) .btn.gold { background: var(--gold); }
+
+/* Parşömen: koyu varsayımlı sabit renkleri aç */
+html[data-tema="parsomen"] :is(.dug .ok, .ok-bg) { background: var(--ok-bg) !important; color: #123d22 !important; }
+html[data-tema="parsomen"] .dug .red { background: var(--red-bg) !important; color: #6b1410 !important; }
+html[data-tema="parsomen"] :is(.cevap, .bk-hata) { background: var(--giris) !important; color: var(--yazi) !important; }
+html[data-tema="parsomen"] :is(.r-bekle, .uyar, .uyari-l, .bk-oge .n, .bk-harfler button.az) { color: #8a5a00 !important; }
+html[data-tema="parsomen"] :is(.r-red, .uyar.kirmizi, .satir-msj, .msj.h, .sure.kotu, .bk-harfler button.yok) { color: #a3201a !important; }
+html[data-tema="parsomen"] :is(.r-ok, .msj.o, .satir-msj.ok, .tokok) { color: #1d6b42 !important; }
+html[data-tema="parsomen"] :is(.sure, .adimlar div, .kucuk, .katla, .bk-harfler button, .rozet, .bar) { background-color: #0000000d; }
+html[data-tema="parsomen"] .war { background: linear-gradient(160deg, #f3dccb, var(--card)); border-color: #c89a7a; }
+html[data-tema="parsomen"] button.duzelt { background: var(--v2); color: var(--gold); border-color: var(--gold); }
+html[data-tema="parsomen"] .modal { background: #3a2a1499; }
+html[data-tema="parsomen"] .igm, html[data-tema="parsomen"] .kpi div { background: var(--card2); }
+
+/* 🎨 tema seçici */
+.tema-sec { position: relative; display: inline-block; }
+.tema-sec > button { min-width: 38px; }
+.tema-sec.yuzen { position: fixed; top: 10px; right: 10px; z-index: 60; }
+.tema-sec > button { background: var(--kart, var(--card)); border: 1px solid var(--cizgi, var(--line)); color: var(--yazi, var(--txt)); border-radius: 10px; padding: 6px 10px; font-size: 16px; cursor: pointer; }
+.tema-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 70; min-width: 210px; background: var(--kart, var(--card)); border: 1px solid var(--cizgi, var(--line)); border-radius: 12px; padding: 6px; box-shadow: 0 10px 30px #0008; }
+.tema-menu button { display: flex !important; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 10px !important; margin: 0 !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; color: var(--yazi, var(--txt)) !important; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.tema-menu button:hover, .tema-menu button.on { background: var(--v2, var(--card2)) !important; }
+.tema-menu i { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 1px solid #fff4; }
+
+/* sayaç rozetleri (ortak) */
+.say-rozet { display: inline-block; min-width: 18px; text-align: center; font-style: normal; background: var(--rozet); color: #fff !important; border-radius: 10px; padding: 0 6px; margin-left: 6px; font-size: 12px; font-weight: 800; line-height: 18px; vertical-align: middle; }
+.say-rozet[hidden], .say-rozet.gizli { display: none !important; }

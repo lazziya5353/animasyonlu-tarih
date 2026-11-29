@@ -34,9 +34,13 @@ const ts = JSON.stringify(j); assert.ok(!ts.includes("0555") && !ts.includes('"i
 const S0 = j.liste.find((x) => x.kod === kodS); assert.equal(S0.gonderen, "@kaan.t"); assert.equal(S0.harf, "U"); assert.equal(j.liste.find((x) => x.kod === kodT).gonderen, "anonim"); assert.deepEqual(j.bulunamayan, ["ZZZZZZ"]);
 // admin: girişsiz reddedilir
 [s, j] = await cagir({ action: "iletisim_liste", tur: "mesaj" }); assert.equal(s, 401);
-[s, j] = await cagir({ action: "iletisim_sayac" }, "1.1.1.1", TOK); assert.equal(j.mesaj_yeni, 4); assert.equal(j.oneri_bekleyen, 1);
+[s, j] = await cagir({ action: "iletisim_sayac" }, "1.1.1.1", TOK); assert.equal(j.mesaj_yeni + j.reklam_yeni, 4); assert.equal(j.oneri_yeni, 1); assert.equal(j.toplam, 5); assert.equal(j.oneri_bekleyen, 1);
+// detay penceresi: goruldu → öneri rozeti düşer, mesaj okundu olur; geçmiş tutulur
+[s, j] = await cagir({ action: "iletisim_guncelle", kod: kodS, is: "goruldu" }, "1.1.1.1", TOK); assert.ok(j.kayit.goruldu); assert.equal(j.kayit.durum, "inceleniyor"); assert.equal(j.kayit.gecmis.at(-1).olay, "goruldu");
+[s, j] = await cagir({ action: "iletisim_guncelle", kod: kodR, is: "goruldu" }, "1.1.1.1", TOK); assert.equal(j.kayit.durum, "okundu");
+[s, j] = await cagir({ action: "iletisim_sayac" }, "1.1.1.1", TOK); assert.equal(j.oneri_yeni, 0); assert.equal(j.oneri_bekleyen, 1); assert.equal(j.reklam_yeni, 0); assert.equal(j.toplam, 3);
 [s, j] = await cagir({ action: "iletisim_liste", tur: "mesaj" }, "1.1.1.1", TOK); assert.ok(j.liste.find((x) => x.kod === kodR).telefon.includes("0555"), "admin telefonu görür");
-[s, j] = await cagir({ action: "iletisim_guncelle", kod: kodR, is: "cevap", cevap: "Teşekkürler, dönüş yapacağız." }, "1.1.1.1", TOK); assert.equal(j.kayit.durum, "cevaplandi");
+[s, j] = await cagir({ action: "iletisim_guncelle", kod: kodR, is: "cevap", cevap: "Teşekkürler, dönüş yapacağız." }, "1.1.1.1", TOK); assert.equal(j.kayit.durum, "cevaplandi"); assert.equal(j.kayit.gecmis.at(-1).metin, "Teşekkürler, dönüş yapacağız.");
 [s, j] = await cagir({ action: "iletisim_guncelle", kod: kodS, is: "reddet", not: "Bilgi doğrulanamadı" }, "1.1.1.1", TOK); assert.equal(j.kayit.durum, "reddedildi");
 [s, j] = await cagir({ action: "iletisim_takip", kod: kodR }); assert.equal(j.liste[0].cevap_admin, "Teşekkürler, dönüş yapacağız.");
 [s, j] = await cagir({ action: "iletisim_takip", kod: kodS }); assert.equal(j.liste[0].not, "Bilgi doğrulanamadı");

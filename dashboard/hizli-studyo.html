@@ -120,12 +120,22 @@
   .on-oge .m { color: var(--mut); font-size: 12px; margin: 4px 0 6px; }
   .on-oge button { background: var(--v2); color: var(--yazi); border: 1px solid var(--v); border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
   .on-kapat { background: none; border: 1px solid var(--cizgi); color: var(--yazi); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
-  @media (min-width: 1180px) { .oneri-pn { transform: none; top: 0; width: 320px; box-shadow: none; } .on-ac, .on-kapat { display: none; } .sar { margin-right: 340px; margin-left: max(12px, calc(50vw - 380px - 170px)); } }
+  @media (min-width: 1180px) { .oneri-pn { transform: none; top: 0; width: 320px; box-shadow: none; } .on-ac, .on-kapat { display: none; } .sar { margin-right: 340px; margin-left: max(12px, calc(50vw - 380px - 170px)); }
+    /* katlanmış: yalnız başlık çubuğu sağ üstte kalır, sayfa tam genişlik */
+    body.on-katli .oneri-pn { bottom: auto; top: 10px; right: 10px; width: 300px; border: 1px solid var(--cizgi); border-radius: 12px; box-shadow: 0 6px 20px #0006; }
+    body.on-katli .oneri-pn .ic { display: none; } body.on-katli .sar { margin-right: auto; margin-left: auto; } }
+  .on-katla { background: none; border: 1px solid var(--cizgi); color: var(--yazi); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-weight: 800; }
+  @media (max-width: 1179px) { .on-katla { display: none; } }
+  .oneri-pn header { cursor: pointer; user-select: none; } .oneri-pn header b { display: flex; align-items: center; gap: 4px; }
+  .on-oge { cursor: pointer; } .on-oge:hover { border-color: var(--v); } .on-oge.yeni { border-color: var(--v); } .on-oge .nk { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #c43028; margin-right: 5px; }
+  .gelen-k { position: relative; text-decoration: none; border: 1px solid var(--cizgi); border-radius: 10px; padding: 5px 9px; }
+  .gelen-k .say-rozet { position: absolute; top: -8px; right: -10px; margin: 0; }
 </style>
+<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=1"></script><script src="tema.js?v=1"></script>
 </head>
 <body>
 <div class="sar">
-  <a href="./" class="mut">← Panel</a>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><a href="./" class="mut">← Panel</a><span style="display:flex;gap:6px;align-items:center"><a href="gelen.html" class="gelen-k" title="Gelenler">📬<i id="hs-gelen-say" class="say-rozet" hidden></i></a><span id="tema-yer"></span></span></div>
   <h1>⚡ Hızlı Stüdyo · Her Harfe Bir Soru</h1>
   <div class="mut">Soruları yapıştır, sayfayı ve sesi seç, <b>Oluştur</b>'a bas. Video GitHub'da hazırlanır, bu sayfada indirme bağlantısı çıkar.</div>
 
@@ -269,9 +279,9 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
   </div>
 </div>
 
-<button class="on-ac" id="on-ac" type="button">💡 Önerilen sorular<i id="on-say">0</i></button>
+<button class="on-ac" id="on-ac" type="button">💡 Önerilen sorular<i id="on-say" hidden>0</i></button>
 <aside class="oneri-pn" id="oneri-pn" aria-label="Önerilen sorular">
-  <header><b>💡 Önerilen sorular</b><button class="on-kapat" id="on-yenile" title="Yenile">↻</button><button class="on-kapat" id="on-kapat">✕</button></header>
+  <header id="on-bas" title="Aç / kapat"><b>💡 Önerilen sorular<i id="on-yeni" class="say-rozet" hidden>0</i></b><button class="on-katla" id="on-yenile2" title="Yenile" type="button">↻</button><button class="on-kapat" id="on-yenile" title="Yenile">↻</button><button class="on-katla" id="on-katla" type="button" aria-expanded="true" title="Paneli aç / kapat">▾</button><button class="on-kapat" id="on-kapat">✕</button></header>
   <div class="ic"><div class="mut" style="margin-bottom:8px">İzleyicilerin <a href="iletisim" target="_blank" style="color:var(--v)">/iletisim</a> sayfasından önerdiği sorular. <b>➕ Listeye ekle</b> o harfin satırını değiştirir; videoda “Soran: @kullanıcı” yazar.</div><div id="on-liste" class="mut">Yükleniyor…</div></div>
 </aside>
 <script type="module">
@@ -813,21 +823,36 @@ async function oneriYukle() {
   oneriCiz();
 }
 function oneriCiz() {
-  const L = S.oneriler || []; $('on-say').textContent = L.length;
-  $('on-liste').innerHTML = L.length ? L.map((x, i) => `<div class="on-oge" data-on="${i}"><div><span class="h">${esc(x.harf)}</span>${esc(x.soru)}</div><div class="c">→ ${esc(x.cevap)}</div>
+  const L = S.oneriler || [], yeni = L.filter((x) => x.durum === 'inceleniyor' && !x.goruldu).length;
+  $('on-say').textContent = yeni || L.length; $('on-say').hidden = !L.length; $('on-yeni').textContent = yeni; $('on-yeni').hidden = !yeni;
+  $('on-liste').innerHTML = L.length ? L.map((x, i) => `<div class="on-oge ${x.durum === 'inceleniyor' && !x.goruldu ? 'yeni' : ''}" data-on="${i}" title="Ayrıntılar için dokun"><div>${x.durum === 'inceleniyor' && !x.goruldu ? '<span class="nk" title="Yeni"></span>' : ''}<span class="h">${esc(x.harf)}</span>${esc(x.soru)}</div><div class="c">→ ${esc(x.cevap)}</div>
     <div class="m">${x.alt ? esc(x.alt) + ' · ' : ''}${x.gonderen && x.gonderen !== 'anonim' ? 'Soran: ' + esc(x.gonderen) : 'anonim'} · ${x.durum === 'bankaya_eklendi' ? '✓ bankada' : '⏳ bekliyor'}</div>
     <button type="button" data-on-ekle="${i}">${S.Q.some((q) => q.oneri === x.kod) ? '✓ Listede' : '➕ Listeye ekle'}</button></div>`).join('') : '<div class="mut">Şimdilik öneri yok.</div>';
 }
-$('on-liste').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-on-ekle]'); if (!b) return; const x = S.oneriler[+b.dataset.onEkle];
+function oneriListeyeEkle(x) {
   const o = kisalt({ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt || '', banka_id: x.banka_id || undefined, oneri: x.kod, tamam: false, ...(x.gonderen && x.gonderen !== 'anonim' ? { soran: x.gonderen } : {}) });
   const i = S.Q.findIndex((q) => q.harf === o.harf); if (i >= 0) S.Q[i] = o; else S.Q.push(o);
   S.Q.sort((a, c) => ABC.indexOf(a.harf) - ABC.indexOf(c.harf)); metinYaz(); ciz(); oneriCiz();
   $('bk-mesaj').innerHTML = `✓ Önerilen soru listeye eklendi (${esc(o.harf)})${o.soran ? ' · videoda “Soran: ' + esc(o.soran) + '”' : ''}.`;
+}
+$('on-liste').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-on-ekle]'); if (b) return oneriListeyeEkle(S.oneriler[+b.dataset.onEkle]);
+  const k = e.target.closest('[data-on]'); if (!k || e.target.closest('a')) return; const x = S.oneriler[+k.dataset.on];
+  window.Detay.ac(x, { api, listeyeEkle: oneriListeyeEkle, listede: S.Q.some((q) => q.oneri === x.kod),
+    sonra: (y) => { const j = S.oneriler.findIndex((z) => z.kod === y.kod); if (j >= 0) S.oneriler[j] = { ...S.oneriler[j], ...y }; oneriCiz(); gelenSay(); } });
 });
 $('on-ac').onclick = () => $('oneri-pn').classList.add('acik');
-$('on-kapat').onclick = () => $('oneri-pn').classList.remove('acik');
-$('on-yenile').onclick = oneriYukle;
+$('on-kapat').onclick = (e) => { e.stopPropagation(); $('oneri-pn').classList.remove('acik'); };
+$('on-yenile').onclick = (e) => { e.stopPropagation(); oneriYukle(); };
+$('on-yenile2').onclick = (e) => { e.stopPropagation(); oneriYukle(); };
+// açılır-kapanır başlık (masaüstü; durum hatırlanır)
+function onKatla(k) { document.body.classList.toggle('on-katli', k); $('on-katla').textContent = k ? '▸' : '▾'; $('on-katla').setAttribute('aria-expanded', String(!k)); localStorage.setItem('hs_oneri_katli', k ? '1' : '0'); }
+onKatla(localStorage.getItem('hs_oneri_katli') === '1');
+$('on-bas').onclick = (e) => { if (e.target.closest('.on-kapat, #on-yenile2')) return; if (innerWidth >= 1180) onKatla(!document.body.classList.contains('on-katli')); };
+// 📬 sayaç + öneriler: 60 sn'de bir ve sekmeye dönünce
+async function gelenSay() { if (!TOKEN) return; try { const j = await api('iletisim_sayac'); const n = j.toplam ?? 0; $('hs-gelen-say').textContent = n > 99 ? '99+' : n; $('hs-gelen-say').hidden = !n; } catch {} }
+setInterval(() => { if (!document.hidden) { oneriYukle(); gelenSay(); } }, 60e3);
+addEventListener('focus', () => { oneriYukle(); gelenSay(); }); gelenSay();
 temaUygula(); taslakYukle(); oneriYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 const son = localStorage.getItem('hs_son'); if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); }

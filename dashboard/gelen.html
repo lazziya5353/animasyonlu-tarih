@@ -14,7 +14,7 @@
   h1 { font-size: 20px; margin: 4px 0 2px; color: var(--v); }
   .mut { color: var(--mut); font-size: 13px; }
   .sek { display: flex; gap: 8px; margin: 12px 0; }
-  .sek button { flex: 1; padding: 12px; border-radius: 12px; border: 2px solid var(--cizgi); background: #0000; color: var(--yazi); font-weight: 800; font-size: 14px; cursor: pointer; }
+  .sek button { flex: 1; min-width: 0; padding: 12px; border-radius: 12px; border: 2px solid var(--cizgi); background: #0000; color: var(--yazi); font-weight: 800; font-size: 14px; cursor: pointer; }
   .sek button.on { border-color: var(--v); background: var(--v2); }
   .sek i { font-style: normal; background: #c43028; color: #fff; border-radius: 10px; padding: 0 7px; margin-left: 6px; font-size: 12px; }
   .filtre { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -39,15 +39,20 @@
   .paylas { background: var(--kart); border: 1px dashed var(--v); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 13.5px; }
   .paylas code { color: var(--v); font-size: 14px; }
   a { color: var(--v); }
+  .oge { cursor: pointer; transition: border-color .15s; } .oge:hover { border-color: var(--v); }
+  .oge .ac-d { background: none; border: 1px solid var(--cizgi); color: var(--mut); border-radius: 8px; padding: 2px 8px; font-size: 12px; cursor: pointer; margin-left: 6px; }
+  .nokta { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c43028; margin-right: 6px; vertical-align: middle; }
+  @media (max-width: 520px) { .sek button { padding: 10px 4px; font-size: 12.5px; } .sek i { margin-left: 3px; padding: 0 5px; } }
 </style>
+<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=1"></script><script src="tema.js?v=1"></script>
 </head>
 <body>
 <div class="sar">
-  <a href="./" class="mut">← Panel</a>
-  <h1>📬 Gelenler</h1>
+  <div style="display:flex;justify-content:space-between;align-items:center"><a href="./" class="mut">← Panel</a><span id="tema-yer"></span></div>
+  <h1>📬 Gelenler <i id="say-top" class="say-rozet" hidden></i></h1>
   <div class="paylas">🔗 Herkese açık sayfa: <a href="iletisim" target="_blank"><code>animasyonlu-tarih.netlify.app/iletisim</code></a> <button class="dug-k" id="link-kopya" style="margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid var(--v);background:var(--v2);color:var(--yazi);cursor:pointer">📋 Kopyala</button>
     <div class="mut" style="margin-top:4px">Instagram bio linkine koy. Doğrudan soru önerisi için: <code>/iletisim?konu=soru</code></div></div>
-  <div class="sek" id="sek"><button data-s="soru" class="on">💡 Soru önerileri<i id="say-soru" class="gizli">0</i></button><button data-s="mesaj">✉️ Mesajlar / Reklam<i id="say-mesaj" class="gizli">0</i></button></div>
+  <div class="sek" id="sek"><button data-s="soru" class="on">💡 Soru önerileri<i id="say-soru" class="gizli">0</i></button><button data-s="mesaj">✉️ Mesajlar<i id="say-mesaj" class="gizli">0</i></button><button data-s="reklam">📢 Reklam / iş birliği<i id="say-reklam" class="gizli">0</i></button></div>
   <div class="filtre" id="filtre"></div>
   <div id="liste" class="mut">Yükleniyor…</div>
 </div>
@@ -63,11 +68,14 @@
   }
   const DURUM = { inceleniyor: ["⏳ Bekliyor", "r-bekle"], daha_once_sorulmus: ["🔁 Daha önce sorulmuş", "r-red"], bankaya_eklendi: ["✅ Bankada", "r-ok"], reddedildi: ["✗ Reddedildi", "r-red"], yeni: ["🆕 Yeni", "r-bekle"], okundu: ["👀 Okundu", ""], cevaplandi: ["💬 Cevaplandı", "r-ok"] };
   const FIL = { soru: [["inceleniyor", "Bekleyen"], ["bankaya_eklendi", "Bankada"], ["daha_once_sorulmus", "Daha önce sorulmuş"], ["reddedildi", "Reddedilen"], ["", "Hepsi"]], mesaj: [["yeni", "Yeni"], ["okundu", "Okundu"], ["cevaplandi", "Cevaplandı"], ["", "Hepsi"]] };
-  const S = { sek: localStorage.getItem("gelen_sek") === "mesaj" ? "mesaj" : "soru", fil: {}, L: { soru: [], mesaj: [] } };
+  FIL.reklam = FIL.mesaj;
+  const S = { sek: ["mesaj", "reklam"].includes(localStorage.getItem("gelen_sek")) ? localStorage.getItem("gelen_sek") : "soru", fil: {}, L: { soru: [], mesaj: [], reklam: [] } };
   const tarih = (z) => new Date(z).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const okunmamis = (x) => (x.tur === "soru" ? x.durum === "inceleniyor" && !x.goruldu : x.durum === "yeni");
   function sayac() {
-    const ns = S.L.soru.filter((x) => x.durum === "inceleniyor").length, nm = S.L.mesaj.filter((x) => x.durum === "yeni").length;
-    $("say-soru").textContent = ns; $("say-soru").classList.toggle("gizli", !ns); $("say-mesaj").textContent = nm; $("say-mesaj").classList.toggle("gizli", !nm);
+    let top = 0;
+    for (const k of ["soru", "mesaj", "reklam"]) { const n = S.L[k].filter(okunmamis).length; top += n; $("say-" + k).textContent = n; $("say-" + k).classList.toggle("gizli", !n); }
+    $("say-top").textContent = top; $("say-top").hidden = !top; document.title = (top ? `(${top}) ` : "") + "📬 Gelenler · Animasyon Tarih";
   }
   function ciz() {
     [...$("sek").children].forEach((b) => b.classList.toggle("on", b.dataset.s === S.sek));
@@ -77,9 +85,10 @@
     $("liste").innerHTML = L.length ? L.map(S.sek === "soru" ? soruHtml : mesajHtml).join("") : '<div class="mut">Bu filtrede kayıt yok.</div>';
     sayac();
   }
+  const detayBtn = (x) => `${okunmamis(x) ? '<span class="nokta" title="Okunmadı"></span>' : ""}<button class="ac-d" data-detay title="Tüm ayrıntılar">🔎 Detay</button>`;
   function soruHtml(x) {
     const [d, c] = DURUM[x.durum] || [x.durum, ""];
-    return `<div class="oge ${x.durum === "inceleniyor" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span><b>${esc(x.kod)}</b> · ${tarih(x.zaman)} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: <b>" + esc(x.gonderen) + "</b>" : "anonim"}</span><span class="rozet ${c}">${d}</span></div>
+    return `<div class="oge ${x.durum === "inceleniyor" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span><b>${esc(x.kod)}</b> · ${tarih(x.zaman)} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: <b>" + esc(x.gonderen) + "</b>" : "anonim"}</span><span>${detayBtn(x)} <span class="rozet ${c}">${d}</span></span></div>
       <div class="g2" style="margin-top:6px"><input type="text" data-a="harf" value="${esc(x.harf)}" maxlength="1" aria-label="harf"><input type="text" data-a="soru" value="${esc(x.soru)}" aria-label="soru"></div>
       <div class="g2"><span></span><input type="text" data-a="cevap" value="${esc(x.cevap)}" aria-label="cevap" placeholder="cevap"></div>
       <div class="g2"><span></span><input type="text" data-a="alt" value="${esc(x.alt || "")}" aria-label="alt bilgi" placeholder="alt bilgi / kaynak"></div>
@@ -90,23 +99,35 @@
   function mesajHtml(x) {
     const [d, c] = DURUM[x.durum] || [x.durum, ""];
     const kim = x.tur === "reklam" ? `📢 <b>${esc(x.firma)}</b>${x.instagram ? " · " + esc(x.instagram) : ""}${x.telefon ? ` · 📞 <a href="tel:${esc(x.telefon)}">${esc(x.telefon)}</a>` : ""}` : `✉️ ${x.isim ? "<b>" + esc(x.isim) + "</b>" : "anonim"}`;
-    return `<div class="oge ${x.durum === "yeni" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span>${kim} · <b>${esc(x.kod)}</b> · ${tarih(x.zaman)}</span><span class="rozet ${c}">${d}</span></div>
+    return `<div class="oge ${x.durum === "yeni" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span>${kim} · <b>${esc(x.kod)}</b> · ${tarih(x.zaman)}</span><span>${detayBtn(x)} <span class="rozet ${c}">${d}</span></span></div>
       <div class="metin">${esc(x.mesaj)}</div>${x.cevap_admin ? `<div class="cevap">💬 ${esc(x.cevap_admin)}</div>` : ""}
       <textarea data-a="cevap" placeholder="Cevap yaz (gönderen takip kodu / cihazından görür)">${esc(x.cevap_admin || "")}</textarea>
       <div class="dug"><button class="ok" data-is="cevap">💬 Cevabı gönder</button>${x.durum === "yeni" ? '<button data-is="okundu">👀 Okundu</button>' : ""}</div><div class="msj"></div></div>`;
   }
-  async function yukle() {
-    try { const [a, b] = await Promise.all([api("iletisim_liste", { tur: "soru" }), api("iletisim_liste", { tur: "mesaj" })]); S.L.soru = a.liste || []; S.L.mesaj = b.liste || []; ciz(); }
-    catch (e) { $("liste").innerHTML = `<div class="msj h">${esc(e.message)}</div>`; }
+  async function yukle(sessiz) {
+    try { const [a, b] = await Promise.all([api("iletisim_liste", { tur: "soru" }), api("iletisim_liste", { tur: "mesaj" })]); S.L.soru = a.liste || []; const M = b.liste || []; S.L.mesaj = M.filter((x) => x.tur !== "reklam"); S.L.reklam = M.filter((x) => x.tur === "reklam");
+      // kullanıcı bir alana yazıyorsa listeyi yeniden çizme (yazdığı silinmesin), yalnız sayaçlar
+      if (sessiz && document.activeElement?.closest?.("#liste")) sayac(); else ciz(); }
+    catch (e) { if (!sessiz) $("liste").innerHTML = `<div class="msj h">${esc(e.message)}</div>`; }
   }
+  function guncelle(k) { for (const t of ["soru", "mesaj", "reklam"]) { const i = S.L[t].findIndex((x) => x.kod === k.kod); if (i >= 0) S.L[t][i] = k; } }
+  function detay(kod) { const x = [...S.L.soru, ...S.L.mesaj, ...S.L.reklam].find((y) => y.kod === kod); if (!x) return;
+    Detay.ac(x, { api, sonra: (k) => { guncelle(k); ciz(); } }); }
+  $("liste").addEventListener("click", (e) => { // kartın boş yerine / 🔎 Detay'a dokun → detay penceresi (alan ve düğmeler kendi işini yapar)
+    const o = e.target.closest("[data-kod]"); if (!o) return;
+    if (!e.target.closest("[data-detay]") && e.target.closest("input, textarea, button, a, select, label")) return;
+    detay(o.dataset.kod);
+  });
+  setInterval(() => { if (!document.hidden) yukle(true); }, 60e3);
+  addEventListener("focus", () => yukle(true));
   $("sek").onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b) return; S.sek = b.dataset.s; localStorage.setItem("gelen_sek", S.sek); ciz(); };
   $("filtre").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; S.fil[S.sek] = b.dataset.f; ciz(); };
   $("liste").addEventListener("click", async (e) => {
-    const b = e.target.closest("[data-is]"); if (!b) return; const o = b.closest("[data-kod]"), kod = o.dataset.kod, is = b.dataset.is, m = o.querySelector(".msj");
+    const b = e.target.closest("[data-is]"); if (!b) return; e.stopPropagation(); const o = b.closest("[data-kod]"), kod = o.dataset.kod, is = b.dataset.is, m = o.querySelector(".msj");
     const v = (a) => o.querySelector(`[data-a="${a}"]`)?.value;
     const body = S.sek === "soru" ? { kod, is: is === "kaydet" ? "" : is, harf: v("harf"), soru: v("soru"), cevap: v("cevap"), alt: v("alt"), not: v("not") } : { kod, is, cevap: v("cevap") };
     b.disabled = true; m.className = "msj"; m.textContent = "Kaydediliyor…";
-    try { const j = await api("iletisim_guncelle", body); const L = S.L[S.sek], i = L.findIndex((x) => x.kod === kod); if (i >= 0) L[i] = j.kayit; ciz();
+    try { const j = await api("iletisim_guncelle", body); guncelle(j.kayit); ciz();
       const yeni = document.querySelector(`[data-kod="${kod}"] .msj`); if (yeni) { yeni.className = "msj o"; yeni.textContent = is === "bankaya_ekle" ? `✓ Bankaya eklendi (${j.kayit.banka_id})` : "✓ Kaydedildi"; } }
     catch (err) { b.disabled = false; m.className = "msj h"; m.textContent = err.message; }
   });
