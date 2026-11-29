@@ -1,0 +1,14 @@
+{
+ "sure": 176.1,
+ "uyarilar": [
+  "Ç sesi cevaba benzemiyor, dinle",
+  "E sesi cevaba benzemiyor, dinle",
+  "V sesi cevaba benzemiyor, dinle"
+ ],
+ "ham": [
+  "Ç cevap: ses ekrandaki cevapla uyusmuyor (' sentes')",
+  "E cevap: ses ekrandaki cevapla uyusmuyor (' evet')",
+  "V cevap: ses ekrandaki cevapla uyusmuyor (' ama')"
+ ],
+ "ses": "Edge TTS tr-TR-AhmetNeural"
+}
