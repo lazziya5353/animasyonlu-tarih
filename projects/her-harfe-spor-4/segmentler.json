@@ -1,0 +1,126 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir spor sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.43
+  },
+  {
+   "satir": "A harfi. Galatasaray'ı bin dokuz yüz beşte kuran kişi kimdir?",
+   "bas": 2.68,
+   "bit": 5.97
+  },
+  {
+   "satir": "B harfi. Beşiktaş bin dokuz yüz üçte hangi adla jimnastik kulübü olarak kuruldu?",
+   "bas": 6.22,
+   "bit": 10.6
+  },
+  {
+   "satir": "C harfi. Galatasaray'ın taraftarlar arasındaki ünlü lakabı nedir?",
+   "bas": 10.85,
+   "bit": 14.58
+  },
+  {
+   "satir": "Ç harfi. Beşiktaş'ın efsane taraftar grubunun adı nedir?",
+   "bas": 14.83,
+   "bit": 18.24
+  },
+  {
+   "satir": "D harfi. Beşiktaş'ın stadı İstanbul'un hangi semtindedir?",
+   "bas": 18.49,
+   "bit": 21.92
+  },
+  {
+   "satir": "F harfi. Beşiktaş'ın doksanlardaki Metin–Ali–. üçlüsünün üçüncü ismi kim?",
+   "bas": 22.17,
+   "bit": 26.61
+  },
+  {
+   "satir": "G harfi. Galatasaray Kulübü hangi okulda kuruldu?",
+   "bas": 26.86,
+   "bit": 29.95
+  },
+  {
+   "satir": "H harfi. Galatasaray'da \"Komandante\" lakaplı Rumen yıldız kimdir?",
+   "bas": 30.2,
+   "bit": 34.17
+  },
+  {
+   "satir": "I harfi. iki bin yirmi ikide Galatasaray'a gelen Arjantinli golcü kimdir?",
+   "bas": 34.42,
+   "bit": 38.22
+  },
+  {
+   "satir": "İ harfi. Beşiktaş'ın yıllarca oynadığı efsane stadın adı nedir?",
+   "bas": 38.47,
+   "bit": 42.15
+  },
+  {
+   "satir": "K harfi. Beşiktaş'ın simgesi olan lakap nedir?",
+   "bas": 42.4,
+   "bit": 45.29
+  },
+  {
+   "satir": "L harfi. yedi Mart iki bin yirmi altı derbisinde kırmızı kart gören Galatasaraylı Alman yıldız kim?",
+   "bas": 45.54,
+   "bit": 50.73
+  },
+  {
+   "satir": "M harfi. İstanbul'un üç büyük kulübüyle de şampiyon olan Türk hoca kimdir?",
+   "bas": 50.98,
+   "bit": 55.17
+  },
+  {
+   "satir": "O harfi. Süper Lig'de dört şampiyonluğu olan Galatasaray hocası kimdir?",
+   "bas": 55.42,
+   "bit": 59.33
+  },
+  {
+   "satir": "P harfi. iki bin UEFA Kupası finalinde son penaltıyı atan Galatasaray kaptanı kim?",
+   "bas": 59.58,
+   "bit": 64.14
+  },
+  {
+   "satir": "R harfi. Galatasaray'ın stadının bugünkü adı nedir?",
+   "bas": 64.39,
+   "bit": 67.44
+  },
+  {
+   "satir": "S harfi. Beşiktaş'ı bin dokuz yüz seksen dört-iki bin arasında yöneten efsane başkan kimdir?",
+   "bas": 67.69,
+   "bit": 72.62
+  },
+  {
+   "satir": "Ş harfi. Beşiktaş'ın İnönü'den önce maç yaptığı tarihi stat hangisidir?",
+   "bas": 72.87,
+   "bit": 77.1
+  },
+  {
+   "satir": "T harfi. Beşiktaş'ın stadının bugünkü sponsor adı nedir?",
+   "bas": 77.35,
+   "bit": 80.73
+  },
+  {
+   "satir": "U harfi. Mart iki bin yirmi altı derbisinde performansıyla öne çıkan Galatasaray kalecisi kim?",
+   "bas": 80.98,
+   "bit": 86.12
+  },
+  {
+   "satir": "V harfi. Beşiktaş'ın iki bin on altıda açılan stadının ilk adı nedir?",
+   "bas": 86.37,
+   "bit": 90.33
+  },
+  {
+   "satir": "Y harfi. bin dokuz yüz doksan bir-doksan ikide ligi yenilgisiz bitiren Beşiktaş'a ne denir?",
+   "bas": 90.58,
+   "bit": 95.26
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon spor'u takip et.",
+   "bas": 95.51,
+   "bit": 98.82
+  }
+ ]
+}
