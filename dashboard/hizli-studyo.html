@@ -63,6 +63,13 @@
   .indir { display: block; text-align: center; padding: 13px; border-radius: 12px; background: var(--v); color: #111; font-weight: 900; text-decoration: none; margin: 8px 0; }
   .uyari-l { margin: 8px 0; padding-left: 18px; color: #f0c955; font-size: 13.5px; }
   .gizli { display: none !important; }
+  .ds-video { width: 100%; max-height: 520px; border-radius: 12px; background: #000; display: block; margin-bottom: 8px; }
+  .ds-satir { display: flex; gap: 8px; } .ds-satir .indir { flex: 1; } .indir.ikincil { background: var(--v2); color: var(--yazi); }
+  .ds-kutu { margin-top: 10px; padding: 10px; border: 1px solid var(--cizgi); border-radius: 12px; background: #ffffff06; }
+  .ds-kp { display: grid; grid-template-columns: 1fr 1fr 120px; gap: 6px; margin: 6px 0; } .ds-kp label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--mut); min-width: 0; } .ds-kp input { width: 100%; box-sizing: border-box; margin: 0; }
+  @media (max-width: 520px) { .ds-kp { grid-template-columns: 1fr; } }
+  .ds-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; font-size: 14px; } .ds-liste input { width: auto; margin-right: 4px; }
+  .uyari-l .kucuk { margin-left: 6px; padding: 2px 8px; font-size: 12px; }
   .gecmis div { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--cizgi); font-size: 13.5px; }
   details summary { cursor: pointer; color: var(--mut); font-size: 13px; }
   .bk-harfler { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
@@ -561,13 +568,94 @@ function izle(slug) {
   };
   tur(); S.izle = setInterval(tur, 20000);
 }
+// ───────── 📡 Durum: önizleme, ▶ dinle, kapak/açıklama, paylaşım kontrol listesi, saat önerisi, zip ─────────
+const PK = (slug) => 'hs_paylas_' + slug;
+const pkAl = (slug) => { try { return JSON.parse(localStorage.getItem(PK(slug)) || '{}'); } catch { return {}; } };
+function pkIsaretle(k, v = true) { const d = S.durum; if (!d) return; const o = pkAl(d.slug); o[k] = v; localStorage.setItem(PK(d.slug), JSON.stringify(o)); const c = $('pk-' + k); if (c) c.checked = v; }
+const sn = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const acMetin = () => ($('aciklama-kutu')?.value || '');
 function sonucGoster(d) {
-  const metin = (d.aciklama || '') + (d.hashtagler ? '\n\n' + d.hashtagler : '');
-  $('sonuc').innerHTML = `<a class="indir" href="${esc(d.mp4)}" target="_blank" rel="noopener">⬇️ Videoyu indir</a>` +
-    (d.kapak ? `<a href="${esc(d.kapak)}" target="_blank" rel="noopener">🖼️ Kapak resmini indir</a>` : '') +
-    (d.uyarilar?.length ? `<div style="margin-top:10px;font-weight:700">⚠️ Kontrol uyarıları (video yine de hazır, bu yerleri bir dinle):</div><ul class="uyari-l">${d.uyarilar.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<div class="mut" style="margin-top:8px">✓ Otomatik kontrollerde uyarı yok.</div>') +
-    `<div style="margin-top:10px;font-weight:700">Açıklama + hashtag</div><div class="kopya"><textarea id="aciklama-kutu" readonly>${esc(metin)}</textarea><button class="kucuk" data-kopya="aciklama-kutu">Kopyala</button></div>`;
+  S.durum = d; const P = pkAl(d.slug); if (d.yayin?.yayinlandi) P.yuklendi = true;
+  const K = d.kapak_ayar || {}, Z = d.zamanlar || {}, tahmini = Object.values(Z).some((z) => z.tahmini);
+  const uy = (d.uyarilar || []).map((x) => { const h = BK.uyariHarf(x), z = h && Z[h]; return `<li>${esc(x)}${z ? ` <button type="button" class="kucuk" data-dinle="${z.soru}" title="${h} harfi · ${sn(z.soru)}${z.tahmini ? ' (tahmini)' : ''}">▶ dinle</button>` : ''}</li>`; }).join('');
+  const yorumBaslik = d.soranlar?.some((o) => o.soran && o.soran !== 'anonim') ? '📌 Yoruma sabitlenecek mesaj <small class="mut">(soru önerenlere teşekkür)</small>' : '📌 Yoruma sabitlenecek mesaj <small class="mut">(bu videoda soru öneren yok: genel etkileşim)</small>';
+  $('sonuc').innerHTML = `
+    <video id="ds-video" class="ds-video" src="${esc(d.mp4)}" controls playsinline preload="metadata"></video>
+    <div class="ds-satir"><a class="indir" id="ds-vid-indir" href="${esc(d.mp4)}" target="_blank" rel="noopener">⬇️ Videoyu indir</a>
+      ${d.kapak ? `<a class="indir ikincil" id="ds-kp-indir" href="${esc(d.kapak)}" target="_blank" rel="noopener">🖼️ Kapağı indir</a>` : ''}</div>
+    <button type="button" class="btn2" id="ds-zip">⬇️ Hepsini indir (zip: video, kapak, açıklama, yorum)</button><div class="mut" id="ds-zip-m"></div>
+    ${uy ? `<div style="margin-top:10px;font-weight:700">⚠️ Kontrol uyarıları (video yine de hazır, bu yerleri bir dinle):</div><ul class="uyari-l">${uy}</ul>${tahmini ? '<div class="mut" style="font-size:12px">Zamanlar sesten tahmini; bir iki saniye kayabilir.</div>' : ''}` : '<div class="mut" style="margin-top:8px">✓ Otomatik kontrollerde uyarı yok.</div>'}
+    <div class="ds-kutu"><div style="font-weight:700">🖼 Kapak <small class="mut">(bu projenin kapağı; değişince açıklama da güncellenir ve kaydedilir)</small></div>
+      <div class="ds-kp"><label>Başlık<input id="ds-baslik" maxlength="60" value="${esc(K.baslik || '')}"></label><label>Kanca<input id="ds-kanca" maxlength="60" value="${esc(K.kanca || '')}"></label><label>Bölüm<input id="ds-bolum" maxlength="20" value="${esc(K.bolum || '')}"></label></div>
+      <button type="button" class="btn2" id="ds-kapak-yeni">🖼 Kapağı yeniden oluştur</button><div class="mut" id="ds-kp-m">Video yeniden çizilmez; yalnız kapak.jpg ~1 dk'da yenilenir.</div></div>
+    <div style="margin-top:10px;font-weight:700">Açıklama + hashtag</div><div class="kopya"><textarea id="aciklama-kutu" readonly>${esc((d.aciklama || '') + (d.hashtagler ? '\n\n' + d.hashtagler : ''))}</textarea><button class="kucuk" id="ds-ac-kopya" type="button">Kopyala</button></div>
+    <div style="margin-top:10px;font-weight:700">${yorumBaslik}</div><div class="kopya"><textarea id="yorum-kutu" readonly style="min-height:64px">${esc(d.sabit_yorum || '')}</textarea><button class="kucuk" type="button" data-kopya="yorum-kutu">Kopyala</button></div>
+    <div class="ds-kutu" id="ds-saat"><b>🕗 Paylaşım saati</b> <span class="mut">hesaplanıyor…</span></div>
+    <div class="ds-kutu"><div style="font-weight:700">✅ Paylaşım kontrol listesi</div><div class="ds-liste">
+      ${[['video', 'Video indirildi'], ['kapak', 'Kapak indirildi'], ['aciklama', 'Açıklama kopyalandı'], ['yuklendi', "Instagram'a yüklendi"]].map(([k, ad]) => `<label><input type="checkbox" id="pk-${k}" ${P[k] ? 'checked' : ''}> ${ad}</label>`).join('')}</div>
+      <div class="mut" id="pk-m">${d.yayin?.yayinlandi ? `Yayınlandı: ${new Date(d.yayin.tarih).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })} · bölüm sayımına girer.` : '"Yüklendi" işaretlenince proje yayınlandı sayılır (bölüm numarası buna göre).'}</div></div>`;
+  saatGoster();
 }
+async function saatGoster() {
+  let d = null; try { d = JSON.parse(localStorage.getItem('hs_ig_ozet') || 'null')?.d; } catch {}
+  if (!d?.saat) try { d = await api('ig_ozet'); localStorage.setItem('hs_ig_ozet', JSON.stringify({ t: Date.now(), d })); } catch {}
+  const e = $('ds-saat'); if (!e) return; const s = d?.saat;
+  e.innerHTML = !s ? '<b>🕗 Paylaşım saati</b> <span class="mut">Instagram verisi yok; genelde 19:00–22:00 arası iyi çalışır.</span>'
+    : s.yok ? `<b>🕗 ${esc(s.metin)}</b><div class="mut">${esc(s.neden)}</div>` : `<b>🕗 ${esc(s.metin)}</b><div class="mut">${esc(s.neden)}</div>`;
+}
+let dsKayitT = null;
+function dsKapak() { return { baslik: $('ds-baslik').value, kanca: $('ds-kanca').value, bolum: $('ds-bolum').value }; }
+async function dsKaydet(olustur) {
+  const d = S.durum; if (!d) return; clearTimeout(dsKayitT);
+  try { $('ds-kp-m').textContent = olustur ? 'Gönderiliyor…' : 'Kaydediliyor…';
+    const j = await api(olustur ? 'studyo_kapak_olustur' : 'studyo_kapak_kaydet', { slug: d.slug, kapak: dsKapak() });
+    d.aciklama = j.aciklama; $('aciklama-kutu').value = j.aciklama + (d.hashtagler ? '\n\n' + d.hashtagler : '');
+    $('ds-kp-m').textContent = olustur ? '✓ Kuyrukta: kapak.jpg ~1 dk içinde release\'te yenilenir (sonra "Kapağı indir").' : '✓ Kaydedildi, açıklama güncellendi.';
+  } catch (e) { $('ds-kp-m').textContent = '❌ ' + e.message; }
+}
+// tek dosyalık zip (sıkıştırmasız "store"), JSZip gerekmez
+const CRC = (() => { const T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; } return (b) => { let c = -1; for (let i = 0; i < b.length; i++) c = T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; }; })();
+function zipYap(D) { // D: [{ad, veri: Uint8Array}]
+  const enc = new TextEncoder(), P = [], M = []; let o = 0;
+  for (const f of D) { const ad = enc.encode(f.ad), c = CRC(f.veri), h = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [14, c, 4], [18, f.veri.length, 4], [22, f.veri.length, 4], [26, ad.length, 2]].forEach(([i, v, n]) => n === 4 ? h.setUint32(i, v, true) : h.setUint16(i, v, true));
+    const m = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [16, c, 4], [20, f.veri.length, 4], [24, f.veri.length, 4], [28, ad.length, 2], [42, o, 4]].forEach(([i, v, n]) => n === 4 ? m.setUint32(i, v, true) : m.setUint16(i, v, true));
+    P.push(new Uint8Array(h.buffer), ad, f.veri); M.push(new Uint8Array(m.buffer), ad); o += 30 + ad.length + f.veri.length; }
+  const ms = M.reduce((t, x) => t + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [8, D.length, 2], [10, D.length, 2], [12, ms, 4], [16, o, 4]].forEach(([i, v, n]) => n === 4 ? e.setUint32(i, v, true) : e.setUint16(i, v, true));
+  return new Blob([...P, ...M, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+window.zipYap = zipYap;
+async function dosyaAl(slug, ad) { // release dosyası CORS'suz: fonksiyon üzerinden akış
+  const r = await fetch('/api', { method: 'POST', headers: { 'content-type': 'application/json', 'x-panel-token': TOKEN }, body: JSON.stringify({ action: 'studyo_dosya', slug, ad }) });
+  if (!r.ok) throw new Error(ad + ' alınamadı (' + r.status + ')'); return new Uint8Array(await r.arrayBuffer());
+}
+async function hepsiniIndir() {
+  const d = S.durum; if (!d) return; const enc = new TextEncoder(), D = [], eksik = [];
+  $('ds-zip').disabled = true;
+  for (const ad of ['video.mp4', 'kapak.jpg']) { $('ds-zip-m').textContent = ad + ' alınıyor…'; try { D.push({ ad, veri: await dosyaAl(d.slug, ad) }); } catch { eksik.push(ad); } }
+  D.push({ ad: 'aciklama.txt', veri: enc.encode(acMetin()) }, { ad: 'yorum.txt', veri: enc.encode($('yorum-kutu').value) });
+  if (eksik.length) D.push({ ad: 'LINKLER.txt', veri: enc.encode(eksik.map((x) => `${x}: ${x === 'video.mp4' ? d.mp4 : d.kapak}`).join('\n')) });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(zipYap(D)); a.download = d.slug + '.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  if (!eksik.includes('video.mp4')) pkIsaretle('video'); if (!eksik.includes('kapak.jpg')) pkIsaretle('kapak'); pkIsaretle('aciklama');
+  $('ds-zip-m').textContent = eksik.length ? `⚠️ ${eksik.join(', ')} zip'e eklenemedi; linkleri LINKLER.txt içinde.` : '✓ Zip indirildi.'; $('ds-zip').disabled = false;
+}
+$('sonuc').addEventListener('click', (e) => {
+  const t = e.target, d = S.durum; if (!d) return;
+  if (t.dataset.dinle != null) { const v = $('ds-video'); v.currentTime = Math.max(0, +t.dataset.dinle - 0.3); v.play().catch(() => {}); v.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (t.id === 'ds-vid-indir') pkIsaretle('video');
+  else if (t.id === 'ds-kp-indir') pkIsaretle('kapak');
+  else if (t.id === 'ds-ac-kopya') navigator.clipboard.writeText(acMetin()).then(() => { t.textContent = 'Kopyalandı ✓'; setTimeout(() => (t.textContent = 'Kopyala'), 1500); }).finally(() => pkIsaretle('aciklama'));
+  else if (t.id === 'ds-zip') hepsiniIndir();
+  else if (t.id === 'ds-kapak-yeni') dsKaydet(true);
+});
+$('sonuc').addEventListener('input', (e) => { if (/^ds-(baslik|kanca|bolum)$/.test(e.target.id)) { clearTimeout(dsKayitT); $('ds-kp-m').textContent = 'Değişiklik kaydedilecek…'; dsKayitT = setTimeout(() => dsKaydet(false), 1200); } });
+$('sonuc').addEventListener('change', async (e) => {
+  const m = /^pk-(\w+)$/.exec(e.target.id); if (!m || !S.durum) return; pkIsaretle(m[1], e.target.checked);
+  if (m[1] === 'yuklendi') { try { const j = await api('studyo_yayinlandi', { slug: S.durum.slug, geri: !e.target.checked }); S.durum.yayin = j.yayin; $('pk-m').textContent = j.yayin.yayinlandi ? '✓ Yayınlandı olarak işaretlendi; sonraki bölüm numarası buna göre.' : 'Yayın işareti kaldırıldı.'; bolumYukle(); } catch (er) { $('pk-m').textContent = '❌ ' + er.message; } }
+});
+$('kp-indir').addEventListener('click', () => pkIsaretle('kapak'));
 async function gecmisYukle() {
   try {
     const T0 = ((await api('quiz_liste')).quizler || []).filter((q) => q.slug.startsWith('her-harfe-')), L = T0.slice(0, 8);
@@ -606,14 +694,15 @@ function bkCiz() {
   const H = Object.keys(say.harf).sort((a, b) => BK.ABC.indexOf(a) - BK.ABC.indexOf(b));
   $('bk-harfler').innerHTML = H.length ? H.map((h) => { const n = say.harf[h].kullanilmamis; return `<button data-h="${esc(h)}" class="${n === 0 ? 'yok' : n < 5 ? 'az' : ''} ${S.bkHarf === h ? 'on' : ''}" title="${n} kullanılmamış · ${say.harf[h].kullanildi} kullanılmış"><b>${esc(h)}</b>${n}</button>`; }).join('') : `<span class="mut">${ad} bankası boş — Excel/CSV yükle.</span>`;
   const D = [...new Set(S.banka.sorular.filter((x) => x.sayfa === S.tema && x.donem).map((x) => x.donem))], sec = $('bk-donem').value;
-  $('bk-donem').innerHTML = '<option value="">Karışık (hepsi)</option>' + D.map((d) => `<option ${d === sec ? 'selected' : ''}>${esc(d)}</option>`).join('');
+  const nT = S.banka.sorular.filter((x) => x.sayfa === S.tema && BK.takipciMi(x)).length;
+  $('bk-donem').innerHTML = '<option value="">Karışık (hepsi, takipçi soruları dahil)</option>' + `<option value="${BK.TAKIPCI}" ${sec === BK.TAKIPCI ? 'selected' : ''}>👥 Takipçi soruları (${nT})</option>` + D.map((d) => `<option ${d === sec ? 'selected' : ''}>${esc(d)}</option>`).join('');
   bkListe();
 }
 function bkListe() {
   if (!S.banka) return;
   const du = $('bk-durum').value, dn = $('bk-donem').value, z = $('bk-zorluk').value;
   const L = S.banka.sorular.filter((x) => x.sayfa === S.tema && (du === 'supheli' ? x.supheli : x.durum === du && (du === 'kullanildi' || !x.supheli))
-    && (!dn || x.donem === dn) && (!z || (z === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === z)) && (!S.bkHarf || x.harf === S.bkHarf));
+    && (!dn || (dn === BK.TAKIPCI ? BK.takipciMi(x) : x.donem === dn)) && (!z || (z === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === z)) && (!S.bkHarf || x.harf === S.bkHarf));
   $('bk-liste').innerHTML = `<div class="mut" style="margin:6px 0">${L.length} soru${L.length > 80 ? ' (ilk 80)' : ''}${S.bkHarf ? ` · harf ${esc(S.bkHarf)} <button class="kucuk" data-bk="harfsil">tüm harfler</button>` : ''}</div>` + L.slice(0, 80).map((x) => `<div class="bk-oge" data-id="${esc(x.id)}"><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.kisa)}</b> <span class="rozet">${esc(x.zorluk)}</span> <span class="rozet">${esc(x.donem)}</span>${x.kullanildigi_quiz ? ` <span class="rozet">${esc(quizAdi(x.kullanildigi_quiz))}</span>` : ''}${x.notlar ? `<div class="n">⚠️ ${esc(x.notlar)}</div>` : ''}</div><div>${x.durum !== 'kullanildi' && !x.supheli ? '<button class="kucuk" data-bk="kullan">➕ Kullan</button> ' : ''}<button class="kucuk" data-bk="${x.supheli ? 'supheli_degil' : 'supheli'}">${x.supheli ? '✓ Şüpheli değil' : '⚠️ Şüpheli'}</button>${x.durum === 'kullanildi' ? ' <button class="kucuk" data-bk="kullanilmamis">↩︎ Kullanılmamış yap</button>' : ''}</div></div>`).join('');
 }
 const bkSatir = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap, alt: o.alt || '', banka_id: o.id, tamam: false, zor: o.zorluk === 'Zor', ...(o.gonderen && o.gonderen !== 'anonim' ? { soran: o.gonderen } : {}) });

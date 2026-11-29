@@ -90,7 +90,7 @@ export function adaylar(banka, { sayfa = 'tarih', donem = '', zorluk = '', haric
   const S = (banka?.sorular || []);
   const kullanilmisCevap = new Set(S.filter((x) => x.durum === 'kullanildi' && x.sayfa === sayfa).map((x) => norm(x.cevap)));
   return S.filter((x) => x.sayfa === sayfa && x.durum !== 'kullanildi' && !x.supheli && !kullanilmisCevap.has(norm(x.cevap))
-    && (!donem || x.donem === donem) && (!zorluk || (zorluk === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === zorluk)) && !(haric && haric(x)));
+    && (!donem || (donem === TAKIPCI ? takipciMi(x) : x.donem === donem)) && (!zorluk || (zorluk === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === zorluk)) && !(haric && haric(x)));
 }
 const sq = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap });
 // rnd: 0..1 üreteci (testte sabit tohum). Zor en çok maxZor. Sonra süre sığmazsa uzun soruları aynı harfin kısalarıyla değiştirir.
@@ -224,4 +224,69 @@ export function aciklamaYap({ tema = 'tarih', n, nZor = 0, bolum = '', kanca = '
   else if (S.length) L.push(`Soru önerenler: ${S.join(', ')} (Sen de iletisim linkinden soru öner)`);
   L.push(`💡 Soru öner / iletişim: ${link}`);
   return L.join('\n');
+}
+
+// ───────── Hızlı Stüdyo "Durum" yardımcıları (panel + fonksiyon + testler ortak) ─────────
+// Bankada takipçi önerisi mi? (gelen kutusundan "bankaya ekle" → gonderen + oneri_kod; elle içe aktarmada kaynak: "öneri")
+export const TAKIPCI = '__takipci__';
+export const takipciMi = (x) => !!(x && (x.oneri_kod || /^öneri|^oneri/i.test(String(x.kaynak || '')) || (x.gonderen && x.gonderen !== 'anonim')));
+// script.json → açıklama her zaman GÜNCEL kapak (bölüm/kanca) + o projenin soranlarından (kayıtlı eski metin değil)
+export function projeSoranlar(sc) {
+  const H = sc?.sahneler || [], out = [];
+  for (let i = 1; i < H.length - 1; i += 2) { const s = H[i]; if (s?.soran) out.push({ harf: String((s.lines || [''])[0]).split(' harfi.')[0].trim(), soran: s.soran }); }
+  return out;
+}
+export function projeAciklama(sc, bolumVars = '') {
+  const H = sc?.sahneler || [], n = Math.max(0, Math.floor((H.length - 2) / 2)), nZor = H.filter((s, i) => i % 2 === 1 && s?.zorluk === 'zor').length;
+  const K = sc?.kapak && typeof sc.kapak === 'object' ? sc.kapak : {};
+  const bolum = K.bolum || (sc?.bolum_no ? `${sc.bolum_no}. BÖLÜM` : bolumVars);
+  return aciklamaYap({ tema: sc?.tema === 'spor' ? 'spor' : 'tarih', n, nZor, bolum, kanca: K.kanca || '', soranlar: projeSoranlar(sc) });
+}
+// Yoruma sabitlenecek mesaj (cevap anahtarı DEĞİL): rızalı soranlar varsa teşekkür, yoksa genel etkileşim
+export function sabitYorum(soranlar = [], n = 22) {
+  const L = (soranlar || []).map((o) => ({ harf: up(o.harf || ''), g: gonderenNorm(o.soran) })).filter((o) => o.g && o.g !== 'anonim');
+  if (L.length) return `Bu bölümde soru önerenler 🙌 ${L.map((o) => (o.harf ? `${o.harf} harfi: ${o.g}` : o.g)).join(' · ')} — Sen de bio'daki linkten soru öner!`;
+  return `Kaç tane bildin? 👇 ${n}/${n} yapan var mı?`;
+}
+// Uyarı metninden harf ("Ç sesi cevaba benzemiyor" → "Ç")
+export const uyariHarf = (s) => { const m = /^\s*([A-ZÇĞİÖŞÜ])(?=\s|:|$)/.exec(String(s || '')); return m ? m[1] : ''; };
+// Harf → video saniyesi: zamanlar (harf_quiz.py times.json: [{harf, soru_t, cevap_t}]) yoksa segmentler.json'dan ("X harfi." satırı)
+// segmentler.json ses zamanıdır: videoya kabaca çevrilir (tempo + her sorudan sonra düşünme/bekleme), "tahmini" işaretlenir
+export function harfZamanlari(zamanlar, segmentler, sc = {}) {
+  const o = {};
+  if (Array.isArray(zamanlar)) for (const z of zamanlar) if (z?.harf && o[z.harf] == null) o[z.harf] = { soru: Number(z.soru_t) || 0, cevap: Number(z.cevap_t ?? z.soru_t) || 0 };
+  if (Object.keys(o).length) return o;
+  const S = segmentler?.segmentler || segmentler || [];
+  const tp = Number(sc?.tempo) || 1.1, ek = (Number(sc?.dusunme) || 3) + (Number(sc?.bekleme) || 0.5) + 0.25; let k = 0;
+  if (Array.isArray(S)) S.forEach((s, i) => { const m = /^(\S+) harfi\./.exec(s?.satir || ''); if (!m || o[m[1]] != null) return;
+    const soru = (Number(s.bas) || 0) / tp + k * ek; o[m[1]] = { soru: Math.round(soru * 10) / 10, cevap: Math.round((soru + ((Number(s.bit) || 0) - (Number(s.bas) || 0)) / tp + (Number(sc?.dusunme) || 3)) * 10) / 10, tahmini: true }; k++; });
+  return o;
+}
+// Paylaşım saati önerisi (Europe/Istanbul = UTC+3, yaz saati yok). medya: [{zaman, izlenme, erisim}]
+const IST = 3 * 3600e3, GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+export function enIyiSaat(medya, simdi = new Date()) {
+  const M = (medya || []).map((m) => ({ t: Date.parse(String(m?.zaman || '').replace(/([+-]\d\d)(\d\d)$/, '$1:$2')), v: Number(m?.izlenme ?? m?.erisim) })).filter((m) => Number.isFinite(m.t) && m.v > 0);
+  if (M.length < 5) return { yok: true, neden: `Yeterli veri yok (${M.length} gönderi; en az 5 gerekli)`, metin: 'Veri az: genelde 19:00–22:00 arası iyi çalışır.' };
+  const ort = M.reduce((t, m) => t + m.v, 0) / M.length, S = {}, D = {};
+  for (const m of M) { const d = new Date(m.t + IST), h = d.getUTCHours(), g = d.getUTCDay(); (S[h] ||= []).push(m.v / ort); (D[g] ||= []).push(m.v / ort); }
+  const av = (a) => a.reduce((t, x) => t + x, 0) / a.length;
+  const saatler = Object.entries(S).map(([h, a]) => ({ saat: +h, n: a.length, skor: av(a) })).filter((x) => x.n >= 2).sort((a, b) => b.skor - a.skor);
+  if (!saatler.length) return { yok: true, neden: 'Aynı saatte en az 2 gönderi yok', metin: 'Veri az: genelde 19:00–22:00 arası iyi çalışır.' };
+  const en = saatler[0], gunler = Object.entries(D).map(([g, a]) => ({ gun: +g, n: a.length, skor: av(a) })).filter((x) => x.n >= 2).sort((a, b) => b.skor - a.skor);
+  const now = new Date(simdi.getTime() + IST), hNow = now.getUTCHours() + now.getUTCMinutes() / 60;
+  const ne = hNow < en.saat + 0.5 ? 'bugün' : 'yarın', hh = String(en.saat).padStart(2, '0');
+  const yuzde = Math.round((en.skor - 1) * 100);
+  return { saat: en.saat, gun: gunler[0] ? GUN[gunler[0].gun] : null, n: M.length,
+    metin: `En iyi saat: ${ne} ${hh}:30 civarı`,
+    neden: `Son ${M.length} gönderide ${hh}:00–${String((en.saat + 1) % 24).padStart(2, '0')}:00 arası paylaşılanlar (${en.n} gönderi) ortalamadan %${Math.abs(yuzde)} ${yuzde >= 0 ? 'fazla' : 'az'} izlendi${gunler[0] ? ` · en iyi gün: ${GUN[gunler[0].gun]}` : ''}.` };
+}
+// Bölüm: "yayınlandı" işaretli projeler varsa onlara göre (son yayınlanan sürüme kadarki videolu sürümler), yoksa tüm videolu sürümler
+export function bolumSay(rels, tema, haric = '', yayinlanan = null) {
+  const on = `video-her-harfe-${tema}-`;
+  const L = (rels || []).filter((r) => r && typeof r.tag_name === 'string' && r.tag_name.startsWith(on) && r.tag_name !== `video-${haric}` && !r.draft && (r.assets || []).some((a) => a.name === 'video.mp4'))
+    .sort((a, b) => String(a.published_at || a.created_at).localeCompare(String(b.published_at || b.created_at)));
+  const Y = yayinlanan ? Object.keys(yayinlanan).filter((s) => s.startsWith(`her-harfe-${tema}-`) && s !== haric) : [];
+  const son = Y.length ? L.reduce((k, r, i) => (Y.includes(r.tag_name.slice(6)) ? i : k), -1) : -1; // yayınlanan sürüm bulunamazsa sürüm sayısına düşülür
+  if (son >= 0) return son + 2;
+  return L.length + 1;
 }

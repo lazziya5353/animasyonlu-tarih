@@ -96,7 +96,8 @@ jobs:
           json.dump(k, open(f, "w"), ensure_ascii=False, indent=1)
           PY
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add "$P/kontrol.json"; git commit -qm "Quiz kontrol sonucu: $SLUG" && (git pull --rebase -q; git push -q) || true
+          cp "$P/out/video.mp4.times.json" "$P/zamanlar.json" 2>/dev/null || true  # panel "▶ dinle": harf -> video saniyesi
+          git add "$P/kontrol.json" "$P/zamanlar.json" 2>/dev/null || git add "$P/kontrol.json"; git commit -qm "Quiz kontrol sonucu: $SLUG" && (git pull --rebase -q; git push -q) || true
           exit $RC
       - name: Release
         run: |

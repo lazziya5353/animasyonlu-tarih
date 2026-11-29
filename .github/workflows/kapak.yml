@@ -1,0 +1,35 @@
+name: "Kapak · yeniden oluştur"
+run-name: "Kapak · ${{ inputs.slug }}"
+# Hızlı Stüdyo "🖼 Kapağı yeniden oluştur": video YENİDEN ÇİZİLMEZ; yalnız script.json kapak ayarlarıyla kapak.jpg (+ aciklama.txt) üretilir, release'te değiştirilir
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: "Proje klasörü (örn. her-harfe-tarih-10)", required: true }
+permissions:
+  contents: write
+concurrency: { group: "kapak-${{ inputs.slug }}", cancel-in-progress: true }
+jobs:
+  kapak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - name: Proje adını kontrol et
+        run: echo "$SLUG" | grep -Eq '^[a-z0-9-]+$' || (echo 'Geçersiz proje adı'; exit 1)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pillow
+      - name: Kapak
+        run: |
+          P=projects/$SLUG; mkdir -p $P/out
+          test -f "$P/script.json" || { echo "HATA: $P/script.json yok"; exit 1; }
+          python scripts/quiz_kapak.py $P/script.json $P/out/kapak.jpg
+          python -c "import json,sys;s=json.load(open(sys.argv[1]));open(sys.argv[2],'w').write(s.get('aciklama','')+'\n\n'+s.get('hashtagler',''))" $P/script.json $P/out/aciklama.txt
+      - name: Release'te değiştir
+        run: |
+          TAG="video-$SLUG"; P=projects/$SLUG
+          gh release view "$TAG" >/dev/null 2>&1 || { echo "HATA: $TAG sürümü yok (önce video üretilmeli)"; exit 1; }
+          gh release upload "$TAG" "$P/out/kapak.jpg" "$P/out/aciklama.txt" --clobber

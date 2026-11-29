@@ -21,6 +21,7 @@ const WORKFLOWS = {
   yorumcu: "yorumcu.yml",
   yonetici: "yonetici.yml",
   quiz: "quiz.yml",
+  kapak: "kapak.yml",
   "harf-bul": "harf_bul.yml",
   "quiz-studyo": "quiz_studyo.yml",
   "quiz-taslak": "quiz_taslak.yml",
@@ -189,13 +190,15 @@ async function sorulanlar() {
   sorulanOnbellek = { t: Date.now(), v }; return v;
 }
 // Bölüm no = o sayfanın (tarih/spor) video.mp4'lü video-her-harfe-<tema>-* sürüm sayısı + 1 (slug numarası değil: başarısız denemeler numara atlatır)
-export function bolumHesapla(rels, tema, haric = "") {
-  const on = `video-her-harfe-${tema}-`;
-  return (rels || []).filter((r) => r && typeof r.tag_name === "string" && r.tag_name.startsWith(on) && r.tag_name !== `video-${haric}` && !r.draft && (r.assets || []).some((a) => a.name === "video.mp4"))
-    .sort((a, b) => String(a.published_at || a.created_at).localeCompare(String(b.published_at || b.created_at))).length + 1;
-}
-async function bolumSirasi(tema, haric = "") { return bolumHesapla(await ghJson(`/repos/${REPO}/releases?per_page=100`), tema, haric); }
+// "Instagram'a yüklendi" işaretli projeler (Blob ayar/yayinlanan: {slug: tarih}) varsa onlar tercih edilir (BK.bolumSay); yoksa sürüm sayısı
+export function bolumHesapla(rels, tema, haric = "", yayinlanan = null) { return BK.bolumSay(rels, tema, haric, yayinlanan); }
 const studyoStore = () => getStore({ name: "ayar", consistency: "strong" });
+const yayinlananlar = () => studyoStore().get("yayinlanan", { type: "json" }).then((x) => x || {}).catch(() => ({}));
+function projeBolumu(rels, slug) { const m = /^her-harfe-(tarih|spor)-/.exec(slug || ""); if (!m) return null;
+  const L = (rels || []).filter((r) => r?.tag_name?.startsWith(`video-her-harfe-${m[1]}-`) && !r.draft && (r.assets || []).some((a) => a.name === "video.mp4")).sort((a, c) => String(a.published_at).localeCompare(String(c.published_at)));
+  const i = L.findIndex((r) => r.tag_name === `video-${slug}`); return i < 0 ? null : i + 1; }
+async function bolumSirasi(tema, haric = "") { const [rels, Y] = await Promise.all([ghJson(`/repos/${REPO}/releases?per_page=100`), yayinlananlar()]); return bolumHesapla(rels, tema, haric, Y); }
+async function scriptYaz(slug, sc, msg) { await writeFile(`projects/${slug}/script.json`, b64(sc), msg); }
 
 let failed = []; // basit kaba kuvvet koruması (sıcak fonksiyon örneği başına)
 const gecerliGh = new Map(); // doğrulanmış GitHub Actions anahtarları (10 dk)
@@ -469,7 +472,13 @@ async function iletisimTakip(b) {
   const K = [...new Set((Array.isArray(b.kodlar) ? b.kodlar : [b.kod]).map((k) => String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, "")).filter((k) => /^[A-Z0-9]{6}$/.test(k)))].slice(0, 20);
   if (!K.length) return json({ hata: "Takip kodu 6 karakter olmalı" }, 400);
   const st = ilStore(); const L = await Promise.all(K.map((k) => st.get("k/" + k, { type: "json" }).catch(() => null)));
-  return json({ liste: L.filter(Boolean).map(ilGenel), bulunamayan: K.filter((k, i) => !L[i]) });
+  const liste = L.filter(Boolean).map((x) => ({ ...ilGenel(x), _bid: x.tur === "soru" ? x.banka_id || null : null }));
+  if (liste.some((x) => x._bid)) { // soru önerisi: "videoda kullanıldı (N. bölüm)" — banka durumu + videolu sürüm sırası
+    const [banka, rels] = await Promise.all([readJsonBuyuk(BANKA).catch(() => null), ghJson(`/repos/${REPO}/releases?per_page=100`).catch(() => [])]);
+    const byId = new Map((banka?.sorular || []).map((q) => [q.id, q]));
+    for (const x of liste) { const q = x._bid && byId.get(x._bid); if (q?.durum === "kullanildi" && q.kullanildigi_quiz) { x.video = { bolum: projeBolumu(rels, q.kullanildigi_quiz) }; } }
+  }
+  return json({ liste: liste.map(({ _bid, ...x }) => x), bulunamayan: K.filter((k, i) => !L[i]) });
 }
 export default async (req) => {
   if (req.method !== "POST") return json({ hata: "POST gerekli" }, 405);
@@ -591,7 +600,7 @@ export default async (req) => {
         const gun = eski ? Math.round((Date.now() - new Date(eski.tarih + "T12:00:00Z")) / 864e5) : null;
         const son = M.find((m) => m.izlenme != null);
         return json({ ok: true, zaman: g.zaman || null, kullanici: g.hesap.kullanici || "", takipci: g.hesap.takipci ?? null, degisim: eski && g.hesap.takipci != null && eski.tarih < new Date().toISOString().slice(0, 10) ? g.hesap.takipci - eski.takipci : null, degisim_gun: gun ? Math.min(gun, 7) : null,
-          izlenme: top("izlenme"), begeni: top("begeni"), gonderi: M.length, son: son ? { baslik: String(son.baslik || "").slice(0, 60), izlenme: son.izlenme, zaman: son.zaman, url: son.url || "" } : null });
+          izlenme: top("izlenme"), begeni: top("begeni"), gonderi: M.length, saat: BK.enIyiSaat(M), son: son ? { baslik: String(son.baslik || "").slice(0, 60), izlenme: son.izlenme, zaman: son.zaman, url: son.url || "" } : null });
       }
       case "bolum_sirasi": { // Kapak kartı varsayılanı: yayınlanmış (video.mp4'lü sürüm) quiz sayısı + 1
         const tema = b.tema === "spor" ? "spor" : "tarih";
@@ -644,6 +653,38 @@ export default async (req) => {
         await dispatch("quiz", { slug }); qListeOnbellek.v = null;
         return json({ ok: true, slug });
       }
+      case "studyo_kapak_kaydet": case "studyo_kapak_olustur": { // Durum: kapak ayarı (bölüm/kanca/başlık) → script.json kapak + aciklama; _olustur ayrıca kapak.yml (video yeniden çizilmez)
+        if (!validSlug(b.slug) || !b.slug.startsWith("her-harfe-")) return json({ hata: "Geçersiz proje" }, 400);
+        const sc = await readJson(`projects/${b.slug}/script.json`); if (!sc) return json({ hata: "Proje yok" }, 404);
+        const t = (x, m) => String(x || "").replace(/\s+/g, " ").trim().slice(0, m);
+        if (b.kapak && typeof b.kapak === "object") {
+          const K = { ...(sc.kapak && typeof sc.kapak === "object" ? sc.kapak : {}) };
+          for (const [k, m] of [["baslik", 60], ["kanca", 60], ["bolum", 20]]) if (typeof b.kapak[k] === "string") K[k] = t(b.kapak[k], m);
+          if (/^#[0-9a-f]{6}$/i.test(b.kapak.renk || "")) K.renk = b.kapak.renk;
+          if (typeof b.kapak.halka === "boolean") K.halka = b.kapak.halka;
+          sc.kapak = K;
+        }
+        const yeni = BK.projeAciklama(sc), degisti = yeni !== sc.aciklama || b.kapak;
+        if (degisti) { sc.aciklama = yeni; await scriptYaz(b.slug, sc, `Hızlı Stüdyo: ${b.slug} kapak/açıklama güncellendi`); }
+        if (b.action === "studyo_kapak_olustur") await dispatch("kapak", { slug: b.slug });
+        return json({ ok: true, aciklama: sc.aciklama, kapak_ayar: sc.kapak || null, kuyrukta: b.action === "studyo_kapak_olustur" });
+      }
+      case "studyo_dosya": { // "⬇️ Hepsini indir": release dosyası tarayıcıya CORS'suz gelmediği için akışla aktarılır (yalnız video.mp4 / kapak.jpg / aciklama.txt)
+        if (!validSlug(b.slug) || !["video.mp4", "kapak.jpg", "aciklama.txt"].includes(b.ad)) return json({ hata: "Geçersiz dosya" }, 400);
+        const rel = await ghJson(`/repos/${REPO}/releases/tags/video-${b.slug}`).catch(() => null), as = rel?.assets?.find((x) => x.name === b.ad);
+        if (!as) return json({ hata: "Dosya yok" }, 404);
+        const r = await gh(`/repos/${REPO}/releases/assets/${as.id}`, { accept: "application/octet-stream" }); if (!r.ok) return json({ hata: `GitHub ${r.status}` }, 502);
+        return new Response(r.body, { status: 200, headers: { "content-type": b.ad.endsWith(".mp4") ? "video/mp4" : b.ad.endsWith(".jpg") ? "image/jpeg" : "text/plain; charset=utf-8", "cache-control": "no-store" } });
+      }
+      case "studyo_yayinlandi": { // ✅ "Instagram'a yüklendi": script.json yayinlandi + tarih, Blob ayar/yayinlanan (bölüm sayımı bunları tercih eder)
+        if (!validSlug(b.slug) || !b.slug.startsWith("her-harfe-")) return json({ hata: "Geçersiz proje" }, 400);
+        const sc = await readJson(`projects/${b.slug}/script.json`); if (!sc) return json({ hata: "Proje yok" }, 404);
+        const geri = b.geri === true, tarih = geri ? null : new Date().toISOString();
+        if (geri) { delete sc.yayinlandi; delete sc.yayin_tarihi; } else { sc.yayinlandi = true; sc.yayin_tarihi = tarih; }
+        await scriptYaz(b.slug, sc, `Hızlı Stüdyo: ${b.slug} ${geri ? "yayın işareti kaldırıldı" : "Instagram'a yüklendi"}`);
+        const st = studyoStore(), Y = await yayinlananlar(); if (geri) delete Y[b.slug]; else Y[b.slug] = tarih; await st.setJSON("yayinlanan", Y);
+        return json({ ok: true, yayin: { yayinlandi: !geri, tarih } });
+      }
       case "studyo_durum": { // panel her ~20 sn sorar: sırada / ses / video / kontrol / bitti / hata
         if (!validSlug(b.slug) || !b.slug.startsWith("her-harfe-")) return json({ hata: "Geçersiz proje" }, 400);
         const [runs, rel, sc, kon] = await Promise.all([
@@ -666,7 +707,15 @@ export default async (req) => {
             await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc?.banka_ids || [], Qs); return d.length ? d : false; }, `Soru bankası: ${b.slug} soruları kullanıldı`).then(() => bankaBitti.add(b.slug)).catch(() => {});
             if (sc?.banka_ids?.length) await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc.banka_ids, []); return d.length ? d : false; }, `Yedek banka: ${b.slug} soruları kullanıldı`, BANKA_YEDEK).catch(() => {});
           }
-          return json({ ...o, asama: "bitti", mp4: a("video.mp4"), kapak: a("kapak.jpg"), aciklama: sc?.aciklama || "", hashtagler: sc?.hashtagler || "" });
+          // açıklama HER ZAMAN güncel kapak ayarı (bölüm/kanca) + bu projenin soranlarından üretilir (kayıtlı eski metin değil)
+          const tema = sc?.tema === "spor" ? "spor" : "tarih";
+          const bolumV = sc?.kapak?.bolum || sc?.bolum_no ? "" : await ghJson(`/repos/${REPO}/releases?per_page=100`).then((R) => { const i = R.filter((r) => r.tag_name?.startsWith(`video-her-harfe-${tema}-`) && !r.draft && (r.assets || []).some((x) => x.name === "video.mp4")).sort((x, y) => String(x.published_at).localeCompare(String(y.published_at))).findIndex((r) => r.tag_name === `video-${b.slug}`); return i < 0 ? "" : `${i + 1}. BÖLÜM`; }).catch(() => "");
+          const [zam, seg] = await Promise.all([readJson(`projects/${b.slug}/zamanlar.json`).catch(() => null), readJson(`projects/${b.slug}/segmentler.json`).catch(() => null)]);
+          const soranlar = BK.projeSoranlar(sc), n = Math.max(0, Math.floor(((sc?.sahneler || []).length - 2) / 2));
+          return json({ ...o, asama: "bitti", mp4: a("video.mp4"), kapak: a("kapak.jpg"), aciklama: sc ? BK.projeAciklama(sc, bolumV) : "", hashtagler: sc?.hashtagler || "",
+            kapak_ayar: { baslik: sc?.kapak?.baslik || sc?.hook || "", kanca: sc?.kapak?.kanca || "", bolum: sc?.kapak?.bolum || (sc?.bolum_no ? `${sc.bolum_no}. BÖLÜM` : bolumV) },
+            soranlar, sabit_yorum: BK.sabitYorum(soranlar, n), n, zamanlar: BK.harfZamanlari(zam, seg, sc || {}), tema,
+            yayin: { yayinlandi: !!sc?.yayinlandi, tarih: sc?.yayin_tarihi || null } });
         }
         const j = ((await ghJson(`/repos/${REPO}/actions/runs/${run.id}/jobs`).catch(() => ({}))).jobs || [])[0];
         let hata = [];

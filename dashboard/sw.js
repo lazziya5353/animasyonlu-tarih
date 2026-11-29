@@ -1,6 +1,6 @@
 // panel sürümü: 2026-11-29j (bölüm = yayınlanan video sayısı+1, IG özet kartı, takipçi soruları, katlanır son quizler); önce: 2026-11-29h (📬 detay penceresi, sayaç rozetleri 60 sn, katlanır önerilen sorular, 🎨 panel temaları; önce: iletişim sayfası + Gelenler)
 // HTML/JS/CSS her zaman AĞDAN istenir (cache: "no-store" → telefonda/PWA'da eski sayfa kalmaz); ağ yoksa son kopya gösterilir.
-const CACHE = "panel-2026-11-29j";
+const CACHE = "panel-2026-11-29k";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

@@ -54,7 +54,7 @@
 <body>
 <div class="sar">
   <div class="bas"><img src="icon.svg" alt=""><div><h1>Animasyon Tarih · İletişim</h1><div class="mut">@animasyon.tarih</div></div></div>
-  <div class="mut">Soru öner, bize yaz ya da iş birliği teklif et. Gönderince sana bir <b>takip kodu</b> veririz; cevabımızı buradan görürsün.</div>
+  <div class="mut">Soru öner, bize yaz ya da iş birliği teklif et. Gönderdiklerinin durumunu bu cihazda aşağıdaki <b>Mesajlarım</b> bölümünden görürsün (mesaj ve reklamda ayrıca bir <b>takip kodu</b> veririz).</div>
 
   <div class="kart">
     <div class="konu" id="konu" role="tablist">
@@ -100,16 +100,17 @@
 
   <div class="kart sonuc gizli" id="sonuc">
     <div>✅ <b>Gönderildi!</b> <span id="sonuc-durum"></span></div>
-    <div class="mut" style="margin-top:6px">Takip kodun:</div>
+    <div id="kod-kutu"><div class="mut" style="margin-top:6px">Takip kodun:</div>
     <div class="kod" id="sonuc-kod">——————</div>
     <button class="btn2" id="kopyala" type="button">📋 Kopyala</button>
-    <div class="mut" style="margin-top:8px">Bu cihaz kodu hatırlar. Başka bir cihazdan bakmak için kodu not al.</div>
+    <div class="mut" style="margin-top:8px">Bu cihaz kodu hatırlar. Başka bir cihazdan bakmak için kodu not al.</div></div>
+    <div class="mut gizli" id="soru-not" style="margin-top:6px">Sorunun durumunu (inceleniyor / kabul edildi / videoda kullanıldı) bu cihazda aşağıdaki <b>📬 Mesajlarım</b> bölümünden takip edebilirsin.</div>
     <button class="btn2" id="yeni" type="button" style="margin-top:10px;background:none">➕ Yeni gönderim</button>
   </div>
 
   <div class="kart" id="mesajlarim">
     <h2 style="font-size:16px;margin:0 0 4px">📬 Mesajlarım</h2>
-    <div class="mut">Bu cihazdan gönderdiklerin otomatik görünür. Başka cihazdan gönderdiysen takip kodunu yaz.</div>
+    <div class="mut">Bu cihazdan gönderdiklerin otomatik görünür. Başka cihazdan mesaj / reklam gönderdiysen takip kodunu yaz.</div>
     <div class="takip"><input type="text" id="takip-kod" maxlength="7" placeholder="TAKİP KODU" aria-label="Takip kodu"><button class="btn2" id="takip-git" type="button">Bul</button></div>
     <div class="hata" id="takip-hata"></div>
     <div id="liste"></div>
@@ -166,7 +167,7 @@
       const j = await api("iletisim_gonder", { tur, ...d, web_sitesi: $("web_sitesi").value, sure_ms: Date.now() - acilis });
       const ozet = tur === "soru" ? `${d.harf}: ${d.soru}` : tur === "reklam" ? `${d.firma}: ${d.mesaj}` : d.mesaj;
       kaydet([{ kod: j.kod, tur, ozet: ozet.slice(0, 140), zaman: new Date().toISOString() }, ...kayitlar().filter((x) => x.kod !== j.kod)]);
-      $("sonuc-kod").textContent = j.kod;
+      $("sonuc-kod").textContent = j.kod; $("kod-kutu").classList.toggle("gizli", tur === "soru"); $("soru-not").classList.toggle("gizli", tur !== "soru");
       $("sonuc-durum").textContent = j.durum === "daha_once_sorulmus" ? "Bu soru daha önce sorulmuş görünüyor, yine de teşekkürler! 🙏" : "Teşekkürler, inceleyeceğiz.";
       $("form").classList.add("gizli"); $("sonuc").classList.remove("gizli");
       $("form").reset(); harfElle = false; $("gonderen-kutu").classList.remove("gizli"); rizaGuncelle(); $("isim-kutu").classList.remove("gizli");
@@ -181,9 +182,9 @@
     yeni: ["📨 Gönderildi", "r-bekle"], okundu: ["👀 Okundu", "r-bekle"], cevaplandi: ["💬 Cevaplandı", "r-ok"] };
   const TUR = { soru: "💡 Soru önerisi", mesaj: "✉️ Mesaj", reklam: "📢 Reklam / iş birliği" };
   function kayitHtml(x) {
-    const [d, c] = DURUM[x.durum] || [x.durum, ""];
+    const [d, c] = x.tur === "soru" && x.video ? [`🎬 Videoda kullanıldı${x.video.bolum ? ` (${x.video.bolum}. bölüm)` : ""}`, "r-ok"] : x.tur === "soru" && x.durum === "bankaya_eklendi" ? ["✅ Kabul edildi", "r-ok"] : DURUM[x.durum] || [x.durum, ""];
     const metin = x.tur === "soru" ? `<b>${esc(x.harf)}:</b> ${esc(x.soru)}\n<span class="mut">Cevap: ${esc(x.cevap)}${x.alt ? " · " + esc(x.alt) : ""} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: " + esc(x.gonderen) : "anonim"}</span>` : (x.firma ? `<b>${esc(x.firma)}</b>\n` : "") + esc(x.mesaj);
-    return `<div class="kayit"><div class="ust"><span>${TUR[x.tur] || ""} · <b>${esc(x.kod)}</b></span><span class="rozet ${c}">${d}</span></div><div class="metin">${metin}</div>
+    return `<div class="kayit"><div class="ust"><span>${TUR[x.tur] || ""}${x.tur === "soru" ? "" : ` · <b>${esc(x.kod)}</b>`}</span><span class="rozet ${c}">${d}</span></div><div class="metin">${metin}</div>
       ${x.not ? `<div class="cevap">📝 ${esc(x.not)}</div>` : ""}${x.cevap_admin ? `<div class="cevap">💬 <b>Animasyon Tarih:</b> ${esc(x.cevap_admin)}</div>` : ""}
       <div class="mut" style="margin-top:6px;font-size:11.5px">${new Date(x.zaman).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</div></div>`;
   }
