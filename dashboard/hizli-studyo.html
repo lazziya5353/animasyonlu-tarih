@@ -173,7 +173,7 @@
   @media (min-width: 1400px) { .igk { position: fixed; left: 12px; top: 12px; width: 210px; margin: 0; z-index: 30; } .igk .ic { grid-template-columns: 1fr; } .sar { margin-left: max(240px, calc(50vw - 380px - 170px)); } }
   body.fmt-kart #banka-kart, body.fmt-kart .yalniz-harf { display: none !important; }
 </style>
-<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=5"></script><script src="tema.js?v=1"></script>
+<link rel="stylesheet" href="tema.css?v=2"><script src="detay.js?v=5"></script><script src="tema.js?v=2"></script>
 </head>
 <body>
 <div class="sar">
@@ -361,8 +361,9 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
   </div>
 
   <div class="kart gizli" id="durum-kart">
-    <h2>📡 Durum <span class="mut" id="durum-slug"></span></h2>
+    <h2 style="flex-wrap:wrap">📡 Durum <span class="mut" id="durum-slug" style="overflow-wrap:anywhere;min-width:0"></span><label class="kutlama-ac" title="Video bitince kutlama efekti"><input type="checkbox" id="kutlama-ac"> 🎉 Kutlama</label></h2>
     <div class="adimlar" id="adimlar"><div data-a="sirada">Sırada</div><div data-a="ses">Ses</div><div data-a="video">Video</div><div data-a="kontrol">Kontrol</div><div data-a="bitti">Bitti</div></div>
+    <div class="ilerleme" id="ilerleme" hidden><div class="il-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Video ilerlemesi"><i id="il-dolu"></i></div><div class="il-yazi"><b id="il-yuzde">%0</b><span id="il-kalan"></span></div></div>
     <div id="durum-metin" class="mut"></div>
     <div id="sonuc"></div>
   </div>
@@ -718,16 +719,52 @@ $('olustur').addEventListener('click', async () => {
       for (let i = 0; i < n; i++) { durumGoster(j.slug, 'sirada', `Ses yükleniyor ${i + 1}/${n}…`); await api('quiz_ses_yukle', { slug: j.slug, ext, i, n, base64: b.slice(i * P, (i + 1) * P) }); }
     }
     localStorage.setItem('hs_son', j.slug); localStorage.setItem('hs_son_' + S.tema, j.slug); S.sonGoster = j.slug;
-    durumGoster(j.slug, 'sirada', 'GitHub\'a gönderildi, sırada…'); izle(j.slug);
+    durumGoster(j.slug, 'sirada', 'GitHub\'a gönderildi, sırada…', 'gonder'); izle(j.slug);
   } catch (e) { durumGoster('', 'hata', '❌ ' + e.message); }
   S.gonderiliyor = false; sureCiz();
 });
 const ADIM = { sirada: 0, hazirlik: 0, ses_bekliyor: 0, ses: 1, video: 2, kontrol: 3, yukleniyor: 3, bitti: 4 };
 const ADIM_YAZI = { sirada: 'Sırada bekliyor…', hazirlik: 'Hazırlanıyor…', ses_bekliyor: 'Ses dosyası bekleniyor…', ses: 'Ses üretiliyor…', video: 'Video çiziliyor (en uzun adım, ~5-8 dk)…', kontrol: 'Ses ve yazılar kontrol ediliyor…', yukleniyor: 'Yükleniyor…' };
-function durumGoster(slug, asama, metin) {
+function durumGoster(slug, asama, metin, kaynak) {
   $('durum-kart').classList.remove('gizli'); $('durum-slug').textContent = slug || '';
   const k = ADIM[asama] ?? -1; [...$('adimlar').children].forEach((d, i) => { d.className = asama === 'bitti' || i < k ? 'ok' : i === k ? 'su' : ''; });
   $('durum-metin').innerHTML = metin;
+  try { ilerlemeGuncelle(slug, asama, kaynak); } catch {}
+}
+// ───────── 📈 ilerleme çubuğu: aşama süreleri bu tarayıcıdaki geçmiş işlerden öğrenilir (localStorage "hs_asama_sure"), yoksa varsayılan ─────────
+// Yalnız başını VE sonunu bu sayfada gördüğümüz aşamaların süresi kaydedilir (en çok son 8 iş ağırlıklı ortalama). Durum mantığına dokunmaz, yalnız gösterir.
+// kaynak: 'gonder' (Oluştur'a basıldı: sıranın kesin başı), 'canli' (studyo_durum yanıtı); yoksa yalnız görüntü (ör. "kontrol ediliyor…" yer tutucusu).
+const IL_GRUP = { sirada: 'sira', hazirlik: 'sira', ses_bekliyor: 'bekle', ses: 'ses', video: 'video', kontrol: 'kontrol', yukleniyor: 'kontrol' };
+const IL_SIRA = ['sira', 'ses', 'video', 'kontrol'], IL_VARS = { sira: 90, ses: 75, video: 390, kontrol: 75 };
+const ilSure = () => { let o = {}; try { o = JSON.parse(localStorage.getItem('hs_asama_sure') || '{}') || {}; } catch {} const r = {}; for (const g of IL_SIRA) { const v = o[g]; r[g] = v && v.ort > 5 && v.ort < 3600 ? v.ort : IL_VARS[g]; } return r; };
+function ilKaydet(g, sn) { if (!(sn > 5 && sn < 3600)) return; try { const o = JSON.parse(localStorage.getItem('hs_asama_sure') || '{}') || {}; const v = o[g] || { ort: IL_VARS[g], n: 0 }, n = Math.min(v.n + 1, 8); o[g] = { ort: Math.round(v.ort + (sn - v.ort) / n), n }; localStorage.setItem('hs_asama_sure', JSON.stringify(o)); } catch {} }
+const IL = { slug: null, g: null, goster: null, t: 0, tam: false, gordu: false, zam: null };
+function ilerlemeGuncelle(slug, asama, kaynak) {
+  const kutu = $('ilerleme'); if (!kutu) return;
+  if (!slug) { kutu.hidden = true; clearInterval(IL.zam); IL.slug = null; return; }
+  if (IL.slug !== slug) { clearInterval(IL.zam); Object.assign(IL, { slug, g: null, goster: null, t: Date.now(), tam: false, gordu: false }); }
+  const g = asama === 'bitti' ? 'bitti' : asama === 'hata' ? 'hata' : IL_GRUP[asama] || 'sira', simdi = Date.now();
+  if (kaynak && g !== IL.g) {
+    if (IL.g && IL.tam && IL_SIRA.includes(IL.g) && (g === 'bitti' || IL_SIRA.indexOf(g) > IL_SIRA.indexOf(IL.g))) ilKaydet(IL.g, (simdi - IL.t) / 1000);
+    IL.tam = kaynak === 'gonder' || IL.g !== null; IL.g = g; IL.t = simdi; // ilk canlı görüşte aşamanın başı bilinmez → süresi kaydedilmez
+  }
+  if (kaynak && g !== 'bitti' && g !== 'hata') IL.gordu = true;
+  if (!kaynak && IL.g === null) IL.t = simdi;
+  IL.goster = kaynak || IL.g === null ? g : IL.g;
+  if (IL.goster === 'hata' && !IL.gordu) { kutu.hidden = true; clearInterval(IL.zam); return; }
+  kutu.hidden = false; kutu.classList.toggle('bitti', IL.goster === 'bitti'); kutu.classList.toggle('hata', IL.goster === 'hata');
+  ilCiz(); clearInterval(IL.zam); if (IL.goster !== 'bitti' && IL.goster !== 'hata') IL.zam = setInterval(() => { if (!document.hidden) ilCiz(); }, 5000);
+}
+function ilCiz() {
+  const D = ilSure(), top = IL_SIRA.reduce((a, g) => a + D[g], 0), g = IL.goster; let bitmis = 0, kalan = '';
+  if (g === 'bitti') bitmis = top;
+  else if (g === 'hata') bitmis = Number($('il-dolu').dataset.y || 0) / 100 * top;
+  else if (g === 'bekle') { bitmis = 0; kalan = 'Ses dosyası bekleniyor'; }
+  else { const i = IL_SIRA.indexOf(g), gecen = (Date.now() - IL.t) / 1000; bitmis = IL_SIRA.slice(0, i).reduce((a, x) => a + D[x], 0) + Math.min(gecen, D[g] * 0.95);
+    const k = Math.max(0, top - bitmis), dk = Math.round(k / 60); kalan = k < 45 ? 'az kaldı' : `~${Math.max(1, dk)} dk kaldı`; }
+  const y = Math.max(g === 'bitti' ? 100 : 2, Math.min(g === 'bitti' ? 100 : 99, Math.round(bitmis / top * 100)));
+  $('il-dolu').style.width = y + '%'; $('il-dolu').dataset.y = y; $('il-yuzde').textContent = '%' + y;
+  $('il-kalan').textContent = g === 'bitti' ? 'tamamlandı' : g === 'hata' ? 'durdu' : kalan; $('il-dolu').parentNode.setAttribute('aria-valuenow', String(y));
 }
 function izle(slug) {
   clearInterval(S.izle); const t0 = Date.now(); $('sonuc').innerHTML = '';
@@ -735,9 +772,9 @@ function izle(slug) {
     try {
       const d = await api('studyo_durum', { slug });
       const kayit = d.run?.url ? ` · <a href="${esc(d.run.url)}" target="_blank" rel="noopener">GitHub kaydı</a>` : '';
-      if (d.asama === 'bitti') { clearInterval(S.izle); setTimeout(bankaYukle, 4000); sonucGoster(d); durumGoster(slug, 'bitti', `✅ Hazır!${d.sure ? ` Süre ${dkSn(d.sure)}.` : ''}${d.ses_motoru ? ` Ses: ${esc(d.ses_motoru)}.` : ''}`); gecmisYukle(); return; }
-      if (d.asama === 'hata') { clearInterval(S.izle); durumGoster(slug, 'hata', `❌ Video yapılamadı${d.hata_adim ? ` (${esc(d.hata_adim)})` : ''}:<ul class="uyari-l" style="color:#ff8a80">${(d.hata || []).map((x) => `<li>${esc(x)}</li>`).join('') || '<li>GitHub kaydına bak</li>'}</ul>${kayit}`); return; }
-      durumGoster(slug, d.asama, (ADIM_YAZI[d.asama] || d.asama) + kayit);
+      if (d.asama === 'bitti') { clearInterval(S.izle); setTimeout(bankaYukle, 4000); sonucGoster(d); const kutla = IL.slug === slug && IL.gordu && IL.g !== 'bitti'; durumGoster(slug, 'bitti', `✅ Hazır!${d.sure ? ` Süre ${dkSn(d.sure)}.` : ''}${d.ses_motoru ? ` Ses: ${esc(d.ses_motoru)}.` : ''}`, 'canli'); if (kutla) try { window.PanelKutlama?.oynat(S.tema); } catch {} gecmisYukle(); return; }
+      if (d.asama === 'hata') { clearInterval(S.izle); durumGoster(slug, 'hata', `❌ Video yapılamadı${d.hata_adim ? ` (${esc(d.hata_adim)})` : ''}:<ul class="uyari-l" style="color:#ff8a80">${(d.hata || []).map((x) => `<li>${esc(x)}</li>`).join('') || '<li>GitHub kaydına bak</li>'}</ul>${kayit}`, 'canli'); return; }
+      durumGoster(slug, d.asama, (ADIM_YAZI[d.asama] || d.asama) + kayit, 'canli');
     } catch (e) { $('durum-metin').textContent = 'Durum alınamadı (' + e.message + '), tekrar denenecek…'; }
     if (Date.now() - t0 > 60 * 60e3) { clearInterval(S.izle); $('durum-metin').textContent = 'Takip durdu; sonucu "Son quizler"den kontrol et.'; }
   };
@@ -1250,6 +1287,7 @@ function sonGeriYukle() { // seçili sayfanın son projesi (eski tek anahtar hs_
   if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); } else { clearInterval(S.izle); S.durum = null; $('durum-kart').classList.add('gizli'); $('sonuc').innerHTML = ''; }
 }
 sonGeriYukle(); S.sonHazir = true;
+try { const kc = $('kutlama-ac'); if (window.PanelKutlama) { kc.checked = PanelKutlama.acikMi(); kc.onchange = () => PanelKutlama.ayarla(kc.checked); } else kc.parentNode.hidden = true; } catch {}
 </script>
 </body>
 </html>
