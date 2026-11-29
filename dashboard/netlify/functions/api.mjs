@@ -568,7 +568,7 @@ export default async (req) => {
       case "oneri_liste": { // Hızlı Stüdyo çekmecesi: bekleyen + bankaya eklenen öneriler (telefon/ip yok) + tüm tekrar eşleşmeleri
         const H = await ilListe(), L = H.filter((x) => x.tur === "soru" && ["inceleniyor", "bankaya_eklendi"].includes(x.durum));
         const V = await ilTekrarVeri().catch(() => ({})), rels = V.rels || [];
-        return json({ liste: L.map((x) => ({ tur: "soru", kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, gonderen: x.gonderen || "anonim", soran: BK.soranGoster(x), riza: x.riza || null, riza_override: !!x.riza_override, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman, goruldu: x.goruldu || null, not: x.not || "", tekrar: x.tekrar || "", tekrar_eslesen: x.tekrar_eslesen || null, gecmis: x.gecmis || [],
+        return json({ liste: L.map((x) => ({ tur: "soru", kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: (() => { try { return BK.soruToparla(x, { kisalt: false }).oneri.alt; } catch { return x.alt; } })(), gonderen: x.gonderen || "anonim", soran: BK.soranGoster(x), riza: x.riza || null, riza_override: !!x.riza_override, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman, goruldu: x.goruldu || null, not: x.not || "", tekrar: x.tekrar || "", tekrar_eslesen: x.tekrar_eslesen || null, gecmis: x.gecmis || [],
           eslesmeler: x.durum === "inceleniyor" ? ilEslesme(x, V, H, rels) : [] })) });
       }
       case "iletisim_detay": { // detay penceresi: tam kayıt (ip yok) + tüm tekrar eşleşmeleri
