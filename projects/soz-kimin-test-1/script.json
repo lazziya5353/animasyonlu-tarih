@@ -14,8 +14,8 @@
  "ses_secimi": "ahmet",
  "durum": "onaylandi",
  "sade": true,
- "hashtagler": "",
- "aciklama": "",
+ "hashtagler": "#tarih #quiz #tarihquiz #bilgiyarışması #genelkültür #türktarihi #osmanlı #herharfebirsoru #keşfet #reels",
+ "aciklama": "Bu söz kimin? 💬\n\n2 soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇",
  "format": "soz_kimin",
  "slug": "soz-kimin-test-1",
  "baslik": "Bu Söz Kimin? Test",
@@ -101,7 +101,7 @@
    "aciklama": "MÖ 47, Zela Savaşı sonrası (Veni, vidi, vici)."
   }
  ],
- "seslendirme_metni": "Bu söz kimin? Bakalım kaçını bileceksin!\nEkmek yoksa pasta yesinler. Sence bu söz kimin?\nKaynağı belirsiz, Rousseau'nun anlattığı bir prenses. Marie Antoinette'in söylediğine dair kanıt yok.\nGeldim, gördüm, yendim. Sence bu söz kimin?\nJül Sezar. MÖ 47, Zela Savaşı sonrası; Veni, vidi, vici.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "seslendirme_metni": "Bu söz kimin? Bakalım kaçını bileceksin!\nEkmek yoksa pasta yesinler. Sence bu söz kimin?\nKaynağı belirsiz, Rousseau'nun anlattığı bir prenses. Marie Antoinette'in söylediğine dair kanıt yok.\nGeldim, gördüm, yendim. Sence bu söz kimin?\nJül Sezar. Milattan önce kırk yedi, Zela Savaşı sonrası; Veni, vidi, vici.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
  "kapak": {
   "baslik": "",
   "kanca": "",
