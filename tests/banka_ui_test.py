@@ -19,7 +19,7 @@ try:
         pg.add_init_script("localStorage.setItem('at_token','x')")
         pg.route("**/api", api)
         pg.goto("http://localhost:8765/hizli-studyo.html"); pg.wait_for_function("document.querySelector('#bk-say').textContent.includes('kullanılmamış')")
-        print("sayaç:", pg.inner_text("#bk-say")); assert "400 kullanılmamış" in pg.inner_text("#bk-say")
+        print("sayaç:", pg.inner_text("#bk-say")); assert "kullanılmamış" in pg.inner_text("#bk-say")
         print("az kalan harfler:", pg.eval_on_selector_all("#bk-harfler button.az, #bk-harfler button.yok", "b=>b.map(x=>x.innerText.replace('\\n',''))"))
         pg.screenshot(path="/tmp/bk1.png", full_page=False)
         pg.click("#bk-doldur"); pg.wait_for_timeout(300)

@@ -6,7 +6,11 @@ const B = JSON.parse(fs.readFileSync(new URL("../data/soru_bankasi.json", import
 const S = B.sorular, Y = JSON.parse(fs.readFileSync(new URL("../data/soru_bankasi_yedek.json", import.meta.url))).sorular;
 assert.equal(S.length, 400, "panel bankası 400"); assert.equal(Y.length, 400, "yedek 400");
 assert.equal(new Set([...S, ...Y].map((x) => x.id)).size, 800, "id tekil (panel + yedek)");
-assert.ok(S.every((x) => x.durum === "kullanilmamis" && !x.supheli), "panel bankası temiz");
+for (const x of S) { // yapı: kullanılmış sorular olabilir (yayınlanan quizler), ama alanlar tutarlı olmalı
+  assert.ok(["kullanilmamis", "kullanildi"].includes(x.durum), `${x.id} durum`); assert.equal(typeof x.supheli, "boolean", `${x.id} supheli`);
+  if (x.durum === "kullanildi") assert.ok(x.kullanildigi_quiz, `${x.id} kullanıldığı quiz`); else assert.equal(x.kullanildigi_quiz, null, `${x.id} kullanılmamış ama quiz var`);
+  if (x.gonderen != null) assert.equal(typeof x.gonderen, "string");
+}
 for (const x of [...S, ...Y]) { assert.ok(x.soru.length <= 80, `${x.id} soru uzun`); if (x.orijinal_soru) assert.notEqual(x.orijinal_soru, x.soru); }
 const ein = Y.concat(S).find((x) => x.id === "t0191"); assert.equal(ein.kisa, "EINSTEIN"); assert.equal(BK.ilkHarf(ein.kisa), "E");
 for (const x of [...S, ...Y]) {

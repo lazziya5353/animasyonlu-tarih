@@ -188,6 +188,13 @@ async function sorulanlar() {
   await Promise.all(Array.from({ length: 8 }, async () => { while (i < ad.length) { const s = ad[i++]; const d = await readJson(`projects/${s}/script.json`).catch(() => null); if (d) v.push(...sorulanCikar(s, d)); } }));
   sorulanOnbellek = { t: Date.now(), v }; return v;
 }
+// Bölüm no = o sayfanın (tarih/spor) video.mp4'lü video-her-harfe-<tema>-* sürüm sayısı + 1 (slug numarası değil: başarısız denemeler numara atlatır)
+export function bolumHesapla(rels, tema, haric = "") {
+  const on = `video-her-harfe-${tema}-`;
+  return (rels || []).filter((r) => r && typeof r.tag_name === "string" && r.tag_name.startsWith(on) && r.tag_name !== `video-${haric}` && !r.draft && (r.assets || []).some((a) => a.name === "video.mp4"))
+    .sort((a, b) => String(a.published_at || a.created_at).localeCompare(String(b.published_at || b.created_at))).length + 1;
+}
+async function bolumSirasi(tema, haric = "") { return bolumHesapla(await ghJson(`/repos/${REPO}/releases?per_page=100`), tema, haric); }
 const studyoStore = () => getStore({ name: "ayar", consistency: "strong" });
 
 let failed = []; // basit kaba kuvvet koruması (sıcak fonksiyon örneği başına)
@@ -557,6 +564,39 @@ export default async (req) => {
         await st.setJSON("k/" + kod, x); ilOnb = null;
         const { ip, ...o } = x; return json({ ok: true, kayit: o });
       }
+      case "takipci_sorulari": { // 👥 iletişim formundan gelen sorular: bekleyen öneriler + bankadaki (gonderen'li) sorular, videoda kullanıldıysa hangi bölüm
+        const [il, banka, rels] = await Promise.all([ilListe(), readJsonBuyuk(BANKA).catch(() => null), ghJson(`/repos/${REPO}/releases?per_page=100`).catch(() => [])]);
+        const BS = banka?.sorular || [], byId = new Map(BS.map((q) => [q.id, q]));
+        const bolumOf = (slug) => { const m = /^her-harfe-(tarih|spor)-/.exec(slug || ""); if (!m) return null;
+          const L = (rels || []).filter((r) => r.tag_name?.startsWith(`video-her-harfe-${m[1]}-`) && !r.draft && (r.assets || []).some((a) => a.name === "video.mp4")).sort((a, c) => String(a.published_at).localeCompare(String(c.published_at)));
+          const i = L.findIndex((r) => r.tag_name === `video-${slug}`); return i < 0 ? null : i + 1; };
+        const satir = (q, x) => { const vid = q?.durum === "kullanildi";
+          return { kod: x?.kod || null, banka_id: q?.id || x?.banka_id || null, sayfa: q?.sayfa || "tarih", harf: q?.harf || x?.harf, soru: q?.soru || x?.soru, cevap: q?.cevap || x?.cevap,
+            soran: x ? BK.soranGoster(x) : q?.gonderen || "anonim", riza: x ? !!x.riza?.verildi : !!(q?.gonderen && q.gonderen !== "anonim"), zaman: x?.zaman || null,
+            durum: !q ? "bekliyor" : vid ? "videoda" : "bankada", quiz: vid ? q.kullanildigi_quiz : null, bolum: vid ? bolumOf(q.kullanildigi_quiz) : null }; };
+        const out = [], kullanilan = new Set();
+        for (const x of il.filter((y) => y.tur === "soru" && ["inceleniyor", "bankaya_eklendi"].includes(y.durum))) {
+          const q = x.banka_id ? byId.get(x.banka_id) : null; if (q) kullanilan.add(q.id);
+          if (x.durum === "bankaya_eklendi" && !q) continue; const { ip, telefon, ...k } = x; out.push({ ...satir(q, x), kayit: k }); }
+        for (const q of BS) if (q.gonderen && !kullanilan.has(q.id)) out.push(satir(q, null));
+        out.sort((a, c) => String(c.zaman || "").localeCompare(String(a.zaman || "")));
+        return json({ liste: out });
+      }
+      case "ig_ozet": { // Hızlı Stüdyo küçük Instagram kartı: data/instagram.json'dan hafif özet (token/Graph çağrısı yok)
+        const g = await readJson("data/instagram.json").catch(() => null); if (!g?.hesap) return json({ ok: true, yok: true });
+        const M = (g.medya || []).filter((m) => m && m.zaman).sort((a, c) => String(c.zaman).localeCompare(String(a.zaman)));
+        const top = (k) => M.reduce((t, m) => t + (Number(m[k]) || 0), 0);
+        const G = (g.gecmis || []).filter((x) => x && x.tarih && x.takipci != null).sort((a, c) => a.tarih.localeCompare(c.tarih));
+        const sinir = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10), eski = [...G].reverse().find((x) => x.tarih <= sinir) || G[0];
+        const gun = eski ? Math.round((Date.now() - new Date(eski.tarih + "T12:00:00Z")) / 864e5) : null;
+        const son = M.find((m) => m.izlenme != null);
+        return json({ ok: true, zaman: g.zaman || null, kullanici: g.hesap.kullanici || "", takipci: g.hesap.takipci ?? null, degisim: eski && g.hesap.takipci != null && eski.tarih < new Date().toISOString().slice(0, 10) ? g.hesap.takipci - eski.takipci : null, degisim_gun: gun ? Math.min(gun, 7) : null,
+          izlenme: top("izlenme"), begeni: top("begeni"), gonderi: M.length, son: son ? { baslik: String(son.baslik || "").slice(0, 60), izlenme: son.izlenme, zaman: son.zaman, url: son.url || "" } : null });
+      }
+      case "bolum_sirasi": { // Kapak kartı varsayılanı: yayınlanmış (video.mp4'lü sürüm) quiz sayısı + 1
+        const tema = b.tema === "spor" ? "spor" : "tarih";
+        return json({ ok: true, bolum: await bolumSirasi(tema) });
+      }
       case "studyo_olustur": { // Hızlı Stüdyo TEK akış: sorular -> projects/her-harfe-<tema>-<n>/script.json -> quiz.yml (kendi seste ses yüklenince başlar)
         const tema = b.tema === "spor" ? "spor" : "tarih", ses = ["ahmet", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet";
         const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => ({ harf: String(q.harf || "").trim(), soru: String(q.soru || "").replace(/\s+/g, " ").trim().slice(0, 300), cevap: String(q.cevap || "").replace(/\s+/g, " ").trim().slice(0, 60), alt_bilgi: String(q.alt || "").replace(/\s+/g, " ").trim().slice(0, 90), ...(q.zor === true ? { zorluk: "zor" } : {}), ...(BK.gonderenNorm(q.soran) && BK.gonderenNorm(q.soran) !== "anonim" ? { soran: BK.gonderenNorm(q.soran) } : {}) }));
@@ -564,7 +604,7 @@ export default async (req) => {
         const up = (x) => x.toLocaleUpperCase("tr");
         const kotu = Q.find((q) => !q.soru || !q.cevap || up(q.cevap)[0] !== up(q.harf)); if (kotu) return json({ hata: `${kotu.harf || "?"}: cevap bu harfle başlamalı ve soru boş olmamalı` }, 400);
         const slug = await quizSiradaki(`her-harfe-${tema}`), n = slug.split("-").pop();
-        const sc = await quizEskiScript("her-harfe", slug, tema, Q, "", n, ""); if (sc.hata) return json({ hata: sc.hata }, 400);
+        const sc = await quizEskiScript("her-harfe", slug, tema, Q, "", n, ""); const bN = await bolumSirasi(tema, slug).catch(() => null) || n; if (sc.hata) return json({ hata: sc.hata }, 400);
         const bIds = (Array.isArray(b.sorular) ? b.sorular : []).map((q) => String(q.banka_id || "")).filter((x) => /^[a-z]{1,3}\d{1,6}$/.test(x)).slice(0, 40);
         if (bIds.length) sc.banka_ids = bIds;
         sc.kaynak = "hizli-studyo"; sc.ses_secimi = ses; sc.cevap_oku = b.cevap_oku !== false; // Hayır: cevap sessiz (satir_ses/harici_ses/harf_quiz)
@@ -586,13 +626,13 @@ export default async (req) => {
         if (OZ && b.ozel_arka?.cerceve) sc.cerceve = false; // arka planın kendi çerçevesi var: bizim çerçeve çizilmez
         if (b.kapak && typeof b.kapak === "object") { // Kapak kartı → quiz_kapak.py (panel önizlemesiyle aynı çizim)
           const K = b.kapak, t = (x, m) => String(x || "").replace(/\s+/g, " ").trim().slice(0, m);
-          const bolum = t(K.bolum, 20) || `${n}. BÖLÜM`; // kullanıcı ne yazdıysa o (numara değiştirilmez); boşsa sıradaki numara
+          const bolum = t(K.bolum, 20) || `${bN}. BÖLÜM`; // kullanıcı ne yazdıysa o (numara değiştirilmez); boşsa sıradaki numara
           sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum, renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: K.halka !== false };
           if (APL[tema].includes(K.arka_plan) || (K.arka_plan === "ozel" && OZ)) sc.kapak.arka_plan = K.arka_plan;
         }
         { // açıklama otomatik (kural 54): bölüm kapakla AYNI, kapak kancası, soru/ZOR sayısı, soru önerenler, iletişim linki
-          const bolumM = sc.kapak?.bolum || `${n}. BÖLÜM`;
-          if (sc.kapak) sc.kapak.bolum = bolumM; else sc.bolum_no = Number(n) || null; // eski kapak: quiz_kapak.py bolum_no'yu yazar
+          const bolumM = sc.kapak?.bolum || `${bN}. BÖLÜM`;
+          if (sc.kapak) sc.kapak.bolum = bolumM; else sc.bolum_no = Number(bN) || null; // eski kapak: quiz_kapak.py bolum_no'yu yazar
           sc.aciklama = BK.aciklamaYap({ tema, n: Q.length, nZor: Q.filter((q) => q.zorluk === "zor").length, bolum: bolumM, kanca: sc.kapak?.kanca || "", soranlar: Q.filter((q) => q.soran).map((q) => ({ harf: q.harf, soran: q.soran })) });
         }
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });

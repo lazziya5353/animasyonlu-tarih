@@ -130,11 +130,20 @@
   .on-oge { cursor: pointer; } .on-oge:hover { border-color: var(--v); } .on-oge.yeni { border-color: var(--v); } .on-oge .nk { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #c43028; margin-right: 5px; }
   .gelen-k { position: relative; text-decoration: none; border: 1px solid var(--cizgi); border-radius: 10px; padding: 5px 9px; }
   .gelen-k .say-rozet { position: absolute; top: -8px; right: -10px; margin: 0; }
+  /* 📊 Instagram özet kartı: geniş ekranda solda sabit sütun, dar ekranda en üstte katlanır kart */
+  .igk { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; margin: 10px 0; font-size: 13px; }
+  .igk header { display: flex; align-items: center; gap: 6px; padding: 9px 12px; cursor: pointer; user-select: none; }
+  .igk header b { color: var(--v); flex: 1; font-size: 13.5px; } .igk header button { background: none; border: 1px solid var(--cizgi); color: var(--yazi); border-radius: 8px; padding: 2px 9px; cursor: pointer; font-weight: 800; }
+  .igk .ic { padding: 0 12px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .igk.katli .ic { display: none; }
+  .igk .m { background: var(--bg); border: 1px solid var(--cizgi); border-radius: 9px; padding: 7px 9px; } .igk .m b { display: block; font-size: 17px; color: var(--yazi); } .igk .m span { color: var(--mut); font-size: 11.5px; }
+  .igk .art { color: var(--ok); font-size: 11.5px; font-weight: 700; } .igk .eks { color: var(--err); font-size: 11.5px; font-weight: 700; } .igk .tam { grid-column: 1 / -1; }
+  @media (min-width: 1400px) { .igk { position: fixed; left: 12px; top: 12px; width: 210px; margin: 0; z-index: 30; } .igk .ic { grid-template-columns: 1fr; } .sar { margin-left: max(240px, calc(50vw - 380px - 170px)); } }
 </style>
 <link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=1"></script><script src="tema.js?v=1"></script>
 </head>
 <body>
 <div class="sar">
+  <aside class="igk" id="igk" aria-label="Instagram özeti"><header id="igk-bas" title="Aç / kapat"><b>📊 Instagram</b><button type="button" id="igk-katla" aria-expanded="true">▾</button></header><div class="ic" id="igk-ic"><div class="mut tam">Yükleniyor…</div></div></aside>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><a href="./" class="mut">← Panel</a><span style="display:flex;gap:6px;align-items:center"><a href="gelen.html" class="gelen-k" title="Gelenler">📬<i id="hs-gelen-say" class="say-rozet" hidden></i></a><span id="tema-yer"></span></span></div>
   <h1>⚡ Hızlı Stüdyo · Her Harfe Bir Soru</h1>
   <div class="mut">Soruları yapıştır, sayfayı ve sesi seç, <b>Oluştur</b>'a bas. Video GitHub'da hazırlanır, bu sayfada indirme bağlantısı çıkar.</div>
@@ -247,7 +256,7 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <div class="kp-form">
         <label>Başlık<input type="text" id="kp-baslik" maxlength="60"></label>
         <label>Büyük kanca satırı (" · " öncesi küçük beyaz satır olur)<input type="text" id="kp-kanca" maxlength="60"></label>
-        <label>Bölüm (boş = sıradaki numara)<input type="text" id="kp-bolum" maxlength="20" placeholder="ör. 7. BÖLÜM"></label>
+        <label>Bölüm (otomatik: yayınlanan video sayısı + 1 · istersen değiştir)<input type="text" id="kp-bolum" maxlength="20" placeholder="ör. 7. BÖLÜM"></label>
         <label>Arka plan<select id="kp-apl"></select></label>
         <label>Vurgu rengi<div class="kp-renk" id="kp-renk"></div></label>
         <label class="cikar" style="display:flex;font-size:14px"><input type="checkbox" id="kp-halka" checked> Harf halkasını göster</label>
@@ -273,17 +282,17 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
     <div id="sonuc"></div>
   </div>
 
-  <div class="kart">
-    <h2>🗂️ Son quizler</h2>
-    <div id="gecmis" class="gecmis mut">Yükleniyor…</div>
-    <div class="mut" style="margin-top:6px">Hepsi panelde <b>Tüm quizler</b> listesinde de görünür.</div>
+  <div class="kart" id="sq-kart">
+    <h2 id="sq-bas" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px" title="Aç / kapat"><span style="flex:1">🗂️ Son quizler</span><button type="button" id="sq-katla" class="on-katla" style="display:inline-block" aria-expanded="false">▸</button></h2>
+    <div id="sq-ic"><div id="gecmis" class="gecmis mut">Yükleniyor…</div>
+    <div class="mut" style="margin-top:6px">Hepsi panelde <b>Tüm quizler</b> listesinde de görünür.</div></div>
   </div>
 </div>
 
 <button class="on-ac" id="on-ac" type="button">💡 Önerilen sorular<i id="on-say" hidden>0</i></button>
 <aside class="oneri-pn" id="oneri-pn" aria-label="Önerilen sorular">
   <header id="on-bas" title="Aç / kapat"><b>💡 Önerilen sorular<i id="on-yeni" class="say-rozet" hidden>0</i></b><button class="on-katla" id="on-yenile2" title="Yenile" type="button">↻</button><button class="on-kapat" id="on-yenile" title="Yenile">↻</button><button class="on-katla" id="on-katla" type="button" aria-expanded="true" title="Paneli aç / kapat">▾</button><button class="on-kapat" id="on-kapat">✕</button></header>
-  <div class="ic"><div class="mut" style="margin-bottom:8px">İzleyicilerin <a href="iletisim" target="_blank" style="color:var(--v)">/iletisim</a> sayfasından önerdiği sorular. <b>➕ Listeye ekle</b> o harfin satırını değiştirir; videoda “Soran: @kullanıcı” yazar.</div><div id="on-liste" class="mut">Yükleniyor…</div></div>
+  <div class="ic"><div class="mut" style="margin-bottom:8px">İzleyicilerin <a href="iletisim" target="_blank" style="color:var(--v)">/iletisim</a> sayfasından önerdiği sorular. <b>➕ Listeye ekle</b> o harfin satırını değiştirir; videoda “Soran: @kullanıcı” yazar.</div><a href="gelen.html#takipci" style="display:block;margin-bottom:8px;color:var(--v);font-size:13px">👥 Tüm takipçi soruları (bekleyen / bankada / videoda) →</a><div id="on-liste" class="mut">Yükleniyor…</div></div>
 </aside>
 <script type="module">
 import * as BK from './banka.mjs';
@@ -760,7 +769,7 @@ $('oz-zaman').oninput = (e) => { OD.t = e.target.value / 1000 * (OZO || ozKur())
 
 const KP_RENK = { tarih: [['#e8c478', 'Altın'], ['#f5e6c8', 'Krem'], ['#e25846', 'Kırmızı'], ['#ffffff', 'Beyaz']], spor: [['#5ee0b5', 'Yeşil'], ['#f0c955', 'Sarı'], ['#ff8c3c', 'Turuncu'], ['#ffffff', 'Beyaz']] };
 S.kp = { elle: {}, renk: {}, apl: {}, halka: true };
-const kpVars = () => ({ baslik: `HER HARFE BİR ${S.tema === 'spor' ? 'SPOR' : 'TARİH'} SORUSU`, kanca: `${OZO ? OZO.letters.length : aktif().length || 22} SORU · KAÇINI BİLECEKSİN?`, bolum: S.sonNo?.[S.tema] ? `${S.sonNo[S.tema] + 1}. BÖLÜM` : '' });
+const kpVars = () => ({ baslik: `HER HARFE BİR ${S.tema === 'spor' ? 'SPOR' : 'TARİH'} SORUSU`, kanca: `${OZO ? OZO.letters.length : aktif().length || 22} SORU · KAÇINI BİLECEKSİN?`, bolum: S.bolumNo?.[S.tema] ? `${S.bolumNo[S.tema]}. BÖLÜM` : S.sonNo?.[S.tema] ? `${S.sonNo[S.tema] + 1}. BÖLÜM` : '' });
 function kpAlanlar() { const v = kpVars(); for (const k of ['baslik', 'kanca', 'bolum']) { const e = S.kp.elle[S.tema + k], d = e != null ? e : v[k]; if ($('kp-' + k).value !== d && document.activeElement !== $('kp-' + k)) $('kp-' + k).value = d; } }
 function kpSecenekler() {
   $('kp-apl').innerHTML = `<option value="">Videodakiyle aynı</option>` + APL[S.tema].map(([v, ad]) => `<option value="${v}" ${S.kp.apl[S.tema] === v ? 'selected' : ''}>${ad}</option>`).join('') + (S.ozel[S.tema] ? `<option value="ozel" ${S.kp.apl[S.tema] === 'ozel' ? 'selected' : ''}>Kendi resmim</option>` : '');
@@ -855,6 +864,27 @@ $('on-bas').onclick = (e) => { if (e.target.closest('.on-kapat, #on-yenile2')) r
 async function gelenSay() { if (!TOKEN) return; try { const j = await api('iletisim_sayac'); const n = j.toplam ?? 0; $('hs-gelen-say').textContent = n > 99 ? '99+' : n; $('hs-gelen-say').hidden = !n; } catch {} }
 setInterval(() => { if (!document.hidden) { oneriYukle(); gelenSay(); } }, 60e3);
 addEventListener('focus', () => { oneriYukle(); gelenSay(); }); gelenSay();
+// 🔢 Bölüm: yayınlanmış (videolu) quiz sayısı + 1 — slug numarası değil
+async function bolumYukle() { S.bolumNo = S.bolumNo || {}; await Promise.all(['tarih', 'spor'].map((t) => api('bolum_sirasi', { tema: t }).then((r) => { if (r.bolum) S.bolumNo[t] = r.bolum; }).catch(() => {}))); kpAlanlar(); }
+// 📊 Instagram özet kartı (ig_ozet: data/instagram.json, 15 dk önbellek)
+const igSayi = (n) => n == null ? '—' : n >= 1e6 ? (n / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' Mn' : n >= 1e4 ? (n / 1e3).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' B' : Number(n).toLocaleString('tr-TR');
+function igkCiz(d) {
+  const ic = $('igk-ic'); if (!d || d.yok) { ic.innerHTML = '<div class="mut tam">Instagram verisi yok. Panelde token bağlanınca burada görünür.</div>'; return; }
+  const dg = d.degisim == null ? '' : `<div class="${d.degisim >= 0 ? 'art' : 'eks'}">${d.degisim >= 0 ? '▲ +' : '▼ -'}${igSayi(Math.abs(d.degisim))} · ${d.degisim_gun || 7} gün</div>`;
+  ic.innerHTML = `<div class="m"><span>👥 Takipçi</span><b>${igSayi(d.takipci)}</b>${dg}</div><div class="m"><span>▶ Toplam izlenme</span><b>${igSayi(d.izlenme)}</b></div><div class="m"><span>❤ Toplam beğeni</span><b>${igSayi(d.begeni)}</b></div>`
+    + (d.son ? `<div class="m tam"><span>🎬 Son video</span><b>${igSayi(d.son.izlenme)} izl.</b><span>${d.son.url ? `<a href="${esc(d.son.url)}" target="_blank" rel="noopener" style="color:var(--mut)">${esc(d.son.baslik || 'video')}</a>` : esc(d.son.baslik || '')}</span></div>` : '')
+    + `<div class="mut tam" style="font-size:11px">${d.kullanici ? '@' + esc(d.kullanici) + ' · ' : ''}${d.gonderi} gönderi${d.zaman ? ' · ' + new Date(d.zaman).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}</div>`;
+}
+async function igkYukle() {
+  let c = null; try { c = JSON.parse(localStorage.getItem('hs_ig_ozet') || 'null'); } catch {}
+  if (c?.d) igkCiz(c.d); if (c && Date.now() - c.t < 15 * 60e3) return;
+  try { const d = await api('ig_ozet'); localStorage.setItem('hs_ig_ozet', JSON.stringify({ t: Date.now(), d })); igkCiz(d); } catch { if (!c) $('igk-ic').innerHTML = '<div class="mut tam">Instagram özeti şu an alınamadı.</div>'; }
+}
+function igkKatla(k) { $('igk').classList.toggle('katli', k); $('igk-katla').textContent = k ? '▸' : '▾'; $('igk-katla').setAttribute('aria-expanded', String(!k)); localStorage.setItem('hs_ig_katli', k ? '1' : '0'); }
+$('igk-bas').onclick = () => igkKatla(!$('igk').classList.contains('katli'));
+igkKatla(localStorage.getItem('hs_ig_katli') === '1');
+function sqKatla(k) { $('sq-ic').hidden = k; $('sq-katla').textContent = k ? '▸' : '▾'; $('sq-katla').setAttribute('aria-expanded', String(!k)); localStorage.setItem('hs_sonquiz_katli', k ? '1' : '0'); }
+$('sq-bas').onclick = () => sqKatla(!$('sq-ic').hidden); sqKatla(localStorage.getItem('hs_sonquiz_katli') !== '0'); igkYukle(); bolumYukle();
 temaUygula(); taslakYukle(); oneriYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 const son = localStorage.getItem('hs_son'); if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); }

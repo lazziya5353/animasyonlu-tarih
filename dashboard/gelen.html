@@ -42,6 +42,9 @@
   .oge { cursor: pointer; transition: border-color .15s; } .oge:hover { border-color: var(--v); }
   .oge .ac-d { background: none; border: 1px solid var(--cizgi); color: var(--mut); border-radius: 8px; padding: 2px 8px; font-size: 12px; cursor: pointer; margin-left: 6px; }
   .nokta { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c43028; margin-right: 6px; vertical-align: middle; }
+  .ttab-sar { overflow-x: auto; } .ttab { width: 100%; border-collapse: collapse; font-size: 13.5px; } .ttab th { text-align: left; color: var(--mut); font-weight: 600; padding: 6px; border-bottom: 1px solid var(--cizgi); }
+  .ttab td { padding: 8px 6px; border-bottom: 1px solid var(--cizgi); vertical-align: top; } .ttab tr[data-t] { cursor: pointer; } .ttab tr[data-t]:hover td { background: var(--kart); } .ttab .th { font-weight: 800; color: var(--v); font-size: 16px; }
+  @media (max-width: 600px) { .ttab thead { display: none; } .ttab, .ttab tbody, .ttab tr, .ttab td { display: block; } .ttab tr { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; margin: 8px 0; padding: 6px 4px; } .ttab td { border: 0; padding: 3px 8px; } .ttab td[data-l]::before { content: attr(data-l) ": "; color: var(--mut); font-size: 12px; } }
   @media (max-width: 520px) { .sek button { padding: 10px 4px; font-size: 12.5px; } .sek i { margin-left: 3px; padding: 0 5px; } }
 </style>
 <link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=1"></script><script src="tema.js?v=1"></script>
@@ -52,7 +55,7 @@
   <h1>📬 Gelenler <i id="say-top" class="say-rozet" hidden></i></h1>
   <div class="paylas">🔗 Herkese açık sayfa: <a href="iletisim" target="_blank"><code>animasyonlu-tarih.netlify.app/iletisim</code></a> <button class="dug-k" id="link-kopya" style="margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid var(--v);background:var(--v2);color:var(--yazi);cursor:pointer">📋 Kopyala</button>
     <div class="mut" style="margin-top:4px">Instagram bio linkine koy. Doğrudan soru önerisi için: <code>/iletisim?konu=soru</code></div></div>
-  <div class="sek" id="sek"><button data-s="soru" class="on">💡 Soru önerileri<i id="say-soru" class="gizli">0</i></button><button data-s="mesaj">✉️ Mesajlar<i id="say-mesaj" class="gizli">0</i></button><button data-s="reklam">📢 Reklam / iş birliği<i id="say-reklam" class="gizli">0</i></button></div>
+  <div class="sek" id="sek"><button data-s="soru" class="on">💡 Soru önerileri<i id="say-soru" class="gizli">0</i></button><button data-s="takipci">👥 Takipçi soruları</button><button data-s="mesaj">✉️ Mesajlar<i id="say-mesaj" class="gizli">0</i></button><button data-s="reklam">📢 Reklam / iş birliği<i id="say-reklam" class="gizli">0</i></button></div>
   <div class="filtre" id="filtre"></div>
   <div id="liste" class="mut">Yükleniyor…</div>
 </div>
@@ -68,8 +71,10 @@
   }
   const DURUM = { inceleniyor: ["⏳ Bekliyor", "r-bekle"], daha_once_sorulmus: ["🔁 Daha önce sorulmuş", "r-red"], bankaya_eklendi: ["✅ Bankada", "r-ok"], reddedildi: ["✗ Reddedildi", "r-red"], yeni: ["🆕 Yeni", "r-bekle"], okundu: ["👀 Okundu", ""], cevaplandi: ["💬 Cevaplandı", "r-ok"] };
   const FIL = { soru: [["inceleniyor", "Bekleyen"], ["bankaya_eklendi", "Bankada"], ["daha_once_sorulmus", "Daha önce sorulmuş"], ["reddedildi", "Reddedilen"], ["", "Hepsi"]], mesaj: [["yeni", "Yeni"], ["okundu", "Okundu"], ["cevaplandi", "Cevaplandı"], ["", "Hepsi"]] };
-  FIL.reklam = FIL.mesaj;
-  const S = { sek: ["mesaj", "reklam"].includes(localStorage.getItem("gelen_sek")) ? localStorage.getItem("gelen_sek") : "soru", fil: {}, L: { soru: [], mesaj: [], reklam: [] } };
+  FIL.reklam = FIL.mesaj; FIL.takipci = [["", "Hepsi"], ["bekliyor", "⏳ Bekliyor"], ["bankada", "✅ Bankada"], ["videoda", "🎬 Videoda"]];
+  const TDUR = { bekliyor: ["⏳ Bekliyor", "r-bekle"], bankada: ["✅ Bankada", "r-ok"], videoda: ["🎬 Videoda", "r-ok"] };
+  const SEKS = ["soru", "takipci", "mesaj", "reklam"], ilkSek = location.hash.slice(1) || localStorage.getItem("gelen_sek");
+  const S = { sek: SEKS.includes(ilkSek) ? ilkSek : "soru", fil: {}, L: { soru: [], mesaj: [], reklam: [], takipci: [] } };
   const tarih = (z) => new Date(z).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const okunmamis = (x) => (x.tur === "soru" ? x.durum === "inceleniyor" && !x.goruldu : x.durum === "yeni");
   function sayac() {
@@ -82,7 +87,7 @@
     const f = S.fil[S.sek] ?? FIL[S.sek][0][0];
     $("filtre").innerHTML = FIL[S.sek].map(([k, l]) => `<button data-f="${k}" class="${k === f ? "on" : ""}">${l} (${k ? S.L[S.sek].filter((x) => x.durum === k).length : S.L[S.sek].length})</button>`).join("");
     const L = S.L[S.sek].filter((x) => !f || x.durum === f);
-    $("liste").innerHTML = L.length ? L.map(S.sek === "soru" ? soruHtml : mesajHtml).join("") : '<div class="mut">Bu filtrede kayıt yok.</div>';
+    $("liste").innerHTML = S.sek === "takipci" ? takipciHtml(L) : L.length ? L.map(S.sek === "soru" ? soruHtml : mesajHtml).join("") : '<div class="mut">Bu filtrede kayıt yok.</div>';
     sayac();
   }
   const detayBtn = (x) => `${okunmamis(x) ? '<span class="nokta" title="Okunmadı"></span>' : ""}<button class="ac-d" data-detay title="Tüm ayrıntılar">🔎 Detay</button>`;
@@ -96,6 +101,12 @@
       <input type="text" data-a="not" value="${esc(x.not || "")}" placeholder="Gönderene not (isteğe bağlı, takipte görünür)">
       <div class="dug">${x.durum !== "bankaya_eklendi" ? '<button class="ok" data-is="bankaya_ekle">✓ Bankaya ekle</button>' : ""}<button class="alt" data-is="kaydet">💾 Kaydet</button>${x.durum !== "reddedildi" ? '<button class="red" data-is="reddet">✗ Reddet</button>' : ""}${x.durum !== "daha_once_sorulmus" ? '<button data-is="tekrar">🔁 Daha önce sorulmuş</button>' : ""}${x.durum !== "inceleniyor" && x.durum !== "bankaya_eklendi" ? '<button data-is="geri">↩︎ Beklemeye al</button>' : ""}</div><div class="msj"></div></div>`;
   }
+  function takipciHtml(L) { // 👥 iletişim formundan gelip kabul edilen / bekleyen sorular
+    if (S.tHata) return `<div class="msj h">${esc(S.tHata)}</div>`;
+    if (!L.length) return '<div class="mut">Bu filtrede takipçi sorusu yok.</div>';
+    return `<div class="mut" style="margin-bottom:6px">İletişim formundan gelen sorular. ✅ = adının videoda yazılmasına izin verdi. Satıra dokun → ayrıntılar.</div><div class="ttab-sar"><table class="ttab"><thead><tr><th>Harf</th><th>Soru</th><th>Cevap</th><th>Soran</th><th>Durum</th></tr></thead><tbody>${L.map((x, i) => { const [d, c] = TDUR[x.durum] || [x.durum, ""];
+      return `<tr data-t="${i}"><td class="th">${esc(x.harf)}</td><td data-l="Soru">${esc(x.soru)}</td><td data-l="Cevap"><b>${esc(x.cevap)}</b></td><td data-l="Soran">${x.soran && x.soran !== "anonim" ? esc(x.soran) + (x.riza ? " ✅" : "") : '<span class="mut">anonim</span>'}</td><td data-l="Durum"><span class="rozet ${c}">${d}</span>${x.durum === "videoda" ? `<div class="mut" style="margin-top:3px">${x.bolum ? x.bolum + ". bölüm" : esc(x.quiz || "")}</div>` : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
+  }
   function mesajHtml(x) {
     const [d, c] = DURUM[x.durum] || [x.durum, ""];
     const kim = x.tur === "reklam" ? `📢 <b>${esc(x.firma)}</b>${x.instagram ? " · " + esc(x.instagram) : ""}${x.telefon ? ` · 📞 <a href="tel:${esc(x.telefon)}">${esc(x.telefon)}</a>` : ""}` : `✉️ ${x.isim ? "<b>" + esc(x.isim) + "</b>" : "anonim"}`;
@@ -107,6 +118,7 @@
   async function yukle(sessiz) {
     try { const [a, b] = await Promise.all([api("iletisim_liste", { tur: "soru" }), api("iletisim_liste", { tur: "mesaj" })]); S.L.soru = a.liste || []; const M = b.liste || []; S.L.mesaj = M.filter((x) => x.tur !== "reklam"); S.L.reklam = M.filter((x) => x.tur === "reklam");
       // kullanıcı bir alana yazıyorsa listeyi yeniden çizme (yazdığı silinmesin), yalnız sayaçlar
+      api("takipci_sorulari").then((t) => { S.L.takipci = t.liste || []; S.tHata = ""; }).catch((e) => { S.tHata = e.message; }).then(() => { if (S.sek === "takipci" && !(sessiz && document.activeElement?.closest?.("#liste"))) ciz(); });
       if (sessiz && document.activeElement?.closest?.("#liste")) sayac(); else ciz(); }
     catch (e) { if (!sessiz) $("liste").innerHTML = `<div class="msj h">${esc(e.message)}</div>`; }
   }
@@ -114,6 +126,9 @@
   function detay(kod) { const x = [...S.L.soru, ...S.L.mesaj, ...S.L.reklam].find((y) => y.kod === kod); if (!x) return;
     Detay.ac(x, { api, sonra: (k) => { guncelle(k); ciz(); } }); }
   $("liste").addEventListener("click", (e) => { // kartın boş yerine / 🔎 Detay'a dokun → detay penceresi (alan ve düğmeler kendi işini yapar)
+    const tr = e.target.closest("[data-t]"); if (tr) { const f = S.fil.takipci ?? "", x = S.L.takipci.filter((y) => !f || y.durum === f)[+tr.dataset.t]; if (!x) return;
+      const k = x.kayit || { tur: "soru", kod: x.banka_id || "—", harf: x.harf, soru: x.soru, cevap: x.cevap, gonderen: x.soran, durum: "bankaya_eklendi", banka_id: x.banka_id, zaman: x.zaman || new Date().toISOString(), gecmis: [] };
+      return Detay.ac(k, { api, sonra: (y) => { guncelle(y); yukle(true); } }); }
     const o = e.target.closest("[data-kod]"); if (!o) return;
     if (!e.target.closest("[data-detay]") && e.target.closest("input, textarea, button, a, select, label")) return;
     detay(o.dataset.kod);
