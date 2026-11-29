@@ -60,6 +60,14 @@ def yerlesim(v):
 
 def main(v, script, bekci_ac=False):
     T = json.load(open(v + ".times.json")); S = json.load(open(script)); hata = []
+    if S.get("format") in ("dogru_yanlis", "soz_kimin"):  # kart formatlari: harf kontrolleri yok; yalniz sure/kayma (uyari)
+        pr = lambda k: float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", k, "-show_entries", "stream=duration", "-of", "csv=p=0", v], capture_output=True, text=True).stdout.strip())
+        va, aa = pr("v:0"), pr("a:0"); U = []
+        if abs(va - aa) > 0.1: U.append(f"Ses ile görüntü süresi farklı (video {va:.2f} / ses {aa:.2f})")
+        if va > 177.5: U.append(f"Süre {va:.1f} sn (en fazla 177 sn)")
+        if len(T) != len(S.get("sorular") or []): U.append("Soru sayısı ile video zamanları tutmuyor")
+        if UYARI_JSON: json.dump({"sure": round(va, 1), "uyarilar": U, "ham": U}, open(UYARI_JSON, "w"), ensure_ascii=False, indent=1)
+        print("kart format kontrol:", U or "sorun yok"); return 1 if va > 177.5 else 0
     qs = {x["harf"]: S["sahneler"][1+2*i]["lines"][0].split(" harfi.", 1)[1] for i, x in enumerate(T)}
     ans = {x["harf"]: S["sahneler"][2+2*i]["lines"][0].rstrip(".") for i, x in enumerate(T)}
     pr = lambda k: subprocess.run(["ffprobe", "-v", "error", "-select_streams", k, "-show_entries", "stream=duration", "-of", "csv=p=0", v], capture_output=True, text=True).stdout.strip()

@@ -72,6 +72,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("out"); ap.add_argument("--bolum", type=int)
     ap.add_argument("--format", default="", help="harf-bul = 'HARFLERDEN BUL' kapagi (script.json format alani da secer)")
     a = ap.parse_args()
-    if a.format == "harf-bul" or json.load(open(a.script)).get("format") == "harf-bul":
+    if json.load(open(a.script)).get("format") in ("dogru_yanlis", "soz_kimin"):
+        from kart_quiz import kapak as k_kapak; k_kapak(a.script, a.out)
+    elif a.format == "harf-bul" or json.load(open(a.script)).get("format") == "harf-bul":
         from harf_bul import kapak as hb_kapak; hb_kapak(a.script, a.out, a.bolum)
     else: kapak(a.script, a.out, a.bolum)

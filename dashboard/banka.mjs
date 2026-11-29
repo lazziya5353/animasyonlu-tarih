@@ -87,8 +87,8 @@ export function toplamSure(L, { sikis = false, co = true, tema = 'tarih' } = {})
 
 // ───────── "Bankadan doldur" ─────────
 // adaylar: kullanılmamış, şüphesiz, sayfa + filtreler; haric(o) true dönerse (ör. yayınlanmış quizde sorulmuş) atlanır
-export function adaylar(banka, { sayfa = 'tarih', donem = '', zorluk = '', haric } = {}) {
-  const S = (banka?.sorular || []);
+export function adaylar(banka, { sayfa = 'tarih', donem = '', zorluk = '', haric, format = 'harf' } = {}) {
+  const S = (banka?.sorular || []).filter((x) => (x.format || 'harf') === format); // ayrı format sayfaları: Her Harfe yalnız formatsız/harf öğeleri görür
   const kullanilmisCevap = new Set(S.filter((x) => x.durum === 'kullanildi' && x.sayfa === sayfa).map((x) => norm(x.cevap)));
   return S.filter((x) => x.sayfa === sayfa && x.durum !== 'kullanildi' && !x.supheli && !kullanilmisCevap.has(norm(x.cevap))
     && (!donem || (donem === TAKIPCI ? takipciMi(x) : x.donem === donem)) && (!zorluk || (zorluk === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === zorluk)) && !(haric && haric(x)));
@@ -225,7 +225,13 @@ export const ILETISIM_URL = 'https://animasyonlu-tarih.netlify.app/iletisim';
 export const RIZA_METIN = "Kullanıcı adımın/ismimin videoda ve açıklamada 'Soran' olarak gösterilmesine izin veriyorum.";
 // Soran yalnız rıza (veya yönetici elle onayı) varsa gösterilir; rızasız eski kayıt = anonim
 export function soranGoster(x) { const g = gonderenNorm(x?.gonderen); if (!g || g === 'anonim') return 'anonim'; return (x.riza?.verildi === true || x.riza_override === true) ? g : 'anonim'; }
-export function aciklamaYap({ tema = 'tarih', n, nZor = 0, bolum = '', kanca = '', soranlar = [], link = ILETISIM_URL } = {}) {
+export const FORMAT_ACIK = { dogru_yanlis: ['Doğru mu yanlış mı? ✅❌', 'Her ifadeyi oku, 3 saniyede karar ver!'], soz_kimin: ['Bu söz kimin? 💬', 'Ünlü sözlerin gerçek sahipleri; bazıları sandığın kişi değil!'] };
+export function aciklamaYap({ tema = 'tarih', n, nZor = 0, bolum = '', kanca = '', soranlar = [], link = ILETISIM_URL, format = '' } = {}) {
+  if (FORMAT_ACIK[format]) { // yeni formatlar: kendi başlığı, harf yok
+    const k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim(), G = [...new Set((soranlar || []).map((o) => gonderenNorm(typeof o === 'string' ? o : o?.soran)).filter((g) => g && g !== 'anonim'))];
+    return [[up(bolum).trim(), k].filter(Boolean).join(' · '), '', FORMAT_ACIK[format][0], FORMAT_ACIK[format][1], `${n} soru. Bakalım kaçını bileceksin? 🤔`, 'Puanını yorumlara yaz 👇', '',
+      ...(G.length ? [`Soru önerenler: ${G.join(', ')}`] : []), `💡 Soru öner / iletişim: ${link}`].join('\n');
+  }
   const spor = tema === 'spor', k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim();
   // soranlar: ["@a"] veya [{harf:"G", soran:"@a"}] — harf varsa "G harfi sorusu: @a" yazilir
   const S = [], H = [];
@@ -254,6 +260,7 @@ export function projeAciklama(sc, bolumVars = '') {
   const H = sc?.sahneler || [], n = Math.max(0, Math.floor((H.length - 2) / 2)), nZor = H.filter((s, i) => i % 2 === 1 && s?.zorluk === 'zor').length;
   const K = sc?.kapak && typeof sc.kapak === 'object' ? sc.kapak : {};
   const bolum = K.bolum || (sc?.bolum_no ? `${sc.bolum_no}. BÖLÜM` : bolumVars);
+  if (FORMAT_ACIK[sc?.format]) return aciklamaYap({ format: sc.format, tema: sc?.tema === 'spor' ? 'spor' : 'tarih', n: (sc.sorular || []).length || n, bolum, kanca: K.kanca || '', soranlar: (sc.sorular || []).map((q) => q.soran).filter(Boolean) });
   return aciklamaYap({ tema: sc?.tema === 'spor' ? 'spor' : 'tarih', n, nZor, bolum, kanca: K.kanca || '', soranlar: projeSoranlar(sc) });
 }
 // Yoruma sabitlenecek mesaj (cevap anahtarı DEĞİL): rızalı soranlar varsa teşekkür, yoksa genel etkileşim

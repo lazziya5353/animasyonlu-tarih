@@ -1,0 +1,110 @@
+{
+ "tema": "tarih",
+ "otomatik": true,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "dusunme_sabit": true,
+ "cevap_oku": true,
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+15%",
+ "tempo": 1.1,
+ "kaynak": "hizli-studyo",
+ "ses_secimi": "ahmet",
+ "durum": "onaylandi",
+ "sade": true,
+ "hashtagler": "",
+ "aciklama": "",
+ "format": "dogru_yanlis",
+ "slug": "dogru-yanlis-test-1",
+ "baslik": "Doğru mu Yanlış mı? Test",
+ "sahneler": [
+  {
+   "lines": [
+    "Doğru mu yanlış mı? Bakalım kaçını bileceksin!"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Napolyon çok kısa boyluydu. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Boyu yaklaşık bir virgül altmış sekiz ile bir virgül yetmiş metreydi; dönemin ortalamasıydı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Fatih Sultan Mehmet gemileri karadan yürüttü. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! 1453'te Haliç'e kızaklarla indirildi."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "sorular": [
+  {
+   "ifade": "Napolyon çok kısa boyluydu.",
+   "dogru": false,
+   "aciklama": "Boyu yaklaşık 1,68-1,70 m'ydi; dönemin ortalamasıydı."
+  },
+  {
+   "ifade": "Fatih Sultan Mehmet gemileri karadan yürüttü.",
+   "dogru": true,
+   "aciklama": "1453'te Haliç'e kızaklarla indirildi."
+  }
+ ],
+ "seslendirme_metni": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!\nNapolyon çok kısa boyluydu. Doğru mu, yanlış mı?\nYanlış! Boyu yaklaşık bir virgül altmış sekiz ile bir virgül yetmiş metreydi; dönemin ortalamasıydı.\nFatih Sultan Mehmet gemileri karadan yürüttü. Doğru mu, yanlış mı?\nDoğru! 1453'te Haliç'e kızaklarla indirildi.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "kapak": {
+  "baslik": "",
+  "kanca": "",
+  "bolum": "",
+  "renk": "",
+  "halka": false
+ }
+}

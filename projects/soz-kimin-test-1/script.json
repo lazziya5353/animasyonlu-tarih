@@ -1,0 +1,112 @@
+{
+ "tema": "tarih",
+ "otomatik": true,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "dusunme_sabit": true,
+ "cevap_oku": true,
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+15%",
+ "tempo": 1.1,
+ "kaynak": "hizli-studyo",
+ "ses_secimi": "ahmet",
+ "durum": "onaylandi",
+ "sade": true,
+ "hashtagler": "",
+ "aciklama": "",
+ "format": "soz_kimin",
+ "slug": "soz-kimin-test-1",
+ "baslik": "Bu Söz Kimin? Test",
+ "sahneler": [
+  {
+   "lines": [
+    "Bu söz kimin? Bakalım kaçını bileceksin!"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ekmek yoksa pasta yesinler. Sence bu söz kimin?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaynağı belirsiz, Rousseau'nun anlattığı bir prenses. Marie Antoinette'in söylediğine dair kanıt yok."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Geldim, gördüm, yendim. Sence bu söz kimin?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Jül Sezar. MÖ 47, Zela Savaşı sonrası; Veni, vidi, vici."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "sorular": [
+  {
+   "soz": "Ekmek yoksa pasta yesinler.",
+   "sahip": "Kaynağı belirsiz (Rousseau'nun anlattığı bir prenses)",
+   "yanlis": "Marie Antoinette",
+   "aciklama": "Marie Antoinette'in söylediğine dair kanıt yok."
+  },
+  {
+   "soz": "Geldim, gördüm, yendim.",
+   "sahip": "Jül Sezar",
+   "yanlis": "",
+   "aciklama": "MÖ 47, Zela Savaşı sonrası (Veni, vidi, vici)."
+  }
+ ],
+ "seslendirme_metni": "Bu söz kimin? Bakalım kaçını bileceksin!\nEkmek yoksa pasta yesinler. Sence bu söz kimin?\nKaynağı belirsiz, Rousseau'nun anlattığı bir prenses. Marie Antoinette'in söylediğine dair kanıt yok.\nGeldim, gördüm, yendim. Sence bu söz kimin?\nJül Sezar. MÖ 47, Zela Savaşı sonrası; Veni, vidi, vici.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "kapak": {
+  "baslik": "",
+  "kanca": "",
+  "bolum": "",
+  "renk": "",
+  "halka": false
+ }
+}

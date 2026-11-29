@@ -199,6 +199,7 @@ function baslik(ctx, T, G, alpha = 1, dy = 0) {
 export function soranCiz(ctx, sor) { const t = `Soran: ${sor}`; let s = 30; while (olc(ctx, t, 'M7', s) > 760 && s > 20) s -= 2; yaz(ctx, t, CX, 1752, 'M7', s, 'rgb(225,210,190)'); }
 // ───────── tek kare: o = {tema, apl, ef:{parilti,harf_pop,parcacik,baslik_giris}, Q:[{harf,soru,cevap,alt}], ev:[[qs,qe,as,ae,gone]], letters, outro, wm} ─────────
 export function kare(ctx, o, t) {
+  if (o.format) return kareKart(ctx, o, t);
   const T = TEMALAR[o.tema], G = T.vurgu, n = o.letters.length, ef = o.ef || {};
   ctx.drawImage(arkaPlan(o.tema, o.apl), 0, 0);
   if (ef.baslik_giris && t < 0.9) { const e = 1 - (1 - Math.min(1, t / 0.9)) ** 3; baslik(ctx, T, G, e, 60 * (1 - e)); } else baslik(ctx, T, G);
@@ -224,6 +225,53 @@ export function kare(ctx, o, t) {
     ctx.font = FONT.M9(44); const w = ctx.measureText(T.hesap).width + 8, wx = CX - w / 2 + 230 * Math.sin(t * 0.21), wy = CY - 30 + 330 * Math.sin(t * 0.13 + 1.1);
     ctx.fillStyle = 'rgba(255,255,255,0.17)'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(T.hesap, wx + 4, wy + 4 + 0.7 * 44);
   }
+}
+
+// ───────── yeni formatlar: kart_quiz.py (dy_quiz.py / soz_quiz.py) ile aynı yerleşim (basit çizim) ─────────
+const KBAS = { dogru_yanlis: ['DOĞRU MU', 'YANLIŞ MI?'], soz_kimin: ['BU SÖZ', 'KİMİN?'] }, KSOR = { dogru_yanlis: 'Doğru mu yanlış mı?', soz_kimin: 'Sence kimin?' };
+function satirBol(ctx, t, tip, s0, mw, maxl, min = 30) {
+  let s = s0, L = [];
+  for (; s >= min; s -= 2) { ctx.font = FONT[tip](s); L = []; let c = ''; for (const w of String(t).split(/\s+/)) { const d = (c + ' ' + w).trim(); if (ctx.measureText(d).width <= mw || !c) c = d; else { L.push(c); c = w; } } L.push(c); if (L.length <= maxl && L.every((l) => ctx.measureText(l).width <= mw)) break; }
+  return [Math.max(s, min), L];
+}
+export function kareKart(ctx, o, t) {
+  const T = TEMALAR[o.tema], G = T.vurgu, n = o.Q.length, f = o.format;
+  ctx.drawImage(arkaPlan(o.tema, o.apl), 0, 0); yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
+  aralikli(ctx, KBAS[f][0], 235, 'M9', 44, '#fff', 9); yaz(ctx, KBAS[f][1], CX, 340, 'C', 92, rgb(G));
+  if (t >= o.outro || t < o.ev[0][0]) {
+    ctx.save(); ctx.globalAlpha = t >= o.outro ? Math.min(1, (t - o.outro) / 0.3) : Math.min(1, t / 0.4);
+    if (t >= o.outro) { yaz(ctx, 'KAÇINI', CX, 1010, 'C', 104, rgb(G)); yaz(ctx, 'BİLDİN?', CX, 1130, 'C', 104, rgb(G)); yaz(ctx, 'YORUMLARA YAZ', CX, 1215, 'M9', 38, '#fff'); }
+    else { yaz(ctx, `${n} SORU`, CX, 1010, 'C', 104, rgb(G)); yaz(ctx, 'KAÇINI BİLECEKSİN?', CX, 1100, 'M9', 40, '#fff'); }
+    ctx.restore();
+  } else {
+    let cur = 0; o.ev.forEach((e, i) => { if (t >= e[0]) cur = i; }); const [qs, qe, as_, , gone] = o.ev[cur], q = o.Q[cur];
+    ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (t - qs) / 0.25, (gone - t) / 0.25));
+    yaz(ctx, `${cur + 1} / ${n}`, CX, 545, 'M9', 40, rgb(G));
+    ctx.beginPath(); ctx.roundRect(90, 600, 900, 560, 40); ctx.fillStyle = 'rgba(0,0,0,0.47)'; ctx.fill(); ctx.strokeStyle = rgb(G); ctx.lineWidth = 3; ctx.stroke();
+    const soz = f === 'soz_kimin';
+    if (soz) { ctx.font = FONT.C(210); ctx.fillStyle = rgb(G, 0.78); ctx.textAlign = 'left'; ctx.fillText('“', 130, 790); ctx.textAlign = 'right'; ctx.fillText('”', 950, 1200); }
+    const [s, L] = satirBol(ctx, q.soru, soz ? 'C' : 'M7', soz ? 64 : 58, soz ? 740 : 780, soz ? 5 : 6, soz ? 34 : 32), h = Math.floor(s * 1.28); let y = 880 - h * L.length / 2;
+    for (const l of L) { yaz(ctx, l, CX, y, soz ? 'C' : 'M7', s, '#fff', 'mt'); y += h; }
+    if (t < as_) {
+      yaz(ctx, KSOR[f], CX, 1265, 'M7', 48, '#fff');
+      ctx.beginPath(); ctx.arc(CX, 1400, 69, 0, 7); ctx.strokeStyle = 'rgb(90,80,70)'; ctx.lineWidth = 10; ctx.stroke();
+      if (t >= qe) { ctx.beginPath(); ctx.arc(CX, 1400, 69, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(1, (t - qe) / (as_ - qe))); ctx.strokeStyle = 'rgb(200,60,50)'; ctx.stroke(); }
+    } else {
+      const dt = t - as_, p = Math.min(1, dt / 0.25), sc = 1.6 - 0.6 * (1 - (1 - p) ** 3); let ay = 1560;
+      ctx.save(); ctx.globalAlpha *= Math.min(1, dt / 0.15); ctx.translate(CX, 1415); ctx.scale(sc, sc);
+      if (!soz) { const ok = /^D/.test(q.cevap), c = ok ? [70, 200, 120] : [226, 64, 52], tx = (ok ? '✓ ' : '✗ ') + (ok ? 'DOĞRU' : 'YANLIŞ'); ctx.rotate(-6 * Math.PI / 180); ctx.font = FONT.M9(96); const w = ctx.measureText(tx).width + 90;
+        ctx.beginPath(); ctx.roundRect(-w / 2, -90, w, 180, 28); ctx.fillStyle = rgb(c, 0.16); ctx.fill(); ctx.strokeStyle = rgb(c); ctx.lineWidth = 12; ctx.stroke(); yaz(ctx, tx, 0, 0, 'M9', 96, rgb(c), 'mm'); }
+      else { const [s2, L2] = satirBol(ctx, up(q.cevap), 'C', 84, 900, 2, 36); let yy = -Math.floor(s2 * 1.18) * L2.length / 2; for (const l of L2) { yaz(ctx, l, 0, yy, 'C', s2, rgb(G), 'mt'); yy += Math.floor(s2 * 1.18); } }
+      ctx.restore();
+      if (soz && q.yanlis) { const tx = `Sanılan: ${q.yanlis}`; let fs = 40; while (fs > 24 && olc(ctx, tx, 'M9', fs) > 820) fs -= 2; const w = olc(ctx, tx, 'M9', fs), pre = olc(ctx, 'Sanılan: ', 'M9', fs);
+        yaz(ctx, tx + '  ✗', CX, 1535, 'M9', fs, 'rgb(226,64,52)'); ctx.beginPath(); ctx.moveTo(CX - w / 2 - olc(ctx, '  ✗', 'M9', fs) / 2 + pre, 1535 - fs * 0.33); ctx.lineTo(CX + w / 2 - olc(ctx, '  ✗', 'M9', fs) / 2, 1535 - fs * 0.33); ctx.strokeStyle = 'rgb(226,64,52)'; ctx.lineWidth = 5; ctx.stroke(); ay = 1575; }
+      if (dt > 0.15 && q.alt) { const [s3, L3] = satirBol(ctx, q.alt, 'M7', 36, 860, 3, 24); L3.forEach((l, i) => yaz(ctx, l, CX, ay + i * Math.floor(s3 * 1.3), 'M7', s3, rgb(KREM), 'mt')); }
+    }
+    if (q.soran) soranCiz(ctx, q.soran);
+    ctx.restore();
+  }
+  ctx.font = FONT.M9(44); const w = ctx.measureText(T.hesap).width + 8, wx = CX - w / 2 + 230 * Math.sin(t * 0.21), wy = CY - 30 + 330 * Math.sin(t * 0.13 + 1.1);
+  ctx.fillStyle = 'rgba(255,255,255,0.17)'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(T.hesap, wx + 4, wy + 4 + 0.7 * 44);
 }
 
 // ───────── kapak (quiz_kapak.py kapak() "kapak" dalı ile aynı) ─────────
