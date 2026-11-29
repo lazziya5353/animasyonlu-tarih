@@ -1,184 +1,208 @@
 {
- "hafta": "2026-W48",
+ "hafta": "2026-W49",
  "gunler": [
   {
-   "tarih": "2026-11-23",
+   "tarih": "2026-11-30",
    "gun": "Pazartesi",
    "olaylar": [
     {
-     "yil": 1248,
-     "baslik": "Sevilla Teslim Oldu",
-     "ozet": "16 aylık kuşatmanın ardından Sevilla, Kastilya Kralı III. Ferdinand'a teslim oldu.",
-     "yildiz": 3,
-     "neden": "Harita animasyonuna uygun, Endülüs'ün kaderi",
+     "yil": 1853,
+     "baslik": "Sinop Baskını",
+     "ozet": "Rus donanması sisli havada Sinop limanındaki Osmanlı filosunu yok etti ve Kırım Savaşı'nın yolunu açtı.",
+     "yildiz": 5,
+     "neden": "Türk tarihi, deniz haritası animasyonu, güçlü hikâye",
      "tur": "savas",
-     "kaynak": "https://en.wikipedia.org/wiki/Siege_of_Seville",
+     "kaynak": "https://tr.wikipedia.org/wiki/Sinop_Bask%C4%B1n%C4%B1",
+     "dogrulandi": true,
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 1872,
+     "baslik": "İlk Resmî Milli Futbol Maçı",
+     "ozet": "İskoçya ile İngiltere Glasgow'da 0-0 berabere kaldı; FIFA bunu ilk resmî milli maç sayar.",
+     "yildiz": 4,
+     "neden": "Futbol sevgisi, şaşırtıcı skor, kolay görselleştirme",
+     "tur": "dunya",
+     "kaynak": "https://en.wikipedia.org/wiki/1872_Scotland_v_England_football_match",
+     "dogrulandi": true,
      "durum": "bekliyor"
     }
    ]
   },
   {
-   "tarih": "2026-11-24",
+   "tarih": "2026-12-01",
    "gun": "Salı",
    "olaylar": [
     {
-     "yil": 1928,
-     "baslik": "Atatürk Başöğretmen Oldu",
-     "ozet": "Millet Mektepleri Talimatnamesi 24 Kasım 1928'de yayımlandı ve Atatürk Başöğretmen oldu.",
-     "yildiz": 5,
-     "neden": "Öğretmenler Günü, güçlü duygusal bağ",
-     "tur": "tarihte-bugun",
-     "kaynak": "https://tr.wikipedia.org/wiki/%C3%96%C4%9Fretmenler_G%C3%BCn%C3%BC",
+     "yil": 1990,
+     "baslik": "Manş Tüneli'nde Buluşma",
+     "ozet": "İngiliz ve Fransız işçiler Manş altındaki servis tünelinde buluştu.",
+     "yildiz": 3,
+     "neden": "Görsel mühendislik, merak uyandıran sahne",
+     "tur": "dunya",
+     "kaynak": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+     "dogrulandi": false,
      "durum": "bekliyor"
     },
     {
-     "yil": 1859,
-     "baslik": "Türlerin Kökeni Yayımlandı",
-     "ozet": "Charles Darwin'in 'Türlerin Kökeni' kitabı Londra'da yayımlandı.",
-     "yildiz": 4,
-     "neden": "Dünyayı değiştiren kitap, merak uyandırıcı",
+     "yil": 1955,
+     "baslik": "Rosa Parks'ın Otobüs Direnişi",
+     "ozet": "Montgomery'de otobüste yerini beyaz yolcuya vermeyi reddetti ve tutuklandı.",
+     "yildiz": 3,
+     "neden": "Güçlü duygusal etki, bilinen hikâye",
      "tur": "dunya",
-     "kaynak": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
+     "kaynak": "https://en.wikipedia.org/wiki/Rosa_Parks",
+     "dogrulandi": false,
      "durum": "bekliyor"
     }
    ]
   },
   {
-   "tarih": "2026-11-25",
+   "tarih": "2026-12-02",
    "gun": "Çarşamba",
    "olaylar": [
     {
-     "yil": 1925,
-     "baslik": "Şapka Kanunu Kabul Edildi",
-     "ozet": "TBMM, 671 sayılı Şapka İktisası Hakkında Kanunu kabul etti; kanun 28 Kasım'da Resmî Gazete'de yayımlandı.",
-     "yildiz": 4,
-     "neden": "Cumhuriyet devrimlerinin en görsel sembolü",
-     "tur": "tarihte-bugun",
-     "kaynak": "https://tr.wikipedia.org/wiki/%C5%9Eapka_Devrimi",
+     "yil": 1805,
+     "baslik": "Austerlitz: Üç İmparator Muharebesi",
+     "ozet": "Napolyon, Rus ve Avusturya ordularını yenerek Üçüncü Koalisyon'u bitirdi.",
+     "yildiz": 5,
+     "neden": "Efsane savaş, harita animasyonuna çok uygun",
+     "tur": "savas",
+     "kaynak": "https://tr.wikipedia.org/wiki/Austerlitz_Muharebesi",
+     "dogrulandi": true,
      "durum": "bekliyor"
     },
     {
-     "yil": 1491,
-     "baslik": "Granada Antlaşması",
-     "ozet": "Granada Emirliği ile Kastilya-Aragon arasında teslim antlaşması imzalandı.",
-     "yildiz": 3,
-     "neden": "Elhamra görselleri, Osmanlı-Endülüs bağı",
+     "yil": 1942,
+     "baslik": "İlk Nükleer Zincir Reaksiyonu",
+     "ozet": "Fermi ve ekibi Chicago'da bir squash kortunun altında ilk kontrollü zincir reaksiyonu başlattı.",
+     "yildiz": 4,
+     "neden": "Şaşırtıcı mekân, dünyayı değiştiren an",
      "tur": "dunya",
-     "kaynak": "https://en.wikipedia.org/wiki/Treaty_of_Granada_(1491)",
+     "kaynak": "https://ahf.nuclearmuseum.org/ahf/history/chicago-pile-1/",
+     "dogrulandi": true,
      "durum": "bekliyor"
     }
    ]
   },
   {
-   "tarih": "2026-11-26",
+   "tarih": "2026-12-03",
    "gun": "Perşembe",
    "olaylar": [
     {
-     "yil": 1922,
-     "baslik": "Tutankamon'un Mezarı Açıldı",
-     "ozet": "Howard Carter, Tutankamon'un mezar odasına ilk kez göz attı.",
-     "yildiz": 5,
-     "neden": "Altın hazine, gizem, çok görsel",
+     "yil": 1967,
+     "baslik": "İlk İnsan Kalbi Nakli",
+     "ozet": "Christiaan Barnard Cape Town'da dünyanın ilk insan kalbi nakli ameliyatını yaptı.",
+     "yildiz": 4,
+     "neden": "Duygusal etki, tıp tarihinde dönüm noktası",
      "tur": "dunya",
-     "kaynak": "https://en.wikipedia.org/wiki/KV62",
-     "durum": "bekliyor"
-    },
-    {
-     "yil": 1949,
-     "baslik": "Hindistan Anayasası Kabul Edildi",
-     "ozet": "Hindistan Kurucu Meclisi anayasayı 26 Kasım 1949'da kabul etti.",
-     "yildiz": 2,
-     "neden": "Önemli ama Türk izleyiciye uzak",
-     "tur": "dunya",
-     "kaynak": "https://en.wikipedia.org/wiki/Constitution_of_India",
+     "kaynak": "https://en.wikipedia.org/wiki/Christiaan_Barnard",
+     "dogrulandi": false,
      "durum": "bekliyor"
     }
    ]
   },
   {
-   "tarih": "2026-11-27",
+   "tarih": "2026-12-04",
    "gun": "Cuma",
    "olaylar": [
     {
-     "yil": 1895,
-     "baslik": "Nobel Vasiyetini İmzaladı",
-     "ozet": "Alfred Nobel, servetini ödüllere ayıran vasiyetini Paris'te imzaladı.",
+     "yil": 1872,
+     "baslik": "Mary Celeste Okyanusta Bulundu",
+     "ozet": "Mürettebatsız Mary Celeste, Atlantik'te Dei Gratia gemisi tarafından yalpalarken bulundu.",
      "yildiz": 4,
-     "neden": "Dinamitten barış ödülüne ilginç dönüş",
+     "neden": "Gizem, deniz görselleri, yüksek merak",
      "tur": "dunya",
-     "kaynak": "https://en.wikipedia.org/wiki/Alfred_Nobel",
+     "kaynak": "https://en.wikipedia.org/wiki/Mary_Celeste",
+     "dogrulandi": false,
      "durum": "bekliyor"
     }
    ]
   },
   {
-   "tarih": "2026-11-28",
+   "tarih": "2026-12-05",
    "gun": "Cumartesi",
    "olaylar": [
     {
-     "yil": 1520,
-     "baslik": "Magellan Pasifik'e Girdi",
-     "ozet": "Magellan'ın filosu, bugün onun adını taşıyan boğazdan geçip Pasifik'e açıldı.",
-     "yildiz": 4,
-     "neden": "Harita animasyonuna çok uygun keşif",
-     "tur": "dunya",
-     "kaynak": "https://en.wikipedia.org/wiki/Ferdinand_Magellan",
+     "yil": 1934,
+     "baslik": "Türk Kadınına Seçme ve Seçilme Hakkı",
+     "ozet": "Anayasa değişikliğiyle Türk kadınları milletvekili seçme ve seçilme hakkını kazandı.",
+     "yildiz": 5,
+     "neden": "Gurur verici Türk tarihi, güçlü duygusal etki",
+     "tur": "tarihte-bugun",
+     "kaynak": "https://en.wikipedia.org/wiki/Women_in_Turkey",
+     "dogrulandi": false,
      "durum": "bekliyor"
     },
     {
-     "yil": 1912,
-     "baslik": "Arnavutluk Bağımsızlığını İlan Etti",
-     "ozet": "Ismail Qemali, Vlorë'de Arnavutluk'un bağımsızlığını ilan etti.",
-     "yildiz": 3,
-     "neden": "Balkan Savaşları, Osmanlı bağlantısı",
+     "yil": 1791,
+     "baslik": "Mozart'ın Vefatı",
+     "ozet": "Mozart Viyana'da öldü; Requiem'i yarım kaldı.",
+     "yildiz": 4,
+     "neden": "Duygusal hikâye, müzik ve görsellik",
      "tur": "dunya",
-     "kaynak": "https://en.wikipedia.org/wiki/Albanian_Declaration_of_Independence",
+     "kaynak": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+     "dogrulandi": false,
      "durum": "bekliyor"
     }
    ]
   },
   {
-   "tarih": "2026-11-29",
+   "tarih": "2026-12-06",
    "gun": "Pazar",
    "olaylar": [
     {
-     "yil": 1899,
-     "baslik": "FC Barcelona Kuruldu",
-     "ozet": "Joan Gamper öncülüğünde FC Barcelona kuruldu.",
-     "yildiz": 4,
-     "neden": "Futbol sevenler için yüksek ilgi",
+     "yil": 1917,
+     "baslik": "Finlandiya Bağımsızlığını İlan Etti",
+     "ozet": "Finlandiya parlamentosu 6 Aralık 1917'de bağımsızlık ilan etti.",
+     "yildiz": 3,
+     "neden": "Harita animasyonu uygun, Türkiye'de az bilinir",
      "tur": "dunya",
-     "kaynak": "https://en.wikipedia.org/wiki/FC_Barcelona",
+     "kaynak": "https://en.wikipedia.org/wiki/Finnish_Declaration_of_Independence",
+     "dogrulandi": false,
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 343,
+     "baslik": "Aziz Nikolaos Günü (Demre)",
+     "ozet": "Myra (Demre) piskoposu Nikolaos'un anma günü 6 Aralık'tır; ölüm yılı kesin değildir.",
+     "yildiz": 4,
+     "neden": "Noel Baba efsanesi, Türkiye bağlantısı",
+     "tur": "tarihte-bugun",
+     "kaynak": "https://en.wikipedia.org/wiki/Saint_Nicholas",
+     "dogrulandi": false,
      "durum": "bekliyor"
     }
    ]
   }
  ],
  "savas_onerisi": {
-  "baslik": "Varna Savaşı",
-  "yil": 1444,
-  "taraflar": "Osmanlı (II. Murad) - Macar-Polonya haçlı ordusu (I. Ulászló, Hunyadi)",
-  "sonuc": "Osmanlı zaferi; Kral I. Ulászló savaşta öldü",
-  "ozet": "10 Kasım 1444'te Varna yakınlarında Osmanlı ordusu Macar-Polonya haçlı ordusunu yendi.",
-  "neden": "İki taraf net, harita ve hareket animasyonuna uygun",
-  "harita_bolgesi": "avrupa_ortadogu"
+  "baslik": "Malazgirt Muharebesi",
+  "yil": 1071,
+  "taraflar": "Büyük Selçuklu Devleti (Alp Arslan) – Bizans İmparatorluğu (IV. Romanos Diogenes)",
+  "sonuc": "Selçuklu zaferi; Romanos esir düştü, Anadolu'nun kapıları Türklere açıldı.",
+  "ozet": "Alp Arslan, Doğu Anadolu'da Bizans ordusunu yenerek Anadolu'nun Türkleşmesinin yolunu açtı.",
+  "neden": "Anadolu'nun dönüm noktası, iki taraf, net harita",
+  "harita_bolgesi": "anadolu",
+  "kaynak": "https://tr.wikipedia.org/wiki/Malazgirt_Muharebesi",
+  "dogrulandi": false
  },
  "onerilen": [
   {
-   "baslik": "Başöğretmen Atatürk: 24 Kasım 1928",
-   "tarih": "2026-11-24",
+   "baslik": "5 Aralık 1934: Türk Kadınına Seçme ve Seçilme Hakkı",
+   "tarih": "2026-12-05",
    "tur": "tarihte-bugun"
   },
   {
-   "baslik": "Tutankamon'un Mezarı: Altın Kapıdan İlk Bakış",
-   "tarih": "2026-11-26",
-   "tur": "dunya"
+   "baslik": "Austerlitz: Napolyon'un Şaheseri",
+   "tarih": "2026-12-02",
+   "tur": "savas"
   },
   {
-   "baslik": "Türlerin Kökeni: Dünyayı Değiştiren Kitap",
-   "tarih": "2026-11-24",
-   "tur": "dunya"
+   "baslik": "Sinop Baskını: Ahşap Filonun Son Savaşı",
+   "tarih": "2026-11-30",
+   "tur": "savas"
   }
  ],
- "olusturma": "2026-11-22T22:15:04Z"
+ "olusturma": "2026-11-29T22:57:53Z"
 }

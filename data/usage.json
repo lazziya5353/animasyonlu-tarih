@@ -531,6 +531,13 @@
    "servis": "gemini-ses",
    "usd": 0.0,
    "detay": "Charon sesi (ücretsiz kota)"
+  },
+  {
+   "zaman": "2026-11-29T22:57:53Z",
+   "ajan": "arastirmaci",
+   "servis": "claude",
+   "usd": 0.2961,
+   "detay": "45562 giriş / 7964 çıkış token, 4 arama"
   }
  ]
 }
