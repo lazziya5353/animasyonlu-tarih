@@ -926,6 +926,10 @@ export default async (req) => {
         return json({ ok: true, instagram: await igRefresh(tok, await readJson("data/instagram.json")) });
       }
       case "ig_live": { // canlı panel: her tikte 2 çağrı (takipçi + son 5 medya); detay=1 iken (istemci en fazla 60 sn'de bir) son 5'in izlenmesi + son ~10 yorum
+        { // Meta otomasyon uyarısı: sunucu tarafı önbellek — kaç sekme açık olursa olsun Instagram'a en fazla 15 dk'da bir gidilir
+          const on = await igStore().get("canli_onbellek", { type: "json" }).catch(() => null);
+          if (on && Date.now() - on.t < 15 * 60e3) return json({ ...on.v, onbellek: true });
+        }
         const tok = await igTok(); if (!tok) return json({ hata: "Kayıtlı Instagram token'ı yok; önce token'ı kaydet" }, 400);
         try {
           const [hes, md] = await Promise.all([igCagir(tok, "GET", IG_UID(), { fields: "followers_count,username" }),
@@ -938,9 +942,10 @@ export default async (req) => {
                 for (const y of c.data || []) if (y.username !== hes.username) yorumlar.push({ id: y.id, kullanici: y.username, metin: y.text, zaman: y.timestamp, medya_id: m.id }); } catch {}
             }));
             yorumlar.sort((x, y) => String(y.zaman).localeCompare(String(x.zaman))); yorumlar = yorumlar.slice(0, 10); }
-          return json({ ok: true, zaman: new Date().toISOString(), followers_count: hes.followers_count,
+          const v = { ok: true, zaman: new Date().toISOString(), followers_count: hes.followers_count,
             medya: medya.map((m) => ({ id: m.id, baslik: (m.caption || "").trim().split("\n")[0].slice(0, 60), zaman: m.timestamp, kapak: m.thumbnail_url || m.media_url || null, like_count: m.like_count ?? null, comments_count: m.comments_count ?? null, views: m.views ?? null })),
-            yorumlar });
+            yorumlar };
+          await igStore().setJSON("canli_onbellek", { t: Date.now(), v }).catch(() => {}); return json(v);
         } catch (e) { const kod = +(String(e.message).match(/\[kod (\d+)\]/)?.[1] || 0); return json({ hata: String(e.message || e), kod, sinir: [4, 17, 32, 613].includes(kod) }, [4, 17, 32, 613].includes(kod) ? 429 : 502); }
       }
       case "run": { // ajanı çalıştır
