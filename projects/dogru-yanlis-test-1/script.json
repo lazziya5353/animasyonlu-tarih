@@ -14,8 +14,8 @@
  "ses_secimi": "ahmet",
  "durum": "onaylandi",
  "sade": true,
- "hashtagler": "",
- "aciklama": "",
+ "hashtagler": "#tarih #quiz #tarihquiz #bilgiyarışması #genelkültür #türktarihi #osmanlı #herharfebirsoru #keşfet #reels",
+ "aciklama": "Doğru mu yanlış mı? ✅❌\n\n2 soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇",
  "format": "dogru_yanlis",
  "slug": "dogru-yanlis-test-1",
  "baslik": "Doğru mu Yanlış mı? Test",
@@ -99,7 +99,7 @@
    "aciklama": "1453'te Haliç'e kızaklarla indirildi."
   }
  ],
- "seslendirme_metni": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!\nNapolyon çok kısa boyluydu. Doğru mu, yanlış mı?\nYanlış! Boyu yaklaşık bir virgül altmış sekiz ile bir virgül yetmiş metreydi; dönemin ortalamasıydı.\nFatih Sultan Mehmet gemileri karadan yürüttü. Doğru mu, yanlış mı?\nDoğru! 1453'te Haliç'e kızaklarla indirildi.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "seslendirme_metni": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!\nNapolyon çok kısa boyluydu. Doğru mu, yanlış mı?\nYanlış! Boyu yaklaşık bir virgül altmış sekiz ile bir virgül yetmiş metreydi; dönemin ortalamasıydı.\nFatih Sultan Mehmet gemileri karadan yürüttü. Doğru mu, yanlış mı?\nDoğru! bin dört yüz elli üçte Haliç'e kızaklarla indirildi.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
  "kapak": {
   "baslik": "",
   "kanca": "",
