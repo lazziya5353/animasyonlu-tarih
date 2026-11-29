@@ -1,0 +1,585 @@
+{
+ "baslik": "Her Harfe Bir Spor Sorusu 4",
+ "hook": "HER HARFE BİR SPOR SORUSU",
+ "slug": "her-harfe-spor-4",
+ "tema": "spor",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir spor sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Galatasaray'ı 1905'te kuran kişi kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ALİ SAMİ YEN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. Beşiktaş 1903'te hangi adla jimnastik kulübü olarak kuruldu?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BEREKET."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. Galatasaray'ın taraftarlar arasındaki ünlü lakabı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CİMBOM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ç harfi. Beşiktaş'ın efsane taraftar grubunun adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÇARŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "D harfi. Beşiktaş'ın stadı İstanbul'un hangi semtindedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "DOLMABAHÇE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. Beşiktaş'ın 90'lardaki Metin–Ali–. üçlüsünün üçüncü ismi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "FEYYAZ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Galatasaray Kulübü hangi okulda kuruldu?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "GALATASARAY LİSESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. Galatasaray'da \"Komandante\" lakaplı Rumen yıldız kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HAGİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "I harfi. 2022'de Galatasaray'a gelen Arjantinli golcü kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ICARDI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. Beşiktaş'ın yıllarca oynadığı efsane stadın adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İNÖNÜ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "K harfi. Beşiktaş'ın simgesi olan lakap nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "KARA KARTAL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. 7 Mart 2026 derbisinde kırmızı kart gören Galatasaraylı Alman yıldız kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "LEROY SANE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. İstanbul'un üç büyük kulübüyle de şampiyon olan Türk hoca kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MUSTAFA DENİZLİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. Süper Lig'de 4 şampiyonluğu olan Galatasaray hocası kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OKAN BURUK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "P harfi. 2000 UEFA Kupası finalinde son penaltıyı atan Galatasaray kaptanı kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "POPESCU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. Galatasaray'ın stadının bugünkü adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "RAMS PARK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Beşiktaş'ı 1984-2000 arasında yöneten efsane başkan kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SÜLEYMAN SEBA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ş harfi. Beşiktaş'ın İnönü'den önce maç yaptığı tarihi stat hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ŞEREF STADI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. Beşiktaş'ın stadının bugünkü sponsor adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TÜPRAŞ STADYUMU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. Mart 2026 derbisinde performansıyla öne çıkan Galatasaray kalecisi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "UĞURCAN ÇAKIR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "V harfi. Beşiktaş'ın 2016'da açılan stadının ilk adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "VODAFONE PARK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. 1991-92'de ligi yenilgisiz bitiren Beşiktaş'a ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "YENİLMEZ ARMADA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon spor'u takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Yorumlara yaz"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir spor sorusu! Hazır mısın?\nA harfi. Galatasaray'ı 1905'te kuran kişi kimdir?\nALİ SAMİ YEN.\nB harfi. Beşiktaş 1903'te hangi adla jimnastik kulübü olarak kuruldu?\nBEREKET.\nC harfi. Galatasaray'ın taraftarlar arasındaki ünlü lakabı nedir?\nCİMBOM.\nÇ harfi. Beşiktaş'ın efsane taraftar grubunun adı nedir?\nÇARŞI.\nD harfi. Beşiktaş'ın stadı İstanbul'un hangi semtindedir?\nDOLMABAHÇE.\nF harfi. Beşiktaş'ın 90'lardaki Metin–Ali–. üçlüsünün üçüncü ismi kim?\nFEYYAZ.\nG harfi. Galatasaray Kulübü hangi okulda kuruldu?\nGALATASARAY LİSESİ.\nH harfi. Galatasaray'da \"Komandante\" lakaplı Rumen yıldız kimdir?\nHAGİ.\nI harfi. 2022'de Galatasaray'a gelen Arjantinli golcü kimdir?\nICARDI.\nİ harfi. Beşiktaş'ın yıllarca oynadığı efsane stadın adı nedir?\nİNÖNÜ.\nK harfi. Beşiktaş'ın simgesi olan lakap nedir?\nKARA KARTAL.\nL harfi. 7 Mart 2026 derbisinde kırmızı kart gören Galatasaraylı Alman yıldız kim?\nLEROY SANE.\nM harfi. İstanbul'un üç büyük kulübüyle de şampiyon olan Türk hoca kimdir?\nMUSTAFA DENİZLİ.\nO harfi. Süper Lig'de 4 şampiyonluğu olan Galatasaray hocası kimdir?\nOKAN BURUK.\nP harfi. 2000 UEFA Kupası finalinde son penaltıyı atan Galatasaray kaptanı kim?\nPOPESCU.\nR harfi. Galatasaray'ın stadının bugünkü adı nedir?\nRAMS PARK.\nS harfi. Beşiktaş'ı 1984-2000 arasında yöneten efsane başkan kimdir?\nSÜLEYMAN SEBA.\nŞ harfi. Beşiktaş'ın İnönü'den önce maç yaptığı tarihi stat hangisidir?\nŞEREF STADI.\nT harfi. Beşiktaş'ın stadının bugünkü sponsor adı nedir?\nTÜPRAŞ STADYUMU.\nU harfi. Mart 2026 derbisinde performansıyla öne çıkan Galatasaray kalecisi kim?\nUĞURCAN ÇAKIR.\nV harfi. Beşiktaş'ın 2016'da açılan stadının ilk adı nedir?\nVODAFONE PARK.\nY harfi. 1991-92'de ligi yenilgisiz bitiren Beşiktaş'a ne denir?\nYENİLMEZ ARMADA.\nKaçını bildin? Yorumlara yaz, animasyon spor'u takip et.",
+ "alt_bilgi": {
+  "A": "Galatasaray'ın kurucusu",
+  "B": "Beşiktaş Bereket Jimnastik Kulübü",
+  "C": "Sarı-kırmızılılar",
+  "Ç": "Beşiktaş taraftar grubu",
+  "D": "Boğaz kıyısında",
+  "F": "Feyyaz Uçar",
+  "G": "1905",
+  "H": "Gheorghe Hagi",
+  "I": "Mauro Icardi",
+  "İ": "İnönü Stadı",
+  "K": "Kara Kartallar",
+  "L": "62. dakika",
+  "M": "GS, FB ve BJK ile şampiyon",
+  "O": "2022'den beri Galatasaray'da",
+  "P": "Gheorghe Popescu",
+  "R": "Seyrantepe",
+  "S": "\"Baba\" Seba",
+  "Ş": "Beşiktaş'ın ilk evi",
+  "T": "Eski adı Vodafone Park",
+  "U": "Galatasaray 1-0 kazandı",
+  "V": "2016",
+  "Y": "Gordon Milne dönemi"
+ },
+ "aciklama": "2. BÖLÜM · 22 SORU · KAÇINI BİLECEKSİN? DERBİ ÖZEL\n\nHer harfe bir spor sorusu! ⚽\n22 soru. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "ses_secimi": "ahmet",
+ "cevap_oku": false,
+ "kapak": {
+  "baslik": "HER HARFE BİR SPOR SORUSU",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN? DERBİ ÖZEL",
+  "bolum": "2. BÖLÜM",
+  "renk": "#5ee0b5",
+  "halka": true,
+  "arka_plan": "varsayilan"
+ },
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+15%",
+ "tempo": 1.1
+}
