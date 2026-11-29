@@ -461,6 +461,7 @@ async function iletisimGonder(req, b) {
   if (tur === "soru") {
     x.soru = T(b.soru, 200); x.cevap = T(b.cevap, 60).replace(/[.]+$/, ""); x.alt = T(b.alt, 120); x.konu = "tarih";
     if (x.soru.length < 8 || !x.cevap) return json({ hata: "Soru ve doğru cevap gerekli" }, 400);
+    try { const t = BK.soruToparla(x, { kisalt: false }).oneri; x.orijinal = { soru: x.soru, cevap: x.cevap, alt: x.alt }; x.soru = t.soru || x.soru; x.alt = t.alt ?? x.alt; } catch {} // gelirken otomatik bicim temizligi (tire, bosluk, ?), anlam degismez
     x.harf = BK.up(T(b.harf, 2)).slice(0, 1) || BK.ilkHarf(x.cevap); if (!BK.ABC.includes(x.harf)) x.harf = BK.ilkHarf(x.cevap);
     x.gonderen = b.anonim ? "anonim" : BK.gonderenNorm(b.gonderen) || "anonim";
     if (x.gonderen !== "anonim") { if (b.riza !== true) return json({ hata: "İsmin görünmesi için izin kutusunu işaretle (ya da anonim gönder)" }, 400); x.riza = { verildi: true, metin: BK.RIZA_METIN, zaman: x.zaman, ip_hash: ipH }; }
