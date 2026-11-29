@@ -1,0 +1,236 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-EmelNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir astroloji sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.52
+  },
+  {
+   "satir": "A harfi. Gök cisimlerinin sembolik etkilerini inceleyen alan nedir?",
+   "bas": 2.77,
+   "bit": 6.28
+  },
+  {
+   "satir": "Astroloji.",
+   "bas": 6.53,
+   "bit": 7.27
+  },
+  {
+   "satir": "B harfi. Venüs'ün yönettiği toprak burcu hangisidir?",
+   "bas": 7.52,
+   "bit": 10.51
+  },
+  {
+   "satir": "Boğa.",
+   "bas": 10.76,
+   "bit": 11.21
+  },
+  {
+   "satir": "D harfi. Güneş ile Ay'ın karşıt konumda olduğu Ay evresi nedir?",
+   "bas": 11.46,
+   "bit": 14.91
+  },
+  {
+   "satir": "Dolunay.",
+   "bas": 15.16,
+   "bit": 15.72
+  },
+  {
+   "satir": "E harfi. Ateş, toprak, hava ve su astrolojide ne olarak adlandırılır?",
+   "bas": 15.97,
+   "bit": 19.89
+  },
+  {
+   "satir": "Element.",
+   "bas": 20.14,
+   "bit": 20.69
+  },
+  {
+   "satir": "G harfi. Aslan burcunun yönetici gök cismi hangisidir?",
+   "bas": 20.94,
+   "bit": 24.12
+  },
+  {
+   "satir": "Güneş.",
+   "bas": 24.37,
+   "bit": 24.89
+  },
+  {
+   "satir": "H harfi. İkizler, Terazi ve Kova hangi element grubundadır?",
+   "bas": 25.14,
+   "bit": 28.66
+  },
+  {
+   "satir": "Hava.",
+   "bas": 28.91,
+   "bit": 29.31
+  },
+  {
+   "satir": "İ harfi. Merkür'ün yönettiği hava burcu hangisidir?",
+   "bas": 29.56,
+   "bit": 32.48
+  },
+  {
+   "satir": "İkizler.",
+   "bas": 32.73,
+   "bit": 33.34
+  },
+  {
+   "satir": "J harfi. Yay burcunun yönetici gezegeni hangisidir?",
+   "bas": 33.59,
+   "bit": 36.62
+  },
+  {
+   "satir": "Jüpiter.",
+   "bas": 36.87,
+   "bit": 37.49
+  },
+  {
+   "satir": "K harfi. Zodyağın ilk burcu hangisidir?",
+   "bas": 37.74,
+   "bit": 40.3
+  },
+  {
+   "satir": "Koç.",
+   "bas": 40.55,
+   "bit": 40.94
+  },
+  {
+   "satir": "L harfi. Kara Ay olarak da bilinen, Ay yörüngesinin en uzak noktası nedir?",
+   "bas": 41.19,
+   "bit": 45.21
+  },
+  {
+   "satir": "Lilith.",
+   "bas": 45.46,
+   "bit": 45.95
+  },
+  {
+   "satir": "M harfi. Kızıl gezegen olarak bilinen gezegen hangisidir?",
+   "bas": 46.2,
+   "bit": 49.38
+  },
+  {
+   "satir": "Mars.",
+   "bas": 49.63,
+   "bit": 50.13
+  },
+  {
+   "satir": "N harfi. Balık burcunun modern yöneticisi hangisidir?",
+   "bas": 50.38,
+   "bit": 53.39
+  },
+  {
+   "satir": "Neptün.",
+   "bas": 53.64,
+   "bit": 54.2
+  },
+  {
+   "satir": "O harfi. Satürn'ün yönettiği toprak burcu hangisidir?",
+   "bas": 54.45,
+   "bit": 57.41
+  },
+  {
+   "satir": "Oğlak.",
+   "bas": 57.66,
+   "bit": 58.06
+  },
+  {
+   "satir": "Ö harfi. Koç, Yengeç, Terazi ve Oğlak hangi niteliğe sahiptir?",
+   "bas": 58.31,
+   "bit": 62.16
+  },
+  {
+   "satir": "Öncü.",
+   "bas": 62.41,
+   "bit": 62.9
+  },
+  {
+   "satir": "P harfi. Akrep burcunun modern yöneticisi hangisidir?",
+   "bas": 63.15,
+   "bit": 66.28
+  },
+  {
+   "satir": "Plüton.",
+   "bas": 66.53,
+   "bit": 67.05
+  },
+  {
+   "satir": "R harfi. Gezegenin geri gidiyormuş gibi görünmesine ne denir?",
+   "bas": 67.3,
+   "bit": 70.54
+  },
+  {
+   "satir": "Retro.",
+   "bas": 70.79,
+   "bit": 71.37
+  },
+  {
+   "satir": "T harfi. Venüs'ün yönettiği hava burcu hangisidir?",
+   "bas": 71.62,
+   "bit": 74.52
+  },
+  {
+   "satir": "Terazi.",
+   "bas": 74.77,
+   "bit": 75.35
+  },
+  {
+   "satir": "U harfi. Kova burcunun modern yönetici gezegeni hangisidir?",
+   "bas": 75.6,
+   "bit": 78.85
+  },
+  {
+   "satir": "Uranüs.",
+   "bas": 79.1,
+   "bit": 79.67
+  },
+  {
+   "satir": "Ü harfi. Astrolojide yüz yirmi derecelik açıya ne ad verilir?",
+   "bas": 79.92,
+   "bit": 83.39
+  },
+  {
+   "satir": "Üçgen.",
+   "bas": 83.64,
+   "bit": 84.19
+  },
+  {
+   "satir": "V harfi. Aşk ve güzellikle ilişkilendirilen gezegen hangisidir?",
+   "bas": 84.44,
+   "bit": 88.02
+  },
+  {
+   "satir": "Venüs.",
+   "bas": 88.27,
+   "bit": 88.78
+  },
+  {
+   "satir": "Y harfi. Doğum anında doğu ufkunda yükselen burca ne denir?",
+   "bas": 89.03,
+   "bit": 92.43
+  },
+  {
+   "satir": "Yükselen.",
+   "bas": 92.68,
+   "bit": 93.32
+  },
+  {
+   "satir": "Z harfi. on iki burcun oluşturduğu gökyüzü kuşağının adı nedir?",
+   "bas": 93.57,
+   "bit": 97.02
+  },
+  {
+   "satir": "Zodyak.",
+   "bas": 97.27,
+   "bit": 97.88
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, sayfamızı takip et.",
+   "bas": 98.13,
+   "bit": 100.99
+  }
+ ]
+}
