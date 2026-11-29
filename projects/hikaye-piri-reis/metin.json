@@ -1,19 +1,68 @@
 {
-  "baslik": "KAYIP HARİTA",
-  "kapak_baslik": "PİRİ REİS'İN KAYIP HARİTASI",
-  "kapak_sahne": 5,
+  "baslik": "PİRİ REİS|NASIL ÇİZDİ?",
+  "kapak_baslik": "PİRİ REİS HARİTAYI NASIL ÇİZDİ?",
+  "kapak_sahne": 4,
   "ses": "Charon",
   "edge_ses": "tr-TR-AhmetNeural",
-  "stil": "Türkçe, sakin, gizemli ve etkileyici bir belgesel anlatıcısı gibi, ağır ve tane tane oku; cümleler arasında kısa duraklar ver: ",
+  "stil": "Türkçe, sakin ama akıcı, merak uyandıran bir belgesel anlatıcısı gibi, net ve anlaşılır oku; cümleler arasında kısa duraklar ver: ",
   "muzik": "muzik.m4a",
   "cumleler": [
-    "Kolomb Amerika'ya ulaştıktan sadece yirmi bir yıl sonra, bir Türk denizci o kıyıları haritaya çizdi.",
-    "Yıl bin beş yüz on üç. Gelibolu'da Piri Reis, masasının başında. Önünde yirmiye yakın harita var; içlerinden biri Kolomb'un haritası.",
-    "Hepsini tek bir haritada birleştirdi. Avrupa, Afrika ve okyanusun ötesindeki yeni kıyılar… Hepsi deri üzerine, renk renk çizildi.",
-    "Sonra harita kayboldu. Yaklaşık dört yüz yıl boyunca kimse varlığından haberdar olmadı.",
-    "Bin dokuz yüz yirmi dokuz. Topkapı Sarayı müzeye dönüştürülürken, tozlu belgelerin arasından katlanmış eski bir parça çıktı. Bu, Piri Reis'in haritasıydı.",
-    "Bugün haritanın sadece bir parçası elimizde ve hâlâ Topkapı Sarayı'nda korunuyor. Sence kayıp parçalarda ne vardı? Yorumlara yaz."
+    {
+      "klipler": [
+        "1b"
+      ],
+      "seslendirme": "Kolomb'dan yirmi bir yıl sonra, bir Türk denizci Amerika'yı haritaya çizdi. Peki nasıl?",
+      "altyazi": "Kolomb'dan 21 yıl sonra, bir Türk denizci Amerika'yı haritaya çizdi. Peki nasıl?"
+    },
+    {
+      "klipler": [
+        "2"
+      ],
+      "seslendirme": "Yıl bin beş yüz on üç, Gelibolu. Piri Reis, kendi notlarına göre yirmiye yakın haritadan yararlandı: Batlamyus, Arap ve Portekiz haritaları, hatta Kolomb'un bir haritası.",
+      "altyazi": "Yıl 1513, Gelibolu. Piri Reis, kendi notlarına göre 20'ye yakın haritadan yararlandı: Batlamyus, Arap ve Portekiz haritaları, hatta Kolomb'un bir haritası."
+    },
+    {
+      "klipler": [
+        "3",
+        "7"
+      ],
+      "seslendirme": "Hepsini tek bir haritada birleştirdi. Ceylan derisi üzerine renkli mürekkeplerle çizdi; pusula gülleri ve rota çizgileriyle denizcilere yön gösterdi."
+    },
+    {
+      "klipler": [
+        "8"
+      ],
+      "seslendirme": "Üzerinde Avrupa ve Afrika kıyıları, Güney Amerika sahilleri, gemi ve hayvan çizimleri ve kenar notları var."
+    },
+    {
+      "klipler": [
+        "9"
+      ],
+      "seslendirme": "Bin beş yüz yirmi birde ise Kitab-ı Bahriye'yi yazdı: kıyıları ve limanları anlatan bir denizcilik rehberi. Bin beş yüz yirmi altıda genişletip Kanuni'ye sundu.",
+      "altyazi": "1521'de ise Kitab-ı Bahriye'yi yazdı: kıyıları ve limanları anlatan bir denizcilik rehberi. 1526'da genişletip Kanuni'ye sundu."
+    },
+    {
+      "klipler": [
+        "4"
+      ],
+      "seslendirme": "Harita, bin beş yüz on yedide Yavuz Sultan Selim'e sunuldu; sonra yaklaşık dört yüz yıl unutuldu.",
+      "altyazi": "Harita, 1517'de Yavuz Sultan Selim'e sunuldu; sonra yaklaşık 400 yıl unutuldu."
+    },
+    {
+      "klipler": [
+        "5"
+      ],
+      "seslendirme": "Bin dokuz yüz yirmi dokuzda, Topkapı Sarayı müzeye dönüştürülürken yeniden bulundu.",
+      "altyazi": "1929'da, Topkapı Sarayı müzeye dönüştürülürken yeniden bulundu."
+    },
+    {
+      "klipler": [
+        "6",
+        "9"
+      ],
+      "seslendirme": "Bugün sadece üçte biri elimizde ve Topkapı Sarayı'nda korunuyor. Bir sonraki bölümde Kitab-ı Bahriye'yi anlatalım mı? Yorumlara yaz."
+    }
   ],
-  "tempo": 1.1,
-  "aciklama": "Kolomb Amerika'ya ulaştıktan sadece 21 yıl sonra, bir Türk denizci o kıyıları haritaya çizdi. 🗺️\n\n1513'te Gelibolu'da Piri Reis, aralarında Kolomb'un haritasının da bulunduğu yaklaşık yirmi kaynak haritayı tek bir dünya haritasında birleştirdi. Harita ceylan derisi üzerine, renkli mürekkeplerle çizildi.\n\nSonra yaklaşık 400 yıl boyunca unutuldu… 1929'da Topkapı Sarayı müzeye dönüştürülürken yeniden bulundu. Bugün elimizde haritanın sadece bir parçası var ve hâlâ Topkapı Sarayı Müzesi'nde korunuyor.\n\nSence kayıp parçalarda ne vardı? Yorumlara yaz! 👇\n\n#pirireis #pirireisharitası #osmanlı #tarih #topkapısarayı #kolomb #amerika #harita #denizcilik #türktarihi #animasyontarih #bilgi #keşfet #reels"
+  "tempo": 1.12,
+  "aciklama": "Kolomb'dan 21 yıl sonra bir Türk denizci Amerika'yı haritaya çizdi. Peki nasıl? 🗺️\n\n📍 1513, Gelibolu: Piri Reis, kendi kenar notlarına göre 20'ye yakın kaynak haritadan yararlandı; Batlamyus haritaları, Arap ve Portekiz haritaları ve Kolomb'un bugün kayıp olan bir haritası.\n🖋️ Haritayı ceylan derisi üzerine renkli mürekkeplerle çizdi. Pusula gülleri ve rota çizgileri, denizcilere yön göstermek içindi.\n🌍 Üzerinde Avrupa ve Afrika kıyıları, Güney Amerika sahilleri, gemi ve hayvan çizimleri ve açıklayıcı notlar var.\n📖 1521'de denizcilik rehberi Kitab-ı Bahriye'yi yazdı; 1526'da genişletip Kanuni Sultan Süleyman'a sundu.\n🏛️ Harita 1517'de Yavuz Sultan Selim'e sunuldu, yaklaşık 400 yıl unutuldu ve 1929'da Topkapı Sarayı müzeye dönüştürülürken yeniden bulundu. Bugün yalnızca yaklaşık üçte biri elimizde.\n\nBir sonraki bölümde Kitab-ı Bahriye'yi anlatalım mı? Yorumlara yaz! 👇\n\n#pirireis #pirireisharitası #kitabıbahriye #osmanlı #tarih #topkapısarayı #kolomb #amerika #harita #denizcilik #portolan #türktarihi #animasyontarih #bilgi #eğitim #keşfet #reels"
 }

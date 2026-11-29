@@ -12,7 +12,8 @@ def norm(t): return re.sub(r"[^a-zçğıöşü0-9]", "", t.replace("İ", "i").re
 
 def main(p):
     M = json.load(open(os.path.join(p, "metin.json"), encoding="utf-8"))
-    cum = M["cumleler"]; metin = " ".join(cum); motor = "gemini"
+    # cumle: duz metin ya da {"seslendirme": konusulan, "altyazi": gosterilen (ops.), "klipler": [...] (ops.)}
+    cum = [c["seslendirme"] if isinstance(c, dict) else c for c in M["cumleler"]]; metin = " ".join(cum); motor = "gemini"
     try:
         if os.environ.get("ZORLA_EDGE"): raise SystemExit("edge zorlandi")
         a = S.tts(metin, M.get("ses", "Charon"), M.get("stil", "")); sr = S.SR
