@@ -766,25 +766,40 @@ function zipYap(D) { // D: [{ad, veri: Uint8Array}]
   return new Blob([...P, ...M, new Uint8Array(e.buffer)], { type: 'application/zip' });
 }
 window.zipYap = zipYap;
+// indirilen dosya adı: Sayfa[_Format]_N_Bolum(.mp4|_kapak.jpg) · bölüm yoksa Sayfa[_Format]_Video_<slug no>
+const ASCII = (x) => String(x || '').replace(/[ğĞ]/g, (c) => c === 'ğ' ? 'g' : 'G').replace(/[üÜ]/g, (c) => c === 'ü' ? 'u' : 'U').replace(/[şŞ]/g, (c) => c === 'ş' ? 's' : 'S').replace(/ı/g, 'i').replace(/İ/g, 'I').replace(/[öÖ]/g, (c) => c === 'ö' ? 'o' : 'O').replace(/[çÇ]/g, (c) => c === 'ç' ? 'c' : 'C').normalize('NFD').replace(/[^A-Za-z0-9_]/g, '');
+const SAYFA_AD = { tarih: 'Tarih', spor: 'Spor', astro: 'Astroloji' }, FMT_AD = { dogru_yanlis: 'DogruYanlis', soz_kimin: 'SozKimin' };
+function dosyaKok({ tema, format, bolum, slug }) {
+  const t = tema || (/-(spor|astro)-/.test(slug || '') ? RegExp.$1 : 'tarih'), f = format || (/^dogru-yanlis/.test(slug || '') ? 'dogru_yanlis' : /^soz-kimin/.test(slug || '') ? 'soz_kimin' : '');
+  const on = ASCII((SAYFA_AD[t] || 'Tarih') + (FMT_AD[f] ? '_' + FMT_AD[f] : '')), b = String(bolum || '').match(/\d+/)?.[0], s = String(slug || '').match(/(\d+)\D*$/)?.[1];
+  return b ? `${on}_${b}_Bolum` : s ? `${on}_Video_${s}` : on;
+}
+const dsKok = () => { const d = S.durum || {}; return dosyaKok({ tema: d.tema, format: d.format, bolum: $('ds-bolum')?.value ?? d.kapak_ayar?.bolum, slug: d.slug }); };
+const indirAdi = (ad) => ad === 'video.mp4' ? dsKok() + '.mp4' : ad === 'kapak.jpg' ? dsKok() + '_kapak.jpg' : ad;
+async function tekIndir(ad, yedekUrl) { // fonksiyondan blob → <a download> (iPhone Safari dahil); olmazsa eski link
+  try { const blob = new Blob([await dosyaAl(S.durum.slug, ad)], { type: ad.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = indirAdi(ad); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch { window.open(yedekUrl, '_blank', 'noopener'); }
+}
 async function dosyaAl(slug, ad) { // release dosyası CORS'suz: fonksiyon üzerinden akış
-  const r = await fetch('/api', { method: 'POST', headers: { 'content-type': 'application/json', 'x-panel-token': TOKEN }, body: JSON.stringify({ action: 'studyo_dosya', slug, ad }) });
+  const r = await fetch('/api', { method: 'POST', headers: { 'content-type': 'application/json', 'x-panel-token': TOKEN }, body: JSON.stringify({ action: 'studyo_dosya', slug, ad, indir_ad: indirAdi(ad) }) });
   if (!r.ok) throw new Error(ad + ' alınamadı (' + r.status + ')'); return new Uint8Array(await r.arrayBuffer());
 }
 async function hepsiniIndir() {
   const d = S.durum; if (!d) return; const enc = new TextEncoder(), D = [], eksik = [];
   $('ds-zip').disabled = true;
-  for (const ad of ['video.mp4', 'kapak.jpg']) { $('ds-zip-m').textContent = ad + ' alınıyor…'; try { D.push({ ad, veri: await dosyaAl(d.slug, ad) }); } catch { eksik.push(ad); } }
+  for (const ad of ['video.mp4', 'kapak.jpg']) { $('ds-zip-m').textContent = ad + ' alınıyor…'; try { D.push({ ad: indirAdi(ad), veri: await dosyaAl(d.slug, ad) }); } catch { eksik.push(ad); } }
   D.push({ ad: 'aciklama.txt', veri: enc.encode(acMetin()) }, { ad: 'yorum.txt', veri: enc.encode($('yorum-kutu').value) });
   if (eksik.length) D.push({ ad: 'LINKLER.txt', veri: enc.encode(eksik.map((x) => `${x}: ${x === 'video.mp4' ? d.mp4 : d.kapak}`).join('\n')) });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(zipYap(D)); a.download = d.slug + '.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(zipYap(D)); a.download = dsKok() + '.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
   if (!eksik.includes('video.mp4')) pkIsaretle('video'); if (!eksik.includes('kapak.jpg')) pkIsaretle('kapak'); pkIsaretle('aciklama');
   $('ds-zip-m').textContent = eksik.length ? `⚠️ ${eksik.join(', ')} zip'e eklenemedi; linkleri LINKLER.txt içinde.` : '✓ Zip indirildi.'; $('ds-zip').disabled = false;
 }
 $('sonuc').addEventListener('click', (e) => {
   const t = e.target, d = S.durum; if (!d) return;
   if (t.dataset.dinle != null) { const v = $('ds-video'); v.currentTime = Math.max(0, +t.dataset.dinle - 0.3); v.play().catch(() => {}); v.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  if (t.id === 'ds-vid-indir') pkIsaretle('video');
-  else if (t.id === 'ds-kp-indir') pkIsaretle('kapak');
+  if (t.id === 'ds-vid-indir') { e.preventDefault(); pkIsaretle('video'); t.textContent = '⏳ İndiriliyor…'; tekIndir('video.mp4', d.mp4).finally(() => (t.textContent = '⬇️ Videoyu indir')); }
+  else if (t.id === 'ds-kp-indir') { e.preventDefault(); pkIsaretle('kapak'); tekIndir('kapak.jpg', d.kapak); }
   else if (t.id === 'ds-ac-kopya') navigator.clipboard.writeText(acMetin()).then(() => { t.textContent = 'Kopyalandı ✓'; setTimeout(() => (t.textContent = 'Kopyala'), 1500); }).finally(() => pkIsaretle('aciklama'));
   else if (t.id === 'ds-zip') hepsiniIndir();
   else if (t.id === 'ds-kapak-yeni') dsKaydet(true);
@@ -1089,7 +1104,7 @@ $('kp-apl').onchange = (e) => { S.kp.apl[S.tema] = e.target.value; };
 $('kp-renk').onclick = (e) => { const b = e.target.closest('[data-renk]'); if (!b) return; S.kp.renk[S.tema] = b.dataset.renk; kpSecenekler(); };
 $('kp-indir').onclick = () => {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; OZ.kapakCiz(c.getContext('2d'), kpObje());
-  c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `kapak-${S.tema}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/jpeg', 0.93);
+  c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = dosyaKok({ tema: S.tema, format: kartF() ? S.format : '', bolum: $('kp-bolum').value }) + '_kapak.jpg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/jpeg', 0.93);
 };
 OZ.fontlariYukle().then(() => { kpImza = ''; });
 // 👁 halkadaki harfe dokun → ZOR aç/kapa

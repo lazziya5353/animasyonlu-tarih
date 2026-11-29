@@ -780,8 +780,9 @@ export default async (req) => {
         if (!validSlug(b.slug) || !["video.mp4", "kapak.jpg", "aciklama.txt"].includes(b.ad)) return json({ hata: "Geçersiz dosya" }, 400);
         const rel = await ghJson(`/repos/${REPO}/releases/tags/video-${b.slug}`).catch(() => null), as = rel?.assets?.find((x) => x.name === b.ad);
         if (!as) return json({ hata: "Dosya yok" }, 404);
+        const indirAd = /^[A-Za-z0-9_.-]{1,80}$/.test(b.indir_ad || "") ? b.indir_ad : "";
         const r = await gh(`/repos/${REPO}/releases/assets/${as.id}`, { accept: "application/octet-stream" }); if (!r.ok) return json({ hata: `GitHub ${r.status}` }, 502);
-        return new Response(r.body, { status: 200, headers: { "content-type": b.ad.endsWith(".mp4") ? "video/mp4" : b.ad.endsWith(".jpg") ? "image/jpeg" : "text/plain; charset=utf-8", "cache-control": "no-store" } });
+        return new Response(r.body, { status: 200, headers: { "content-type": b.ad.endsWith(".mp4") ? "video/mp4" : b.ad.endsWith(".jpg") ? "image/jpeg" : "text/plain; charset=utf-8", "cache-control": "no-store", ...(indirAd ? { "content-disposition": `attachment; filename="${indirAd}"; filename*=UTF-8''${encodeURIComponent(indirAd)}` } : {}) } });
       }
       case "studyo_yayinlandi": { // ✅ "Instagram'a yüklendi": script.json yayinlandi + tarih, Blob ayar/yayinlanan (bölüm sayımı bunları tercih eder)
         if (!validSlug(b.slug) || !STUDYO_SLUG.test(b.slug)) return json({ hata: "Geçersiz proje" }, 400);
@@ -821,7 +822,7 @@ export default async (req) => {
           const soranlar = BK.projeSoranlar(sc), n = Math.max(0, Math.floor(((sc?.sahneler || []).length - 2) / 2));
           return json({ ...o, asama: "bitti", mp4: a("video.mp4"), kapak: a("kapak.jpg"), aciklama: sc ? BK.projeAciklama(sc, bolumV) : "", hashtagler: sc?.hashtagler || "",
             kapak_ayar: { baslik: sc?.kapak?.baslik || sc?.hook || "", kanca: sc?.kapak?.kanca || "", bolum: sc?.kapak ? (sc.kapak.bolum || "") : (sc?.bolum_no ? `${sc.bolum_no}. BÖLÜM` : bolumV) },
-            soranlar, sabit_yorum: BK.sabitYorum(soranlar, n), n, zamanlar: BK.harfZamanlari(zam, seg, sc || {}), tema,
+            soranlar, sabit_yorum: BK.sabitYorum(soranlar, n), n, zamanlar: BK.harfZamanlari(zam, seg, sc || {}), tema, format: sc?.format || "",
             yayin: { yayinlandi: !!sc?.yayinlandi, tarih: sc?.yayin_tarihi || null } });
         }
         const j = ((await ghJson(`/repos/${REPO}/actions/runs/${run.id}/jobs`).catch(() => ({}))).jobs || [])[0];
