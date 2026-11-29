@@ -47,7 +47,7 @@
   @media (max-width: 600px) { .ttab thead { display: none; } .ttab, .ttab tbody, .ttab tr, .ttab td { display: block; } .ttab tr { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; margin: 8px 0; padding: 6px 4px; } .ttab td { border: 0; padding: 3px 8px; } .ttab td[data-l]::before { content: attr(data-l) ": "; color: var(--mut); font-size: 12px; } }
   @media (max-width: 520px) { .sek button { padding: 10px 4px; font-size: 12.5px; } .sek i { margin-left: 3px; padding: 0 5px; } }
 </style>
-<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=3"></script><script src="tema.js?v=1"></script>
+<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=4"></script><script src="tema.js?v=1"></script>
 </head>
 <body>
 <div class="sar">
@@ -123,8 +123,8 @@
     catch (e) { if (!sessiz) $("liste").innerHTML = `<div class="msj h">${esc(e.message)}</div>`; }
   }
   function guncelle(k) { for (const t of ["soru", "mesaj", "reklam"]) { const i = S.L[t].findIndex((x) => x.kod === k.kod); if (i >= 0) S.L[t][i] = k; } }
-  function detay(kod) { const x = [...S.L.soru, ...S.L.mesaj, ...S.L.reklam].find((y) => y.kod === kod); if (!x) return;
-    Detay.ac(x, { api, sonra: (k) => { if (k.silindi) { for (const t of ["soru", "mesaj", "reklam"]) S.L[t] = S.L[t].filter((y) => y.kod !== k.kod); } else guncelle(k); ciz(); } }); }
+  function detay(kod, toparla) { const x = [...S.L.soru, ...S.L.mesaj, ...S.L.reklam].find((y) => y.kod === kod); if (!x) return;
+    Detay.ac(x, { api, toparla, sonra: (k) => { if (k.silindi) { for (const t of ["soru", "mesaj", "reklam"]) S.L[t] = S.L[t].filter((y) => y.kod !== k.kod); } else guncelle(k); ciz(); } }); }
   $("liste").addEventListener("click", (e) => { // kartın boş yerine / 🔎 Detay'a dokun → detay penceresi (alan ve düğmeler kendi işini yapar)
     const tr = e.target.closest("[data-t]"); if (tr) { const f = S.fil.takipci ?? "", x = S.L.takipci.filter((y) => !f || y.durum === f)[+tr.dataset.t]; if (!x) return;
       const k = x.kayit || { tur: "soru", kod: "", harf: x.harf, soru: x.soru, cevap: x.cevap, gonderen: x.soran, durum: "bankaya_eklendi", banka_id: x.banka_id, zaman: x.zaman || new Date().toISOString(), gecmis: [] };
@@ -139,6 +139,7 @@
   $("filtre").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; S.fil[S.sek] = b.dataset.f; ciz(); };
   $("liste").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-is]"); if (!b) return; e.stopPropagation(); const o = b.closest("[data-kod]"), kod = o.dataset.kod, is = b.dataset.is, m = o.querySelector(".msj");
+    if (is === "bankaya_ekle") return detay(kod, true); // 🪄 önce önizleme
     const v = (a) => o.querySelector(`[data-a="${a}"]`)?.value;
     const body = S.sek === "soru" ? { kod, is: is === "kaydet" ? "" : is, harf: v("harf"), soru: v("soru"), cevap: v("cevap"), alt: v("alt"), not: v("not") } : { kod, is, cevap: v("cevap") };
     b.disabled = true; m.className = "msj"; m.textContent = "Kaydediliyor…";

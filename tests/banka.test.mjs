@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import * as BK from "../dashboard/banka.mjs";
 const B = JSON.parse(fs.readFileSync(new URL("../data/soru_bankasi.json", import.meta.url)));
 const S = B.sorular, Y = JSON.parse(fs.readFileSync(new URL("../data/soru_bankasi_yedek.json", import.meta.url))).sorular;
-assert.equal(S.length, 400, "panel bankası 400"); assert.equal(Y.length, 400, "yedek 400");
-assert.equal(new Set([...S, ...Y].map((x) => x.id)).size, 800, "id tekil (panel + yedek)");
+assert.ok(S.length >= 400, "panel bankası ≥400 (büyür)"); assert.ok(Y.length >= 400, "yedek ≥400");
+assert.equal(new Set([...S, ...Y].map((x) => x.id)).size, S.length + Y.length, "id tekil (panel + yedek)");
 for (const x of S) { // yapı: kullanılmış sorular olabilir (yayınlanan quizler), ama alanlar tutarlı olmalı
   assert.ok(["kullanilmamis", "kullanildi"].includes(x.durum), `${x.id} durum`); assert.equal(typeof x.supheli, "boolean", `${x.id} supheli`);
   if (x.durum === "kullanildi") assert.ok(x.kullanildigi_quiz, `${x.id} kullanıldığı quiz`); else assert.equal(x.kullanildigi_quiz, null, `${x.id} kullanılmamış ama quiz var`);

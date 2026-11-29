@@ -94,8 +94,9 @@ ${soru ? "" : `<span>Takip kodu</span><div><b style="font-family:ui-monospace,Me
     acik = { el, tus, ov: document.body.style.overflow, odak: document.activeElement, x };
     document.body.appendChild(el); document.addEventListener("keydown", tus); document.body.style.overflow = "hidden";
     const ic = el.querySelector(".dt-ic"), ciz = () => { ic.innerHTML = html(acik.x, o); };
+    const tpAc = () => { if (o.toparla && acik?.el === el) { o.toparla = false; ic.querySelector('[data-dt="toparla"]')?.click(); } }; // açılışta 🪄 önizleme
     ciz(); el.querySelector(".dt-x").focus();
-    if (x.kod && o.api) { o.yukleniyor = turu(x) === "soru"; ciz(); o.api("iletisim_detay", { kod: x.kod }).then((j) => { if (acik && acik.x === x) { acik.x = { ...x, ...j.kayit }; o.yukleniyor = false; ciz(); } }).catch(() => { o.yukleniyor = false; if (acik) ciz(); }); }
+    if (x.kod && o.api) { o.yukleniyor = turu(x) === "soru"; ciz(); o.api("iletisim_detay", { kod: x.kod }).then((j) => { if (acik && acik.x === x) { acik.x = { ...x, ...j.kayit }; o.yukleniyor = false; ciz(); tpAc(); } }).catch(() => { o.yukleniyor = false; if (acik) { ciz(); tpAc(); } }); } else tpAc();
     el.addEventListener("click", async (e) => {
       if (e.target === el) return kapat();
       const b = e.target.closest("[data-dt]"); if (!b) return; const is = b.dataset.dt; const X = acik.x;
