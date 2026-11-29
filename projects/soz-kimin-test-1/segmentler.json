@@ -1,0 +1,36 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Bu söz kimin? Bakalım kaçını bileceksin!",
+   "bas": 0.0,
+   "bit": 2.32
+  },
+  {
+   "satir": "Ekmek yoksa pasta yesinler. Sence bu söz kimin?",
+   "bas": 2.57,
+   "bit": 5.45
+  },
+  {
+   "satir": "Kaynağı belirsiz, Rousseau'nun anlattığı bir prenses. Marie Antoinette'in söylediğine dair kanıt yok.",
+   "bas": 5.7,
+   "bit": 10.82
+  },
+  {
+   "satir": "Geldim, gördüm, yendim. Sence bu söz kimin?",
+   "bas": 11.07,
+   "bit": 13.99
+  },
+  {
+   "satir": "Jül Sezar. Milattan önce kırk yedi, Zela Savaşı sonrası; Veni, vidi, vici.",
+   "bas": 14.24,
+   "bit": 19.02
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+   "bas": 19.27,
+   "bit": 22.62
+  }
+ ]
+}
