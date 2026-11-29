@@ -110,8 +110,8 @@
 
   <div class="kart" id="mesajlarim">
     <h2 style="font-size:16px;margin:0 0 4px">📬 Mesajlarım</h2>
-    <div class="mut">Bu cihazdan gönderdiklerin otomatik görünür. Başka cihazdan mesaj / reklam gönderdiysen takip kodunu yaz.</div>
-    <div class="takip"><input type="text" id="takip-kod" maxlength="7" placeholder="TAKİP KODU" aria-label="Takip kodu"><button class="btn2" id="takip-git" type="button">Bul</button></div>
+    <div class="mut">Bu cihazdan gönderdiklerin otomatik görünür.<span id="kod-acik" class="gizli"> Başka cihazdan mesaj / reklam gönderdiysen takip kodunu yaz.</span></div>
+    <div class="takip gizli" id="kod-satir"><input type="text" id="takip-kod" maxlength="7" placeholder="TAKİP KODU" aria-label="Takip kodu"><button class="btn2" id="takip-git" type="button">Bul</button></div>
     <div class="hata" id="takip-hata"></div>
     <div id="liste"></div>
   </div>
@@ -138,6 +138,7 @@
     [...$("konu").children].forEach((x) => x.classList.toggle("on", x === b));
     document.querySelectorAll("[data-b]").forEach((x) => x.classList.toggle("gizli", x.dataset.b !== tur));
     $("hata").textContent = ""; $("form").classList.remove("gizli"); $("sonuc").classList.add("gizli");
+    const s = tur === "soru"; $("kod-satir").classList.toggle("gizli", s); $("kod-acik").classList.toggle("gizli", s); $("takip-hata").textContent = "";
   });
   $("cevap").addEventListener("input", () => { if (!harfElle) $("harf").value = ilkHarf($("cevap").value); });
   $("harf").addEventListener("input", () => { harfElle = !!$("harf").value; $("harf").value = up($("harf").value).slice(0, 1); });
