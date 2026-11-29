@@ -93,7 +93,7 @@
   const detayBtn = (x) => `${okunmamis(x) ? '<span class="nokta" title="Okunmadı"></span>' : ""}<button class="ac-d" data-detay title="Tüm ayrıntılar">🔎 Detay</button>`;
   function soruHtml(x) {
     const [d, c] = DURUM[x.durum] || [x.durum, ""];
-    return `<div class="oge ${x.durum === "inceleniyor" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span><b>${esc(x.kod)}</b> · ${tarih(x.zaman)} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: <b>" + esc(x.gonderen) + "</b>" + (x.riza?.verildi ? " ✅" : x.riza_override ? " (yönetici onayı)" : " ⚠️ izin yok") : "anonim"}</span><span>${detayBtn(x)} <span class="rozet ${c}">${d}</span></span></div>
+    return `<div class="oge ${x.durum === "inceleniyor" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span>${tarih(x.zaman)} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: <b>" + esc(x.gonderen) + "</b>" + (x.riza?.verildi ? " ✅" : x.riza_override ? " (yönetici onayı)" : " ⚠️ izin yok") : "anonim"}</span><span>${detayBtn(x)} <span class="rozet ${c}">${d}</span></span></div>
       <div class="g2" style="margin-top:6px"><input type="text" data-a="harf" value="${esc(x.harf)}" maxlength="1" aria-label="harf"><input type="text" data-a="soru" value="${esc(x.soru)}" aria-label="soru"></div>
       <div class="g2"><span></span><input type="text" data-a="cevap" value="${esc(x.cevap)}" aria-label="cevap" placeholder="cevap"></div>
       <div class="g2"><span></span><input type="text" data-a="alt" value="${esc(x.alt || "")}" aria-label="alt bilgi" placeholder="alt bilgi / kaynak"></div>

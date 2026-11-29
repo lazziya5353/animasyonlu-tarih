@@ -34,7 +34,7 @@
     const [d, c] = DURUM[x.durum] || [x.durum, ""], soru = x.tur === "soru";
     const kim = soru ? (x.gonderen && x.gonderen !== "anonim" ? x.gonderen : "anonim") : x.tur === "reklam" ? x.firma : x.isim || "anonim";
     let h = `<div class="dt-alan"><span>Durum</span><div><span class="dt-roz rozet ${c}">${d}</span></div>
-      <span>Takip kodu</span><div><b style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em">${esc(x.kod)}</b> <button type="button" data-dt="kopya" style="margin-left:6px;padding:2px 8px;border-radius:7px;border:1px solid var(--cizgi,var(--line));background:none;color:inherit;cursor:pointer;font-size:12px">📋</button></div>
+${x.tur === "soru" ? "" : `<span>Takip kodu</span><div><b style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em">${esc(x.kod)}</b> <button type="button" data-dt="kopya" style="margin-left:6px;padding:2px 8px;border-radius:7px;border:1px solid var(--cizgi,var(--line));background:none;color:inherit;cursor:pointer;font-size:12px">📋</button></div>`}
       <span>Tarih</span><div>${esc(tarih(x.zaman))}</div>
       <span>${soru ? "Soran" : x.tur === "reklam" ? "Firma" : "Gönderen"}</span><div><b>${esc(kim)}</b></div>
       ${soru ? `<span>İzin</span><div>${kim === "anonim" ? "Anonim" : x.riza?.verildi ? `✅ Gösterim izni verdi — ${esc(tarih(x.riza.zaman))}<div style="font-size:12px;color:var(--mut)">“${esc(x.riza.metin || "")}”</div>` : `⚠️ İzin kaydı yok <small style="color:var(--mut)">(videoda/açıklamada anonim)</small><label style="display:block;font-size:13px;margin-top:4px"><input type="checkbox" data-a="riza_override" ${x.riza_override ? "checked" : ""}> Yönetici onayı: Soran olarak göster</label>`}</div>` : ""}
