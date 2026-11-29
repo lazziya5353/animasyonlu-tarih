@@ -48,8 +48,8 @@ try:
         pg.fill("#ds-bolum", "8. BÖLÜM"); pg.click("#ds-kapak-yeni"); pg.wait_for_timeout(400); assert cagri[-1]["action"] == "studyo_kapak_olustur"; print("kapak:", pg.inner_text("#ds-kp-m"))
         pg.click("#ds-ac-kopya"); pg.wait_for_timeout(200); assert pg.is_checked("#pk-aciklama")
         with pg.expect_download() as d: pg.click("#ds-zip")
-        z = zipfile.ZipFile(d.value.path()); ad = sorted(z.namelist()); print("zip:", ad, z.getinfo("video.mp4").file_size); assert ad == ["aciklama.txt", "kapak.jpg", "video.mp4", "yorum.txt"]; assert z.testzip() is None
-        assert z.read("video.mp4") == MP4.read_bytes() and "@ali" in z.read("yorum.txt").decode()
+        z = zipfile.ZipFile(d.value.path()); ad = sorted(z.namelist()); print("zip:", ad, z.getinfo("Tarih_8_Bolum.mp4").file_size); assert ad == ["Tarih_8_Bolum.mp4", "Tarih_8_Bolum_kapak.jpg", "aciklama.txt", "yorum.txt"] and d.value.suggested_filename == "Tarih_8_Bolum.zip"; assert z.testzip() is None
+        assert z.read("Tarih_8_Bolum.mp4") == MP4.read_bytes() and "@ali" in z.read("yorum.txt").decode()
         assert pg.is_checked("#pk-video") and pg.is_checked("#pk-kapak")
         pg.check("#pk-yuklendi"); pg.wait_for_timeout(300); assert cagri[-2]["action"] == "studyo_yayinlandi" or any(c["action"] == "studyo_yayinlandi" for c in cagri); print("yayın:", pg.inner_text("#pk-m"))
         assert "20:30" in pg.inner_text("#ds-saat"); assert "G harfi: @ali" in pg.input_value("#yorum-kutu")
