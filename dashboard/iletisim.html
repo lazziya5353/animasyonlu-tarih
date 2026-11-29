@@ -54,7 +54,7 @@
 <body>
 <div class="sar">
   <div class="bas"><img src="icon.svg" alt=""><div><h1>Animasyon Tarih · İletişim</h1><div class="mut">@animasyon.tarih</div></div></div>
-  <div class="mut">Soru öner, bize yaz ya da iş birliği teklif et. Gönderdiklerinin durumunu bu cihazda aşağıdaki <b>Mesajlarım</b> bölümünden görürsün (mesaj ve reklamda ayrıca bir <b>takip kodu</b> veririz).</div>
+  <div class="mut">Merhaba! 👋 Aklındaki bir soruyu bizimle paylaşabilir, bize bir şeyler yazabilir ya da birlikte bir iş yapmak için ulaşabilirsin. Gönderdiklerini ve cevaplarımızı bu cihazda aşağıdaki <b>Mesajlarım</b> bölümünde görebilirsin.</div>
 
   <div class="kart">
     <div class="konu" id="konu" role="tablist">
@@ -68,49 +68,49 @@
     <div class="bal" aria-hidden="true"><label>Web sitesi<input type="text" name="web_sitesi" id="web_sitesi" tabindex="-1" autocomplete="off"></label></div>
 
     <div data-b="soru">
-      <div class="mut">Şimdilik yalnız <b>🏛️ Tarih</b> soruları. Her harfe bir soru videolarımızda kullanabiliriz; seçilirse videoda adın yazar.</div>
-      <label>Soru *<textarea id="soru" maxlength="200" placeholder="ör. İstanbul'u 1453'te fetheden padişah kimdir?" style="min-height:76px"></textarea></label>
+      <div class="mut">Aklında güzel bir <b>🏛️ tarih</b> sorusu varsa bizimle paylaşır mısın? 😊 Sorun “Her Harfe Bir Tarih Sorusu” videolarımızdan birine girerse, dilersen adını da videoda yazarız.</div>
+      <label>Soru *<textarea id="soru" maxlength="200" placeholder="Örneğin: İstanbul'u 1453'te fetheden padişah kimdir?" style="min-height:76px"></textarea></label>
       <div class="harf-sat">
-        <label>Doğru cevap *<input type="text" id="cevap" maxlength="60" placeholder="ör. Fatih Sultan Mehmet"></label>
+        <label>Cevabı *<input type="text" id="cevap" maxlength="60" placeholder="Örneğin: Fatih Sultan Mehmet"></label>
         <label>Harf<input type="text" id="harf" maxlength="1" placeholder="?"></label>
       </div>
-      <label>Alt bilgi / kaynak <small>(isteğe bağlı)</small><input type="text" id="alt" maxlength="120" placeholder="ör. 29 Mayıs 1453"></label>
-      <label id="gonderen-kutu">Instagram kullanıcı adı veya isim <small>(isteğe bağlı, videoda “Soran: …” olarak yazar)</small><input type="text" id="gonderen" maxlength="40" placeholder="@kullaniciadi"></label>
+      <label>Küçük bir not ya da kaynak <small>(istersen)</small><input type="text" id="alt" maxlength="120" placeholder="Örneğin: 29 Mayıs 1453"></label>
+      <label id="gonderen-kutu">Instagram kullanıcı adın ya da ismin <small>(istersen; videoda “Soran: …” diye yazarız)</small><input type="text" id="gonderen" maxlength="40" placeholder="@kullaniciadi"></label>
       <label class="onay gizli" id="riza-kutu"><input type="checkbox" id="riza"> <span id="riza-metin">Kullanıcı adımın/ismimin videoda ve açıklamada 'Soran' olarak gösterilmesine izin veriyorum.</span> <b style="color:#e66">*</b></label>
       <label class="onay"><input type="checkbox" id="anonim"> Adımın görünmesini istemiyorum</label>
     </div>
 
     <div data-b="mesaj" class="gizli">
-      <label id="isim-kutu">Adın <small>(isteğe bağlı)</small><input type="text" id="isim" maxlength="40" placeholder="Adın ya da @kullaniciadi"></label>
-      <label class="onay"><input type="checkbox" id="m-anonim"> Anonim göndermek istiyorum</label>
-      <label>Mesaj *<textarea id="mesaj" maxlength="1500" placeholder="Yazmak istediğin her şey…"></textarea></label>
+      <label id="isim-kutu">Adın <small>(istersen)</small><input type="text" id="isim" maxlength="40" placeholder="Adın ya da @kullaniciadi"></label>
+      <label class="onay"><input type="checkbox" id="m-anonim"> İsimsiz göndermek istiyorum</label>
+      <label>Mesajın *<textarea id="mesaj" maxlength="1500" placeholder="Bize ne yazmak istersen… Öneri, görüş, merak ettiğin bir konu 😊"></textarea></label>
     </div>
 
     <div data-b="reklam" class="gizli">
-      <label>Firma adı *<input type="text" id="firma" maxlength="80"></label>
-      <label>Mesaj *<textarea id="r-mesaj" maxlength="1500" placeholder="Teklifin, bütçen, tarih aralığı…"></textarea></label>
-      <label>Instagram <small>(isteğe bağlı)</small><input type="text" id="r-ig" maxlength="40" placeholder="@firma"></label>
-      <label>Cep telefonu <small>(isteğe bağlı, yalnız biz görürüz)</small><input type="tel" id="telefon" maxlength="20" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+      <label>Firma ya da marka adı *<input type="text" id="firma" maxlength="80" placeholder="Örneğin: Tarih Kitabevi"></label>
+      <label>Mesajınız *<textarea id="r-mesaj" maxlength="1500" placeholder="Nasıl bir iş birliği düşündüğünüzü biraz detaylandırır mısınız? 😊"></textarea></label>
+      <label>Instagram kullanıcı adınız <small>(isterseniz)</small><input type="text" id="r-ig" maxlength="40" placeholder="@kullaniciadi"></label>
+      <label>Telefon numaranız <small>(isterseniz; yalnızca biz görürüz)</small><input type="tel" id="telefon" maxlength="20" inputmode="tel" placeholder="05xx xxx xx xx"></label>
     </div>
 
     <div class="hata" id="hata" role="alert"></div>
     <button class="btn" id="gonder" type="submit">Gönder</button>
-    <div class="gizlilik" style="margin-top:10px">🔒 Gizlilik: Gönderdiklerini yalnız sayfa yöneticisi görür. Telefon numarası hiçbir yerde gösterilmez, takip ekranında bile geri yazılmaz. Seçilen sorularda yalnızca izin verdiğin ad/kullanıcı adı videoda ve açıklamada yazar. Kötüye kullanımı önlemek için IP adresinin yalnız tek yönlü özeti 1 saat tutulur.</div>
+    <div class="gizlilik" style="margin-top:10px">🔒 İçin rahat olsun: Gönderdiklerini yalnızca biz görürüz. Telefon numaranı hiçbir yerde paylaşmayız. Sorun videoda kullanılırsa, sadece izin verdiysen adını yazarız. Kötüye kullanımı önlemek için kimliğini göstermeyen kısa bir kayıt 1 saat tutulur.</div>
   </form>
 
   <div class="kart sonuc gizli" id="sonuc">
-    <div>✅ <b>Gönderildi!</b> <span id="sonuc-durum"></span></div>
-    <div id="kod-kutu"><div class="mut" style="margin-top:6px">Takip kodun:</div>
+    <div>✅ <b>Teşekkürler, ulaştı!</b> 💛 <span id="sonuc-durum"></span></div>
+    <div id="kod-kutu" class="gizli"><div class="mut" style="margin-top:6px">Takip kodun:</div>
     <div class="kod" id="sonuc-kod">——————</div>
     <button class="btn2" id="kopyala" type="button">📋 Kopyala</button>
     <div class="mut" style="margin-top:8px">Bu cihaz kodu hatırlar. Başka bir cihazdan bakmak için kodu not al.</div></div>
-    <div class="mut gizli" id="soru-not" style="margin-top:6px">Sorunun durumunu (inceleniyor / kabul edildi / videoda kullanıldı) bu cihazda aşağıdaki <b>📬 Mesajlarım</b> bölümünden takip edebilirsin.</div>
-    <button class="btn2" id="yeni" type="button" style="margin-top:10px;background:none">➕ Yeni gönderim</button>
+    <div class="mut gizli" id="soru-not" style="margin-top:6px">Sorunun durumunu bu cihazda aşağıdaki <b>📬 Mesajlarım</b> bölümünden görebilirsin.</div>
+    <button class="btn2" id="yeni" type="button" style="margin-top:10px;background:none">➕ Bir tane daha gönder</button>
   </div>
 
   <div class="kart" id="mesajlarim">
     <h2 style="font-size:16px;margin:0 0 4px">📬 Mesajlarım</h2>
-    <div class="mut">Bu cihazdan gönderdiklerin otomatik görünür.<span id="kod-acik" class="gizli"> Başka cihazdan mesaj / reklam gönderdiysen takip kodunu yaz.</span></div>
+    <div class="mut">Bu cihazdan gönderdiklerin ve cevaplarımız burada görünür.<span id="kod-acik" class="gizli"></span></div>
     <div class="takip gizli" id="kod-satir"><input type="text" id="takip-kod" maxlength="7" placeholder="TAKİP KODU" aria-label="Takip kodu"><button class="btn2" id="takip-git" type="button">Bul</button></div>
     <div class="hata" id="takip-hata"></div>
     <div id="liste"></div>
@@ -138,7 +138,7 @@
     [...$("konu").children].forEach((x) => x.classList.toggle("on", x === b));
     document.querySelectorAll("[data-b]").forEach((x) => x.classList.toggle("gizli", x.dataset.b !== tur));
     $("hata").textContent = ""; $("form").classList.remove("gizli"); $("sonuc").classList.add("gizli");
-    const s = tur === "soru"; $("kod-satir").classList.toggle("gizli", s); $("kod-acik").classList.toggle("gizli", s); $("takip-hata").textContent = "";
+     $("takip-hata").textContent = "";
   });
   $("cevap").addEventListener("input", () => { if (!harfElle) $("harf").value = ilkHarf($("cevap").value); });
   $("harf").addEventListener("input", () => { harfElle = !!$("harf").value; $("harf").value = up($("harf").value).slice(0, 1); });
@@ -168,7 +168,7 @@
       const j = await api("iletisim_gonder", { tur, ...d, web_sitesi: $("web_sitesi").value, sure_ms: Date.now() - acilis });
       const ozet = tur === "soru" ? `${d.harf}: ${d.soru}` : tur === "reklam" ? `${d.firma}: ${d.mesaj}` : d.mesaj;
       kaydet([{ kod: j.kod, tur, ozet: ozet.slice(0, 140), zaman: new Date().toISOString() }, ...kayitlar().filter((x) => x.kod !== j.kod)]);
-      $("sonuc-kod").textContent = j.kod; $("kod-kutu").classList.toggle("gizli", tur === "soru"); $("soru-not").classList.toggle("gizli", tur !== "soru");
+      $("sonuc-kod").textContent = j.kod; $("kod-kutu").classList.add("gizli"); $("soru-not").classList.remove("gizli");
       $("sonuc-durum").textContent = j.durum === "daha_once_sorulmus" ? "Bu soru daha önce sorulmuş görünüyor, yine de teşekkürler! 🙏" : "Teşekkürler, inceleyeceğiz.";
       $("form").classList.add("gizli"); $("sonuc").classList.remove("gizli");
       $("form").reset(); harfElle = false; $("gonderen-kutu").classList.remove("gizli"); rizaGuncelle(); $("isim-kutu").classList.remove("gizli");
