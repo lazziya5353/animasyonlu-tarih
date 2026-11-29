@@ -25,7 +25,7 @@ export function ogeYap(r, sayfa) {
   if (ilkHarf(cevap) !== harf) notlar.push(`harf ${harf} ama cevap "${cevap}" ile başlıyor`);
   let alt = temiz(r.alt, 90);
   if (kisa !== cevap && !norm(alt).includes(norm(cevap))) alt = alt ? `${cevap} · ${alt}` : cevap;
-  return { sayfa: sayfa === 'spor' ? 'spor' : 'tarih', harf, donem: temiz(r.donem, 40), soru, cevap, kisa, alt, zorluk: zorlukNorm(r.zorluk || 'Orta'), durum: 'kullanilmamis', kullanildigi_quiz: null, supheli: notlar.length > 0, notlar: notlar.join('; ') };
+  return { sayfa: temaN(sayfa), harf, donem: temiz(r.donem, 40), soru, cevap, kisa, alt, zorluk: zorlukNorm(r.zorluk || 'Orta'), durum: 'kullanilmamis', kullanildigi_quiz: null, supheli: notlar.length > 0, notlar: notlar.join('; ') };
 }
 
 // iki soru aynı mı? (aynı sayfa + aynı harf + aynı cevap ve benzer soru → birebir tekrar; yalnızca aynı cevap → yakın tekrar)
@@ -53,7 +53,7 @@ export function sorulmusMu(o, eski) {
 // haric: diğer bankadaki (yedek) id'ler → yeni id iki bankada da tekil olur
 export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAtla = true, haric = [] } = {}) {
   const B = { surum: 1, sorular: [], ...(banka || {}) }; B.sorular = [...(B.sorular || [])];
-  const on = onEk || (sayfa === 'spor' ? 's' : 't');
+  const on = onEk || (sayfa === 'spor' ? 's' : sayfa === 'astro' ? 'a' : 't');
   const H = new Set([...haric].map(String)); let no = [...B.sorular.map((x) => x.id), ...H].reduce((m, id) => Math.max(m, +(String(id).match(/(\d+)$/)?.[1] || 0)), 0);
   const ozet = { okunan: 0, eklenen: 0, atlanan: 0, tekrar: 0, supheli: 0, kullanildi: 0, bos: 0 };
   for (const r of satirlar || []) {
@@ -76,8 +76,10 @@ export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAt
 // ───────── süre tahmini (kural 32: Ahmet 0,0627 sn/karakter @+15%, tempo 1,1) ─────────
 export const SN_KAR = 0.0627 / 1.1, MAX = 177;
 export const kar = (s) => String(s || '').replace(/\d+/g, (d) => 'x'.repeat(d.length * 3)).length;
-export const giris = (tema) => (tema === 'spor' ? 'Her harfe bir spor sorusu! Hazır mısın?' : 'Her harfe bir tarih sorusu! Hazır mısın?');
-export const kapanis = (tema) => `Kaçını bildin? Yorumlara yaz, animasyon ${tema === 'spor' ? "spor'u" : "tarih'i"} takip et.`;
+// sayfalar: tarih (varsayılan), spor, astro (🔮 Astroloji: ayrı banka, slug, bölüm sayımı, kapak, açıklama)
+export const temaN = (t) => (t === 'spor' || t === 'astro' ? t : 'tarih');
+export const giris = (tema) => (tema === 'spor' ? 'Her harfe bir spor sorusu! Hazır mısın?' : tema === 'astro' ? 'Her harfe bir astroloji sorusu! Hazır mısın?' : 'Her harfe bir tarih sorusu! Hazır mısın?');
+export const kapanis = (tema) => (tema === 'astro' ? 'Kaçını bildin? Yorumlara yaz, sayfamızı takip et.' : `Kaçını bildin? Yorumlara yaz, animasyon ${tema === 'spor' ? "spor'u" : "tarih'i"} takip et.`);
 export const soruSure = (q, co = true) => (kar(`${q.harf} harfi. ${q.soru}`) + (co ? kar((q.cevap ?? q.kisa) + '.') : 0)) * SN_KAR;
 export function toplamSure(L, { sikis = false, co = true, tema = 'tarih' } = {}) {
   const k = sikis ? 1.2 : 1, h = sikis ? 0.3 : 0.5;
@@ -237,7 +239,7 @@ export function aciklamaYap({ tema = 'tarih', n, nZor = 0, bolum = '', kanca = '
   const S = [], H = [];
   for (const it of soranlar || []) { const o = typeof it === 'string' ? { soran: it } : (it || {}); const g = gonderenNorm(o.soran); if (!g || g === 'anonim') continue; if (o.harf) H.push(`${up(o.harf)} harfi sorusu: ${g}`); else if (!S.includes(g)) S.push(g); }
   const L = [[up(bolum).trim(), k].filter(Boolean).join(' · '), '',
-    spor ? 'Her harfe bir spor sorusu! ⚽' : 'Her harfe bir tarih sorusu! 🏛️',
+    spor ? 'Her harfe bir spor sorusu! ⚽' : tema === 'astro' ? 'Her harfe bir astroloji sorusu! 🔮' : 'Her harfe bir tarih sorusu! 🏛️',
     `${n} soru${nZor ? `, ${nZor} ZOR soru 🔥` : ''}. Bakalım kaçını bileceksin? 🤔`,
     'Videoyu durdurmak yok, puanını yorumlara yaz 👇', ''];
   if (H.length) { L.push('🙌 Soru önerenler:', ...H, '(Sen de iletişim linkinden soru öner)'); }
@@ -260,8 +262,8 @@ export function projeAciklama(sc, bolumVars = '') {
   const H = sc?.sahneler || [], n = Math.max(0, Math.floor((H.length - 2) / 2)), nZor = H.filter((s, i) => i % 2 === 1 && s?.zorluk === 'zor').length;
   const K = sc?.kapak && typeof sc.kapak === 'object' ? sc.kapak : {};
   const bolum = K.bolum || (sc?.bolum_no ? `${sc.bolum_no}. BÖLÜM` : bolumVars);
-  if (FORMAT_ACIK[sc?.format]) return aciklamaYap({ format: sc.format, tema: sc?.tema === 'spor' ? 'spor' : 'tarih', n: (sc.sorular || []).length || n, bolum, kanca: K.kanca || '', soranlar: (sc.sorular || []).map((q) => q.soran).filter(Boolean) });
-  return aciklamaYap({ tema: sc?.tema === 'spor' ? 'spor' : 'tarih', n, nZor, bolum, kanca: K.kanca || '', soranlar: projeSoranlar(sc) });
+  if (FORMAT_ACIK[sc?.format]) return aciklamaYap({ format: sc.format, tema: temaN(sc?.tema), n: (sc.sorular || []).length || n, bolum, kanca: K.kanca || '', soranlar: (sc.sorular || []).map((q) => q.soran).filter(Boolean) });
+  return aciklamaYap({ tema: temaN(sc?.tema), n, nZor, bolum, kanca: K.kanca || '', soranlar: projeSoranlar(sc) });
 }
 // Yoruma sabitlenecek mesaj (cevap anahtarı DEĞİL): rızalı soranlar varsa teşekkür, yoksa genel etkileşim
 export function sabitYorum(soranlar = [], n = 22) {

@@ -9,6 +9,11 @@
 <style>
   :root { --v: #e8c478; --v2: #3a2c14; --bg: #0d0b09; --kart: #17130f; --cizgi: #2e2720; --yazi: #f5efe6; --mut: #a8998a; }
   body.spor { --v: #5ee0b5; --v2: #0f3428; --bg: #070d0b; --kart: #0e1714; --cizgi: #1d2e28; }
+  body.astro { --v: #ecc878; --v2: #2c1a4e; --bg: #0b0718; --kart: #151027; --cizgi: #2b2148; }
+  .yalniz-astro { display: none; } body.astro .yalniz-astro { display: block; }
+  .ses-yardim { margin-top: 10px; border: 1px solid var(--cizgi); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
+  .ses-yardim summary { cursor: pointer; font-weight: 700; color: var(--v); padding: 4px 0; }
+  .ses-yardim h4 { margin: 12px 0 4px; font-size: 14px; } .ses-yardim ol, .ses-yardim ul { margin: 4px 0; padding-left: 20px; line-height: 1.5; } .ses-yardim code { background: var(--kart); padding: 1px 4px; border-radius: 4px; word-break: break-all; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--yazi); font-size: 15px; }
   .sar { max-width: 760px; margin: 0 auto; padding: 14px 12px 80px; }
@@ -146,7 +151,7 @@
   .igk .m { background: var(--bg); border: 1px solid var(--cizgi); border-radius: 9px; padding: 7px 9px; } .igk .m b { display: block; font-size: 17px; color: var(--yazi); } .igk .m span { color: var(--mut); font-size: 11.5px; }
   .igk .art { color: var(--ok); font-size: 11.5px; font-weight: 700; } .igk .eks { color: var(--err); font-size: 11.5px; font-weight: 700; } .igk .tam { grid-column: 1 / -1; }
   @media (min-width: 1400px) { .igk { position: fixed; left: 12px; top: 12px; width: 210px; margin: 0; z-index: 30; } .igk .ic { grid-template-columns: 1fr; } .sar { margin-left: max(240px, calc(50vw - 380px - 170px)); } }
-  body.fmt-kart #banka-kart, body.fmt-kart #ses [data-v="kendi"], body.fmt-kart .yalniz-harf { display: none !important; }
+  body.fmt-kart #banka-kart, body.fmt-kart .yalniz-harf { display: none !important; }
 </style>
 <link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=5"></script><script src="tema.js?v=1"></script>
 </head>
@@ -162,7 +167,9 @@
     <div class="sec" id="sayfa">
       <button data-v="tarih" class="on">🏛️ Tarih<small>altın · @animasyon.tarih</small></button>
       <button data-v="spor">⚽ Spor<small>yeşil · @animasyon.spor</small></button>
+      <button data-v="astro">🔮 Astroloji<small>mor-altın · burç çarkı</small></button>
     </div>
+    <label class="yalniz-astro" style="margin-top:8px">Astroloji hesabı <small class="mut">(videodaki filigran / hesap adı)</small><input type="text" id="astro-hesap" placeholder="@astroloji" maxlength="30" style="width:100%;margin-top:4px"></label>
     <div class="etiket" style="margin-top:10px">Format</div>
     <div class="sec" id="format">
       <button data-v="harf" class="on">🔤 Her Harfe Bir Soru<small>harf halkası (eski akış)</small></button>
@@ -190,7 +197,7 @@
     <div class="katla" data-katla="bk-yukle-kutu" data-acik="0">📄 Excel / CSV yükle (bankaya yeni soru ekle)</div>
     <div id="bk-yukle-kutu">
       <div class="mut" style="margin:6px 0">Sütunlar: No, Harf, Dönem, Soru Metni, Cevap, Kısa Bilgi Notu, Zorluk (başlık satırı olsun ya da olmasın). Ya da her satıra "HARF | Soru | CEVAP | Alt". Yeni sorular <b>kullanılmamış</b> eklenir, aynısı bankada varsa eklenmez, benzeri sarı işaretlenir.</div>
-      <div class="bk-filtre" style="grid-template-columns:1fr 2fr"><label>Sayfa<select id="bk-sayfa"><option value="tarih">🏛️ Tarih</option><option value="spor">⚽ Spor</option></select></label><label>Dosya<input type="file" id="bk-dosya" accept=".xlsx,.csv,.tsv,.txt"></label></div>
+      <div class="bk-filtre" style="grid-template-columns:1fr 2fr"><label>Sayfa<select id="bk-sayfa"><option value="tarih">🏛️ Tarih</option><option value="spor">⚽ Spor</option><option value="astro">🔮 Astroloji</option></select></label><label>Dosya<input type="file" id="bk-dosya" accept=".xlsx,.csv,.tsv,.txt"></label></div>
       <div id="bk-onizle" class="mut"></div>
       <button id="bk-ekle" class="kucuk gizli" style="margin-top:6px;font-size:14px;padding:8px 14px">➕ Bankaya ekle</button>
     </div>
@@ -213,7 +220,7 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
     <div class="sec" id="ses">
       <button data-v="ahmet" class="on">🎙️ Ahmet (ücretsiz)<small>her satır ayrı, kota yok</small></button>
       <button data-v="gemini">✨ Gemini<small>günlük ücretsiz kota var</small></button>
-      <button data-v="kendi">🎧 Kendi sesim<small>Clipchamp / ElevenLabs dosyası</small></button>
+      <button data-v="kendi">🎧 Kendi sesim<small>CapCut / Clipchamp / ElevenLabs / telefon</small></button>
     </div>
     <div class="etiket" style="margin-top:10px">Cevapları da seslendir</div>
     <div class="sec" id="cevapoku">
@@ -221,9 +228,44 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <button data-v="hayir">Hayır<small>cevap sessiz görünür, video kısalır</small></button>
     </div>
     <div id="kendi-kutu" class="gizli" style="margin-top:10px">
-      <div class="mut">Aşağıdaki satırları sırayla oku (her satır ayrı cümle), <b>satırlar arasında ~1 sn boşluk bırak</b>. <span id="satir-say"></span> Tek dosya yükle (mp3 / wav / m4a).</div>
+      <div class="mut">Aşağıdaki satırları sırayla oku (her satır ayrı cümle), <b>satırlar arasında ~1 sn boşluk bırak</b>. <span id="satir-say"></span> Tek dosya yükle (mp3 / m4a / wav / aac ya da video: mp4 / mov / webm, en çok 60 MB).</div>
       <div class="kopya" style="margin-top:6px"><textarea id="okunacak" readonly></textarea><button class="kucuk" data-kopya="okunacak">Kopyala</button></div>
-      <input type="file" id="dosya" accept="audio/*,.mp3,.wav,.m4a" style="margin-top:8px" />
+      <button class="kucuk" id="eleven-kopya" type="button" style="margin-top:6px">ElevenLabs için kopyala</button>
+      <input type="file" id="dosya" accept="audio/*,video/mp4,video/quicktime,video/webm,.mp3,.wav,.m4a,.aac,.mp4,.mov,.webm" style="margin-top:8px" />
+      <details class="ses-yardim">
+        <summary>🎙 Ses nasıl yapılır?</summary>
+        <h4>Genel kurallar</h4>
+        <ol>
+          <li>Yukarıdaki satırları <b>Kopyala</b> ile al.</li>
+          <li>Her satır ayrı paragraf olsun (satırları birleştirme, sırayı değiştirme).</li>
+          <li>Satırlar arasında <b>~1 sn sessizlik</b> bırak.</li>
+          <li>Müzik ya da efekt <b>ekleme</b>, yalnız ses olsun.</li>
+          <li>mp3 / m4a / wav olarak dışa aktar (video da olur: mp4 / mov).</li>
+          <li>Dosyayı yukarıdan yükle, <b>Oluştur</b>'a bas.</li>
+        </ol>
+        <h4>CapCut</h4>
+        <ul>
+          <li>Metin ekle → satırı yapıştır → <b>Metinden sese</b> ile ses seç. Ya da mikrofonla kendi sesini kaydet.</li>
+          <li>Her satır ayrı klip olsun, klipler arasında <b>1 sn boşluk</b> bırak.</li>
+          <li>Yalnız sesi dışa aktar ya da videoyu aktar; panel mp4 / mov da kabul eder, sesi kendisi ayırır.</li>
+        </ul>
+        <h4>Clipchamp</h4>
+        <ul>
+          <li><b>Metin okuma</b> (metinden sese) aç, satırları yapıştır.</li>
+          <li><b>Gelişmiş</b> → tempo ayarla; her satırdan sonra <b>Duraklatma ekle 1.0 sn</b>.</li>
+          <li>Dışa aktar, dosyayı yükle.</li>
+        </ul>
+        <h4>ElevenLabs</h4>
+        <ul>
+          <li><b>ElevenLabs için kopyala</b> düğmesine bas: satır aralarına <code>&lt;break time="1.0s" /&gt;</code> eklenmiş metin gelir.</li>
+          <li>Metni yapıştır, sesi seç, oluştur, mp3 indir ve yükle.</li>
+        </ul>
+        <h4>Telefon ses kaydedici</h4>
+        <ul>
+          <li>Sessiz bir yerde kayda bas, satırları sırayla oku, her satırdan sonra <b>içinden "bir" say</b> (~1 sn).</li>
+          <li>Kaydı (m4a) buraya yükle.</li>
+        </ul>
+      </details>
     </div>
   </div>
 
@@ -324,7 +366,7 @@ const up = (s) => String(s || '').toLocaleUpperCase('tr-TR');
 const ABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 const MAX = 177;
 
-const S = { format: 'harf', tema: new URLSearchParams(location.search).get('tema') === 'spor' ? 'spor' : 'tarih', ses: 'ahmet', cevapoku: 'evet', Q: [], eski: null, yayinda: [], izle: null };
+const S = { format: 'harf', tema: BK.temaN(new URLSearchParams(location.search).get('tema')), ses: 'ahmet', cevapoku: 'evet', Q: [], eski: null, yayinda: [], izle: null };
 
 // ───────── 1. yapıştırılan metni sorulara ayır ─────────
 function ayir(metin) { if (kartF()) return ayirKart(metin); return ayir0(metin).map((q) => { try { const t = BK.soruToparla(q, { kisalt: false }).oneri; return { ...q, soru: t.soru || q.soru, alt: t.alt ?? q.alt }; } catch { return q; } }); }
@@ -400,7 +442,7 @@ function kisalt(q) {
 const norm = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ğışçöü ]/g, ' ').replace(/\s+/g, ' ').trim();
 const kok = (s) => norm(s).split(' ').filter((x) => x.length > 2).map((x) => x.slice(0, 5));
 function benzer(a, b) { const A = new Set(kok(a)), B = new Set(kok(b)); if (!A.size || !B.size) return 0; let k = 0; A.forEach((x) => B.has(x) && k++); return k / Math.min(A.size, B.size); }
-const quizAdi = (slug) => { const m = String(slug || '').match(/her-harfe-(tarih|spor)-(\w+)/); return m ? `${m[1]} quiz ${m[2]}` : (slug || 'önceki quiz'); };
+const quizAdi = (slug) => { const m = String(slug || '').match(/her-harfe-(tarih|spor|astro)-(\w+)/); return m ? `${m[1]} quiz ${m[2]}` : (slug || 'önceki quiz'); };
 async function eskiYukle() {
   try {
     const j = await api('studyo_sorulanlar'); S.yayinda = j.yayinda || [];
@@ -435,8 +477,8 @@ const cevapOku = () => S.cevapoku !== 'hayir';
 function soruSure(q) { if (kartF()) { const [a, b] = kartSatir(q); return (kar(a) + (cevapOku() ? kar(b) : 0)) * SN_KAR; } return (kar(`${q.harf} harfi. ${q.soru}`) + (cevapOku() ? kar(q.cevap + '.') : 0)) * SN_KAR; }
 // Kendi sesim: okunacak satırlar (giriş, her soru "X harfi. soru" [+ cevap yalnız Evet'te], kapanış) = harici_ses.py bol beklentisi
 function okunacakSatirlar(L, co) { if (kartF()) return [GIRIS(), ...L.flatMap((q) => co ? kartSatir(q) : [kartSatir(q)[0]]), KAPANIS()]; return [GIRIS(), ...L.flatMap((q) => co ? [`${q.harf} harfi. ${q.soru}`, `${q.cevap}.`] : [`${q.harf} harfi. ${q.soru}`]), KAPANIS()]; }
-const GIRIS = () => kartF() ? KF[S.format].giris : (S.tema === 'spor' ? 'Her harfe bir spor sorusu! Hazır mısın?' : 'Her harfe bir tarih sorusu! Hazır mısın?');
-const KAPANIS = () => `Kaçını bildin? Yorumlara yaz, animasyon ${S.tema === 'spor' ? "spor'u" : "tarih'i"} takip et.`;
+const GIRIS = () => kartF() ? KF[S.format].giris : BK.giris(S.tema);
+const KAPANIS = () => BK.kapanis(S.tema);
 function toplamSure(L, sikis) { // sikis: renderer'ın otomatik sıkıştırması (ses en çok ~x1.2 hızlanır, bekleme 0,3)
   const k = sikis ? 1.2 : 1, h = sikis ? 0.3 : 0.5;
   const kon = (kar(GIRIS()) + kar(KAPANIS())) * SN_KAR + L.reduce((a, q) => a + soruSure(q), 0);
@@ -464,7 +506,7 @@ function metinDegisti() {
   }, 250);
 }
 function ciz() {
-  if (kartF()) { cizKart(); const OS = okunacakSatirlar(aktif(), cevapOku()); $('okunacak').value = OS.join('\n'); return; }
+  if (kartF()) { cizKart(); const OS = okunacakSatirlar(aktif(), cevapOku()); $('okunacak').value = OS.join('\n'); $('satir-say').textContent = `${OS.length} satır olmalı.`; return; }
   const L = $('liste'); const harfSay = {}; S.Q.forEach((q) => !q.cik && (harfSay[q.harf] = (harfSay[q.harf] || 0) + 1));
   L.innerHTML = S.Q.map((q, i) => {
     const t = q.tamam ? null : tekrarBul(q); q.tekrar = t;
@@ -530,10 +572,11 @@ function secimKur(id, key, cb) {
   $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.v; [...$(id).children].forEach((x) => x.classList.toggle('on', x === b)); cb && cb(); });
 }
 const APL = { tarih: [['harita', 'Eski harita'], ['parsomen', 'Parşömen'], ['osmanli', 'Osmanlı motifi'], ['tas', 'Koyu taş']],
-  spor: [['varsayilan', 'Varsayılan'], ['stadyum', 'Stadyum ışıkları'], ['cim', 'Çim saha'], ['tribun', 'Tribün'], ['gradyan', 'Koyu yeşil gradyan']] };
-S.apl = { tarih: 'harita', spor: 'varsayilan' };
+  spor: [['varsayilan', 'Varsayılan'], ['stadyum', 'Stadyum ışıkları'], ['cim', 'Çim saha'], ['tribun', 'Tribün'], ['gradyan', 'Koyu yeşil gradyan']],
+  astro: [['burc', 'Burç çarkı (hareketli)'], ['yildizli', 'Yıldızlı gece']] };
+S.apl = { tarih: 'harita', spor: 'varsayilan', astro: 'burc' };
 // ➕ Kendi arka planım: tarayıcıda 1080x1920 kapla-kırp → JPG (q 0,85, ≤ ~400 KB); karartma video/kapakta çizilir (resim karartmasız saklanır)
-S.ozel = { tarih: null, spor: null }; S.ozelKut = { tarih: null, spor: null }; S.karartma = 0.45;
+S.ozel = { tarih: null, spor: null, astro: null }; S.ozelKut = { tarih: null, spor: null, astro: null }; S.karartma = 0.45;
 function aplCiz() {
   const O = S.ozel[S.tema], K = S.ozelKut[S.tema] || [];
   const kut = K.filter((x) => !O || x.ad !== O.ad).map((x) => `<button data-ozkut="${esc(x.ad)}"><img src="${x.kucuk || x.url || 'icon.svg'}" alt="" style="aspect-ratio:9/16;object-fit:cover">${esc(x.baslik || 'Kayıtlı')}${x.kucuk ? '' : `<span class="sil" data-ozsil="${esc(x.ad)}" title="Kütüphaneden sil">×</span>`}</button>`).join('');
@@ -574,12 +617,18 @@ $('apl').addEventListener('click', async (e) => {
   if (b.dataset.apl === 'ozel' && S.ozel[S.tema]) OZ.ozelAyarla(await ozelResim(S.ozel[S.tema].url), S.karartma);
   kpImza = ''; aplCiz();
 });
-function temaUygula() { const O = S.ozel[S.tema]; if (O) ozelResim(O.url).then((im) => { OZ.ozelAyarla(im, S.karartma); kpImza = ''; }); else OZ.ozelAyarla(null); aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); gecmisCiz(); if (S.sonHazir) sonGeriYukle(); }
+function temaUygula() { const O = S.ozel[S.tema]; if (O) ozelResim(O.url).then((im) => { OZ.ozelAyarla(im, S.karartma); kpImza = ''; }); else OZ.ozelAyarla(null); aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); document.body.classList.toggle('astro', S.tema === 'astro'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); gecmisCiz(); if (S.sonHazir) sonGeriYukle(); }
 secimKur('sayfa', 'tema', temaUygula);
 secimKur('cevapoku', 'cevapoku', ciz);
-secimKur('format', 'format', () => { document.body.classList.toggle('fmt-kart', kartF()); if (kartF() && S.ses === 'kendi') $('ses').querySelector('[data-v="ahmet"]').click(); S.Q = ayir($('metin').value); OZK = null; kpImza = ''; ciz(); });
+secimKur('format', 'format', () => { document.body.classList.toggle('fmt-kart', kartF()); S.Q = ayir($('metin').value); OZK = null; kpImza = ''; ciz(); });
 secimKur('ses', 'ses', () => { $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); sureCiz(); });
 $('dosya').addEventListener('change', sureCiz);
+// ElevenLabs: satırlar arasına <break time="1.0s" /> (harici_ses.py ~1 sn sessizlikten böler)
+$('eleven-kopya').onclick = (e) => navigator.clipboard.writeText($('okunacak').value.split('\n').filter(Boolean).join(' <break time="1.0s" />\n')).then(() => { e.target.textContent = 'Kopyalandı ✓'; setTimeout(() => (e.target.textContent = 'ElevenLabs için kopyala'), 1500); });
+// 🔮 Astroloji hesabı: localStorage + script.json "hesap" (filigran/hesap adı), önizleme de kullanır
+const astroHesap = () => { const x = $('astro-hesap').value.trim().replace(/[^\w.@]/g, ''); return x ? (x.startsWith('@') ? x : '@' + x) : '@astroloji'; };
+$('astro-hesap').value = localStorage.getItem('hs_astro_hesap') || '@astroloji'; OZ.hesapAyarla(astroHesap());
+$('astro-hesap').addEventListener('input', () => { localStorage.setItem('hs_astro_hesap', astroHesap()); OZ.hesapAyarla(astroHesap()); kpImza = ''; });
 document.addEventListener('click', (e) => { const id = e.target.dataset.kopya; if (!id) return; navigator.clipboard.writeText($(id).value).then(() => { e.target.textContent = 'Kopyalandı ✓'; setTimeout(() => (e.target.textContent = 'Kopyala'), 1500); }); });
 
 // ───────── 4. Oluştur → GitHub ─────────
@@ -591,12 +640,13 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
+    const j = await api('studyo_olustur', { tema: S.tema, ...(S.tema === 'astro' ? { hesap: astroHesap() } : {}), ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
-      if (!['mp3', 'wav', 'm4a'].includes(ext)) throw new Error('Ses dosyası mp3, wav ya da m4a olmalı');
+      if (!['mp3', 'wav', 'm4a', 'aac', 'mp4', 'mov', 'webm'].includes(ext)) throw new Error('Dosya mp3, m4a, wav, aac ya da video (mp4 / mov / webm) olmalı');
+      if (f.size > 60 * 1024 * 1024) throw new Error('Dosya çok büyük (en çok 60 MB); yalnız sesi dışa aktar');
       const b = await dosyaB64(f), P = 4.4e6, n = Math.ceil(b.length / P);
-      if (n > 8) throw new Error('Ses dosyası çok büyük (en çok ~25 MB)');
+      if (n > 20) throw new Error('Dosya çok büyük (en çok 60 MB)');
       for (let i = 0; i < n; i++) { durumGoster(j.slug, 'sirada', `Ses yükleniyor ${i + 1}/${n}…`); await api('quiz_ses_yukle', { slug: j.slug, ext, i, n, base64: b.slice(i * P, (i + 1) * P) }); }
     }
     localStorage.setItem('hs_son', j.slug); localStorage.setItem('hs_son_' + S.tema, j.slug); S.sonGoster = j.slug;
@@ -713,7 +763,7 @@ $('sonuc').addEventListener('change', async (e) => {
   if (m[1] === 'yuklendi') { try { const j = await api('studyo_yayinlandi', { slug: S.durum.slug, geri: !e.target.checked }); S.durum.yayin = j.yayin; $('pk-m').textContent = j.yayin.yayinlandi ? '✓ Yayınlandı olarak işaretlendi; sonraki bölüm numarası buna göre.' : 'Yayın işareti kaldırıldı.'; bolumYukle(); } catch (er) { $('pk-m').textContent = '❌ ' + er.message; } }
 });
 $('kp-indir').addEventListener('click', () => pkIsaretle('kapak'));
-const sqTema = (q) => q.tema === 'spor' || /-spor(-|$)/.test(q.slug) ? 'spor' : 'tarih';
+const sqTema = (q) => q.tema === 'spor' || /-spor(-|$)/.test(q.slug) ? 'spor' : q.tema === 'astro' || /-astro(-|$)/.test(q.slug) ? 'astro' : 'tarih';
 const sqGun = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(t ? new Date(t) : new Date());
 const SQ_IKON = { 'her-harfe': '🔤', 'dogru-yanlis': '✅', 'soz-kimin': '💬', 'harflerden-bul': '🧩' };
 function sqDurum(q) { const r = q.run; if (q.yayinlandi) return ['yayınlandı', '#5aa9ff']; if (r && r.status !== 'completed') return ['üretiliyor', 'var(--gold,#e0b040)'];
@@ -733,7 +783,7 @@ function gecmisCiz() {
 async function gecmisYukle() {
   try {
     const T = (await api('quiz_liste')).quizler || [], T0 = T.filter((q) => q.slug.startsWith('her-harfe-'));
-    S.sonNo = {}; T0.forEach((q) => { const m = q.slug.match(/her-harfe-(tarih|spor)-(\d+)$/); if (m) S.sonNo[m[1]] = Math.max(S.sonNo[m[1]] || 0, +m[2]); });
+    S.sonNo = {}; T0.forEach((q) => { const m = q.slug.match(/her-harfe-(tarih|spor|astro)-(\d+)$/); if (m) S.sonNo[m[1]] = Math.max(S.sonNo[m[1]] || 0, +m[2]); });
     S.quizler = T; gecmisCiz();
   } catch (e) { $('gecmis').textContent = 'Liste alınamadı: ' + e.message; }
 }
@@ -763,7 +813,7 @@ const bkOpt = () => ({ sayfa: S.tema, donem: $('bk-donem').value, zorluk: $('bk-
 const bkVarMi = (q) => BK.adaylar(S.banka, { ...bkOpt(), haric: null }).some((x) => x.harf === q.harf && x.id !== q.banka_id);
 function bkCiz() {
   if (!S.banka) return;
-  const say = BK.sayilar(S.banka, S.tema), ad = S.tema === 'spor' ? 'Spor' : 'Tarih';
+  const say = BK.sayilar(S.banka, S.tema), ad = { spor: 'Spor', astro: 'Astroloji' }[S.tema] || 'Tarih';
   $('bk-say').textContent = `${ad}: ${say.kullanilmamis} kullanılmamış · ${say.kullanildi} kullanılmış` + (say.supheli ? ` · ${say.supheli} şüpheli` : '');
   const H = Object.keys(say.harf).sort((a, b) => BK.ABC.indexOf(a) - BK.ABC.indexOf(b));
   $('bk-harfler').innerHTML = H.length ? H.map((h) => { const n = say.harf[h].kullanilmamis; return `<button data-h="${esc(h)}" class="${n === 0 ? 'yok' : n < 5 ? 'az' : ''} ${S.bkHarf === h ? 'on' : ''}" title="${n} kullanılmamış · ${say.harf[h].kullanildi} kullanılmış"><b>${esc(h)}</b>${n}</button>`; }).join('') : `<span class="mut">${ad} bankası boş — Excel/CSV yükle.</span>`;
@@ -908,7 +958,8 @@ $('bk-ekle').addEventListener('click', async () => {
 // ───────── 👁 Önizleme + 🖼 Kapak (onizleme.mjs = harf_quiz.py / quiz_kapak.py çizimi) ─────────
 const efSec = () => Object.fromEntries([...document.querySelectorAll('[data-ef]')].map((x) => [x.dataset.ef, x.checked]));
 const ORNEK = { tarih: [{ harf: 'A', soru: "Türkiye Cumhuriyeti'nin başkenti hangi şehirdir?", cevap: 'Ankara', alt: '13 Ekim 1923' }, { harf: 'B', soru: "Osmanlı'nın ilk başkenti olan şehir hangisidir?", cevap: 'Bursa', alt: '1326 · Orhan Bey' }, { harf: 'C', soru: '1923 yılında ilan edilen yönetim biçimi nedir?', cevap: 'Cumhuriyet', alt: '29 Ekim 1923' }],
-  spor: [{ harf: 'A', soru: '2002 Dünya Kupası finalinde Brezilya kime karşı oynadı?', cevap: 'Almanya', alt: '2-0 · Yokohama' }, { harf: 'B', soru: 'Hangi takım 2014 Dünya Kupası yarı finalinde 7-1 yenildi?', cevap: 'Brezilya', alt: 'Belo Horizonte' }, { harf: 'C', soru: "Real Madrid'in efsane kalecisi kimdir?", cevap: 'Casillas', alt: 'Iker Casillas' }] };
+  spor: [{ harf: 'A', soru: '2002 Dünya Kupası finalinde Brezilya kime karşı oynadı?', cevap: 'Almanya', alt: '2-0 · Yokohama' }, { harf: 'B', soru: 'Hangi takım 2014 Dünya Kupası yarı finalinde 7-1 yenildi?', cevap: 'Brezilya', alt: 'Belo Horizonte' }, { harf: 'C', soru: "Real Madrid'in efsane kalecisi kimdir?", cevap: 'Casillas', alt: 'Iker Casillas' }],
+  astro: [{ harf: 'A', soru: 'Ateş grubunun ilk burcu hangisidir?', cevap: 'Koç', alt: '21 Mart – 19 Nisan' }, { harf: 'B', soru: 'Kova burcunun yönetici gezegeni hangisidir?', cevap: 'Uranüs', alt: 'Modern astroloji' }, { harf: 'C', soru: 'Terazi burcunun elementi nedir?', cevap: 'Hava', alt: 'İkizler · Kova' }] };
 const OZC = $('oniz'), ozx = OZC.getContext('2d'); ozx.scale(0.5, 0.5);
 const OD = { t: 0, oyna: true, son: performance.now() };
 function ozKur() { // TÜM sorular; süreler = süre tahmini (toplamSure ile aynı; 177 sn aşılırsa renderer'ın sıkıştırması)
@@ -947,9 +998,9 @@ $('oz-cevap').onclick = () => { const O = OZO || ozKur(); let c = 0; O.ev.forEac
 $('oz-sec').onchange = (e) => { const v = e.target.value; if (v === '') return; const O = OZO || ozKur(); OD.t = v === '-1' ? 0 : v === '99' ? O.outro : O.ev[+v][0]; OD.oyna = true; $('oz-oynat').textContent = '⏸ Durdur'; e.target.value = ''; };
 $('oz-zaman').oninput = (e) => { OD.t = e.target.value / 1000 * (OZO || ozKur()).son; OD.oyna = false; $('oz-oynat').textContent = '▶ Oynat'; };
 
-const KP_RENK = { tarih: [['#e8c478', 'Altın'], ['#f5e6c8', 'Krem'], ['#e25846', 'Kırmızı'], ['#ffffff', 'Beyaz']], spor: [['#5ee0b5', 'Yeşil'], ['#f0c955', 'Sarı'], ['#ff8c3c', 'Turuncu'], ['#ffffff', 'Beyaz']] };
+const KP_RENK = { tarih: [['#e8c478', 'Altın'], ['#f5e6c8', 'Krem'], ['#e25846', 'Kırmızı'], ['#ffffff', 'Beyaz']], spor: [['#5ee0b5', 'Yeşil'], ['#f0c955', 'Sarı'], ['#ff8c3c', 'Turuncu'], ['#ffffff', 'Beyaz']], astro: [['#ecc878', 'Altın'], ['#c9a8ff', 'Lila'], ['#f5e6c8', 'Krem'], ['#ffffff', 'Beyaz']] };
 S.kp = { elle: {}, renk: {}, apl: {}, halka: true };
-const kpVars = () => ({ baslik: kartF() ? KF[S.format].baslik : `HER HARFE BİR ${S.tema === 'spor' ? 'SPOR' : 'TARİH'} SORUSU`, kanca: `${OZO ? OZO.letters.length : aktif().length || 22} SORU · KAÇINI BİLECEKSİN?`, bolum: S.bolumNo?.[S.tema] ? `${S.bolumNo[S.tema]}. BÖLÜM` : S.sonNo?.[S.tema] ? `${S.sonNo[S.tema] + 1}. BÖLÜM` : '' });
+const kpVars = () => ({ baslik: kartF() ? KF[S.format].baslik : `HER HARFE BİR ${{ spor: 'SPOR', astro: 'ASTROLOJİ' }[S.tema] || 'TARİH'} SORUSU`, kanca: `${OZO ? OZO.letters.length : aktif().length || 22} SORU · KAÇINI BİLECEKSİN?`, bolum: S.bolumNo?.[S.tema] ? `${S.bolumNo[S.tema]}. BÖLÜM` : S.sonNo?.[S.tema] ? `${S.sonNo[S.tema] + 1}. BÖLÜM` : '' });
 function kpAlanlar() { const v = kpVars(); for (const k of ['baslik', 'kanca', 'bolum']) { const e = S.kp.elle[S.tema + k], d = e != null ? e : v[k]; if ($('kp-' + k).value !== d && document.activeElement !== $('kp-' + k)) $('kp-' + k).value = d; } }
 function kpSecenekler() {
   $('kp-apl').innerHTML = `<option value="">Videodakiyle aynı</option>` + APL[S.tema].map(([v, ad]) => `<option value="${v}" ${S.kp.apl[S.tema] === v ? 'selected' : ''}>${ad}</option>`).join('') + (S.ozel[S.tema] ? `<option value="ozel" ${S.kp.apl[S.tema] === 'ozel' ? 'selected' : ''}>Kendi resmim</option>` : '');
@@ -1056,7 +1107,7 @@ async function gelenSay() { if (!TOKEN) return; try { const j = await api('ileti
 setInterval(() => { if (!document.hidden) { oneriYukle(); gelenSay(); } }, 60e3);
 addEventListener('focus', () => { oneriYukle(); gelenSay(); }); gelenSay();
 // 🔢 Bölüm: yayınlanmış (videolu) quiz sayısı + 1 — slug numarası değil
-async function bolumYukle() { S.bolumNo = S.bolumNo || {}; await Promise.all(['tarih', 'spor'].map((t) => api('bolum_sirasi', { tema: t }).then((r) => { if (r.bolum) S.bolumNo[t] = r.bolum; }).catch(() => {}))); kpAlanlar(); }
+async function bolumYukle() { S.bolumNo = S.bolumNo || {}; await Promise.all(['tarih', 'spor', 'astro'].map((t) => api('bolum_sirasi', { tema: t }).then((r) => { if (r.bolum) S.bolumNo[t] = r.bolum; }).catch(() => {}))); kpAlanlar(); }
 // 📊 Instagram özet kartı (ig_ozet: data/instagram.json, 15 dk önbellek)
 const igSayi = (n) => n == null ? '—' : n >= 1e6 ? (n / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' Mn' : n >= 1e4 ? (n / 1e3).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' B' : Number(n).toLocaleString('tr-TR');
 function igkCiz(d) {
@@ -1076,7 +1127,7 @@ $('igk-bas').onclick = () => igkKatla(!$('igk').classList.contains('katli'));
 igkKatla(localStorage.getItem('hs_ig_katli') === '1');
 function sqKatla(k) { $('sq-ic').hidden = k; $('sq-katla').textContent = k ? '▸' : '▾'; $('sq-katla').setAttribute('aria-expanded', String(!k)); localStorage.setItem('hs_sonquiz_katli', k ? '1' : '0'); }
 $('sq-bas').onclick = () => sqKatla(!$('sq-ic').hidden); sqKatla(localStorage.getItem('hs_sonquiz_katli') !== '0'); igkYukle(); bolumYukle();
-temaUygula(); taslakYukle(); oneriYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
+temaUygula(); taslakYukle(); oneriYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); ozelKutYukle('astro'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 function sonGeriYukle() { // seçili sayfanın son projesi (eski tek anahtar hs_son, slug'dan sayfası tutuyorsa)
   const e = localStorage.getItem('hs_son'), son = localStorage.getItem('hs_son_' + S.tema) || (e && sqTema({ slug: e }) === S.tema ? e : null);

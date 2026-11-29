@@ -10,6 +10,8 @@ ACIKLAMA = {
               "#tarih #quiz #tarihquiz #bilgiyarışması #genelkültür #türktarihi #osmanlı #herharfebirsoru #keşfet #reels"),
     "spor": ("Her harfe bir spor sorusu! ⚽\n\n{n} harf, {n} soru. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n{n}/{n} yapan gerçek futbol ansiklopedisi 🏆",
              "#futbol #spor #quiz #futbolquiz #süperlig #millitakım #bilgiyarışması #genelkültür #herharfebirsoru #galatasaray #fenerbahçe #beşiktaş #trabzonspor #keşfet #reels"),
+    "astro": ("Her harfe bir astroloji sorusu! 🔮\n\n{n} soru. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n{n}/{n} yapan gerçek yıldız falcısı ✨",
+              "#astroloji #burçlar #burç #zodyak #astrology #zodiac #yükselenburç #burcyorumu #quiz #herharfebirsoru #keşfet #reels"),
 }
 
 ACIKLAMA_F = {"dogru_yanlis": "Doğru mu yanlış mı? ✅❌\n\n{n} soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇",
@@ -19,7 +21,7 @@ def main(slug):
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "projects", slug, "script.json")
     S = json.load(open(p))
     if not S.get("otomatik"): print("otomatik degil, dokunulmadi"); return   # eski projelerin metni/sesi degismesin
-    tema = "spor" if S.get("tema") == "spor" else "tarih"
+    tema = S.get("tema") if S.get("tema") in ("spor", "astro") else "tarih"
     S["seslendirme_metni"] = metni_yaziya("\n".join(x["lines"][0] for x in S["sahneler"]))
     n = (len(S["sahneler"]) - 2)//2
     if S.get("format") in ACIKLAMA_F and not S.get("aciklama"): S["aciklama"] = ACIKLAMA_F[S["format"]].format(n=n)

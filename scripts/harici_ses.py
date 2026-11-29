@@ -9,9 +9,10 @@ import glob, os, re, subprocess, sys
 
 ORNEK = 24000  # quiz_studyo_ses.py / generate_assets.py ile ayni ornekleme hizi
 TR_ABC = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUVYZ"
+UZANTI = ("mp3", "wav", "m4a", "aac", "mp4", "mov", "webm")   # video da olur: ffmpeg yalniz sesini alir (-vn)
 
 def bul(d):
-    for ext in ("mp3", "wav", "m4a"):
+    for ext in UZANTI:
         p = os.path.join(d, f"ses_harici.{ext}")
         parc = sorted(glob.glob(p + ".part*"))
         if parc:  # buyuk dosya parca parca yuklendi: birlestir
@@ -24,7 +25,7 @@ def hazirla(slug):
     d = os.path.join("projects", slug); src = bul(d)
     if not src: print("dis ses yok, Gemini TTS kullanilacak"); return 3
     out = os.path.join(d, "ses.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(ORNEK), "-ac", "1", out], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(ORNEK), "-ac", "1", out], check=True)
     print(f"dis ses kullanildi: {src} -> {out}"); return 0
 
 def hata(log):
@@ -48,7 +49,8 @@ def bol(slug):
     co = S.get("cevap_oku", True) is not False   # Hayir: yalniz giris + sorular + kapanis kaydedilir (1 + N + 1)
     tip = ("sorusu", "cevabı") if co else ("sorusu",)
     L = [L0[0]] + [L0[1+2*i+j] for i in range(N) for j in range(len(tip))] + [L0[-1]]; E = len(L)
-    etiket = ["giriş"] + [f"{L0[1+2*i].split(' harfi.')[0]} {t}" for i in range(N) for t in tip] + ["kapanış"]
+    kartf = S.get("format") in ("dogru_yanlis", "soz_kimin")   # kart formatlari: ayni 1 + N(x2) + 1 satir duzeni, etiket "3. soru"
+    etiket = ["giriş"] + [(f"{i+1}. soru" + ("" if t == "sorusu" else " cevabı")) if kartf else f"{L0[1+2*i].split(' harfi.')[0]} {t}" for i in range(N) for t in tip] + ["kapanış"]
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(d, "ses.wav"), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32); k = 160; fr = np.sqrt((a[:len(a)//k*k].reshape(-1, k)**2).mean(1))
     esik = max(10**(-45/20), np.percentile(fr[fr > 0], 30) * 0.5) if (fr > 0).any() else 1e-4; q = fr < esik
@@ -79,10 +81,10 @@ def bol(slug):
         for i, b in enumerate(bul):
             if i >= E: break
             bek = ch[i] * oran
-            if (b - t0) > 1.6 * bek or (b - t0) < 0.5 * bek: sup.append(etiket[i])
+            if (b - t0) > 1.6 * bek or (b - t0) < 0.5 * bek: sup.append(f"{etiket[i]} (\"{L[i][:40]}\")")
             t0 = b
             if len(sup) >= 3: break
-        print(f"::error::Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı (giriş + {N} soru{' ve cevap' if co else ''} + kapanış). Satırlar arasında ~1 sn sessizlik bırak.")
+        print(f"::error::Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı (giriş + {N} soru{' ve cevap' if co else ''} + kapanış). Şüpheli: {', '.join(sup[:1]) or 'baştan kontrol et'}. Satırlar arasında ~1 sn sessizlik bırak.")
         print(f"HATA: Kendi sesim: {len(sil) + 1} satır bulundu, {E} olmalı. Şüpheli yer: {', '.join(sup) or 'baştan kontrol et'}")
         return 1
     sinir = [bas] + [x for g in sil for x in g] + [son]

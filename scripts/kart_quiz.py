@@ -125,11 +125,13 @@ def ana(fmt_beklenen=None):
     ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("wav"); ap.add_argument("out"); ap.add_argument("--no-wm", action="store_true")
     a = ap.parse_args(); SJ = json.load(open(a.script)); fmt = SJ.get("format") or fmt_beklenen
     if fmt not in BASLIK: sys.exit(f"HATA: bilinmeyen format {fmt}")
-    H.tema_uygula(SJ.get("tema")); Q = SJ["sorular"]; n = len(Q)
+    H.tema_uygula(SJ.get("tema"), SJ.get("hesap")); Q = SJ["sorular"]; n = len(Q)
     if len(SJ["sahneler"]) != 2*n + 2: sys.exit("HATA: sahne sayısı 2n+2 olmalı")
     BG = None; tema = SJ.get("tema") or "tarih"
     if SJ.get("arka_plan") == "ozel": BG = H.ozel_arka_plan(a.script, SJ)
-    elif SJ.get("arka_plan") in H.ARKA_PLANLAR.get(tema, []): BG = H.arka_plan_ciz(SJ["arka_plan"])
+    elif SJ.get("arka_plan") in H.ARKA_PLANLAR.get(tema, []) and not H.astro_mu(SJ): BG = H.arka_plan_ciz(SJ["arka_plan"])
+    AST = H.Astro(H.astro_mu(SJ)) if BG is None and H.astro_mu(SJ) else None   # astroloji: hareketli zemin
+    if AST: BG = AST.kare(0)
     B = zemin(H.arkaplan_kare(BG, 0, 1, False) if BG is not None else None, fmt)
     SEGY = os.path.join(os.path.dirname(os.path.abspath(a.script)), "segmentler.json")
     if not os.path.exists(SEGY): sys.exit("HATA: segmentler.json yok (bu format satır satır ses ister)")
@@ -173,6 +175,7 @@ def ana(fmt_beklenen=None):
     onb = {}
     for fi in range(int(dur*FPS)):
         t = fi/FPS
+        if AST and fi % 2 == 0: B = zemin(AST.kare(t), fmt); onb.clear()   # zemin degisti: onbellekli kartlar yeniden cizilir
         if t >= outro or t < ev[0][0]:
             key = "o" if t >= outro else "i"
             if key not in onb:
@@ -208,12 +211,12 @@ def ana(fmt_beklenen=None):
 
 def kapak(script, out):
     """quiz_kapak.py format dali: baslik formata gore, kanca 'N SORU · KACINI BILECEKSIN?' (script.json kapak alanlari gecerli)."""
-    SJ = json.load(open(script)); fmt = SJ.get("format"); H.tema_uygula(SJ.get("tema")); n = len(SJ.get("sorular") or [])
+    SJ = json.load(open(script)); fmt = SJ.get("format"); H.tema_uygula(SJ.get("tema"), SJ.get("hesap")); n = len(SJ.get("sorular") or [])
     K = SJ.get("kapak") if isinstance(SJ.get("kapak"), dict) else {}
     G = H.GOLD
     try: h = str(K.get("renk") or "").lstrip("#"); G = tuple(int(h[i:i+2], 16) for i in (0, 2, 4)) if len(h) == 6 else G
     except Exception: pass
-    tema = SJ.get("tema") or "tarih"; apl = K.get("arka_plan", SJ.get("arka_plan"))
+    tema = SJ.get("tema") or "tarih"; apl = K.get("arka_plan", SJ.get("arka_plan")) or ("burc" if tema == "astro" else None)
     bg = H.ozel_arka_plan(script, SJ, pay=1.0) if apl == "ozel" else H.arka_plan_ciz(apl) if apl in H.ARKA_PLANLAR.get(tema, []) else None
     im = H.base(bg, baslik=False); d = ImageDraw.Draw(im)
     bas = H.up(str(K.get("baslik") or " ".join(BASLIK[fmt]))).split(); l1, l2 = (" ".join(bas[:-2]), " ".join(bas[-2:])) if len(bas) >= 3 else ("", " ".join(bas))

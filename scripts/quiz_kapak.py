@@ -27,17 +27,17 @@ def hex2rgb(h, vars):  # vars = varsayilan
 def kapak(script, out, bolum=None):
     SJ = json.load(open(script)); S = [" ".join(x["lines"]) for x in SJ["sahneler"]]
     n = (len(S) - 2)//2; letters = [S[1+2*k].split(" harfi.", 1)[0].strip() for k in range(n)]
-    harf_quiz.tema_uygula(SJ.get("tema")); GOLD = harf_quiz.GOLD
+    harf_quiz.tema_uygula(SJ.get("tema"), SJ.get("hesap")); GOLD = harf_quiz.GOLD
     nz = sum(1 for k in range(n) if SJ["sahneler"][1+2*k].get("zorluk") == "zor")
     K = SJ.get("kapak") if isinstance(SJ.get("kapak"), dict) else None
     if K:
         GOLD = harf_quiz.GOLD = hex2rgb(str(K.get("renk") or ""), GOLD)
-        tema = SJ.get("tema") or "tarih"; apl = K.get("arka_plan", SJ.get("arka_plan"))
+        tema = SJ.get("tema") or "tarih"; apl = K.get("arka_plan", SJ.get("arka_plan")) or ("burc" if tema == "astro" else None)
         bg = harf_quiz.ozel_arka_plan(script, SJ, pay=1.0) if apl == "ozel" else harf_quiz.arka_plan_ciz(apl) if apl in harf_quiz.ARKA_PLANLAR.get(tema, []) else None
         im = base(bg, baslik=False); d = ImageDraw.Draw(im)
         if K.get("halka", True): ring(d, letters, set(range(n)), None)
     else:
-        im = base(); d = ImageDraw.Draw(im); ring(d, letters, set(range(n)), None)
+        im = base(harf_quiz.arka_plan_ciz("burc") if SJ.get("tema") == "astro" else None); d = ImageDraw.Draw(im); ring(d, letters, set(range(n)), None)
     g = Image.new("L", im.size, 0); ImageDraw.Draw(g).ellipse((CX-330, 1060-330, CX+330, 1060+330), fill=110)
     g = g.filter(ImageFilter.GaussianBlur(120)); im = Image.composite(Image.new(im.mode, im.size, harf_quiz.TEMA["kapak_isik"]), im, g); d = ImageDraw.Draw(im)
     if K:

@@ -4,7 +4,9 @@ export const W = 1080, H = 1920, CX = 540, CY = 1060, RAD = 440, RR = 36;
 export const TEMALAR = {
   tarih: { vurgu: [232, 196, 120], baslik: 'TARİH SORUSU', hesap: '@animasyon.tarih', isik: [70, 45, 22], kapak_isik: [150, 110, 60], zemin: [14, 10, 7] },
   spor: { vurgu: [94, 224, 181], baslik: 'SPOR SORUSU', hesap: '@animasyon.spor', isik: [16, 64, 46], kapak_isik: [40, 130, 95], zemin: [6, 14, 11] },
+  astro: { vurgu: [236, 200, 120], baslik: 'ASTROLOJİ SORUSU', hesap: '@astroloji', isik: [58, 30, 104], kapak_isik: [104, 66, 160], zemin: [12, 7, 28] },
 };
+export function hesapAyarla(h) { TEMALAR.astro.hesap = h || '@astroloji'; } // panel "Astroloji hesabı" (script.json "hesap")
 const WHITE = [255, 255, 255], KREM = [225, 210, 190];
 const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const up = (t) => String(t || '').toLocaleUpperCase('tr-TR');
@@ -189,9 +191,34 @@ export function parcacik(ctx, G, t) {
     halka(ctx, xx, yy, r * 2.4, rgb(G, a * 0.25)); halka(ctx, xx, yy, r, rgb(G, a));
   }
 }
+// 🔮 astro hareketli zemin (harf_quiz.py Astro yaklaşımı): nebula + yavaş dönen burç çarkı (2,4°/sn) + göz kırpan yıldızlar
+const GLIF = '♈♉♊♋♌♍♎♏♐♑♒♓';
+let ASTRO = null;
+function astroHazirla() {
+  if (ASTRO) return ASTRO; const neb = document.createElement('canvas'); neb.width = W; neb.height = H; const x = neb.getContext('2d');
+  x.fillStyle = 'rgb(8,5,20)'; x.fillRect(0, 0, W, H); isikCiz(x, CX, CY, 500, 300, [40, 22, 78], 1);
+  const r = prng(21); for (let i = 0; i < 7; i++) { const g = x.createRadialGradient(r() * W, r() * H, 0, r() * W, r() * H, 300 + r() * 300); g.addColorStop(0, i % 2 ? 'rgba(70,30,90,0.35)' : 'rgba(20,30,90,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  const S = 1300, c = document.createElement('canvas'); c.width = c.height = S; const k = c.getContext('2d'), m = S / 2, G = (a) => `rgba(236,200,120,${a / 255})`;
+  k.lineWidth = 2; for (const [rr, al] of [[620, 70], [560, 55], [430, 45], [180, 35]]) { k.strokeStyle = G(al); k.beginPath(); k.arc(m, m, rr, 0, 7); k.stroke(); }
+  k.font = '700 66px "DejaVu Sans Mono", "Segoe UI Symbol", serif'; k.textAlign = 'center'; k.textBaseline = 'middle';
+  for (let i = 0; i < 12; i++) { const a0 = i * Math.PI / 6, a1 = a0 + Math.PI / 12; k.strokeStyle = G(50); k.beginPath(); k.moveTo(m + 430 * Math.cos(a0), m + 430 * Math.sin(a0)); k.lineTo(m + 620 * Math.cos(a0), m + 620 * Math.sin(a0)); k.stroke();
+    k.fillStyle = G(78); k.fillText(GLIF[i] + '\uFE0E', m + 495 * Math.cos(a1), m + 495 * Math.sin(a1));
+    for (let j = 1; j <= 3; j++) { const b = a0 + j * Math.PI / 24; k.strokeStyle = G(40); k.beginPath(); k.moveTo(m + 560 * Math.cos(b), m + 560 * Math.sin(b)); k.lineTo(m + 585 * Math.cos(b), m + 585 * Math.sin(b)); k.stroke(); } }
+  const rg = prng(7), yil = Array.from({ length: 170 }, () => [rg() * W, rg() * H, 0.8 + rg() * 1.8, 0.6 + rg() * 1.6, rg() * 6.28]);
+  return (ASTRO = { neb, cark: c, yil });
+}
+function zeminCiz(ctx, tema, apl, t = 0) {
+  const ad = tema === 'astro' && !(apl === 'ozel' && OZEL) ? (apl === 'yildizli' ? 'yildizli' : 'burc') : null;
+  if (!ad) { ctx.drawImage(arkaPlan(tema, apl), 0, 0); return; }
+  const A = astroHazirla(); ctx.drawImage(A.neb, 0, 0);
+  if (ad === 'burc') { ctx.save(); ctx.translate(CX, CY); ctx.rotate(t * 2.4 * Math.PI / 180); ctx.drawImage(A.cark, -650, -650); ctx.restore(); }
+  for (const [x, y, r, v, ph] of A.yil) { const a = 0.5 + 0.5 * Math.sin(t * v + ph), al = (60 + 180 * a * a) / 255; ctx.fillStyle = `rgba(255,246,225,${al})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    if (r > 2) { ctx.strokeStyle = `rgba(255,240,210,${al / 3})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - r * 3, y); ctx.lineTo(x + r * 3, y); ctx.moveTo(x, y - r * 3); ctx.lineTo(x, y + r * 3); ctx.stroke(); } }
+}
+
 function baslik(ctx, T, G, alpha = 1, dy = 0) {
   ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath(); ctx.rect(0, 0, W, 470); ctx.clip(); ctx.translate(0, -dy);
-  aralikli(ctx, 'HER HARFE BİR', 235, 'M9', 44, '#fff', 9); yaz(ctx, T.baslik, CX, 340, 'C', 92, rgb(G)); yaz(ctx, 'kaçını bileceksin?', CX, 408, 'M7', 38, rgb(KREM));
+  aralikli(ctx, 'HER HARFE BİR', 235, 'M9', 44, '#fff', 9); yaz(ctx, T.baslik, CX, 340, 'C', sigdir(ctx, T.baslik, 'C', 92, 1000), rgb(G)); yaz(ctx, 'kaçını bileceksin?', CX, 408, 'M7', 38, rgb(KREM));
   ctx.restore();
 }
 
@@ -201,7 +228,7 @@ export function soranCiz(ctx, sor) { const t = `Soran: ${sor}`; let s = 30; whil
 export function kare(ctx, o, t) {
   if (o.format) return kareKart(ctx, o, t);
   const T = TEMALAR[o.tema], G = T.vurgu, n = o.letters.length, ef = o.ef || {};
-  ctx.drawImage(arkaPlan(o.tema, o.apl), 0, 0);
+  zeminCiz(ctx, o.tema, o.apl, t);
   if (ef.baslik_giris && t < 0.9) { const e = 1 - (1 - Math.min(1, t / 0.9)) ** 3; baslik(ctx, T, G, e, 60 * (1 - e)); } else baslik(ctx, T, G);
   yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
   if (ef.parcacik) parcacik(ctx, G, t);
@@ -255,7 +282,7 @@ function ipucuCiz(ctx, hs, y, G) {
 }
 export function kareKart(ctx, o, t) {
   const T = TEMALAR[o.tema], G = T.vurgu, n = o.Q.length, f = o.format;
-  ctx.drawImage(arkaPlan(o.tema, o.apl), 0, 0); yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
+  zeminCiz(ctx, o.tema, o.apl, t); yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
   aralikli(ctx, KBAS[f][0], 235, 'M9', 44, '#fff', 9); yaz(ctx, KBAS[f][1], CX, 340, 'C', 92, rgb(G));
   if (t >= o.outro || t < o.ev[0][0]) {
     ctx.save(); ctx.globalAlpha = t >= o.outro ? Math.min(1, (t - o.outro) / 0.3) : Math.min(1, t / 0.4);
@@ -304,7 +331,7 @@ export const hex2rgb = (h, v) => /^#?[0-9a-f]{6}$/i.test(h || '') ? [0, 2, 4].ma
 // k = {tema, arka_plan, baslik, kanca, bolum, renk, halka, letters, nz}
 export function kapakCiz(ctx, k) {
   const T = TEMALAR[k.tema], G = hex2rgb(k.renk, T.vurgu), n = k.letters.length;
-  ctx.drawImage(arkaPlan(k.tema, k.arka_plan), 0, 0); yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
+  zeminCiz(ctx, k.tema, k.arka_plan, 0); yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
   if (k.halka !== false) ring(ctx, G, k.letters, new Set(k.letters.keys()), null);
   isikCiz(ctx, CX, 1060, 330, 120, T.kapak_isik, 110 / 255);
   const bas = up(k.baslik || `HER HARFE BİR ${T.baslik}`).split(/\s+/).filter(Boolean), l1 = bas.length >= 3 ? bas.slice(0, -2).join(' ') : '', l2 = bas.length >= 3 ? bas.slice(-2).join(' ') : bas.join(' ');

@@ -15,11 +15,53 @@ F = lambda n, s: ImageFont.truetype(R + n + ".ttf", s)
 CX, CY, RAD, RR = 540, 1060, 440, 36
 # temalar: script.json "tema" (tarih = altin, varsayilan; spor = panelin yesili). Renk/baslik/filigran buradan gelir.
 TEMALAR = {"tarih": dict(vurgu=(232, 196, 120), baslik="TARİH SORUSU", hesap="@animasyon.tarih", isik=(70, 45, 22), kapak_isik=(150, 110, 60), zemin=(14, 10, 7)),
-           "spor": dict(vurgu=(94, 224, 181), baslik="SPOR SORUSU", hesap="@animasyon.spor", isik=(16, 64, 46), kapak_isik=(40, 130, 95), zemin=(6, 14, 11))}
+           "spor": dict(vurgu=(94, 224, 181), baslik="SPOR SORUSU", hesap="@animasyon.spor", isik=(16, 64, 46), kapak_isik=(40, 130, 95), zemin=(6, 14, 11)),
+           # astro: koyu mor/indigo + altin; hesap adi panelden (script.json "hesap", varsayilan @astroloji); zemin hareketli burc carki (Astro)
+           "astro": dict(vurgu=(236, 200, 120), baslik="ASTROLOJİ SORUSU", hesap="@astroloji", isik=(58, 30, 104), kapak_isik=(104, 66, 160), zemin=(12, 7, 28))}
 TEMA = TEMALAR["tarih"]
-def tema_uygula(ad):
+def tema_uygula(ad, hesap=None):
     global GOLD, TEMA
     TEMA = TEMALAR.get(ad or "tarih", TEMALAR["tarih"]); GOLD = TEMA["vurgu"]
+    if ad == "astro" and hesap: TEMA = dict(TEMA, hesap=str(hesap)[:30])
+
+def baslik_font(d, t, s=92):
+    """Cinzel baslik; uzun baslik (ASTROLOJİ SORUSU) 1000 px'e sigana kadar kuculur (tarih/spor zaten sigar: boyut degismez)."""
+    while s > 56 and d.textlength(t, font=F("Cinzel-700", s)) > 1000: s -= 2
+    return F("Cinzel-700", s)
+
+class Astro:
+    """Astroloji hareketli zemini (kodla): mor-indigo nebula gradyani + yavas donen soluk burc carki (12 glif, ince cizgiler)
+    + goz kirpan yildizlar. ad: 'burc' (cark + yildiz) | 'yildizli' (yalniz yildiz + nebula). kare(t) -> RGB W x H."""
+    GLIF = "♈♉♊♋♌♍♎♏♐♑♒♓"
+    def __init__(self, ad="burc"):
+        import numpy as np, random
+        self.ad = ad; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((xx - CX)/W)**2 + ((yy - CY)/H)**2)
+        neb = _gurultu(21, 160, 0.9) + _gurultu(22, 50, 0.25)
+        a = np.array((8, 5, 20), np.float32)*(1 - np.clip(0.9 - r*1.4, 0, 1))[..., None] + np.array((40, 22, 78), np.float32)*np.clip(0.9 - r*1.4, 0, 1)[..., None]
+        a = a + np.clip(neb, 0, 1)[..., None]*np.array((70, 30, 90), np.float32)*0.55 + np.clip(-neb, 0, 1)[..., None]*np.array((20, 30, 90), np.float32)*0.45
+        self.zemin = Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGB")
+        rg = random.Random(7); self.yil = [(rg.uniform(0, W), rg.uniform(0, H), rg.uniform(0.8, 2.6), rg.uniform(0.6, 2.2), rg.uniform(0, 6.28)) for _ in range(170)]
+        self.cark = None
+        if ad == "burc":
+            S = 1300; c = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(c); m = S/2; G = (236, 200, 120)
+            for rr, al in ((620, 70), (560, 55), (430, 45), (180, 35)): d.ellipse((m-rr, m-rr, m+rr, m+rr), outline=G + (al,), width=2)
+            gf = ImageFont.truetype(R + "DejaVuSansMono-Bold.ttf", 66)
+            for k in range(12):
+                a0 = math.radians(k*30); d.line((m + 430*math.cos(a0), m + 430*math.sin(a0), m + 620*math.cos(a0), m + 620*math.sin(a0)), fill=G + (50,), width=2)
+                a1 = math.radians(k*30 + 15); d.text((m + 495*math.cos(a1), m + 495*math.sin(a1)), self.GLIF[k], font=gf, fill=G + (78,), anchor="mm")
+                for j in range(3): b = math.radians(k*30 + 7.5*(j + 1)); d.line((m + 560*math.cos(b), m + 560*math.sin(b), m + 585*math.cos(b), m + 585*math.sin(b)), fill=G + (40,), width=2)
+            for k in range(6): a0 = math.radians(k*60 + 10); d.line((m + 180*math.cos(a0), m + 180*math.sin(a0), m + 180*math.cos(a0 + 2.1), m + 180*math.sin(a0 + 2.1)), fill=G + (28,), width=1)
+            self.cark = c
+    def kare(self, t):
+        im = self.zemin.copy()
+        if self.cark is not None:
+            c = self.cark.rotate(-t*2.4, resample=Image.BILINEAR); im.paste(c, (CX - c.width//2, CY - c.height//2), c)
+        d = ImageDraw.Draw(im, "RGBA")
+        for x, y, r, v, ph in self.yil:
+            a = 0.5 + 0.5*math.sin(t*v + ph); al = int(60 + 180*a*a)
+            if r > 2.0: d.line((x - r*3, y, x + r*3, y), fill=(255, 240, 210, al//3)); d.line((x, y - r*3, x, y + r*3), fill=(255, 240, 210, al//3))
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 246, 225, al))
+        return im
 
 def arkaplan_hazirla(yol):
     """Tematik arka plan (quiz 3+): kapla-kirp, hafif bulanik, %38 parlaklik. Metin okunur kalsin diye karartilir."""
@@ -45,7 +87,12 @@ def arkaplan_kare(src, t, dur, kb):
     return src.crop((x, y, x+w, y+h)).resize((W, H), Image.BILINEAR)
 
 # --- istege bagli gorsel ekler (script.json "arka_plan" + "efektler"); hepsi kapaliyken goruntu eskisiyle AYNI
-ARKA_PLANLAR = {"tarih": ["harita", "parsomen", "osmanli", "tas"], "spor": ["varsayilan", "stadyum", "cim", "tribun", "gradyan"]}
+ARKA_PLANLAR = {"tarih": ["harita", "parsomen", "osmanli", "tas"], "spor": ["varsayilan", "stadyum", "cim", "tribun", "gradyan"], "astro": ["burc", "yildizli"]}
+def astro_mu(SJ):
+    """Astroloji temasinda hareketli zemin adi ('burc' varsayilan, 'yildizli'); ozel resim ya da baska tema -> None."""
+    if SJ.get("tema") != "astro": return None
+    ad = SJ.get("arka_plan") or "burc"
+    return ad if ad in ("burc", "yildizli") else None
 def _gurultu(seed, olcek, guc):
     import numpy as np
     r = np.random.default_rng(seed); n = r.random((H//olcek + 2, W//olcek + 2)).astype(np.float32)
@@ -56,6 +103,7 @@ def arka_plan_ciz(ad):
     None doner = temanin varsayilan zemini (tarih 'harita', spor 'varsayilan')."""
     import numpy as np
     if ad in (None, "", "harita", "varsayilan"): return None
+    if ad in ("burc", "yildizli"): return Astro(ad).kare(0)   # astro: hareketli zeminin ilk karesi (kapak, statik kullanim)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     r = np.sqrt(((xx - CX)/W)**2 + ((yy - CY)/H)**2)   # merkezden uzaklik (vinyet)
     def rgb(a): return Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGB")
@@ -112,7 +160,7 @@ def baslik_katman():
             for ch, w in zip(t, ws): d.text((x, y), ch, font=f, fill=c, anchor="ls"); x += w + sp
         else: d.text((CX, y), t, font=f, fill=c, anchor="ms")
     ct(235, "HER HARFE BİR", F("Montserrat-900", 44), WHITE, 9)
-    ct(340, TEMA["baslik"], F("Cinzel-700", 92), GOLD)
+    ct(340, TEMA["baslik"], baslik_font(d, TEMA["baslik"]), GOLD)
     ct(408, "kaçını bileceksin?", F("Montserrat-700", 38), (225, 210, 190))
     return lay
 
@@ -155,7 +203,7 @@ def base(bg=None, baslik=True):
             for ch, w in zip(t, ws): d.text((x, y), ch, font=f, fill=c, anchor="ls"); x += w + sp
         else: d.text((CX, y), t, font=f, fill=c, anchor="ms")
     ct(235, "HER HARFE BİR", F("Montserrat-900", 44), WHITE, 9)
-    ct(340, TEMA["baslik"], F("Cinzel-700", 92), GOLD)
+    ct(340, TEMA["baslik"], baslik_font(d, TEMA["baslik"]), GOLD)
     ct(408, "kaçını bileceksin?", F("Montserrat-700", 38), (225, 210, 190))
     d.text((CX, 1820), TEMA["hesap"], font=F("Montserrat-700", 34), fill=WHITE, anchor="ms")
     return im
@@ -328,7 +376,7 @@ def main():
     a = ap.parse_args()
     import numpy as np
     SJ = json.load(open(a.script)); S = [" ".join(x["lines"]) for x in SJ["sahneler"]]
-    tema_uygula(SJ.get("tema"))
+    tema_uygula(SJ.get("tema"), SJ.get("hesap"))
     n = (len(S) - 2)//2; Q = []
     for k in range(n):
         q = S[1+2*k]; L, rest = q.split(" harfi.", 1)
@@ -352,14 +400,15 @@ def main():
     EF = SJ.get("efektler") or {}; EF = {k: bool(EF.get(k)) for k in ("parilti", "harf_pop", "parcacik", "baslik_giris")}
     APL = SJ.get("arka_plan") if SJ.get("arka_plan") in ARKA_PLANLAR.get(SJ.get("tema") or "tarih", []) else None
     if BGSRC is None and SJ.get("arka_plan") == "ozel": BGSRC = ozel_arka_plan(a.script, SJ); print("arka plan: ozel (kendi resmi), karartma", SJ.get("karartma", 0.45))
-    if BGSRC is None and APL: BGSRC = arka_plan_ciz(APL)
+    AST = Astro(astro_mu(SJ)) if BGSRC is None and astro_mu(SJ) else None   # astroloji: hareketli zemin (her 2 karede yeniden)
+    if BGSRC is None and APL and not AST: BGSRC = arka_plan_ciz(APL)
     if APL: print("arka plan:", APL, "| efektler:", ",".join(k for k, v in EF.items() if v) or "yok")
     PAR = Parcacik() if EF["parcacik"] else None
     QAN = SJ.get("soru_anim") if SJ.get("soru_anim") in ("daktilo", "kelime", "kayma") else None   # yazi animasyonlari: sure DEGISMEZ
     AAN = SJ.get("cevap_anim") if SJ.get("cevap_anim") in ("buyume", "donme", "parlama") else None
     if QAN or AAN: print("yazi animasyonu: soru", QAN or "yok", "| cevap", AAN or "yok")
-    B = base(arkaplan_kare(BGSRC, 0, 1, False) if BGSRC is not None else None)
-    if EF["baslik_giris"]: B0 = base(arkaplan_kare(BGSRC, 0, 1, False) if BGSRC is not None else None, baslik=False); BL = baslik_katman()
+    B = base(AST.kare(0) if AST else arkaplan_kare(BGSRC, 0, 1, False) if BGSRC is not None else None)
+    if EF["baslik_giris"]: B0 = base(AST.kare(0) if AST else arkaplan_kare(BGSRC, 0, 1, False) if BGSRC is not None else None, baslik=False); BL = baslik_katman()
     if a.kapak:
         im = B.copy(); d = ImageDraw.Draw(im); ring(d, letters, set(range(n)), None)
         d.text((CX, 1010), "KAÇINI", font=F("Cinzel-700", 104), fill=GOLD, anchor="ms")
@@ -497,6 +546,9 @@ def main():
     for fi in range(int(dur*FPS)):
         t = fi / FPS
         if KB and fi % 2 == 0: B = base(arkaplan_kare(BGSRC, t, dur, True))
+        if AST and fi % 2 == 0:
+            z = AST.kare(t); B = base(z)
+            if EF["baslik_giris"] and t < 0.9: B0 = base(z, baslik=False)
         if EF["baslik_giris"] and t < 0.9:  # "Baslik girisi": baslik yukaridan kayarak belirir (0.9 sn)
             e = min(1, t/0.9); e = 1 - (1 - e)**3; im = B0.copy().convert("RGBA"); bl = BL.copy()
             bl.putalpha(bl.getchannel("A").point(lambda v: int(v*e))); dy = int(60*(1 - e)); im.alpha_composite(bl.crop((0, dy, W, 470)), (0, 0))
