@@ -1,0 +1,236 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir tarih sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.45
+  },
+  {
+   "satir": "A harfi. bin dokuz yüz altmış dokuzda insanı Ay'a ulaştıran Amerikan uzay görevi hangisi?",
+   "bas": 2.7,
+   "bit": 7.42
+  },
+  {
+   "satir": "APOLLO on bir.",
+   "bas": 7.67,
+   "bit": 8.55
+  },
+  {
+   "satir": "B harfi. iki bin onda Dubai'de açılan dünyanın en yüksek gökdeleni hangisi?",
+   "bas": 8.8,
+   "bit": 12.97
+  },
+  {
+   "satir": "BURÇ HALİFE.",
+   "bas": 13.22,
+   "bit": 14.01
+  },
+  {
+   "satir": "C harfi. altı yüz elli altıda yaşanan, adını Hz. Aişe'nin devesinden alan olay ne?",
+   "bas": 14.26,
+   "bit": 19.04
+  },
+  {
+   "satir": "CEMEL VAKASI.",
+   "bas": 19.29,
+   "bit": 20.22
+  },
+  {
+   "satir": "Ç harfi. bin dokuz yüz seksen altıda Ukrayna'da yaşanan nükleer santral felaketi hangisi?",
+   "bas": 20.47,
+   "bit": 25.38
+  },
+  {
+   "satir": "ÇERNOBİL.",
+   "bas": 25.63,
+   "bit": 26.22
+  },
+  {
+   "satir": "D harfi. bin kırkta Selçukluların Gaznelileri yendiği savaş hangisi?",
+   "bas": 26.47,
+   "bit": 30.32
+  },
+  {
+   "satir": "DANDANAKAN.",
+   "bas": 30.57,
+   "bit": 31.34
+  },
+  {
+   "satir": "E harfi. Topkapı Sarayı'nda devlet adamı yetiştiren okulun adı ne?",
+   "bas": 31.59,
+   "bit": 35.18
+  },
+  {
+   "satir": "ENDERUN.",
+   "bas": 35.43,
+   "bit": 36.0
+  },
+  {
+   "satir": "F harfi. dört yüz elli birde Attila'ya karşı savaşan Batı Roma başkomutanı kim?",
+   "bas": 36.25,
+   "bit": 40.4
+  },
+  {
+   "satir": "FLAVIUS AETIUS.",
+   "bas": 40.65,
+   "bit": 41.61
+  },
+  {
+   "satir": "G harfi. bin dört yüz doksan ikide düşen, Endülüs'teki son Müslüman şehir hangisi?",
+   "bas": 41.86,
+   "bit": 46.56
+  },
+  {
+   "satir": "GIRNATA.",
+   "bas": 46.81,
+   "bit": 47.42
+  },
+  {
+   "satir": "H harfi. bin yüz seksen yedide Selahaddin Eyyubi'nin Haçlıları yendiği savaş hangisi?",
+   "bas": 47.67,
+   "bit": 52.09
+  },
+  {
+   "satir": "HITTİN SAVAŞI.",
+   "bas": 52.34,
+   "bit": 53.23
+  },
+  {
+   "satir": "İ harfi. Mukaddime eseriyle sosyolojinin kurucusu sayılan düşünür kim?",
+   "bas": 53.48,
+   "bit": 57.42
+  },
+  {
+   "satir": "İBNİ HALDUN.",
+   "bas": 57.67,
+   "bit": 58.52
+  },
+  {
+   "satir": "K harfi. yedi yüz elli bir Talas'ta Müslümanları destekleyen Türk boyu hangisi?",
+   "bas": 58.77,
+   "bit": 63.04
+  },
+  {
+   "satir": "KARLUKLAR.",
+   "bas": 63.29,
+   "bit": 63.95
+  },
+  {
+   "satir": "L harfi. bin dokuz yüz elli yedide uzay yörüngesine gönderilen ilk canlı köpeğin adı ne?",
+   "bas": 64.2,
+   "bit": 68.83
+  },
+  {
+   "satir": "LAYKA.",
+   "bas": 69.08,
+   "bit": 69.68
+  },
+  {
+   "satir": "M harfi. Müslümanların Bizans ile karşılaştığı ilk büyük savaş hangisi?",
+   "bas": 69.93,
+   "bit": 74.27
+  },
+  {
+   "satir": "MUTE SAVAŞI.",
+   "bas": 74.52,
+   "bit": 75.45
+  },
+  {
+   "satir": "N harfi. bin dokuz yüz kırk beş-bin dokuz yüz kırk altıda Nazi savaş suçluları hangi şehirde yargılandı?",
+   "bas": 75.7,
+   "bit": 80.99
+  },
+  {
+   "satir": "NÜRNBERG.",
+   "bas": 81.24,
+   "bit": 81.85
+  },
+  {
+   "satir": "O harfi. bin dört yüz yetmiş üçte Fatih'in Uzun Hasan'ı yendiği savaş hangisi?",
+   "bas": 82.1,
+   "bit": 86.14
+  },
+  {
+   "satir": "OTLUKBELİ.",
+   "bas": 86.39,
+   "bit": 87.08
+  },
+  {
+   "satir": "P harfi. Sicilya Emirliği'nin başkenti olan şehir hangisi?",
+   "bas": 87.33,
+   "bit": 90.78
+  },
+  {
+   "satir": "PALERMO.",
+   "bas": 91.03,
+   "bit": 91.6
+  },
+  {
+   "satir": "R harfi. Osmanlı'da vergi veren yönetilen halka ne denir?",
+   "bas": 91.85,
+   "bit": 95.22
+  },
+  {
+   "satir": "REAYA.",
+   "bas": 95.47,
+   "bit": 96.01
+  },
+  {
+   "satir": "S harfi. Emevilerle savaşan ünlü Türgiş hükümdarı kim?",
+   "bas": 96.26,
+   "bit": 99.68
+  },
+  {
+   "satir": "SULU KAĞAN.",
+   "bas": 99.93,
+   "bit": 100.61
+  },
+  {
+   "satir": "T harfi. sekiz yüz altmış sekizde Mısır'da kurulan ilk Türk-İslam devleti hangisi?",
+   "bas": 100.86,
+   "bit": 105.43
+  },
+  {
+   "satir": "TOLUNOĞULLARI.",
+   "bas": 105.68,
+   "bit": 106.38
+  },
+  {
+   "satir": "U harfi. Soğd yazısından uyarlanan eski Türk alfabesi hangisi?",
+   "bas": 106.63,
+   "bit": 110.43
+  },
+  {
+   "satir": "UYGUR ALFABESİ.",
+   "bas": 110.68,
+   "bit": 111.69
+  },
+  {
+   "satir": "Y harfi. altı yüz otuz altıda Halid bin Velid'in Bizans'ı yendiği savaş hangisi?",
+   "bas": 111.94,
+   "bit": 116.4
+  },
+  {
+   "satir": "YERMÜK SAVAŞI.",
+   "bas": 116.65,
+   "bit": 117.64
+  },
+  {
+   "satir": "Z harfi. bin altı yüz altıda Avusturya ile eşitliği kabul eden antlaşma hangisi?",
+   "bas": 117.89,
+   "bit": 122.48
+  },
+  {
+   "satir": "ZİTVATOROK.",
+   "bas": 122.73,
+   "bit": 123.47
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+   "bas": 123.72,
+   "bit": 127.07
+  }
+ ]
+}
