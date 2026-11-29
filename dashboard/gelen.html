@@ -47,7 +47,7 @@
   @media (max-width: 600px) { .ttab thead { display: none; } .ttab, .ttab tbody, .ttab tr, .ttab td { display: block; } .ttab tr { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; margin: 8px 0; padding: 6px 4px; } .ttab td { border: 0; padding: 3px 8px; } .ttab td[data-l]::before { content: attr(data-l) ": "; color: var(--mut); font-size: 12px; } }
   @media (max-width: 520px) { .sek button { padding: 10px 4px; font-size: 12.5px; } .sek i { margin-left: 3px; padding: 0 5px; } }
 </style>
-<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=1"></script><script src="tema.js?v=1"></script>
+<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=2"></script><script src="tema.js?v=1"></script>
 </head>
 <body>
 <div class="sar">
@@ -97,7 +97,7 @@
       <div class="g2" style="margin-top:6px"><input type="text" data-a="harf" value="${esc(x.harf)}" maxlength="1" aria-label="harf"><input type="text" data-a="soru" value="${esc(x.soru)}" aria-label="soru"></div>
       <div class="g2"><span></span><input type="text" data-a="cevap" value="${esc(x.cevap)}" aria-label="cevap" placeholder="cevap"></div>
       <div class="g2"><span></span><input type="text" data-a="alt" value="${esc(x.alt || "")}" aria-label="alt bilgi" placeholder="alt bilgi / kaynak"></div>
-      ${x.tekrar ? `<div class="msj h">🔁 Otomatik kontrol: ${esc(x.tekrar)}</div>` : ""}${x.banka_id ? `<div class="msj o">Banka id: ${esc(x.banka_id)}</div>` : ""}
+      ${x.tekrar ? `<div class="msj h">⚠️ Tekrar: ${esc(x.tekrar)} — ayrıntı için 🔎 Detay</div>` : ""}${x.banka_id ? `<div class="msj o">Banka id: ${esc(x.banka_id)}</div>` : ""}
       <input type="text" data-a="not" value="${esc(x.not || "")}" placeholder="Gönderene not (isteğe bağlı, takipte görünür)">
       <div class="dug">${x.durum !== "bankaya_eklendi" ? '<button class="ok" data-is="bankaya_ekle">✓ Bankaya ekle</button>' : ""}<button class="alt" data-is="kaydet">💾 Kaydet</button>${x.durum !== "reddedildi" ? '<button class="red" data-is="reddet">✗ Reddet</button>' : ""}${x.durum !== "daha_once_sorulmus" ? '<button data-is="tekrar">🔁 Daha önce sorulmuş</button>' : ""}${x.durum !== "inceleniyor" && x.durum !== "bankaya_eklendi" ? '<button data-is="geri">↩︎ Beklemeye al</button>' : ""}</div><div class="msj"></div></div>`;
   }
@@ -124,11 +124,11 @@
   }
   function guncelle(k) { for (const t of ["soru", "mesaj", "reklam"]) { const i = S.L[t].findIndex((x) => x.kod === k.kod); if (i >= 0) S.L[t][i] = k; } }
   function detay(kod) { const x = [...S.L.soru, ...S.L.mesaj, ...S.L.reklam].find((y) => y.kod === kod); if (!x) return;
-    Detay.ac(x, { api, sonra: (k) => { guncelle(k); ciz(); } }); }
+    Detay.ac(x, { api, sonra: (k) => { if (k.silindi) { for (const t of ["soru", "mesaj", "reklam"]) S.L[t] = S.L[t].filter((y) => y.kod !== k.kod); } else guncelle(k); ciz(); } }); }
   $("liste").addEventListener("click", (e) => { // kartın boş yerine / 🔎 Detay'a dokun → detay penceresi (alan ve düğmeler kendi işini yapar)
     const tr = e.target.closest("[data-t]"); if (tr) { const f = S.fil.takipci ?? "", x = S.L.takipci.filter((y) => !f || y.durum === f)[+tr.dataset.t]; if (!x) return;
-      const k = x.kayit || { tur: "soru", kod: x.banka_id || "—", harf: x.harf, soru: x.soru, cevap: x.cevap, gonderen: x.soran, durum: "bankaya_eklendi", banka_id: x.banka_id, zaman: x.zaman || new Date().toISOString(), gecmis: [] };
-      return Detay.ac(k, { api, sonra: (y) => { guncelle(y); yukle(true); } }); }
+      const k = x.kayit || { tur: "soru", kod: "", harf: x.harf, soru: x.soru, cevap: x.cevap, gonderen: x.soran, durum: "bankaya_eklendi", banka_id: x.banka_id, zaman: x.zaman || new Date().toISOString(), gecmis: [] };
+      return Detay.ac(k, { api, sonra: (y) => { if (!y.silindi) guncelle(y); yukle(true); } }); }
     const o = e.target.closest("[data-kod]"); if (!o) return;
     if (!e.target.closest("[data-detay]") && e.target.closest("input, textarea, button, a, select, label")) return;
     detay(o.dataset.kod);

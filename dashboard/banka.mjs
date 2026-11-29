@@ -206,6 +206,19 @@ export function oneriTekrar(o, { banka, yedek, eski = [], oneriler = [] } = {}) 
   for (const y of oneriler) { if (y.durum === 'reddedildi') continue; const t = tekrarTuru(x, { sayfa: 'tarih', soru: y.soru, cevap: y.cevap }); if (t === 'birebir' || t === 'soru') return { tur: 'oneri', kaynak: `öneri ${y.kod}`, eslesen: { harf: y.harf, soru: y.soru, cevap: y.cevap } }; }
   return null;
 }
+// öneri için TÜM eşleşmeler: [{kaynak:'banka'|'yedek'|'quiz'|'oneri', id, kullanildi, quiz, harf, soru, cevap, tur}] (en güçlü önce)
+export function oneriEslesmeler(o, { banka, yedek, eski = [], oneriler = [], haricKod = '', haricId = '' } = {}) {
+  const x = ogeYap({ harf: o.harf, soru: o.soru, cevap: o.cevap }, 'tarih'), out = [];
+  for (const [B, ad] of [[banka, 'banka'], [yedek, 'yedek']]) for (const y of B?.sorular || []) {
+    if (haricId && y.id === haricId) continue; if (y.durum === 'degistirildi') continue;
+    const t = tekrarTuru(x, y); if (t === 'birebir' || t === 'soru' || (t === 'cevap' && benzer(x.soru, y.soru) >= 0.4))
+      out.push({ kaynak: ad, id: y.id, tur: t, kullanildi: y.durum === 'kullanildi', quiz: y.kullanildigi_quiz || null, harf: y.harf, soru: y.soru, cevap: y.kisa || y.cevap, gonderen: y.gonderen || '' });
+  }
+  for (const s of eski || []) { if (sorulmusMu(x, [s])) out.push({ kaynak: 'quiz', quiz: s.kaynak || 'önceki quiz', harf: s.harf || '', soru: s.q || '', cevap: s.a || '', kullanildi: true }); }
+  for (const y of oneriler) { if (y.kod === haricKod || y.durum === 'reddedildi') continue; const t = tekrarTuru(x, { sayfa: 'tarih', soru: y.soru, cevap: y.cevap });
+    if (t === 'birebir' || t === 'soru') out.push({ kaynak: 'oneri', kod: y.kod, zaman: y.zaman, durum: y.durum, tur: t, harf: y.harf, soru: y.soru, cevap: y.cevap }); }
+  const R = { birebir: 0, soru: 1, cevap: 2 }; return out.sort((a, c) => (R[a.tur] ?? 1) - (R[c.tur] ?? 1)).slice(0, 12);
+}
 // video açıklaması (caption): bölüm (kapakla aynı), kapak kancası, soru + ZOR sayısı, soru önerenlere teşekkür, iletişim linki
 export const ILETISIM_URL = 'https://animasyonlu-tarih.netlify.app/iletisim';
 export const RIZA_METIN = "Kullanıcı adımın/ismimin videoda ve açıklamada 'Soran' olarak gösterilmesine izin veriyorum.";

@@ -120,6 +120,7 @@
   .oneri-pn.acik { transform: none; }
   .oneri-pn header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--cizgi); }
   .oneri-pn header b { color: var(--v); flex: 1; }
+  .bk-oge.bekleyen { opacity: .62; border-style: dashed; } .bk-oge.bekleyen:hover { opacity: .9; }
   .oneri-pn .ic { overflow-y: auto; padding: 10px 12px 30px; }
   .on-oge { border: 1px solid var(--cizgi); border-radius: 10px; padding: 9px; margin-bottom: 8px; font-size: 13.5px; }
   .on-oge .h { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--v2); border: 1px solid var(--v); color: var(--v); align-items: center; justify-content: center; font-weight: 800; margin-right: 6px; }
@@ -146,7 +147,7 @@
   .igk .art { color: var(--ok); font-size: 11.5px; font-weight: 700; } .igk .eks { color: var(--err); font-size: 11.5px; font-weight: 700; } .igk .tam { grid-column: 1 / -1; }
   @media (min-width: 1400px) { .igk { position: fixed; left: 12px; top: 12px; width: 210px; margin: 0; z-index: 30; } .igk .ic { grid-template-columns: 1fr; } .sar { margin-left: max(240px, calc(50vw - 380px - 170px)); } }
 </style>
-<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=1"></script><script src="tema.js?v=1"></script>
+<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=2"></script><script src="tema.js?v=1"></script>
 </head>
 <body>
 <div class="sar">
@@ -694,8 +695,8 @@ function bkCiz() {
   const H = Object.keys(say.harf).sort((a, b) => BK.ABC.indexOf(a) - BK.ABC.indexOf(b));
   $('bk-harfler').innerHTML = H.length ? H.map((h) => { const n = say.harf[h].kullanilmamis; return `<button data-h="${esc(h)}" class="${n === 0 ? 'yok' : n < 5 ? 'az' : ''} ${S.bkHarf === h ? 'on' : ''}" title="${n} kullanılmamış · ${say.harf[h].kullanildi} kullanılmış"><b>${esc(h)}</b>${n}</button>`; }).join('') : `<span class="mut">${ad} bankası boş — Excel/CSV yükle.</span>`;
   const D = [...new Set(S.banka.sorular.filter((x) => x.sayfa === S.tema && x.donem).map((x) => x.donem))], sec = $('bk-donem').value;
-  const nT = S.banka.sorular.filter((x) => x.sayfa === S.tema && BK.takipciMi(x)).length;
-  $('bk-donem').innerHTML = '<option value="">Karışık (hepsi, takipçi soruları dahil)</option>' + `<option value="${BK.TAKIPCI}" ${sec === BK.TAKIPCI ? 'selected' : ''}>👥 Takipçi soruları (${nT})</option>` + D.map((d) => `<option ${d === sec ? 'selected' : ''}>${esc(d)}</option>`).join('');
+  const nT = S.banka.sorular.filter((x) => x.sayfa === S.tema && BK.takipciMi(x)).length, nB = S.tema === 'tarih' ? (S.oneriler || []).filter((x) => x.durum === 'inceleniyor').length : 0;
+  $('bk-donem').innerHTML = '<option value="">Karışık (hepsi, takipçi soruları dahil)</option>' + `<option value="${BK.TAKIPCI}" ${sec === BK.TAKIPCI ? 'selected' : ''}>👥 Takipçi soruları (${[nT ? nT + ' onaylı' : nT === 0 && !nB ? '0' : '', nB ? nB + ' bekleyen' : ''].filter(Boolean).join(', ')})</option>` + D.map((d) => `<option ${d === sec ? 'selected' : ''}>${esc(d)}</option>`).join('');
   bkListe();
 }
 function bkListe() {
@@ -703,7 +704,9 @@ function bkListe() {
   const du = $('bk-durum').value, dn = $('bk-donem').value, z = $('bk-zorluk').value;
   const L = S.banka.sorular.filter((x) => x.sayfa === S.tema && (du === 'supheli' ? x.supheli : x.durum === du && (du === 'kullanildi' || !x.supheli))
     && (!dn || (dn === BK.TAKIPCI ? BK.takipciMi(x) : x.donem === dn)) && (!z || (z === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === z)) && (!S.bkHarf || x.harf === S.bkHarf));
-  $('bk-liste').innerHTML = `<div class="mut" style="margin:6px 0">${L.length} soru${L.length > 80 ? ' (ilk 80)' : ''}${S.bkHarf ? ` · harf ${esc(S.bkHarf)} <button class="kucuk" data-bk="harfsil">tüm harfler</button>` : ''}</div>` + L.slice(0, 80).map((x) => `<div class="bk-oge" data-id="${esc(x.id)}"><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.kisa)}</b> <span class="rozet">${esc(x.zorluk)}</span> <span class="rozet">${esc(x.donem)}</span>${x.kullanildigi_quiz ? ` <span class="rozet">${esc(quizAdi(x.kullanildigi_quiz))}</span>` : ''}${x.notlar ? `<div class="n">⚠️ ${esc(x.notlar)}</div>` : ''}</div><div>${x.durum !== 'kullanildi' && !x.supheli ? '<button class="kucuk" data-bk="kullan">➕ Kullan</button> ' : ''}<button class="kucuk" data-bk="${x.supheli ? 'supheli_degil' : 'supheli'}">${x.supheli ? '✓ Şüpheli değil' : '⚠️ Şüpheli'}</button>${x.durum === 'kullanildi' ? ' <button class="kucuk" data-bk="kullanilmamis">↩︎ Kullanılmamış yap</button>' : ''}</div></div>`).join('');
+  const P = dn === BK.TAKIPCI && S.tema === 'tarih' ? (S.oneriler || []).filter((x) => x.durum === 'inceleniyor' && (!S.bkHarf || x.harf === S.bkHarf)) : [];
+  const bek = P.length ? `<div class="bk-bek"><div class="mut" style="margin:8px 0 4px"><b>⏳ Onay bekleyen öneriler (${P.length})</b> — henüz bankada değil; <b>✅ Onayla</b> deyince yukarıdaki listeye girer.</div>${P.map((x) => `<div class="bk-oge bekleyen" data-on-kod="${esc(x.kod)}"><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.cevap)}</b> <span class="rozet">${x.gonderen && x.gonderen !== 'anonim' ? esc(x.gonderen) : 'anonim'}</span>${tekRozet(x)}</div><div><button class="kucuk" data-bk-onay="${esc(x.kod)}">✅ Onayla</button> <button class="kucuk" data-bk-detay="${esc(x.kod)}">🔎 Detay</button></div></div>`).join('')}</div>` : '';
+  $('bk-liste').innerHTML = (dn === BK.TAKIPCI && !L.length ? `<div class="mut" style="margin:6px 0">Bankada onaylı takipçi sorusu yok${P.length ? '' : ' (bekleyen öneri de yok)'}.</div>` : '') + bek + (dn === BK.TAKIPCI && !L.length ? '' : `<div class="mut" style="margin:6px 0">${L.length} soru${L.length > 80 ? ' (ilk 80)' : ''}${S.bkHarf ? ` · harf ${esc(S.bkHarf)} <button class="kucuk" data-bk="harfsil">tüm harfler</button>` : ''}</div>` + L.slice(0, 80).map((x) => `<div class="bk-oge" data-id="${esc(x.id)}"><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.kisa)}</b> <span class="rozet">${esc(x.zorluk)}</span> <span class="rozet">${esc(x.donem)}</span>${x.kullanildigi_quiz ? ` <span class="rozet">${esc(quizAdi(x.kullanildigi_quiz))}</span>` : ''}${x.notlar ? `<div class="n">⚠️ ${esc(x.notlar)}</div>` : ''}</div><div>${x.durum !== 'kullanildi' && !x.supheli ? '<button class="kucuk" data-bk="kullan">➕ Kullan</button> ' : ''}<button class="kucuk" data-bk="${x.supheli ? 'supheli_degil' : 'supheli'}">${x.supheli ? '✓ Şüpheli değil' : '⚠️ Şüpheli'}</button>${x.durum === 'kullanildi' ? ' <button class="kucuk" data-bk="kullanilmamis">↩︎ Kullanılmamış yap</button>' : ''}${BK.takipciMi(x) ? ' <button class="kucuk" data-bk="detay">🔎 Detay / 🗑</button>' : ''}</div></div>`).join(''));
 }
 const bkSatir = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap, alt: o.alt || '', banka_id: o.id, tamam: false, zor: o.zorluk === 'Zor', ...(o.gonderen && o.gonderen !== 'anonim' ? { soran: o.gonderen } : {}) });
 function metinYaz() { S.sigMesaj = ''; $('metin').value = S.Q.map((q) => [q.harf, q.soru, q.cevap, q.alt].map((x) => String(x || '').replace(/\|/g, '/')).join(' | ')).join('\n'); }
@@ -742,7 +745,15 @@ document.addEventListener('click', (e) => { if (e.target.closest('#bk-sigdir')) 
 ['bk-donem', 'bk-zorluk', 'bk-durum'].forEach((id) => $(id).addEventListener('change', () => { bkListe(); ciz(); }));
 $('bk-harfler').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; S.bkHarf = S.bkHarf === b.dataset.h ? null : b.dataset.h; katlaAc('bk-liste-kutu', true); bkCiz(); });
 $('bk-liste').addEventListener('click', async (e) => {
+  const ok = e.target.dataset.bkOnay, dk = e.target.dataset.bkDetay;
+  if (dk) { const x = S.oneriler.find((y) => y.kod === dk); return x && oneriDetay(x); }
+  if (ok) { e.target.disabled = true; e.target.textContent = '…';
+    try { const j = await api('iletisim_guncelle', { kod: ok, is: 'bankaya_ekle' }); const i = S.oneriler.findIndex((y) => y.kod === ok); if (i >= 0) S.oneriler[i] = { ...S.oneriler[i], ...j.kayit }; oneriCiz(); await bankaTazele(); }
+    catch (err) { e.target.disabled = false; e.target.textContent = '✅ Onayla'; alert(err.message); } return; }
   const is = e.target.dataset.bk; if (!is) return;
+  if (is === 'detay') { const id = e.target.closest('[data-id]')?.dataset.id, q = S.banka.sorular.find((y) => y.id === id); if (!q) return;
+    const o = q.oneri_kod && (S.oneriler || []).find((y) => y.kod === q.oneri_kod);
+    return o ? oneriDetay(o) : window.Detay.ac({ tur: 'soru', kod: q.oneri_kod || '', harf: q.harf, soru: q.soru, cevap: q.kisa || q.cevap, alt: q.alt, gonderen: q.gonderen, durum: 'bankaya_eklendi', banka_id: q.id, zaman: null, gecmis: [], eslesmeler: [] }, { api, sonra: () => bankaTazele() }); }
   if (is === 'harfsil') { S.bkHarf = null; return bkCiz(); }
   const id = e.target.closest('[data-id]')?.dataset.id, x = S.banka.sorular.find((y) => y.id === id); if (!x) return;
   if (is === 'kullan') { const i = S.Q.findIndex((q) => q.harf === x.harf); const o = bkSatir(x); if (i >= 0) S.Q[i] = o; else S.Q.push(o); S.Q.sort((a, b) => BK.ABC.indexOf(a.harf) - BK.ABC.indexOf(b.harf)); metinYaz(); ciz(); return; }
@@ -922,12 +933,21 @@ async function oneriYukle() {
   try { S.oneriler = (await api('oneri_liste')).liste || []; } catch (e) { S.oneriler = []; $('on-liste').textContent = 'Yüklenemedi: ' + e.message; return; }
   oneriCiz();
 }
+const tekRozet = (x) => { const E = x.eslesmeler || []; if (!E.length) return ''; const e = E[0];
+  const t = e.kaynak === 'quiz' ? 'videoda soruldu' : e.kaynak === 'oneri' ? 'başka öneriyle aynı' : (e.kaynak === 'yedek' ? "Excel'de var" : 'bankada var') + (e.kullanildi ? ' (kullanıldı)' : '');
+  return ` <span class="rozet" style="border-color:#d4a72c;color:#e8c25a" title="${esc(E.map((y) => y.soru + ' → ' + y.cevap).join('\n'))}">⚠️ ${esc(t)}${E.length > 1 ? ' +' + (E.length - 1) : ''}</span>`; };
+function oneriDetay(x) {
+  window.Detay.ac(x, { api, listeyeEkle: oneriListeyeEkle, listede: S.Q.some((q) => q.oneri === x.kod),
+    sonra: (y) => { const j = S.oneriler.findIndex((z) => z.kod === y.kod); if (j >= 0) { if (y.silindi) S.oneriler.splice(j, 1); else S.oneriler[j] = { ...S.oneriler[j], ...y }; } oneriCiz(); gelenSay(); if (y.silindi || y.durum === 'bankaya_eklendi') bankaTazele(); } });
+}
+async function bankaTazele() { try { if (typeof bankaYukle === 'function') await bankaYukle(); else bkCiz(); } catch { bkCiz(); } }
 function oneriCiz() {
   const L = S.oneriler || [], yeni = L.filter((x) => x.durum === 'inceleniyor' && !x.goruldu).length;
   $('on-say').textContent = yeni || L.length; $('on-say').hidden = !L.length; $('on-yeni').textContent = yeni; $('on-yeni').hidden = !yeni;
   $('on-liste').innerHTML = L.length ? L.map((x, i) => `<div class="on-oge ${x.durum === 'inceleniyor' && !x.goruldu ? 'yeni' : ''}" data-on="${i}" title="Ayrıntılar için dokun"><div>${x.durum === 'inceleniyor' && !x.goruldu ? '<span class="nk" title="Yeni"></span>' : ''}<span class="h">${esc(x.harf)}</span>${esc(x.soru)}</div><div class="c">→ ${esc(x.cevap)}</div>
-    <div class="m">${x.alt ? esc(x.alt) + ' · ' : ''}${x.gonderen && x.gonderen !== 'anonim' ? 'Soran: ' + esc(x.gonderen) : 'anonim'} · ${x.durum === 'bankaya_eklendi' ? '✓ bankada' : '⏳ bekliyor'}</div>
+    <div class="m">${x.alt ? esc(x.alt) + ' · ' : ''}${x.gonderen && x.gonderen !== 'anonim' ? 'Soran: ' + esc(x.gonderen) : 'anonim'} · ${x.durum === 'bankaya_eklendi' ? '✓ bankada' : '⏳ bekliyor'}${tekRozet(x)}</div>
     <button type="button" data-on-ekle="${i}">${S.Q.some((q) => q.oneri === x.kod) ? '✓ Listede' : '➕ Listeye ekle'}</button></div>`).join('') : '<div class="mut">Şimdilik öneri yok.</div>';
+  if (S.banka) bkCiz();
 }
 function oneriListeyeEkle(x) {
   const o = kisalt({ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt || '', banka_id: x.banka_id || undefined, oneri: x.kod, tamam: false, ...(x.gonderen && x.gonderen !== 'anonim' ? { soran: x.gonderen } : {}) });
@@ -938,8 +958,7 @@ function oneriListeyeEkle(x) {
 $('on-liste').addEventListener('click', (e) => {
   const b = e.target.closest('[data-on-ekle]'); if (b) return oneriListeyeEkle(S.oneriler[+b.dataset.onEkle]);
   const k = e.target.closest('[data-on]'); if (!k || e.target.closest('a')) return; const x = S.oneriler[+k.dataset.on];
-  window.Detay.ac(x, { api, listeyeEkle: oneriListeyeEkle, listede: S.Q.some((q) => q.oneri === x.kod),
-    sonra: (y) => { const j = S.oneriler.findIndex((z) => z.kod === y.kod); if (j >= 0) S.oneriler[j] = { ...S.oneriler[j], ...y }; oneriCiz(); gelenSay(); } });
+  oneriDetay(x);
 });
 $('on-ac').onclick = () => $('oneri-pn').classList.add('acik');
 $('on-kapat').onclick = (e) => { e.stopPropagation(); $('oneri-pn').classList.remove('acik'); };
