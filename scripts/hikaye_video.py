@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONT = os.path.join(ROOT, "engine/fonts/Montserrat-900.ttf"); FONT_B = os.path.join(ROOT, "engine/fonts/Cinzel-700.ttf")
+FONT = os.path.join(ROOT, "engine/fonts/Montserrat-900.ttf"); FONT_B = FONT  # Cinzel Turkce İ harfini dogru cizmiyor
 W, H, FPS, XF, SES_OFS, KUYRUK, MAKS_YAVAS = 1080, 1920, 30, 0.3, 0.35, 1.6, 1 / 0.75
 ALTIN = (240, 196, 92)
 
@@ -46,7 +46,8 @@ def main():
     M = json.load(open(os.path.join(P, "metin.json"), encoding="utf-8")); KJ = json.load(open(os.path.join(P, "kelimeler.json"), encoding="utf-8"))
     kl = A.klipler or os.path.join(P, "klipler"); muz = A.muzik or os.path.join(P, M.get("muzik", "muzik.m4a"))
     out = A.cikti or os.path.join(P, "cikti"); os.makedirs(out, exist_ok=True); tmp = os.path.join(out, "_tmp"); os.makedirs(tmp, exist_ok=True)
-    K = KJ["kelimeler"]; n = len(M["cumleler"]); ses = os.path.join(P, "ses.wav"); sd = sure(ses)
+    tp = float(M.get("tempo", 1.0)); K = [dict(k, s=k["s"] / tp, e=k["e"] / tp) for k in KJ["kelimeler"]]
+    n = len(M["cumleler"]); ses = os.path.join(P, "ses.wav"); sd = sure(ses) / tp
     bas = [min(k["s"] for k in K if k["cumle"] == i) + SES_OFS for i in range(n)]; bas[0] = 0.0
     toplam = sd + SES_OFS + KUYRUK; bit = bas[1:] + [toplam]
     # sahne klipleri: hedef sure (+ gecis payi), yavaslat (maks 0.75x) / kes / son kareyi dondur
@@ -68,7 +69,7 @@ def main():
     # ses: anlatim + muzik (%13, ducking, fade)
     ses_m = os.path.join(tmp, "ses.m4a"); ms = int(SES_OFS * 1000)
     sh(["ffmpeg", "-v", "error", "-y", "-i", ses, "-stream_loop", "-1", "-i", muz, "-filter_complex",
-        f"[0:a]aresample=48000,adelay={ms}|{ms},apad,atrim=0:{toplam:.3f},asplit[v][sc];"
+        f"[0:a]atempo={tp},aresample=48000,adelay={ms}|{ms},apad,atrim=0:{toplam:.3f},asplit[v][sc];"
         f"[1:a]aresample=48000,atrim=0:{toplam:.3f},volume=0.13,afade=t=in:d=1.2,afade=t=out:st={toplam - 2.2:.3f}:d=2.2[m];"
         f"[m][sc]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=400[md];"
         f"[v][md]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]",
