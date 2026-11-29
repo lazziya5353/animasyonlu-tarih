@@ -350,3 +350,105 @@ export function soruToparla(r, { kisalt = true, limSn = 5.5, limKar = 80 } = {})
   if (soru.length < 15) uyarilar.push('Soru çok kısa (<15 karakter)');
   return { oneri: { harf, soru, cevap, kisa, alt }, toparli, kisaltildi, sure: { once: +once.toFixed(1), sonra: +sonra.toFixed(1) }, uyarilar };
 }
+
+// ───────── yapıştırılan soru metnini çöz (Hızlı Stüdyo #metin) ─────────
+// Desteklenen: "H | Soru | CEVAP | alt", tab, "H - Soru - CEVAP - alt", "H) / H. / H: / H — Soru", "1. A - ...",
+// "Cevap:/Cevabı:/C:/→/=" aynı ya da sonraki satırda, "Alt bilgi:/Not:" satırı, madde işaretleri, WhatsApp "[18:48, 29.11.2026] Ad:" önekleri,
+// "A Soru? Cevap" (cevap soru işaretinden sonra). "#" ile başlayan satırlar yok sayılır.
+const PABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
+const HR = 'A-Za-zÇĞİÖŞÜçğıöşü';
+const CEV_RE = /^(?:cevab[ıi]|cevap|cvp|yan[ıi]t|c)\s*[:=]\s*|^(?:→|=>|->|=)\s*/i;
+const ALT_RE = /^(?:alt\s*bilgi(?:si)?|ek\s*bilgi|a[çc][ıi]klama|bilgi|not)\s*[:=]\s*/i;
+export function satirTemizle(s) {
+  return String(s ?? '').replace(/[\u200b\u200e\u200f\ufeff]/g, '').replace(/\u00a0/g, ' ')
+    .replace(/^\s*\[\d{1,2}[:.]\d{2}(?::\d{2})?(?:\s*[AP]M)?(?:,\s*[\d./-]+)?\]\s*[^:\n]{1,60}?:\s*/i, '')
+    .replace(/^\s*\d{1,2}[./]\d{1,2}[./]\d{2,4},?\s+\d{1,2}:\d{2}\s*-\s*[^:\n]{1,60}?:\s*/, '')
+    .replace(/^\s*(?:[•●▪▫◦►▶➤✅✔☑*·]+\uFE0F?|[-–—](?=\s))\s*/u, '')
+    .replace(/^\s*\d{1,3}\s*[.)\-–]\s*(?=\S)/, '').trim();
+}
+const cevapAlt = (c) => { // "Venüs - alt" / "Venüs (alt)" / "Venüs Alt bilgi: x"
+  let cev = String(c || '').trim(), alt = '';
+  const am = cev.match(/^(.*?)\s+(?:alt\s*bilgi(?:si)?|not)\s*:\s*(.+)$/i); if (am) { cev = am[1]; alt = am[2]; }
+  const pm = cev.match(/^(.*?)\s+[-–—|]\s+(.+)$/); if (pm) { cev = pm[1]; alt = [pm[2], alt].filter(Boolean).join(' · '); }
+  const pa = cev.match(/^(.+?)\s*\((.+)\)\s*$/); if (pa && !alt) { cev = pa[1]; alt = pa[2]; }
+  return { cevap: cev.replace(/[.]+$/, '').trim(), alt: alt.trim() };
+};
+const soruTemiz = (s) => String(s || '').replace(/^Soru\s*:\s*/i, '').replace(/\s+/g, ' ').trim();
+function tekSatir(x) {
+  if (x.includes('|') || x.includes('\t')) {
+    const p = x.split(/\s*[|\t]\s*/).map((y) => y.trim()); while (p.length && !p[p.length - 1]) p.pop();
+    if (p.length >= 3 && new RegExp(`^[${HR}]$`, 'u').test(p[0])) return { harf: up(p[0]), soru: soruTemiz(p[1]), cevap: p[2].replace(/^Cevap\s*:\s*/i, '').replace(/[.]+$/, ''), alt: p.slice(3).filter(Boolean).join(' · ') };
+    if (p.length >= 2 && !new RegExp(`^[${HR}]$`, 'u').test(p[0])) { const c = p[1].replace(/^Cevap\s*:\s*/i, '').replace(/[.]+$/, ''); return { harf: ilkHarf(c), soru: soruTemiz(p[0]), cevap: c, alt: p.slice(2).filter(Boolean).join(' · ') }; }
+    if (p.length === 2) return { harf: up(p[0]), soru: soruTemiz(p[1]), cevap: '', alt: '' };
+    return null;
+  }
+  let harf = '', body = x;
+  const h = x.match(new RegExp(`^([${HR}])(?:\\s*[-–—.):]\\s*|\\s+)(\\S.*)$`, 'u'));
+  if (h) { harf = up(h[1]); body = h[2]; }
+  body = body.replace(/^Soru\s*:\s*/i, '');
+  const cm = body.match(/^(.*?)\s*(?:\b(?:cevab[ıi]|cevap|cvp)\s*[:=]|\sC\s*:|→|=>|\s=\s)\s*(.*)$/i);
+  let soru = '', rest = '';
+  if (cm) { soru = cm[1]; rest = cm[2]; }
+  else {
+    const p = body.split(/\s+[-–—]\s+/);
+    if (p.length >= 2) { soru = p[0]; rest = p.slice(1).join(' - '); }
+    else if (/\?/.test(body)) { const k = body.lastIndexOf('?'); soru = body.slice(0, k + 1); rest = body.slice(k + 1).replace(/^[\s:\-–—=]+/, ''); }
+    else if (harf) { soru = body; }
+    else return null;
+  }
+  const ca = cevapAlt(rest);
+  if (!harf && !ca.cevap) { if (!/\?\s*$/.test(soru)) return null; }
+  return { harf: harf || ilkHarf(ca.cevap), soru: soruTemiz(soru), cevap: ca.cevap, alt: ca.alt };
+}
+export function metinAyir(metin) {
+  const sat = String(metin ?? '').replace(/\r/g, '').split('\n');
+  const sorular = [], anlasilmayan = []; let bekl = null, son = null;
+  const bitir = () => { if (bekl) { if (bekl.q.cevap) { sorular.push(bekl.q); son = bekl.q; } else anlasilmayan.push({ no: bekl.no, satir: bekl.ham }); bekl = null; } };
+  sat.forEach((ham, i) => {
+    if (/^\s*#/.test(ham)) return;
+    const x = satirTemizle(ham); if (!x) return;
+    const al = x.match(ALT_RE);
+    if (al) { const hedef = bekl?.q.cevap ? bekl.q : !bekl ? son : null; if (hedef) { hedef.alt = [hedef.alt, x.slice(al[0].length).trim()].filter(Boolean).join(' · '); return; } }
+    const cm = x.match(CEV_RE);
+    if (bekl && !bekl.q.cevap && (cm || !/\?/.test(x))) { const ca = cevapAlt(cm ? x.slice(cm[0].length) : x); if (ca.cevap) { bekl.q.cevap = ca.cevap; bekl.q.alt = [bekl.q.alt, ca.alt].filter(Boolean).join(' · '); if (!bekl.q.harf) bekl.q.harf = ilkHarf(ca.cevap); return; } }
+    if (cm && !bekl && son && !son.cevap) { son.cevap = cevapAlt(x.slice(cm[0].length)).cevap; return; }
+    bitir();
+    const r = tekSatir(x);
+    if (!r || !r.soru) { anlasilmayan.push({ no: i + 1, satir: ham.trim() }); son = null; return; }
+    bekl = { q: r, no: i + 1, ham: ham.trim() };
+    if (r.cevap) bitir();
+  });
+  bitir();
+  return { sorular, anlasilmayan };
+}
+export function kartAyir(metin, format) {
+  const sorular = [], anlasilmayan = [];
+  String(metin ?? '').replace(/\r/g, '').split('\n').forEach((sat, i) => {
+    if (/^\s*#/.test(sat)) return; const x = satirTemizle(sat); if (!x) return;
+    const p = (x.includes('|') ? x.split('|') : x.includes('\t') ? x.split('\t') : x.replace(/\s+[-–—](?=\s+[-–—]\s)/g, ' -\u0001').split(/\s+[-–—]\s+|\s*-\u0001|\s*(?:→|=>)\s*/)).map((y) => y.trim());
+    if (p.length < 2) { anlasilmayan.push({ no: i + 1, satir: sat.trim() }); return; }
+    if (format === 'dogru_yanlis') { const d = up(p[1]).replace(/[^A-ZÇĞİÖŞÜ]/g, ''); sorular.push({ harf: '', soru: p[0], cevap: d.startsWith('D') ? 'DOĞRU' : d.startsWith('Y') ? 'YANLIŞ' : p[1], alt: p.slice(2).filter(Boolean).join(' · ') }); }
+    else sorular.push({ harf: '', soru: p[0].replace(/^["“”']+|["“”']+$/g, ''), cevap: p[1], yanlis: p.length > 3 ? p[2] : '', alt: p.length > 3 ? p.slice(3).filter(Boolean).join(' · ') : (p[2] || '') });
+  });
+  return { sorular, anlasilmayan };
+}
+// 🪄 Düzelt: metni kanonik "H | Soru | CEVAP | Alt" biçimine çevir, alfabe sırası, aynı harften ilkini tut
+export function metinDuzelt(metin, format = 'harf') {
+  const temiz = (s) => String(s ?? '').replace(/\|/g, '/').trim();
+  if (format && format !== 'harf') {
+    const { sorular, anlasilmayan } = kartAyir(metin, format);
+    const sat = sorular.map((q) => (format === 'soz_kimin' && q.yanlis ? [q.soru, q.cevap, q.yanlis, q.alt] : [q.soru, q.cevap, q.alt]).map(temiz).filter((x, i) => i < 2 || x).join(' | '));
+    const o = [...sat, ...anlasilmayan.map((a) => `# ? ${a.satir}`)]; for (const y of String(metin ?? '').split('\n').map((x) => x.trim()).filter((x) => x.startsWith('#'))) if (!o.includes(y)) o.push(y);
+    return { metin: o.join('\n'), n: sorular.length, anlasilmayan, fazla: [] };
+  }
+  const { sorular, anlasilmayan } = metinAyir(metin);
+  const L = sorular.map((q) => { try { const t = soruToparla(q, { kisalt: false }).oneri; return { harf: t.harf || up(q.harf), soru: t.soru || q.soru, cevap: t.cevap || up(q.cevap), alt: t.alt ?? q.alt }; } catch { return { ...q, harf: up(q.harf), cevap: up(q.cevap) }; } });
+  const sira = (h) => { const k = PABC.indexOf(h); return k < 0 ? 99 : k; };
+  L.sort((a, b) => sira(a.harf) - sira(b.harf)); // stable → aynı harfte ilk yazılan önde
+  const gor = new Set(), tut = [], fazla = [];
+  for (const q of L) { if (gor.has(q.harf)) fazla.push(q); else { gor.add(q.harf); tut.push(q); } }
+  const satir = (q) => [q.harf, q.soru, q.cevap, q.alt].map(temiz).filter((x, i) => i < 3 || x).join(' | ');
+  const out = [...tut.map(satir), ...fazla.map((q) => `# fazla ${satir(q)}`), ...anlasilmayan.map((a) => `# ? ${a.satir}`)];
+  for (const y of String(metin ?? '').split('\n').map((x) => x.trim()).filter((x) => x.startsWith('#'))) if (!out.includes(y)) out.push(y); // eski notlar kalsın
+  return { metin: out.join('\n'), n: tut.length, anlasilmayan, fazla };
+}

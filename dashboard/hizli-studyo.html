@@ -220,6 +220,7 @@
 
   <div class="kart">
     <h2><span class="no">2</span> Sorular</h2>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><button type="button" id="duzelt" class="kucuk" title="Yapıştırdığın her biçimi tek satır 'H | Soru | CEVAP | Alt bilgi' biçimine çevirir, alfabe sırasına dizer">🪄 Düzelt</button><button type="button" id="duzelt-geri" class="kucuk gizli">↩ Geri al</button><span id="duzelt-sonuc" class="mut" style="font-size:12px"></span></div>
     <textarea id="metin" placeholder="Her satıra bir soru. Örnekler:
 A - Ankara'nın başkent olduğu yıl? - ANKARA - 13 Ekim 1923
 B | Soru metni | BURSA | alt bilgi
@@ -387,46 +388,11 @@ const S = { format: 'harf', tema: BK.temaN(new URLSearchParams(location.search).
 
 // ───────── 1. yapıştırılan metni sorulara ayır ─────────
 function ayir(metin) { if (kartF()) return ayirKart(metin); return ayir0(metin).map((q) => { try { const t = BK.soruToparla(q, { kisalt: false }).oneri; return { ...q, soru: t.soru || q.soru, alt: t.alt ?? q.alt }; } catch { return q; } }); }
-function ayir0(metin) {
-  const t = String(metin || '').replace(/\r/g, '').replace(/[​ ]/g, ' ');
-  const out = [];
-  if (/Soru\s*:/i.test(t)) { // "X - Soru: ...?Cevap: ..." (boş satırlar olabilir)
-    const re = /(?:^|\n)\s*([A-Za-zÇĞİÖŞÜçğıöşü])\s*[-–—.):]\s*Soru\s*:\s*([\s\S]*?)\s*Cevap\s*:\s*([\s\S]*?)(?=\n\s*[A-Za-zÇĞİÖŞÜçğıöşü]\s*[-–—.):]\s*Soru\s*:|$)/gi;
-    let m; while ((m = re.exec(t))) {
-      let cev = m[3].trim(), alt = '';
-      const am = cev.match(/^([\s\S]*?)\s*(?:\n|\s)\s*(?:Alt\s*bilgi|Alt|Bilgi|Not)\s*:\s*([\s\S]*)$/i); if (am) { cev = am[1]; alt = am[2]; }
-      const satirlar = cev.split('\n').map((x) => x.trim()).filter(Boolean); cev = satirlar[0] || ''; if (!alt && satirlar.length > 1) alt = satirlar.slice(1).join(' ');
-      const pm = cev.match(/^(.*?)\s*[-–—|]\s+(.+)$/); if (pm && !alt) { cev = pm[1]; alt = pm[2]; }
-      const pa = cev.match(/^(.*?)\s*\((.+)\)\s*$/); if (pa && !alt) { cev = pa[1]; alt = pa[2]; }
-      out.push({ harf: up(m[1]), soru: m[2].replace(/\s+/g, ' ').trim(), cevap: cev.replace(/[.]+$/, '').trim(), alt: alt.replace(/\s+/g, ' ').trim() });
-    }
-    return out;
-  }
-  for (const satir0 of t.split('\n')) {
-    const satir = satir0.trim(); if (!satir) continue;
-    let p = satir.includes('|') ? satir.split('|') : satir.split(/\s+[-–—]\s+/);
-    p = p.map((x) => x.trim()).filter((x, i) => x || i < 3);
-    if (p.length < 3) continue;
-    let harf = p[0], soru = p[1], cevap = p[2], alt = p.slice(3).join(' · ');
-    if (!/^[A-Za-zÇĞİÖŞÜçğıöşü]$/.test(harf)) { alt = p.slice(2).join(' · '); cevap = p[1]; soru = p[0]; harf = up(cevap)[0] || '?'; alt = p.slice(2).join(' · '); }
-    out.push({ harf: up(harf), soru: soru.replace(/^Soru\s*:\s*/i, ''), cevap: cevap.replace(/^Cevap\s*:\s*/i, '').replace(/[.]+$/, ''), alt });
-  }
-  return out;
-}
+function ayir0(metin) { return BK.metinAyir(metin).sorular; }
 // ───────── yeni formatlar (Doğru mu Yanlış mı? / Bu Söz Kimin?): "a | b | c" ya da "a - b - c" ─────────
 const kartF = () => S.format !== 'harf';
 const KF = { dogru_yanlis: { giris: 'Doğru mu yanlış mı? Bakalım kaçını bileceksin!', soru: 'Doğru mu, yanlış mı?', baslik: 'DOĞRU MU YANLIŞ MI?' }, soz_kimin: { giris: 'Bu söz kimin? Bakalım kaçını bileceksin!', soru: 'Sence bu söz kimin?', baslik: 'BU SÖZ KİMİN?' } };
-function ayirKart(metin) {
-  const out = [];
-  for (const sat of String(metin || '').replace(/\r/g, '').split('\n')) {
-    const x = sat.trim(); if (!x) continue;
-    const p = (x.includes('|') ? x.split('|') : x.replace(/\s+[-–—](?=\s+[-–—]\s)/g, ' -\u0001').split(/\s+[-–—]\s+|\s*-\u0001/)).map((y) => y.trim());
-    if (p.length < 2) continue;
-    if (S.format === 'dogru_yanlis') { const d = up(p[1]).replace(/[^A-ZÇĞİÖŞÜ]/g, ''); out.push({ harf: '', soru: p[0], cevap: d.startsWith('D') ? 'DOĞRU' : d.startsWith('Y') ? 'YANLIŞ' : p[1], alt: p.slice(2).join(' · ') }); }
-    else out.push({ harf: '', soru: p[0].replace(/^["“”']+|["“”']+$/g, ''), cevap: p[1], yanlis: p.length > 3 ? p[2] : '', alt: p.length > 3 ? p.slice(3).join(' · ') : (p[2] || '') });
-  }
-  return out;
-}
+function ayirKart(metin) { return BK.kartAyir(metin, S.format).sorular; }
 const kartOkunus = (x) => String(x || '').replace(/(\d+),(\d+)/g, '$1 virgül $2').replace(/(\d)\s*[-–]\s*(\d)/g, '$1 ile $2').replace(/\s*\(([^)]*)\)/g, ', $1');
 const kartSatir = (q) => [`${kartOkunus(q.soru).replace(/[.!?…]*$/, '.')} ${KF[S.format].soru}`, S.format === 'dogru_yanlis' ? `${/^D/.test(q.cevap) ? 'Doğru' : 'Yanlış'}! ${kartOkunus(q.alt)}` : `${kartOkunus(q.cevap)}. ${kartOkunus(q.alt)}`];
 function cizKart() {
@@ -579,6 +545,7 @@ $('metin').addEventListener('input', metinDegisti);
 // yazmayı bitirince / yapıştırınca kutudaki metni de temiz biçime çevir (tire, boşluk, ?)
 function metniTemizle() {
   const el = $('metin'), ham = el.value; if (!ham.trim() || kartF()) return;
+  if (BK.metinAyir(ham).anlasilmayan.length) return; // anlaşılmayan satır varsa silme — 🪄 Düzelt'e bırak
   const L = ayir(ham); if (!L.length) return;
   const yeni = L.map((q) => [q.harf, q.soru, q.cevap, q.alt].filter((x, i) => i < 3 || x).join(' | ')).join('\n');
   if (yeni !== ham.trim()) { el.value = yeni; metinDegisti(); }
@@ -586,6 +553,15 @@ function metniTemizle() {
 $('metin').addEventListener('blur', metniTemizle);
 $('metin').addEventListener('paste', () => setTimeout(metniTemizle, 0));
 setTimeout(metniTemizle, 800);
+let duzeltOnce = null;
+$('duzelt').addEventListener('click', () => {
+  const el = $('metin'), ham = el.value; if (!ham.trim()) return;
+  const r = BK.metinDuzelt(ham, S.format); duzeltOnce = ham; el.value = r.metin; $('duzelt-geri').classList.remove('gizli');
+  const u = r.anlasilmayan.length ? ` · ${r.anlasilmayan.length} satır anlaşılamadı (satır ${r.anlasilmayan.map((x) => x.no).join(', ')})` : '';
+  const f = r.fazla.length ? ` · aynı harften fazlası alta alındı: ${r.fazla.map((q) => q.harf).join(', ')}` : '';
+  $('duzelt-sonuc').textContent = `✓ ${r.n} soru düzenlendi${u}${f}`; metinDegisti();
+});
+$('duzelt-geri').addEventListener('click', () => { if (duzeltOnce == null) return; $('metin').value = duzeltOnce; duzeltOnce = null; $('duzelt-geri').classList.add('gizli'); $('duzelt-sonuc').textContent = '↩ Geri alındı'; metinDegisti(); });
 function secimKur(id, key, cb) {
   $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.v; [...$(id).children].forEach((x) => x.classList.toggle('on', x === b)); cb && cb(); });
 }
