@@ -1,6 +1,6 @@
-// panel sürümü: 2026-11-29f (hızlı stüdyo: Değiştir/sığdır düzeltmesi, ZOR seçimi, yazı animasyonları, katlanır bölümler, hazır taslaklar, çerçeveli arka plan)
+// panel sürümü: 2026-11-29g (iletişim sayfası /iletisim herkese açık + 📬 Gelenler + önerilen sorular çekmecesi; önce: hızlı stüdyo: Değiştir/sığdır düzeltmesi, ZOR seçimi, yazı animasyonları, katlanır bölümler, hazır taslaklar, çerçeveli arka plan)
 // HTML/JS/CSS her zaman AĞDAN istenir (cache: "no-store" → telefonda/PWA'da eski sayfa kalmaz); ağ yoksa son kopya gösterilir.
-const CACHE = "panel-2026-11-29f";
+const CACHE = "panel-2026-11-29g";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

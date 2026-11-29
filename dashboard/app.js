@@ -44,7 +44,9 @@ $("#go").onclick = async () => {
 $("#pw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#go").click(); });
 $("#refresh").onclick = () => (CUR ? openProject(CUR) : load());
 
-async function start() { $("#login").classList.add("hide"); $("#app").classList.remove("hide"); load(); }
+async function start() { $("#login").classList.add("hide"); $("#app").classList.remove("hide"); load(); gelenSay(); }
+// 📬 okunmamış mesaj + bekleyen soru önerisi sayısı (üst çubuk rozeti)
+async function gelenSay() { if (DEMO) return; try { const j = await api("iletisim_sayac"); const n = (j.mesaj_yeni || 0) + (j.oneri_bekleyen || 0), e = $("#gelen-say"); if (!e) return; e.textContent = n; e.hidden = !n; $("#gelen").title = `${j.mesaj_yeni || 0} okunmamış mesaj · ${j.oneri_bekleyen || 0} bekleyen soru önerisi`; } catch {} }
 const projeAdi = (p) => { if (O?.basliklar?.[p]) return O.basliklar[p]; const t = String(p).replace(/-/g, " ").trim(); return t.charAt(0).toLocaleUpperCase("tr") + t.slice(1); };
 // ajan mesajlarındaki klasör adlarını (uskudar-in-tarihi-...) okunur başlıkla değiştir
 const adlandir = (t) => { let x = String(t || ""); for (const p of [...(O?.projeler || [])].sort((a, b) => b.length - a.length)) if (x.includes(p)) x = x.split("projects/" + p).join(projeAdi(p)).split(p).join(projeAdi(p)); return x; };

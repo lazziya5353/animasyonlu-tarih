@@ -213,6 +213,12 @@ def safe_w(y0, y1):
     return int(min(SAFE_W, 2*math.sqrt(max(0, SAFE_R**2 - dy**2)))) if dy < SAFE_R else 0
 KUTU = []   # son center() cagrisinda cizilen metin kutulari (x0,y0,x1,y1), kontrol icin
 
+def soran_ciz(im, sor):
+    """Soruyu oneren izleyici: halkanin altinda, hesap adinin (y 1820) ustunde kucuk krem satir."""
+    d = ImageDraw.Draw(im); t = f"Soran: {sor}"; f = F("Montserrat-700", 30)
+    while d.textlength(t, font=f) > 760 and f.size > 20: f = F("Montserrat-700", f.size - 2)
+    d.text((CX, 1752), t, font=f, fill=(225, 210, 190), anchor="ms")
+
 def center(im, k, n, q, ans, hint, a_alpha, a_scale, q_anim=None, rot=0.0, glow=0.0):
     """q_anim = (mod, p): soru yazisi animasyonu (daktilo/kelime/kayma, p 0..1; yerlesim TAM metne gore, kayma yok).
     rot: cevap donusu (derece, saat yonu +; pivot (CX, top+60)); glow: cevap parlamasi (0..1). Hepsi 0 = eski gorunum."""
@@ -529,6 +535,8 @@ def main():
                 fd.rounded_rectangle((CX - w/2, yb - 30, CX + w/2, yb + 30), 30, fill=ZOR_RENK + (int(235*fa),), outline=GOLD + (int(255*fa),), width=3)
                 fd.text((CX, yb + 2), "ZOR SORU", font=ff, fill=(255, 240, 215, int(255*fa)), anchor="mm")
                 im = im.convert("RGBA"); im.alpha_composite(fl); im = im.convert("RGB")
+            sor = SJ["sahneler"][1+2*cur].get("soran")
+            if sor: soran_ciz(im, sor)  # soruyu oneren: altta kucuk satir (filigran/alt bilgiyle cakismaz; onizleme.mjs soranCiz ayni)
             al = min(1, (t - qs)/0.25, max(0, (gone - t)/0.25))
             if al < 1: im = Image.blend(bg, im, al)
         acik = ev[0][0] <= t < outro and t >= ev[cur][2]

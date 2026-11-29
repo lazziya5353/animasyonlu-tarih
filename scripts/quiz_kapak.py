@@ -57,6 +57,7 @@ def kapak(script, out, bolum=None):
             d.text((CX, 1075), L[0], font=sigdir(d, L[0], "Cinzel-700", 104, 660), fill=GOLD, anchor="ms")
             d.text((CX, 1180), L[1], font=sigdir(d, L[1], "Cinzel-700", 88, 640), fill=GOLD, anchor="ms")
     else:
+        bolum = bolum or SJ.get("bolum_no")  # Hizli Studyo: aciklamadaki bolum numarasiyla ayni
         if bolum: d.text((CX, 880), f"{bolum}. BÖLÜM", font=F("Montserrat-900", 28), fill=(225, 210, 190), anchor="ms")
         d.text((CX, 945), f"{n} SORU", font=F("Montserrat-900", 40), fill=WHITE, anchor="ms")
         d.text((CX, 1075), "KAÇINI", font=F("Cinzel-700", 104), fill=GOLD, anchor="ms")

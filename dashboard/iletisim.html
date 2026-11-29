@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>İletişim · Animasyon Tarih</title>
+<meta name="description" content="Animasyon Tarih: soru öner, mesaj gönder, reklam / iş birliği." />
+<meta name="theme-color" content="#0d0b09" />
+<link rel="icon" href="icon.svg" />
+<style>
+  :root { --v: #e8c478; --v2: #3a2c14; --bg: #0d0b09; --kart: #17130f; --cizgi: #2e2720; --yazi: #f5efe6; --mut: #a8998a; --err: #e0574f; --ok: #8fe0a8; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--yazi); font-size: 15px; }
+  .sar { max-width: 560px; margin: 0 auto; padding: 18px 14px 60px; }
+  .bas { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .bas img { width: 44px; height: 44px; }
+  h1 { font-size: 21px; margin: 0; color: var(--v); letter-spacing: .02em; }
+  .mut { color: var(--mut); font-size: 13px; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 14px; margin: 12px 0; }
+  .konu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .konu button { padding: 12px 6px; border-radius: 12px; border: 2px solid var(--cizgi); background: #0000; color: var(--yazi); font-weight: 700; font-size: 13.5px; cursor: pointer; line-height: 1.25; }
+  .konu button span { display: block; font-size: 22px; margin-bottom: 3px; }
+  .konu button.on { border-color: var(--v); background: var(--v2); }
+  label { display: block; margin: 10px 0 0; font-size: 13.5px; font-weight: 600; }
+  label small { color: var(--mut); font-weight: 400; }
+  input[type=text], input[type=tel], textarea { width: 100%; margin-top: 5px; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--cizgi); background: #0b0907; color: var(--yazi); font-size: 16px; font-family: inherit; }
+  input:focus, textarea:focus { outline: 2px solid var(--v); border-color: var(--v); }
+  textarea { min-height: 96px; resize: vertical; }
+  .harf-sat { display: grid; grid-template-columns: 1fr 86px; gap: 8px; align-items: end; }
+  .harf-sat input#harf { text-align: center; font-weight: 800; font-size: 20px; color: var(--v); text-transform: uppercase; }
+  .onay { display: flex; align-items: center; gap: 8px; font-weight: 500; margin-top: 10px; }
+  .onay input { width: 20px; height: 20px; accent-color: var(--v); }
+  .btn { width: 100%; margin-top: 14px; padding: 14px; border-radius: 12px; border: 0; background: var(--v); color: #111; font-weight: 800; font-size: 16px; cursor: pointer; }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn2 { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--v); background: var(--v2); color: var(--yazi); font-weight: 700; cursor: pointer; font-size: 14px; }
+  .gizli { display: none !important; }
+  .bal { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .hata { color: var(--err); font-size: 13.5px; margin-top: 8px; min-height: 1em; }
+  .sonuc { border: 2px solid var(--v); background: #1f180f; text-align: center; }
+  .kod { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 34px; font-weight: 800; letter-spacing: .18em; color: var(--v); margin: 8px 0; }
+  .kayit { border: 1px solid var(--cizgi); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+  .kayit .ust { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 12.5px; color: var(--mut); }
+  .kayit .ust b { color: var(--yazi); font-family: ui-monospace, Menlo, monospace; letter-spacing: .08em; }
+  .kayit .metin { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; }
+  .rozet { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; border: 1px solid var(--cizgi); }
+  .r-bekle { color: #f0c955; border-color: #f0c95566; } .r-ok { color: var(--ok); border-color: #8fe0a866; } .r-red { color: #ffb4ad; border-color: #ffb4ad66; }
+  .cevap { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--v); background: #0b0907; border-radius: 6px; white-space: pre-wrap; }
+  .takip { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+  .takip input { text-transform: uppercase; letter-spacing: .12em; font-family: ui-monospace, Menlo, monospace; margin-top: 0; }
+  .gizlilik { font-size: 12px; color: var(--mut); line-height: 1.5; }
+  a { color: var(--v); }
+</style>
+</head>
+<body>
+<div class="sar">
+  <div class="bas"><img src="icon.svg" alt=""><div><h1>Animasyon Tarih · İletişim</h1><div class="mut">@animasyon.tarih</div></div></div>
+  <div class="mut">Soru öner, bize yaz ya da iş birliği teklif et. Gönderince sana bir <b>takip kodu</b> veririz; cevabımızı buradan görürsün.</div>
+
+  <div class="kart">
+    <div class="konu" id="konu" role="tablist">
+      <button type="button" data-t="soru" class="on" role="tab"><span>💡</span>Soru önerisi</button>
+      <button type="button" data-t="mesaj" role="tab"><span>✉️</span>Mesaj</button>
+      <button type="button" data-t="reklam" role="tab"><span>📢</span>Reklam / iş birliği</button>
+    </div>
+  </div>
+
+  <form class="kart" id="form" novalidate autocomplete="off">
+    <div class="bal" aria-hidden="true"><label>Web sitesi<input type="text" name="web_sitesi" id="web_sitesi" tabindex="-1" autocomplete="off"></label></div>
+
+    <div data-b="soru">
+      <div class="mut">Şimdilik yalnız <b>🏛️ Tarih</b> soruları. Her harfe bir soru videolarımızda kullanabiliriz; seçilirse videoda adın yazar.</div>
+      <label>Soru *<textarea id="soru" maxlength="200" placeholder="ör. İstanbul'u 1453'te fetheden padişah kimdir?" style="min-height:76px"></textarea></label>
+      <div class="harf-sat">
+        <label>Doğru cevap *<input type="text" id="cevap" maxlength="60" placeholder="ör. Fatih Sultan Mehmet"></label>
+        <label>Harf<input type="text" id="harf" maxlength="1" placeholder="?"></label>
+      </div>
+      <label>Alt bilgi / kaynak <small>(isteğe bağlı)</small><input type="text" id="alt" maxlength="120" placeholder="ör. 29 Mayıs 1453"></label>
+      <label id="gonderen-kutu">Instagram kullanıcı adı veya isim <small>(isteğe bağlı, videoda “Soran: …” olarak yazar)</small><input type="text" id="gonderen" maxlength="40" placeholder="@kullaniciadi"></label>
+      <label class="onay"><input type="checkbox" id="anonim"> Adımın görünmesini istemiyorum</label>
+    </div>
+
+    <div data-b="mesaj" class="gizli">
+      <label id="isim-kutu">Adın <small>(isteğe bağlı)</small><input type="text" id="isim" maxlength="40" placeholder="Adın ya da @kullaniciadi"></label>
+      <label class="onay"><input type="checkbox" id="m-anonim"> Anonim göndermek istiyorum</label>
+      <label>Mesaj *<textarea id="mesaj" maxlength="1500" placeholder="Yazmak istediğin her şey…"></textarea></label>
+    </div>
+
+    <div data-b="reklam" class="gizli">
+      <label>Firma adı *<input type="text" id="firma" maxlength="80"></label>
+      <label>Mesaj *<textarea id="r-mesaj" maxlength="1500" placeholder="Teklifin, bütçen, tarih aralığı…"></textarea></label>
+      <label>Instagram <small>(isteğe bağlı)</small><input type="text" id="r-ig" maxlength="40" placeholder="@firma"></label>
+      <label>Cep telefonu <small>(isteğe bağlı, yalnız biz görürüz)</small><input type="tel" id="telefon" maxlength="20" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+    </div>
+
+    <div class="hata" id="hata" role="alert"></div>
+    <button class="btn" id="gonder" type="submit">Gönder</button>
+    <div class="gizlilik" style="margin-top:10px">🔒 Gizlilik: Gönderdiklerini yalnız sayfa yöneticisi görür. Telefon numarası hiçbir yerde gösterilmez, takip ekranında bile geri yazılmaz. Seçilen sorularda yalnızca izin verdiğin ad/kullanıcı adı videoda ve açıklamada yazar. Kötüye kullanımı önlemek için IP adresinin yalnız tek yönlü özeti 1 saat tutulur.</div>
+  </form>
+
+  <div class="kart sonuc gizli" id="sonuc">
+    <div>✅ <b>Gönderildi!</b> <span id="sonuc-durum"></span></div>
+    <div class="mut" style="margin-top:6px">Takip kodun:</div>
+    <div class="kod" id="sonuc-kod">——————</div>
+    <button class="btn2" id="kopyala" type="button">📋 Kopyala</button>
+    <div class="mut" style="margin-top:8px">Bu cihaz kodu hatırlar. Başka bir cihazdan bakmak için kodu not al.</div>
+    <button class="btn2" id="yeni" type="button" style="margin-top:10px;background:none">➕ Yeni gönderim</button>
+  </div>
+
+  <div class="kart" id="mesajlarim">
+    <h2 style="font-size:16px;margin:0 0 4px">📬 Mesajlarım</h2>
+    <div class="mut">Bu cihazdan gönderdiklerin otomatik görünür. Başka cihazdan gönderdiysen takip kodunu yaz.</div>
+    <div class="takip"><input type="text" id="takip-kod" maxlength="7" placeholder="TAKİP KODU" aria-label="Takip kodu"><button class="btn2" id="takip-git" type="button">Bul</button></div>
+    <div class="hata" id="takip-hata"></div>
+    <div id="liste"></div>
+  </div>
+  <div class="mut" style="text-align:center;margin-top:16px"><a href="https://instagram.com/animasyon.tarih" rel="noopener" target="_blank">@animasyon.tarih</a></div>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const up = (s) => String(s || "").toLocaleUpperCase("tr-TR");
+  const ABC = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
+  const LS = "iletisim_kayitlar";
+  let tur = "soru", acilis = Date.now(), harfElle = false;
+  async function api(action, body) {
+    const r = await fetch("/api", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, ...body }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.hata || "Bağlantı hatası (" + r.status + ")"); return j;
+  }
+  const kayitlar = () => { try { return JSON.parse(localStorage.getItem(LS) || "[]"); } catch { return []; } };
+  const kaydet = (L) => { try { localStorage.setItem(LS, JSON.stringify(L.slice(0, 20))); } catch {} };
+  const ilkHarf = (s) => up(String(s || "").replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, ""))[0] || "";
+
+  $("konu").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-t]"); if (!b) return; tur = b.dataset.t;
+    [...$("konu").children].forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("[data-b]").forEach((x) => x.classList.toggle("gizli", x.dataset.b !== tur));
+    $("hata").textContent = ""; $("form").classList.remove("gizli"); $("sonuc").classList.add("gizli");
+  });
+  $("cevap").addEventListener("input", () => { if (!harfElle) $("harf").value = ilkHarf($("cevap").value); });
+  $("harf").addEventListener("input", () => { harfElle = !!$("harf").value; $("harf").value = up($("harf").value).slice(0, 1); });
+  $("anonim").addEventListener("change", () => $("gonderen-kutu").classList.toggle("gizli", $("anonim").checked));
+  $("m-anonim").addEventListener("change", () => $("isim-kutu").classList.toggle("gizli", $("m-anonim").checked));
+
+  function veri() {
+    const v = (id) => $(id).value.trim();
+    if (tur === "soru") {
+      if (v("soru").length < 8) return "Soruyu yaz (en az 8 karakter).";
+      if (!v("cevap")) return "Doğru cevabı yaz.";
+      const h = up(v("harf")) || ilkHarf(v("cevap")); if (!ABC.includes(h)) return "Harf Türk alfabesinden bir harf olmalı.";
+      return { soru: v("soru"), cevap: v("cevap"), harf: h, alt: v("alt"), anonim: $("anonim").checked, gonderen: $("anonim").checked ? "" : v("gonderen") };
+    }
+    if (tur === "mesaj") { if (v("mesaj").length < 2) return "Mesajını yaz."; return { mesaj: v("mesaj"), anonim: $("m-anonim").checked, isim: $("m-anonim").checked ? "" : v("isim") }; }
+    if (!v("firma")) return "Firma adını yaz."; if (v("r-mesaj").length < 2) return "Mesajını yaz.";
+    return { firma: v("firma"), mesaj: v("r-mesaj"), instagram: v("r-ig"), telefon: v("telefon") };
+  }
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault(); const d = veri(); if (typeof d === "string") { $("hata").textContent = d; return; }
+    $("hata").textContent = ""; $("gonder").disabled = true; $("gonder").textContent = "Gönderiliyor…";
+    try {
+      const j = await api("iletisim_gonder", { tur, ...d, web_sitesi: $("web_sitesi").value, sure_ms: Date.now() - acilis });
+      const ozet = tur === "soru" ? `${d.harf}: ${d.soru}` : tur === "reklam" ? `${d.firma}: ${d.mesaj}` : d.mesaj;
+      kaydet([{ kod: j.kod, tur, ozet: ozet.slice(0, 140), zaman: new Date().toISOString() }, ...kayitlar().filter((x) => x.kod !== j.kod)]);
+      $("sonuc-kod").textContent = j.kod;
+      $("sonuc-durum").textContent = j.durum === "daha_once_sorulmus" ? "Bu soru daha önce sorulmuş görünüyor, yine de teşekkürler! 🙏" : "Teşekkürler, inceleyeceğiz.";
+      $("form").classList.add("gizli"); $("sonuc").classList.remove("gizli");
+      $("form").reset(); harfElle = false; $("gonderen-kutu").classList.remove("gizli"); $("isim-kutu").classList.remove("gizli");
+      $("sonuc").scrollIntoView({ behavior: "smooth", block: "center" }); yukle();
+    } catch (err) { $("hata").textContent = err.message; }
+    finally { $("gonder").disabled = false; $("gonder").textContent = "Gönder"; }
+  });
+  $("kopyala").onclick = () => { const k = $("sonuc-kod").textContent; (navigator.clipboard ? navigator.clipboard.writeText(k) : Promise.reject()).then(() => { $("kopyala").textContent = "✓ Kopyalandı"; setTimeout(() => ($("kopyala").textContent = "📋 Kopyala"), 1500); }).catch(() => prompt("Takip kodun:", k)); };
+  $("yeni").onclick = () => { $("sonuc").classList.add("gizli"); $("form").classList.remove("gizli"); acilis = Date.now(); };
+
+  const DURUM = { inceleniyor: ["⏳ İnceleniyor", "r-bekle"], daha_once_sorulmus: ["🔁 Daha önce sorulmuş", "r-red"], bankaya_eklendi: ["✅ Soru bankasına eklendi", "r-ok"], reddedildi: ["✗ Kullanılmayacak", "r-red"],
+    yeni: ["📨 Gönderildi", "r-bekle"], okundu: ["👀 Okundu", "r-bekle"], cevaplandi: ["💬 Cevaplandı", "r-ok"] };
+  const TUR = { soru: "💡 Soru önerisi", mesaj: "✉️ Mesaj", reklam: "📢 Reklam / iş birliği" };
+  function kayitHtml(x) {
+    const [d, c] = DURUM[x.durum] || [x.durum, ""];
+    const metin = x.tur === "soru" ? `<b>${esc(x.harf)}:</b> ${esc(x.soru)}\n<span class="mut">Cevap: ${esc(x.cevap)}${x.alt ? " · " + esc(x.alt) : ""} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: " + esc(x.gonderen) : "anonim"}</span>` : (x.firma ? `<b>${esc(x.firma)}</b>\n` : "") + esc(x.mesaj);
+    return `<div class="kayit"><div class="ust"><span>${TUR[x.tur] || ""} · <b>${esc(x.kod)}</b></span><span class="rozet ${c}">${d}</span></div><div class="metin">${metin}</div>
+      ${x.not ? `<div class="cevap">📝 ${esc(x.not)}</div>` : ""}${x.cevap_admin ? `<div class="cevap">💬 <b>Animasyon Tarih:</b> ${esc(x.cevap_admin)}</div>` : ""}
+      <div class="mut" style="margin-top:6px;font-size:11.5px">${new Date(x.zaman).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</div></div>`;
+  }
+  async function yukle(ek) {
+    const L = kayitlar(), kodlar = [...new Set([...(ek ? [ek] : []), ...L.map((x) => x.kod)])].slice(0, 20);
+    if (!kodlar.length) { $("liste").innerHTML = '<div class="mut" style="margin-top:8px">Henüz gönderim yok.</div>'; return; }
+    try {
+      const j = await api("iletisim_takip", { kodlar });
+      if (ek && j.bulunamayan?.includes(ek)) $("takip-hata").textContent = "Bu kodla kayıt bulunamadı.";
+      else if (ek) { $("takip-hata").textContent = ""; if (!L.some((x) => x.kod === ek)) { const y = j.liste.find((x) => x.kod === ek); kaydet([{ kod: ek, tur: y.tur, ozet: "", zaman: y.zaman }, ...L]); } }
+      $("liste").innerHTML = j.liste.length ? j.liste.sort((a, b) => (b.zaman || "").localeCompare(a.zaman || "")).map(kayitHtml).join("") : '<div class="mut" style="margin-top:8px">Henüz gönderim yok.</div>';
+    } catch (e) { $("liste").innerHTML = `<div class="hata">${esc(e.message)}</div>`; }
+  }
+  $("takip-git").onclick = () => { const k = up($("takip-kod").value).replace(/[^A-Z0-9]/g, ""); if (k.length !== 6) { $("takip-hata").textContent = "Takip kodu 6 karakter."; return; } yukle(k); };
+  $("takip-kod").addEventListener("keydown", (e) => { if (e.key === "Enter") $("takip-git").click(); });
+  const q = new URLSearchParams(location.search); if (q.get("kod")) $("takip-kod").value = q.get("kod");
+  if (q.get("konu") && ["soru", "mesaj", "reklam"].includes(q.get("konu"))) document.querySelector(`[data-t="${q.get("konu")}"]`).click();
+  yukle(q.get("kod") ? up(q.get("kod")) : undefined);
+})();
+</script>
+</body>
+</html>

@@ -184,3 +184,38 @@ export function kullanildiIsaretle(banka, slug, tema, ids = [], sorular = []) {
   }
   return deg;
 }
+
+// ───────── İletişim / soru önerileri (dashboard/iletisim.html, api.mjs iletisim_*) ─────────
+// gönderen adı: "@Kullanici.Adi" / "instagram.com/x" → "@kullanici.adi"; boşluklu ise serbest isim (en çok 30 karakter)
+export function gonderenNorm(s) {
+  let t = String(s ?? '').replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f<>]/g, '').trim();
+  t = t.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, '').trim();
+  if (!t) return '';
+  if (/^anon[iı]m$/i.test(t)) return 'anonim';
+  const h = t.replace(/^@+/, '');
+  if (/^[A-Za-z0-9._]{1,30}$/.test(h)) return '@' + h.toLowerCase();
+  return t.replace(/\s+/g, ' ').slice(0, 30);
+}
+// öneri daha önce var mı? banka (400) + yedek + yayınlanmış quizler (eski: [{q,a,harf,kaynak}]) + önceki öneriler → {tur, kaynak} | null
+export function oneriTekrar(o, { banka, yedek, eski = [], oneriler = [] } = {}) {
+  const x = ogeYap({ harf: o.harf, soru: o.soru, cevap: o.cevap }, 'tarih');
+  for (const [B, ad] of [[banka, 'soru bankası'], [yedek, 'yedek banka']]) for (const y of B?.sorular || []) {
+    const t = tekrarTuru(x, y); if (t === 'birebir' || t === 'soru' || (t === 'cevap' && benzer(x.soru, y.soru) >= 0.4)) return { tur: 'banka', kaynak: `${ad} ${y.id}` };
+  }
+  const s = sorulmusMu(x, eski); if (s) return { tur: 'quiz', kaynak: s.kaynak || 'önceki quiz' };
+  for (const y of oneriler) { if (y.durum === 'reddedildi') continue; const t = tekrarTuru(x, { sayfa: 'tarih', soru: y.soru, cevap: y.cevap }); if (t === 'birebir' || t === 'soru') return { tur: 'oneri', kaynak: `öneri ${y.kod}` }; }
+  return null;
+}
+// video açıklaması (caption): bölüm (kapakla aynı), kapak kancası, soru + ZOR sayısı, soru önerenlere teşekkür, iletişim linki
+export const ILETISIM_URL = 'https://animasyonlu-tarih.netlify.app/iletisim';
+export function aciklamaYap({ tema = 'tarih', n, nZor = 0, bolum = '', kanca = '', soranlar = [], link = ILETISIM_URL } = {}) {
+  const spor = tema === 'spor', k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim();
+  const S = [...new Set((soranlar || []).map(gonderenNorm).filter((x) => x && x !== 'anonim'))];
+  const L = [[up(bolum).trim(), k].filter(Boolean).join(' · '), '',
+    spor ? 'Her harfe bir spor sorusu! ⚽' : 'Her harfe bir tarih sorusu! 🏛️',
+    `${n} soru${nZor ? `, ${nZor} ZOR soru 🔥` : ''}. Bakalım kaçını bileceksin? 🤔`,
+    'Videoyu durdurmak yok, puanını yorumlara yaz 👇', ''];
+  if (S.length) L.push(`Soru önerenler: ${S.join(', ')} (Sen de iletisim linkinden soru öner)`);
+  L.push(`💡 Soru öner / iletişim: ${link}`);
+  return L.join('\n');
+}

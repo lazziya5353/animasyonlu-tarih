@@ -5,6 +5,7 @@
 <title>Animasyon Tarih · Kontrol Merkezi</title>
 <meta name="theme-color" content="#0d0f14"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=18">
+<style>.gelen-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-width:38px;padding:6px 10px;border-radius:10px;border:1px solid #2e2720;color:inherit}.gelen-btn i{position:absolute;top:-6px;right:-6px;background:#c43028;color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:9px;padding:0 5px;line-height:17px}</style>
 </head>
 <body>
 <div id="login" class="login hide">
@@ -13,12 +14,12 @@
   <div id="lerr" class="mut" style="color:var(--err);margin-top:10px"></div>
 </div>
 <div id="app" class="hide">
-  <div class="top"><img src="icon.svg" alt=""><div><h1>Animasyon Tarih</h1><small>KONTROL MERKEZİ</small></div><div style="margin-left:auto;display:flex;gap:6px"><button class="ghost" id="zil" title="Bildirimleri aç">🔕</button><button class="ghost" id="refresh">↻</button></div></div>
+  <div class="top"><img src="icon.svg" alt=""><div><h1>Animasyon Tarih</h1><small>KONTROL MERKEZİ</small></div><div style="margin-left:auto;display:flex;gap:6px"><a class="ghost gelen-btn" id="gelen" href="gelen.html" title="Soru önerileri ve mesajlar">📬<i id="gelen-say" hidden></i></a><a class="ghost gelen-btn" href="iletisim" target="_blank" title="Herkese açık iletişim sayfası (bio linki)">🔗</a><button class="ghost" id="zil" title="Bildirimleri aç">🔕</button><button class="ghost" id="refresh">↻</button></div></div>
   <div id="main"></div>
   <div id="detail" class="hide"></div>
 </div>
 <script src="quiz.js?v=11"></script>
-<script src="app.js?v=1795633086"></script>
+<script src="app.js?v=1795633087"></script>
 <script src="ig.js?v=4"></script>
 <script src="canli.js?v=3"></script>
 </body>

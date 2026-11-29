@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>📬 Gelenler · Animasyon Tarih</title>
+<meta name="theme-color" content="#0d0b09" />
+<link rel="icon" href="icon.svg" />
+<style>
+  :root { --v: #e8c478; --v2: #3a2c14; --bg: #0d0b09; --kart: #17130f; --cizgi: #2e2720; --yazi: #f5efe6; --mut: #a8998a; --err: #e0574f; --ok: #8fe0a8; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--yazi); font-size: 15px; }
+  .sar { max-width: 820px; margin: 0 auto; padding: 14px 12px 80px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; color: var(--v); }
+  .mut { color: var(--mut); font-size: 13px; }
+  .sek { display: flex; gap: 8px; margin: 12px 0; }
+  .sek button { flex: 1; padding: 12px; border-radius: 12px; border: 2px solid var(--cizgi); background: #0000; color: var(--yazi); font-weight: 800; font-size: 14px; cursor: pointer; }
+  .sek button.on { border-color: var(--v); background: var(--v2); }
+  .sek i { font-style: normal; background: #c43028; color: #fff; border-radius: 10px; padding: 0 7px; margin-left: 6px; font-size: 12px; }
+  .filtre { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .filtre button { padding: 6px 10px; border-radius: 16px; border: 1px solid var(--cizgi); background: none; color: var(--yazi); cursor: pointer; font-size: 13px; }
+  .filtre button.on { border-color: var(--v); color: var(--v); }
+  .oge { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px; margin: 10px 0; }
+  .oge.yeni { border-color: var(--v); }
+  .ust { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--mut); flex-wrap: wrap; }
+  .ust b { color: var(--yazi); font-family: ui-monospace, Menlo, monospace; }
+  .rozet { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; border: 1px solid var(--cizgi); }
+  .r-bekle { color: #f0c955; } .r-ok { color: var(--ok); } .r-red { color: #ffb4ad; }
+  input[type=text], textarea { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--cizgi); background: #0b0907; color: var(--yazi); font-size: 15px; font-family: inherit; margin-top: 4px; }
+  textarea { min-height: 70px; }
+  .g2 { display: grid; grid-template-columns: 60px 1fr; gap: 8px; } .g2 input:first-child { text-align: center; font-weight: 800; color: var(--v); }
+  .dug { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .dug button { padding: 8px 12px; border-radius: 9px; border: 1px solid var(--cizgi); background: #0000; color: var(--yazi); font-weight: 700; cursor: pointer; font-size: 13.5px; }
+  .dug .ok { background: #12351f; border-color: #3c8f5a; } .dug .red { background: #3a1210; border-color: #a0453d; } .dug .alt { background: var(--v2); border-color: var(--v); }
+  .metin { white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+  .cevap { margin-top: 6px; padding: 8px 10px; border-left: 3px solid var(--v); background: #0b0907; border-radius: 6px; white-space: pre-wrap; }
+  .gizli { display: none !important; }
+  .msj { font-size: 13px; margin-top: 6px; } .msj.h { color: #ffb4ad; } .msj.o { color: var(--ok); }
+  .paylas { background: var(--kart); border: 1px dashed var(--v); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 13.5px; }
+  .paylas code { color: var(--v); font-size: 14px; }
+  a { color: var(--v); }
+</style>
+</head>
+<body>
+<div class="sar">
+  <a href="./" class="mut">← Panel</a>
+  <h1>📬 Gelenler</h1>
+  <div class="paylas">🔗 Herkese açık sayfa: <a href="iletisim" target="_blank"><code>animasyonlu-tarih.netlify.app/iletisim</code></a> <button class="dug-k" id="link-kopya" style="margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid var(--v);background:var(--v2);color:var(--yazi);cursor:pointer">📋 Kopyala</button>
+    <div class="mut" style="margin-top:4px">Instagram bio linkine koy. Doğrudan soru önerisi için: <code>/iletisim?konu=soru</code></div></div>
+  <div class="sek" id="sek"><button data-s="soru" class="on">💡 Soru önerileri<i id="say-soru" class="gizli">0</i></button><button data-s="mesaj">✉️ Mesajlar / Reklam<i id="say-mesaj" class="gizli">0</i></button></div>
+  <div class="filtre" id="filtre"></div>
+  <div id="liste" class="mut">Yükleniyor…</div>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const TOKEN = localStorage.getItem("at_token") || "";
+  if (!TOKEN) { document.querySelector(".sar").innerHTML = '<div class="oge" style="border-color:var(--err)">Önce <a href="./">panele</a> giriş yap.</div>'; return; }
+  async function api(action, body = {}) {
+    const r = await fetch("/api", { method: "POST", headers: { "content-type": "application/json", "x-panel-token": TOKEN }, body: JSON.stringify({ action, ...body }) });
+    const j = await r.json().catch(() => ({})); if (r.status === 401) { location.href = "./"; } if (!r.ok) throw new Error(j.hata || "HTTP " + r.status); return j;
+  }
+  const DURUM = { inceleniyor: ["⏳ Bekliyor", "r-bekle"], daha_once_sorulmus: ["🔁 Daha önce sorulmuş", "r-red"], bankaya_eklendi: ["✅ Bankada", "r-ok"], reddedildi: ["✗ Reddedildi", "r-red"], yeni: ["🆕 Yeni", "r-bekle"], okundu: ["👀 Okundu", ""], cevaplandi: ["💬 Cevaplandı", "r-ok"] };
+  const FIL = { soru: [["inceleniyor", "Bekleyen"], ["bankaya_eklendi", "Bankada"], ["daha_once_sorulmus", "Daha önce sorulmuş"], ["reddedildi", "Reddedilen"], ["", "Hepsi"]], mesaj: [["yeni", "Yeni"], ["okundu", "Okundu"], ["cevaplandi", "Cevaplandı"], ["", "Hepsi"]] };
+  const S = { sek: localStorage.getItem("gelen_sek") === "mesaj" ? "mesaj" : "soru", fil: {}, L: { soru: [], mesaj: [] } };
+  const tarih = (z) => new Date(z).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  function sayac() {
+    const ns = S.L.soru.filter((x) => x.durum === "inceleniyor").length, nm = S.L.mesaj.filter((x) => x.durum === "yeni").length;
+    $("say-soru").textContent = ns; $("say-soru").classList.toggle("gizli", !ns); $("say-mesaj").textContent = nm; $("say-mesaj").classList.toggle("gizli", !nm);
+  }
+  function ciz() {
+    [...$("sek").children].forEach((b) => b.classList.toggle("on", b.dataset.s === S.sek));
+    const f = S.fil[S.sek] ?? FIL[S.sek][0][0];
+    $("filtre").innerHTML = FIL[S.sek].map(([k, l]) => `<button data-f="${k}" class="${k === f ? "on" : ""}">${l} (${k ? S.L[S.sek].filter((x) => x.durum === k).length : S.L[S.sek].length})</button>`).join("");
+    const L = S.L[S.sek].filter((x) => !f || x.durum === f);
+    $("liste").innerHTML = L.length ? L.map(S.sek === "soru" ? soruHtml : mesajHtml).join("") : '<div class="mut">Bu filtrede kayıt yok.</div>';
+    sayac();
+  }
+  function soruHtml(x) {
+    const [d, c] = DURUM[x.durum] || [x.durum, ""];
+    return `<div class="oge ${x.durum === "inceleniyor" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span><b>${esc(x.kod)}</b> · ${tarih(x.zaman)} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: <b>" + esc(x.gonderen) + "</b>" : "anonim"}</span><span class="rozet ${c}">${d}</span></div>
+      <div class="g2" style="margin-top:6px"><input type="text" data-a="harf" value="${esc(x.harf)}" maxlength="1" aria-label="harf"><input type="text" data-a="soru" value="${esc(x.soru)}" aria-label="soru"></div>
+      <div class="g2"><span></span><input type="text" data-a="cevap" value="${esc(x.cevap)}" aria-label="cevap" placeholder="cevap"></div>
+      <div class="g2"><span></span><input type="text" data-a="alt" value="${esc(x.alt || "")}" aria-label="alt bilgi" placeholder="alt bilgi / kaynak"></div>
+      ${x.tekrar ? `<div class="msj h">🔁 Otomatik kontrol: ${esc(x.tekrar)}</div>` : ""}${x.banka_id ? `<div class="msj o">Banka id: ${esc(x.banka_id)}</div>` : ""}
+      <input type="text" data-a="not" value="${esc(x.not || "")}" placeholder="Gönderene not (isteğe bağlı, takipte görünür)">
+      <div class="dug">${x.durum !== "bankaya_eklendi" ? '<button class="ok" data-is="bankaya_ekle">✓ Bankaya ekle</button>' : ""}<button class="alt" data-is="kaydet">💾 Kaydet</button>${x.durum !== "reddedildi" ? '<button class="red" data-is="reddet">✗ Reddet</button>' : ""}${x.durum !== "daha_once_sorulmus" ? '<button data-is="tekrar">🔁 Daha önce sorulmuş</button>' : ""}${x.durum !== "inceleniyor" && x.durum !== "bankaya_eklendi" ? '<button data-is="geri">↩︎ Beklemeye al</button>' : ""}</div><div class="msj"></div></div>`;
+  }
+  function mesajHtml(x) {
+    const [d, c] = DURUM[x.durum] || [x.durum, ""];
+    const kim = x.tur === "reklam" ? `📢 <b>${esc(x.firma)}</b>${x.instagram ? " · " + esc(x.instagram) : ""}${x.telefon ? ` · 📞 <a href="tel:${esc(x.telefon)}">${esc(x.telefon)}</a>` : ""}` : `✉️ ${x.isim ? "<b>" + esc(x.isim) + "</b>" : "anonim"}`;
+    return `<div class="oge ${x.durum === "yeni" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span>${kim} · <b>${esc(x.kod)}</b> · ${tarih(x.zaman)}</span><span class="rozet ${c}">${d}</span></div>
+      <div class="metin">${esc(x.mesaj)}</div>${x.cevap_admin ? `<div class="cevap">💬 ${esc(x.cevap_admin)}</div>` : ""}
+      <textarea data-a="cevap" placeholder="Cevap yaz (gönderen takip kodu / cihazından görür)">${esc(x.cevap_admin || "")}</textarea>
+      <div class="dug"><button class="ok" data-is="cevap">💬 Cevabı gönder</button>${x.durum === "yeni" ? '<button data-is="okundu">👀 Okundu</button>' : ""}</div><div class="msj"></div></div>`;
+  }
+  async function yukle() {
+    try { const [a, b] = await Promise.all([api("iletisim_liste", { tur: "soru" }), api("iletisim_liste", { tur: "mesaj" })]); S.L.soru = a.liste || []; S.L.mesaj = b.liste || []; ciz(); }
+    catch (e) { $("liste").innerHTML = `<div class="msj h">${esc(e.message)}</div>`; }
+  }
+  $("sek").onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b) return; S.sek = b.dataset.s; localStorage.setItem("gelen_sek", S.sek); ciz(); };
+  $("filtre").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; S.fil[S.sek] = b.dataset.f; ciz(); };
+  $("liste").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-is]"); if (!b) return; const o = b.closest("[data-kod]"), kod = o.dataset.kod, is = b.dataset.is, m = o.querySelector(".msj");
+    const v = (a) => o.querySelector(`[data-a="${a}"]`)?.value;
+    const body = S.sek === "soru" ? { kod, is: is === "kaydet" ? "" : is, harf: v("harf"), soru: v("soru"), cevap: v("cevap"), alt: v("alt"), not: v("not") } : { kod, is, cevap: v("cevap") };
+    b.disabled = true; m.className = "msj"; m.textContent = "Kaydediliyor…";
+    try { const j = await api("iletisim_guncelle", body); const L = S.L[S.sek], i = L.findIndex((x) => x.kod === kod); if (i >= 0) L[i] = j.kayit; ciz();
+      const yeni = document.querySelector(`[data-kod="${kod}"] .msj`); if (yeni) { yeni.className = "msj o"; yeni.textContent = is === "bankaya_ekle" ? `✓ Bankaya eklendi (${j.kayit.banka_id})` : "✓ Kaydedildi"; } }
+    catch (err) { b.disabled = false; m.className = "msj h"; m.textContent = err.message; }
+  });
+  $("link-kopya").onclick = () => navigator.clipboard?.writeText("https://animasyonlu-tarih.netlify.app/iletisim").then(() => ($("link-kopya").textContent = "✓ Kopyalandı"));
+  yukle();
+})();
+</script>
+</body>
+</html>

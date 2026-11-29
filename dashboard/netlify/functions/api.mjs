@@ -141,7 +141,7 @@ async function quizEskiScript(fmt, slug, tema, Q, baslik, n, girisOzel) {
   const giris = girisOzel || (tema === "spor" ? "Her harfe bir spor sorusu! Hazır mısın?" : "Her harfe bir tarih sorusu! Hazır mısın?");
   const stil34 = "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n";
   const sahne = (l, z) => ({ lines: [l], big: "", sub: "", label: "QUIZ", fx: [], image: "images/bg.jpg", prompt: "quiz", ...(z ? { zorluk: z } : {}) });
-  const sah = [sahne(giris)]; for (const q of S) { sah.push(sahne(`${q.harf} harfi. ${t(q.soru)}`, q.zorluk)); sah.push(sahne(`${t(q.cevap).replace(/[.]+$/, "")}.`)); }
+  const sah = [sahne(giris)]; for (const q of S) { sah.push({ ...sahne(`${q.harf} harfi. ${t(q.soru)}`, q.zorluk), ...(q.soran ? { soran: q.soran } : {}) }); sah.push(sahne(`${t(q.cevap).replace(/[.]+$/, "")}.`)); }
   sah.push(sahne(`Kaçını bildin? Yorumlara yaz, animasyon ${tema === "spor" ? "spor'u" : "tarih'i"} takip et.`));
   // quiz 3/4 birebir: Gemini Charon tek istek (kota yoksa quiz.yml Edge'e düşer), 3-2-1 yok, düşünme 3 sn SABİT, cevap ~1,6 sn;
   // 177 sn'ye sığmazsa harf_quiz.py sesi hızlandırır (en çok x1.35), düşünmeyi kısaltmaz. quiz_hazirla.py sayıları yazıya çevirir + açıklama.
@@ -402,6 +402,67 @@ async function quizListe() {
   liste.sort((x, y) => t(y) - t(x));
   qListeOnbellek = { t: Date.now(), v: liste }; return liste;
 }
+// ───────── İletişim (herkese açık /iletisim): soru önerisi, mesaj, reklam. Netlify Blobs "iletisim": k/<KOD> kayıt, rl/<ip özeti> hız sınırı ─────────
+const ilStore = () => getStore({ name: "iletisim", consistency: "strong" });
+const IL_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // karışmayan harfler (0/O, 1/I/L yok)
+const ilKod = () => Array.from(crypto.randomBytes(6), (x) => IL_ABC[x % IL_ABC.length]).join("");
+const ilTemiz = (v, m) => String(v ?? "").replace(/<[^>]*>/g, "").replace(/[<>]/g, "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, m);
+let ilOnb = null;
+async function ilListe() {
+  if (ilOnb && Date.now() - ilOnb.t < 15e3) return ilOnb.v;
+  const st = ilStore(), { blobs } = await st.list({ prefix: "k/" });
+  const v = (await Promise.all(blobs.map((x) => st.get(x.key, { type: "json" }).catch(() => null)))).filter(Boolean);
+  ilOnb = { t: Date.now(), v }; return v;
+}
+let ilBankaOnb = null;
+async function ilTekrarVeri() { // öneri tekrar kontrolü için banka + yedek + yayınlanmış quiz soruları (10 dk önbellek)
+  if (ilBankaOnb && Date.now() - ilBankaOnb.t < 10 * 60e3) return ilBankaOnb.v;
+  const [banka, yedek, proje, rels] = await Promise.all([readJsonBuyuk(BANKA).catch(() => null), readJsonBuyuk(BANKA_YEDEK).catch(() => null), sorulanlar().catch(() => []), ghJson(`/repos/${REPO}/releases?per_page=100`).catch(() => [])]);
+  const yayinda = new Set(rels.map((r) => r.tag_name).filter((t) => t.startsWith("video-")).map((t) => t.slice(6)));
+  const v = { banka, yedek, eski: proje.filter((x) => yayinda.has(x.kaynak)) }; ilBankaOnb = { t: Date.now(), v }; return v;
+}
+async function iletisimGonder(req, b) {
+  const tur = ["soru", "mesaj", "reklam"].includes(b.tur) ? b.tur : null; if (!tur) return json({ hata: "Konu seç" }, 400);
+  if (b.web_sitesi) return json({ hata: "Gönderilemedi" }, 400); // bal küpü (botlar doldurur)
+  const sure = Number(b.sure_ms || 0); if (!(sure >= 3000)) return json({ hata: "Çok hızlı gönderildi, birkaç saniye sonra tekrar dene" }, 400);
+  const ip = req.headers.get("x-nf-client-connection-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "yok";
+  const ipH = crypto.createHmac("sha256", "iletisim-rl|" + (process.env.PANEL_SIFRE || "")).update(ip).digest("hex").slice(0, 24);
+  const st = ilStore(), simdi = Date.now();
+  const rl = ((await st.get("rl/" + ipH, { type: "json" }).catch(() => null)) || []).filter((t) => simdi - t < 3600e3);
+  if (rl.length >= 5) return json({ hata: "Bir saatte en çok 5 gönderim yapılabilir. Biraz sonra tekrar dene." }, 429);
+  const T = ilTemiz, x = { tur, zaman: new Date().toISOString(), ip: ipH };
+  if (tur === "soru") {
+    x.soru = T(b.soru, 200); x.cevap = T(b.cevap, 60).replace(/[.]+$/, ""); x.alt = T(b.alt, 120); x.konu = "tarih";
+    if (x.soru.length < 8 || !x.cevap) return json({ hata: "Soru ve doğru cevap gerekli" }, 400);
+    x.harf = BK.up(T(b.harf, 2)).slice(0, 1) || BK.ilkHarf(x.cevap); if (!BK.ABC.includes(x.harf)) x.harf = BK.ilkHarf(x.cevap);
+    x.gonderen = b.anonim ? "anonim" : BK.gonderenNorm(b.gonderen) || "anonim";
+    let tk = null; try { const V = await ilTekrarVeri(); tk = BK.oneriTekrar(x, { ...V, oneriler: (await ilListe()).filter((y) => y.tur === "soru") }); } catch {}
+    if (tk) { x.durum = "daha_once_sorulmus"; x.not = tk.tur === "quiz" ? "Bu soru daha önce bir quizde soruldu." : tk.tur === "oneri" ? "Bu soru daha önce önerildi." : "Bu soru zaten soru bankamızda var."; x.tekrar = tk.kaynak; }
+    else x.durum = "inceleniyor";
+  } else if (tur === "mesaj") {
+    x.isim = b.anonim ? "" : T(b.isim, 40); x.mesaj = T(b.mesaj, 1500); if (x.mesaj.length < 2) return json({ hata: "Mesaj boş" }, 400); x.durum = "yeni";
+  } else {
+    x.firma = T(b.firma, 80); x.mesaj = T(b.mesaj, 1500); x.instagram = BK.gonderenNorm(b.instagram); x.telefon = T(b.telefon, 20).replace(/[^\d+ ()-]/g, "");
+    if (!x.firma || x.mesaj.length < 2) return json({ hata: "Firma adı ve mesaj gerekli" }, 400); x.durum = "yeni";
+  }
+  let kod; for (let i = 0; i < 5; i++) { kod = ilKod(); if (!(await st.get("k/" + kod).catch(() => null))) break; }
+  x.kod = kod; rl.push(simdi);
+  await Promise.all([st.setJSON("k/" + kod, x), st.setJSON("rl/" + ipH, rl)]); ilOnb = null;
+  if (tur !== "soru" || x.durum === "inceleniyor") bildirimGonder(tur === "soru" ? "💡 Yeni soru önerisi" : tur === "reklam" ? "📢 Reklam / iş birliği" : "✉️ Yeni mesaj", tur === "soru" ? `${x.harf}: ${x.soru}`.slice(0, 100) : (x.firma ? x.firma + ": " : "") + x.mesaj.slice(0, 90), "/gelen.html").catch(() => {});
+  return json({ ok: true, kod, durum: x.durum, not: x.not || "" });
+}
+function ilGenel(x) { // gönderene gösterilen alanlar (telefon ve ip ASLA)
+  const o = { kod: x.kod, tur: x.tur, zaman: x.zaman, durum: x.durum, not: x.not || "", cevap_admin: x.cevap_admin || "", cevap_zaman: x.cevap_zaman || "" };
+  if (x.tur === "soru") Object.assign(o, { harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, gonderen: x.gonderen });
+  else Object.assign(o, { mesaj: x.mesaj, isim: x.isim || "", firma: x.firma || "", instagram: x.instagram || "" });
+  return o;
+}
+async function iletisimTakip(b) {
+  const K = [...new Set((Array.isArray(b.kodlar) ? b.kodlar : [b.kod]).map((k) => String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, "")).filter((k) => /^[A-Z0-9]{6}$/.test(k)))].slice(0, 20);
+  if (!K.length) return json({ hata: "Takip kodu 6 karakter olmalı" }, 400);
+  const st = ilStore(); const L = await Promise.all(K.map((k) => st.get("k/" + k, { type: "json" }).catch(() => null)));
+  return json({ liste: L.filter(Boolean).map(ilGenel), bulunamayan: K.filter((k, i) => !L[i]) });
+}
 export default async (req) => {
   if (req.method !== "POST") return json({ hata: "POST gerekli" }, 405);
   let b = {};
@@ -428,6 +489,8 @@ export default async (req) => {
     if (!Array.isArray(b.olaylar)) return json({ hata: "Olay yok" }, 400);
     try { return json({ ok: true, n: await olayEkle(b.slug, b.olaylar) }); } catch (e) { return json({ hata: String(e.message || e) }, 500); }
   }
+  if (b.action === "iletisim_gonder") return iletisimGonder(req, b);
+  if (b.action === "iletisim_takip") return iletisimTakip(b);
   if (!same(req.headers.get("x-panel-token") || "", token())) return json({ hata: "Giriş gerekli" }, 401);
   if (!process.env.GITHUB_TOKEN) return json({ hata: "GITHUB_TOKEN tanımlı değil (Netlify > Site settings > Environment variables)" }, 500);
 
@@ -447,9 +510,42 @@ export default async (req) => {
         if (!r || !r.ok) return json({ hata: "Google bu anahtarı kabul etmedi (API key not valid)" }, 400);
         await st.set("gemini_anahtar", igSifrele(k)); gKeyOnb = null; return json({ ok: true });
       }
+      case "iletisim_sayac": { const L = await ilListe(); return json({ mesaj_yeni: L.filter((x) => x.tur !== "soru" && x.durum === "yeni").length, oneri_bekleyen: L.filter((x) => x.tur === "soru" && x.durum === "inceleniyor").length }); }
+      case "iletisim_liste": { // admin: tüm kayıtlar (telefon dahil, yalnız panelde)
+        const L = await ilListe(); const tur = b.tur === "soru" ? ["soru"] : ["mesaj", "reklam"];
+        return json({ liste: L.filter((x) => tur.includes(x.tur)).sort((a, c) => (c.zaman || "").localeCompare(a.zaman || "")).map(({ ip, ...x }) => x) });
+      }
+      case "oneri_liste": { // Hızlı Stüdyo çekmecesi: bekleyen + bankaya eklenen öneriler (telefon/ip yok)
+        const L = (await ilListe()).filter((x) => x.tur === "soru" && ["inceleniyor", "bankaya_eklendi"].includes(x.durum));
+        return json({ liste: L.map((x) => ({ kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, gonderen: x.gonderen, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman })) });
+      }
+      case "iletisim_guncelle": { // admin: okundu / cevap / öneri düzenle / reddet / daha önce sorulmuş / bankaya ekle
+        const st = ilStore(), kod = String(b.kod || "").toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(kod)) return json({ hata: "Geçersiz kod" }, 400);
+        const x = await st.get("k/" + kod, { type: "json" }); if (!x) return json({ hata: "Kayıt yok" }, 404);
+        const T = (v, m) => ilTemiz(v, m), is = String(b.is || "");
+        if (x.tur === "soru") {
+          if (b.soru != null) x.soru = T(b.soru, 200) || x.soru; if (b.cevap != null) x.cevap = T(b.cevap, 60) || x.cevap;
+          if (b.harf != null) x.harf = BK.up(T(b.harf, 2)).slice(0, 1) || BK.ilkHarf(x.cevap); if (b.alt != null) x.alt = T(b.alt, 120);
+          if (is === "reddet") { x.durum = "reddedildi"; x.not = T(b.not, 300); }
+          else if (is === "tekrar") { x.durum = "daha_once_sorulmus"; x.not = T(b.not, 300) || "Bu soru daha önce sorulmuş."; }
+          else if (is === "geri") { x.durum = "inceleniyor"; x.not = ""; }
+          else if (is === "bankaya_ekle") {
+            let yeni = null;
+            await bankaYaz((B) => { const r = BK.bankayaEkle(B, [{ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, zorluk: "Orta", donem: "Öneri" }], "tarih", [], { birebirAtla: true });
+              if (!r.ozet.eklenen) return false; yeni = r.banka.sorular[r.banka.sorular.length - 1]; yeni.gonderen = x.gonderen || "anonim"; yeni.oneri_kod = x.kod; Object.assign(B, r.banka); }, `Soru bankası: öneri ${x.kod} eklendi`);
+            if (!yeni) return json({ hata: "Bankada birebir aynısı var, eklenmedi" }, 409);
+            x.durum = "bankaya_eklendi"; x.banka_id = yeni.id; x.not = T(b.not, 300);
+          }
+        } else {
+          if (is === "okundu" && x.durum === "yeni") x.durum = "okundu";
+          if (is === "cevap") { const c = T(b.cevap, 1500); if (!c) return json({ hata: "Cevap boş" }, 400); x.cevap_admin = c; x.cevap_zaman = new Date().toISOString(); x.durum = "cevaplandi"; }
+        }
+        x.guncelleme = new Date().toISOString(); await st.setJSON("k/" + kod, x); ilOnb = null;
+        const { ip, ...o } = x; return json({ ok: true, kayit: o });
+      }
       case "studyo_olustur": { // Hızlı Stüdyo TEK akış: sorular -> projects/her-harfe-<tema>-<n>/script.json -> quiz.yml (kendi seste ses yüklenince başlar)
         const tema = b.tema === "spor" ? "spor" : "tarih", ses = ["ahmet", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet";
-        const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => ({ harf: String(q.harf || "").trim(), soru: String(q.soru || "").replace(/\s+/g, " ").trim().slice(0, 300), cevap: String(q.cevap || "").replace(/\s+/g, " ").trim().slice(0, 60), alt_bilgi: String(q.alt || "").replace(/\s+/g, " ").trim().slice(0, 90), ...(q.zor === true ? { zorluk: "zor" } : {}) }));
+        const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => ({ harf: String(q.harf || "").trim(), soru: String(q.soru || "").replace(/\s+/g, " ").trim().slice(0, 300), cevap: String(q.cevap || "").replace(/\s+/g, " ").trim().slice(0, 60), alt_bilgi: String(q.alt || "").replace(/\s+/g, " ").trim().slice(0, 90), ...(q.zor === true ? { zorluk: "zor" } : {}), ...(BK.gonderenNorm(q.soran) && BK.gonderenNorm(q.soran) !== "anonim" ? { soran: BK.gonderenNorm(q.soran) } : {}) }));
         if (Q.length < 4) return json({ hata: "En az 4 soru gerekli" }, 400);
         const up = (x) => x.toLocaleUpperCase("tr");
         const kotu = Q.find((q) => !q.soru || !q.cevap || up(q.cevap)[0] !== up(q.harf)); if (kotu) return json({ hata: `${kotu.harf || "?"}: cevap bu harfle başlamalı ve soru boş olmamalı` }, 400);
@@ -479,6 +575,11 @@ export default async (req) => {
           const bolum = /^\d+\.\s*BÖLÜM$/i.test(t(K.bolum, 20)) ? `${Number(n) || t(K.bolum, 20).split(".")[0]}. BÖLÜM` : t(K.bolum, 20);
           sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum, renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: K.halka !== false };
           if (APL[tema].includes(K.arka_plan) || (K.arka_plan === "ozel" && OZ)) sc.kapak.arka_plan = K.arka_plan;
+        }
+        { // açıklama otomatik (kural 54): bölüm kapakla AYNI, kapak kancası, soru/ZOR sayısı, soru önerenler, iletişim linki
+          const bolumM = sc.kapak?.bolum || `${n}. BÖLÜM`;
+          if (sc.kapak) sc.kapak.bolum = bolumM; else sc.bolum_no = Number(n) || null; // eski kapak: quiz_kapak.py bolum_no'yu yazar
+          sc.aciklama = BK.aciklamaYap({ tema, n: Q.length, nZor: Q.filter((q) => q.zorluk === "zor").length, bolum: bolumM, kanca: sc.kapak?.kanca || "", soranlar: Q.map((q) => q.soran).filter(Boolean) });
         }
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });

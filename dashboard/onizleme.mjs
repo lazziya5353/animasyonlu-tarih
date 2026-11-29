@@ -195,6 +195,8 @@ function baslik(ctx, T, G, alpha = 1, dy = 0) {
   ctx.restore();
 }
 
+// soruyu öneren (harf_quiz.py soran_ciz ile aynı: y 1752, Montserrat-700 30, krem)
+export function soranCiz(ctx, sor) { const t = `Soran: ${sor}`; let s = 30; while (olc(ctx, t, 'M7', s) > 760 && s > 20) s -= 2; yaz(ctx, t, CX, 1752, 'M7', s, 'rgb(225,210,190)'); }
 // ───────── tek kare: o = {tema, apl, ef:{parilti,harf_pop,parcacik,baslik_giris}, Q:[{harf,soru,cevap,alt}], ev:[[qs,qe,as,ae,gone]], letters, outro, wm} ─────────
 export function kare(ctx, o, t) {
   const T = TEMALAR[o.tema], G = T.vurgu, n = o.letters.length, ef = o.ef || {};
@@ -214,6 +216,7 @@ export function kare(ctx, o, t) {
     ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (t - qs) / 0.25, (gone - t) / 0.25)); const q = o.Q[cur];
     const qan = o.soruAnim && o.soruAnim !== 'yok' ? [o.soruAnim, soruIlerleme(o.soruAnim, t, qs, qe)] : null;
     if (ansv) { const [k, sc, rot, gl] = cevapAnim(o.cevapAnim, t - as_); center(ctx, G, cur + 1, n, q.soru, up(q.cevap), up(q.alt), k, sc, qan, rot, gl); } else center(ctx, G, cur + 1, n, q.soru, '', '', 0, 1, qan);
+    if (q.soran) soranCiz(ctx, q.soran);
     if (Z.has(cur) && qs <= t && t < qs + 1.2) zorFlas(ctx, G, Math.min(1, (t - qs) / 0.15, (qs + 1.2 - t) / 0.3));
     ctx.restore();
   }

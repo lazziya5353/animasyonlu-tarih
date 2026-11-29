@@ -106,6 +106,21 @@
   .satir-msj.ok { color: #8fe0a8; }
   .sigdir-btn { display: inline-block; margin: 6px 0; padding: 10px 14px; border-radius: 10px; border: 2px solid #ffb4ad; background: #3a1210; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
   .taslak { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  /* 💡 Önerilen sorular: masaüstünde sağda sabit panel, telefonda açılır çekmece */
+  .on-ac { position: fixed; right: 14px; bottom: 16px; z-index: 40; background: var(--v); color: #111; border: 0; border-radius: 26px; padding: 12px 16px; font-weight: 800; font-size: 14px; box-shadow: 0 6px 20px #0008; cursor: pointer; }
+  .on-ac i { font-style: normal; background: #c43028; color: #fff; border-radius: 10px; padding: 0 6px; margin-left: 6px; font-size: 12px; }
+  .oneri-pn { position: fixed; top: 0; right: 0; bottom: 0; width: min(92vw, 340px); background: var(--kart); border-left: 1px solid var(--cizgi); z-index: 50; transform: translateX(100%); transition: transform .25s; display: flex; flex-direction: column; box-shadow: -10px 0 30px #0009; }
+  .oneri-pn.acik { transform: none; }
+  .oneri-pn header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--cizgi); }
+  .oneri-pn header b { color: var(--v); flex: 1; }
+  .oneri-pn .ic { overflow-y: auto; padding: 10px 12px 30px; }
+  .on-oge { border: 1px solid var(--cizgi); border-radius: 10px; padding: 9px; margin-bottom: 8px; font-size: 13.5px; }
+  .on-oge .h { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--v2); border: 1px solid var(--v); color: var(--v); align-items: center; justify-content: center; font-weight: 800; margin-right: 6px; }
+  .on-oge .c { color: var(--v); font-weight: 700; }
+  .on-oge .m { color: var(--mut); font-size: 12px; margin: 4px 0 6px; }
+  .on-oge button { background: var(--v2); color: var(--yazi); border: 1px solid var(--v); border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  .on-kapat { background: none; border: 1px solid var(--cizgi); color: var(--yazi); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  @media (min-width: 1180px) { .oneri-pn { transform: none; top: 0; width: 320px; box-shadow: none; } .on-ac, .on-kapat { display: none; } .sar { margin-right: 340px; margin-left: max(12px, calc(50vw - 380px - 170px)); } }
 </style>
 </head>
 <body>
@@ -254,6 +269,11 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
   </div>
 </div>
 
+<button class="on-ac" id="on-ac" type="button">💡 Önerilen sorular<i id="on-say">0</i></button>
+<aside class="oneri-pn" id="oneri-pn" aria-label="Önerilen sorular">
+  <header><b>💡 Önerilen sorular</b><button class="on-kapat" id="on-yenile" title="Yenile">↻</button><button class="on-kapat" id="on-kapat">✕</button></header>
+  <div class="ic"><div class="mut" style="margin-bottom:8px">İzleyicilerin <a href="iletisim" target="_blank" style="color:var(--v)">/iletisim</a> sayfasından önerdiği sorular. <b>➕ Listeye ekle</b> o harfin satırını değiştirir; videoda “Soran: @kullanıcı” yazar.</div><div id="on-liste" class="mut">Yükleniyor…</div></div>
+</aside>
 <script type="module">
 import * as BK from './banka.mjs';
 import * as OZ from './onizleme.mjs';
@@ -385,7 +405,7 @@ function ciz() {
       ${q.hata ? `<div class="uyar kirmizi">⛔ ${esc(q.hata)}</div>` : ''}
       ${t && !q.cik ? `<div class="uyar">⚠️ daha önce sorulmuş (${esc(quizAdi(t.kaynak))}: “${esc(t.a)}”) <button class="kucuk" data-is="cik">Çıkar</button><button class="kucuk" data-is="tamam">Yine de kullan</button></div>` : ''}
       ${q.msj ? `<div class="satir-msj ${q.msjOk ? 'ok' : ''}">${esc(q.msj)}</div>` : ''}
-      <div class="alt"><span><button class="kucuk ${q.zor ? 'zor-on' : ''}" data-is="zor" title="Zor soru: harfin altında ZOR etiketi + ZOR SORU flaşı">${q.zor ? '🔥 ZOR' : 'ZOR'}</button> ${S.banka ? `<button class="kucuk" data-is="degistir" title="aynı harften başka kullanılmamış soru">🔄 Değiştir</button> ` : ''}${q.banka_id ? `<span class="rozet">banka ${esc(q.banka_id)}</span> ` : ''}~${soruSure(q).toFixed(1)} sn ses + 3 sn düşünme${cevapOku() ? '' : ' + 1,6 sn sessiz cevap'}</span><label class="cikar"><input type="checkbox" data-is="cikT" ${q.cik ? 'checked' : ''}> çıkar</label></div>
+      <div class="alt"><span><button class="kucuk ${q.zor ? 'zor-on' : ''}" data-is="zor" title="Zor soru: harfin altında ZOR etiketi + ZOR SORU flaşı">${q.zor ? '🔥 ZOR' : 'ZOR'}</button> ${S.banka ? `<button class="kucuk" data-is="degistir" title="aynı harften başka kullanılmamış soru">🔄 Değiştir</button> ` : ''}${q.banka_id ? `<span class="rozet">banka ${esc(q.banka_id)}</span> ` : ''}${q.soran ? `<span class="rozet">💡 Soran: ${esc(q.soran)}</span> ` : ''}~${soruSure(q).toFixed(1)} sn ses + 3 sn düşünme${cevapOku() ? '' : ' + 1,6 sn sessiz cevap'}</span><label class="cikar"><input type="checkbox" data-is="cikT" ${q.cik ? 'checked' : ''}> çıkar</label></div>
     </div>`;
   }).join('') + (S.eskiHata ? `<div class="mut">Tekrar kontrolü yapılamadı: ${esc(S.eskiHata)}</div>` : '');
   sureCiz();
@@ -487,7 +507,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor })) });
+    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a'].includes(ext)) throw new Error('Ses dosyası mp3, wav ya da m4a olmalı');
@@ -576,7 +596,7 @@ function bkListe() {
     && (!dn || x.donem === dn) && (!z || (z === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === z)) && (!S.bkHarf || x.harf === S.bkHarf));
   $('bk-liste').innerHTML = `<div class="mut" style="margin:6px 0">${L.length} soru${L.length > 80 ? ' (ilk 80)' : ''}${S.bkHarf ? ` · harf ${esc(S.bkHarf)} <button class="kucuk" data-bk="harfsil">tüm harfler</button>` : ''}</div>` + L.slice(0, 80).map((x) => `<div class="bk-oge" data-id="${esc(x.id)}"><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.kisa)}</b> <span class="rozet">${esc(x.zorluk)}</span> <span class="rozet">${esc(x.donem)}</span>${x.kullanildigi_quiz ? ` <span class="rozet">${esc(quizAdi(x.kullanildigi_quiz))}</span>` : ''}${x.notlar ? `<div class="n">⚠️ ${esc(x.notlar)}</div>` : ''}</div><div>${x.durum !== 'kullanildi' && !x.supheli ? '<button class="kucuk" data-bk="kullan">➕ Kullan</button> ' : ''}<button class="kucuk" data-bk="${x.supheli ? 'supheli_degil' : 'supheli'}">${x.supheli ? '✓ Şüpheli değil' : '⚠️ Şüpheli'}</button>${x.durum === 'kullanildi' ? ' <button class="kucuk" data-bk="kullanilmamis">↩︎ Kullanılmamış yap</button>' : ''}</div></div>`).join('');
 }
-const bkSatir = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap, alt: o.alt || '', banka_id: o.id, tamam: false, zor: o.zorluk === 'Zor' });
+const bkSatir = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap, alt: o.alt || '', banka_id: o.id, tamam: false, zor: o.zorluk === 'Zor', ...(o.gonderen && o.gonderen !== 'anonim' ? { soran: o.gonderen } : {}) });
 function metinYaz() { S.sigMesaj = ''; $('metin').value = S.Q.map((q) => [q.harf, q.soru, q.cevap, q.alt].map((x) => String(x || '').replace(/\|/g, '/')).join(' | ')).join('\n'); }
 function bkDoldur() {
   if (!S.banka) { bkHataGoster(); return; }
@@ -702,7 +722,7 @@ const OZC = $('oniz'), ozx = OZC.getContext('2d'); ozx.scale(0.5, 0.5);
 const OD = { t: 0, oyna: true, son: performance.now() };
 function ozKur() { // TÜM sorular; süreler = süre tahmini (toplamSure ile aynı; 177 sn aşılırsa renderer'ın sıkıştırması)
   const A0 = aktif().filter((q) => q.soru && q.cevap), A = A0.length ? A0 : ORNEK[S.tema], co = cevapOku();
-  const im = S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.harf, q.soru, q.cevap, q.alt, !!q.zor])) + '|' + S.apl[S.tema] + '|' + JSON.stringify(efSec()) + '|' + $('soru-anim').value + $('cevap-anim').value;
+  const im = S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.harf, q.soru, q.cevap, q.alt, !!q.zor, q.soran || ''])) + '|' + S.apl[S.tema] + '|' + JSON.stringify(efSec()) + '|' + $('soru-anim').value + $('cevap-anim').value;
   if (OZK && OZK.im === im) return OZK;
   const sik = toplamSure(A, false) > MAX, k = sik ? 1.2 : 1, h = sik ? 0.3 : 0.5;
   const ev = []; let t = kar(GIRIS()) * SN_KAR / k + 0.2;
@@ -787,7 +807,28 @@ $('taslaklar').addEventListener('click', async (e) => {
 });
 
 if (!TOKEN) document.querySelector('.sar').insertAdjacentHTML('afterbegin', '<div class="kart" style="border-color:#e0574f">Önce <a href="./">panele</a> giriş yap.</div>');
-temaUygula(); taslakYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
+// 💡 Önerilen sorular çekmecesi (oneri_liste: bekleyen + bankaya eklenmiş)
+async function oneriYukle() {
+  try { S.oneriler = (await api('oneri_liste')).liste || []; } catch (e) { S.oneriler = []; $('on-liste').textContent = 'Yüklenemedi: ' + e.message; return; }
+  oneriCiz();
+}
+function oneriCiz() {
+  const L = S.oneriler || []; $('on-say').textContent = L.length;
+  $('on-liste').innerHTML = L.length ? L.map((x, i) => `<div class="on-oge" data-on="${i}"><div><span class="h">${esc(x.harf)}</span>${esc(x.soru)}</div><div class="c">→ ${esc(x.cevap)}</div>
+    <div class="m">${x.alt ? esc(x.alt) + ' · ' : ''}${x.gonderen && x.gonderen !== 'anonim' ? 'Soran: ' + esc(x.gonderen) : 'anonim'} · ${x.durum === 'bankaya_eklendi' ? '✓ bankada' : '⏳ bekliyor'}</div>
+    <button type="button" data-on-ekle="${i}">${S.Q.some((q) => q.oneri === x.kod) ? '✓ Listede' : '➕ Listeye ekle'}</button></div>`).join('') : '<div class="mut">Şimdilik öneri yok.</div>';
+}
+$('on-liste').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-on-ekle]'); if (!b) return; const x = S.oneriler[+b.dataset.onEkle];
+  const o = kisalt({ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt || '', banka_id: x.banka_id || undefined, oneri: x.kod, tamam: false, ...(x.gonderen && x.gonderen !== 'anonim' ? { soran: x.gonderen } : {}) });
+  const i = S.Q.findIndex((q) => q.harf === o.harf); if (i >= 0) S.Q[i] = o; else S.Q.push(o);
+  S.Q.sort((a, c) => ABC.indexOf(a.harf) - ABC.indexOf(c.harf)); metinYaz(); ciz(); oneriCiz();
+  $('bk-mesaj').innerHTML = `✓ Önerilen soru listeye eklendi (${esc(o.harf)})${o.soran ? ' · videoda “Soran: ' + esc(o.soran) + '”' : ''}.`;
+});
+$('on-ac').onclick = () => $('oneri-pn').classList.add('acik');
+$('on-kapat').onclick = () => $('oneri-pn').classList.remove('acik');
+$('on-yenile').onclick = oneriYukle;
+temaUygula(); taslakYukle(); oneriYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 const son = localStorage.getItem('hs_son'); if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); }
 </script>
