@@ -79,6 +79,7 @@ import * as BK from "../../banka.mjs";
 // Soru Bankası: data/soru_bankasi.json (repo); okuma/yazma bu fonksiyondan, video bitince kullanılanlar işaretlenir
 const BANKA = "data/soru_bankasi.json", BANKA_YEDEK = "data/soru_bankasi_yedek.json"; // panel yalnız BANKA'yı okur (400 soru); yedek 400 panelde yüklenmez
 const bankaMetin = (B) => JSON.stringify(B).replace(/\},\{/g, "},\n{");
+async function digerIdler(yol = BANKA_YEDEK) { const D = await readJsonBuyuk(yol).catch(() => null); return (D?.sorular || []).map((q) => q.id); } // id çakışmasın (panel ↔ yedek)
 async function bankaYaz(degistir, mesaj, yol = BANKA) { // okur → degistir(B) (false dönerse yazmaz) → yazar; çakışmada bir kez yeniden dener
   for (let d = 0; d < 2; d++) {
     const B = (await readJsonBuyuk(yol)) || { surum: 1, sorular: [] }; // okunamazsa YAZMA (bankayı boşla ezme)
@@ -579,7 +580,7 @@ export default async (req) => {
         const bid = String(b.banka_id || x?.banka_id || "");
         if (bid && (b.bankadan || !x || x.durum === "bankaya_eklendi")) {
           let neden = "";
-          await bankaYaz((B) => { const i = B.sorular.findIndex((q) => q.id === bid); if (i < 0) return false; const q = B.sorular[i];
+          await bankaYaz((B) => { let i = x ? B.sorular.findIndex((q) => q.oneri_kod === x.kod) : -1; if (i < 0) i = B.sorular.findIndex((q) => q.id === bid && (!x || !q.oneri_kod || q.oneri_kod === x.kod)); // oneri_kod önce (id değişmiş olabilir) if (i < 0) return false; const q = B.sorular[i];
             if (q.durum === "kullanildi") { neden = `Bu soru videoda kullanıldı (${q.kullanildigi_quiz || "önceki quiz"}) — silinemez, geçmiş bozulur.`; return false; }
             B.sorular.splice(i, 1); }, `Soru bankası: takipçi sorusu ${bid} silindi`);
           if (neden) return json({ hata: neden }, 409); ilBankaOnb = null;
@@ -607,15 +608,15 @@ export default async (req) => {
             if (!yedekMi) await bankaYaz((B) => { const q = B.sorular.find((y) => y.id === hedef); if (!q) { neden = "Hedef soru bankada yok"; return false; } if (q.durum === "kullanildi") { neden = "Hedef soru videoda kullanılmış, değiştirilemez"; return false; } yaz(q); yeni = q; }, `Soru bankası: ${hedef} öneri ${x.kod} ile değiştirildi`);
             else { let eskiQ = null;
               await bankaYaz((B) => { const q = B.sorular.find((y) => y.id === hedef); if (!q) { neden = "Hedef soru yedek bankada yok"; return false; } if (q.durum === "kullanildi") { neden = "Hedef soru videoda kullanılmış"; return false; } eskiQ = { ...q }; q.durum = "degistirildi"; q.degistiren = x.kod; }, `Yedek banka: ${hedef} öneri ${x.kod} ile değiştirildi`, BANKA_YEDEK);
-              if (!neden) await bankaYaz((B) => { const r = BK.bankayaEkle(B, [{ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, zorluk: eskiQ.zorluk || "Orta", donem: eskiQ.donem || "Öneri" }], "tarih", [], { birebirAtla: false });
+              const hr = await digerIdler(); if (!neden) await bankaYaz((B) => { const r = BK.bankayaEkle(B, [{ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, zorluk: eskiQ.zorluk || "Orta", donem: eskiQ.donem || "Öneri" }], "tarih", [], { birebirAtla: false, haric: hr });
                 yeni = r.banka.sorular[r.banka.sorular.length - 1]; yeni.gonderen = BK.soranGoster(x); yeni.oneri_kod = x.kod; yeni.degistirilen = { yedek_id: hedef, soru: eskiQ.soru, cevap: eskiQ.cevap }; delete yeni.tekrar; Object.assign(B, r.banka); }, `Soru bankası: öneri ${x.kod} eklendi (yedek ${hedef} yerine)`); }
             if (neden) return json({ hata: neden }, 409);
             x.durum = "bankaya_eklendi"; x.banka_id = yeni.id; x.not = T(b.not, 300); ilBankaOnb = null;
           }
           else if (is === "bankaya_ekle") {
             if (b.toparla !== false) { const t = BK.soruToparla(x, { kisalt: false }).oneri; x.harf = t.harf || x.harf; x.soru = t.soru || x.soru; x.cevap = t.cevap || x.cevap; x.alt = t.alt; } // güvenlik: aynı kural sunucuda (kısaltmasız)
-            let yeni = null;
-            await bankaYaz((B) => { const r = BK.bankayaEkle(B, [{ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, zorluk: "Orta", donem: "Öneri" }], "tarih", [], { birebirAtla: true });
+            let yeni = null; const hr = await digerIdler();
+            await bankaYaz((B) => { const r = BK.bankayaEkle(B, [{ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, zorluk: "Orta", donem: "Öneri" }], "tarih", [], { birebirAtla: true, haric: hr });
               if (!r.ozet.eklenen) return false; yeni = r.banka.sorular[r.banka.sorular.length - 1]; yeni.gonderen = BK.soranGoster(x); yeni.oneri_kod = x.kod; Object.assign(B, r.banka); }, `Soru bankası: öneri ${x.kod} eklendi`);
             if (!yeni) return json({ hata: "Bankada birebir aynısı var, eklenmedi" }, 409);
             x.durum = "bankaya_eklendi"; x.banka_id = yeni.id; x.not = T(b.not, 300); ilBankaOnb = null;
@@ -644,7 +645,7 @@ export default async (req) => {
             durum: !q ? "bekliyor" : vid ? "videoda" : "bankada", quiz: vid ? q.kullanildigi_quiz : null, bolum: vid ? bolumOf(q.kullanildigi_quiz) : null }; };
         const out = [], kullanilan = new Set();
         for (const x of il.filter((y) => y.tur === "soru" && ["inceleniyor", "bankaya_eklendi"].includes(y.durum))) {
-          const q = x.banka_id ? byId.get(x.banka_id) : null; if (q) kullanilan.add(q.id);
+          const q = BS.find((y) => y.oneri_kod === x.kod) || (x.banka_id ? byId.get(x.banka_id) : null); if (q) kullanilan.add(q.id);
           if (x.durum === "bankaya_eklendi" && !q) continue; const { ip, telefon, ...k } = x; out.push({ ...satir(q, x), kayit: k }); }
         for (const q of BS) if (q.gonderen && !kullanilan.has(q.id)) out.push(satir(q, null));
         out.sort((a, c) => String(c.zaman || "").localeCompare(String(a.zaman || "")));
@@ -813,7 +814,7 @@ export default async (req) => {
         const [proje, rels] = await Promise.all([sorulanlar(), ghJson(`/repos/${REPO}/releases?per_page=100`).catch(() => [])]);
         const yayinda = new Set(rels.map((r) => r.tag_name).filter((t) => t.startsWith("video-")).map((t) => t.slice(6)));
         const eski = proje.filter((x) => yayinda.has(x.kaynak)); let ozet;
-        await bankaYaz((B) => { const r = BK.bankayaEkle(B, R, sayfa, eski); ozet = r.ozet; if (!ozet.eklenen) return false; Object.assign(B, r.banka); }, `Soru bankası: ${R.length} satır içe aktarıldı (${sayfa})`);
+        const hr = await digerIdler(); await bankaYaz((B) => { const r = BK.bankayaEkle(B, R, sayfa, eski, { haric: hr }); ozet = r.ozet; if (!ozet.eklenen) return false; Object.assign(B, r.banka); }, `Soru bankası: ${R.length} satır içe aktarıldı (${sayfa})`);
         return json({ ok: true, ozet });
       }
       case "banka_isaretle": { // elle: kullanildi / kullanilmamis / supheli aç-kapa

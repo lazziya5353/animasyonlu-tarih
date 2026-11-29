@@ -19,3 +19,7 @@ assert.equal(soruToparla({ harf: "a", soru: "Kim?", cevap: "Atatürk" }).uyarila
 assert.equal(soruToparla({ harf: "T", soru: "Osmanlı Devleti'nin kurulduğu yerin tarihte bilinen ünlü bir kalesinin adı nedir uzun uzun?", cevap: "x" }).oneri.soru.includes("ünlü"), false);
 assert.equal(soruToparla({ harf: "S", soru: "Türklerin İslamiyet'i kabulünden sonra kurduğu ilk büyük devletin başkenti hangisidir?", cevap: "Semerkant" }).oneri.soru.endsWith("başkenti hangisi?"), true);
 console.log("toparla testleri ✓");
+// id çakışması: yedekteki id'ler yeni id olarak verilmez
+import { bankayaEkle } from "../dashboard/banka.mjs";
+const ek = bankayaEkle({ sorular: [{ id: "t0005", sayfa: "tarih", harf: "A", soru: "a", cevap: "A" }] }, [{ harf: "B", soru: "Bambaşka bir soru metni?", cevap: "Bursa" }], "tarih", [], { haric: ["t0006", "t0007"] });
+assert.equal(ek.banka.sorular.at(-1).id, "t0008");

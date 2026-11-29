@@ -47,7 +47,7 @@
   @media (max-width: 600px) { .ttab thead { display: none; } .ttab, .ttab tbody, .ttab tr, .ttab td { display: block; } .ttab tr { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; margin: 8px 0; padding: 6px 4px; } .ttab td { border: 0; padding: 3px 8px; } .ttab td[data-l]::before { content: attr(data-l) ": "; color: var(--mut); font-size: 12px; } }
   @media (max-width: 520px) { .sek button { padding: 10px 4px; font-size: 12.5px; } .sek i { margin-left: 3px; padding: 0 5px; } }
 </style>
-<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=4"></script><script src="tema.js?v=1"></script>
+<link rel="stylesheet" href="tema.css?v=1"><script src="detay.js?v=5"></script><script src="tema.js?v=1"></script>
 </head>
 <body>
 <div class="sar">
@@ -93,7 +93,7 @@
   const detayBtn = (x) => `${okunmamis(x) ? '<span class="nokta" title="Okunmadı"></span>' : ""}<button class="ac-d" data-detay title="Tüm ayrıntılar">🔎 Detay</button>`;
   function soruHtml(x) {
     const [d, c] = DURUM[x.durum] || [x.durum, ""];
-    return `<div class="oge ${x.durum === "inceleniyor" ? "yeni" : ""}" data-kod="${esc(x.kod)}"><div class="ust"><span>${tarih(x.zaman)} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: <b>" + esc(x.gonderen) + "</b>" + (x.riza?.verildi ? " ✅" : x.riza_override ? " (yönetici onayı)" : " ⚠️ izin yok") : "anonim"}</span><span>${detayBtn(x)} <span class="rozet ${c}">${d}</span></span></div>
+    return `<div class="oge ${x.durum === "inceleniyor" ? "yeni" : ""}" data-kod="${esc(x.kod)}" data-sil-satir><div class="ust"><span>${tarih(x.zaman)} · ${x.gonderen && x.gonderen !== "anonim" ? "Soran: <b>" + esc(x.gonderen) + "</b>" + (x.riza?.verildi ? " ✅" : x.riza_override ? " (yönetici onayı)" : " ⚠️ izin yok") : "anonim"}</span><span>${detayBtn(x)} <span class="rozet ${c}">${d}</span> ${Detay.silBtn(x.kod, x.banka_id)}</span></div>
       <div class="g2" style="margin-top:6px"><input type="text" data-a="harf" value="${esc(x.harf)}" maxlength="1" aria-label="harf"><input type="text" data-a="soru" value="${esc(x.soru)}" aria-label="soru"></div>
       <div class="g2"><span></span><input type="text" data-a="cevap" value="${esc(x.cevap)}" aria-label="cevap" placeholder="cevap"></div>
       <div class="g2"><span></span><input type="text" data-a="alt" value="${esc(x.alt || "")}" aria-label="alt bilgi" placeholder="alt bilgi / kaynak"></div>
@@ -104,8 +104,8 @@
   function takipciHtml(L) { // 👥 iletişim formundan gelip kabul edilen / bekleyen sorular
     if (S.tHata) return `<div class="msj h">${esc(S.tHata)}</div>`;
     if (!L.length) return '<div class="mut">Bu filtrede takipçi sorusu yok.</div>';
-    return `<div class="mut" style="margin-bottom:6px">İletişim formundan gelen sorular. ✅ = adının videoda yazılmasına izin verdi. Satıra dokun → ayrıntılar.</div><div class="ttab-sar"><table class="ttab"><thead><tr><th>Harf</th><th>Soru</th><th>Cevap</th><th>Soran</th><th>Durum</th></tr></thead><tbody>${L.map((x, i) => { const [d, c] = TDUR[x.durum] || [x.durum, ""];
-      return `<tr data-t="${i}"><td class="th">${esc(x.harf)}</td><td data-l="Soru">${esc(x.soru)}</td><td data-l="Cevap"><b>${esc(x.cevap)}</b></td><td data-l="Soran">${x.soran && x.soran !== "anonim" ? esc(x.soran) + (x.riza ? " ✅" : "") : '<span class="mut">anonim</span>'}</td><td data-l="Durum"><span class="rozet ${c}">${d}</span>${x.durum === "videoda" ? `<div class="mut" style="margin-top:3px">${x.bolum ? x.bolum + ". bölüm" : esc(x.quiz || "")}</div>` : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
+    return `<div class="mut" style="margin-bottom:6px">İletişim formundan gelen sorular. ✅ = adının videoda yazılmasına izin verdi. Satıra dokun → ayrıntılar.</div><div class="ttab-sar"><table class="ttab"><thead><tr><th>Harf</th><th>Soru</th><th>Cevap</th><th>Soran</th><th>Durum</th><th></th></tr></thead><tbody>${L.map((x, i) => { const [d, c] = TDUR[x.durum] || [x.durum, ""];
+      return `<tr data-t="${i}" data-sil-satir><td class="th">${esc(x.harf)}</td><td data-l="Soru">${esc(x.soru)}</td><td data-l="Cevap"><b>${esc(x.cevap)}</b></td><td data-l="Soran">${x.soran && x.soran !== "anonim" ? esc(x.soran) + (x.riza ? " ✅" : "") : '<span class="mut">anonim</span>'}</td><td data-l="Durum"><span class="rozet ${c}">${d}</span>${x.durum === "videoda" ? `<div class="mut" style="margin-top:3px">${x.bolum ? x.bolum + ". bölüm" : esc(x.quiz || "")}</div>` : ""}</td><td>${Detay.silBtn(x.kod, x.banka_id, !x.kod)}</td></tr>`; }).join("")}</tbody></table></div>`;
   }
   function mesajHtml(x) {
     const [d, c] = DURUM[x.durum] || [x.durum, ""];
@@ -147,6 +147,7 @@
       const yeni = document.querySelector(`[data-kod="${kod}"] .msj`); if (yeni) { yeni.className = "msj o"; yeni.textContent = is === "bankaya_ekle" ? `✓ Bankaya eklendi (${j.kayit.banka_id})` : "✓ Kaydedildi"; } }
     catch (err) { b.disabled = false; m.className = "msj h"; m.textContent = err.message; }
   });
+  Detay.silBagla($("liste"), api, (k) => { for (const t of ["soru", "takipci"]) S.L[t] = S.L[t].filter((y) => !((k.kod && y.kod === k.kod) || (!k.kod && k.banka_id && y.banka_id === k.banka_id))); ciz(); yukle(true); });
   $("link-kopya").onclick = () => navigator.clipboard?.writeText("https://animasyonlu-tarih.netlify.app/iletisim").then(() => ($("link-kopya").textContent = "✓ Kopyalandı"));
   yukle();
 })();

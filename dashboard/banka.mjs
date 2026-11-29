@@ -50,10 +50,11 @@ export function sorulmusMu(o, eski) {
 }
 
 // yeni satırları bankaya ekle (yerinde değil, yeni banka döner). Birebir tekrarlar eklenmez, yakın tekrarlar "tekrar" ile işaretlenir.
-export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAtla = true } = {}) {
+// haric: diğer bankadaki (yedek) id'ler → yeni id iki bankada da tekil olur
+export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAtla = true, haric = [] } = {}) {
   const B = { surum: 1, sorular: [], ...(banka || {}) }; B.sorular = [...(B.sorular || [])];
   const on = onEk || (sayfa === 'spor' ? 's' : 't');
-  let no = B.sorular.reduce((m, x) => Math.max(m, +(String(x.id).match(/(\d+)$/)?.[1] || 0)), 0);
+  const H = new Set([...haric].map(String)); let no = [...B.sorular.map((x) => x.id), ...H].reduce((m, id) => Math.max(m, +(String(id).match(/(\d+)$/)?.[1] || 0)), 0);
   const ozet = { okunan: 0, eklenen: 0, atlanan: 0, tekrar: 0, supheli: 0, kullanildi: 0, bos: 0 };
   for (const r of satirlar || []) {
     ozet.okunan++;
@@ -62,7 +63,7 @@ export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAt
     for (const x of B.sorular) { const t = tekrarTuru(o, x); if (t === 'birebir') { birebir = x; break; } if (t && !yakin) yakin = x; }
     if (birebir && birebirAtla) { ozet.atlanan++; continue; }
     if (birebir) yakin = birebir;
-    o.id = on + String(++no).padStart(4, '0');
+    do o.id = on + String(++no).padStart(4, '0'); while (H.has(o.id) || B.sorular.some((x) => x.id === o.id));
     if (yakin) { o.tekrar = yakin.id; o.notlar = [o.notlar, `aynı cevap/benzer soru: ${yakin.id}`].filter(Boolean).join('; '); ozet.tekrar++; }
     const s = sorulmusMu(o, eski); if (s) { o.durum = 'kullanildi'; o.kullanildigi_quiz = s.kaynak || 'önceki quiz'; ozet.kullanildi++; }
     if (o.supheli) ozet.supheli++;

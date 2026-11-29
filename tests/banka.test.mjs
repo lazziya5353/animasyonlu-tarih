@@ -66,7 +66,7 @@ assert.equal(d1.length, 6); assert.equal(BK.kullanildiIsaretle(K, "her-harfe-tar
 assert.equal(K.sorular.find((x) => x.id === ids[0]).kullanildigi_quiz, "her-harfe-tarih-9");
 assert.equal(BK.kullanildiIsaretle(K, "her-harfe-spor-9", "spor", ids).length, 0, "sayfa ayrı");
 // sayılar
-const say = BK.sayilar(B, "tarih"); assert.equal(say.kullanilmamis + say.kullanildi + say.supheli, 400);
+const say = BK.sayilar(B, "tarih"); assert.equal(say.kullanilmamis + say.kullanildi + say.supheli, S.filter((x) => x.sayfa === "tarih").length);
 const az = Object.entries(say.harf).sort((a, b) => a[1].kullanilmamis - b[1].kullanilmamis).slice(0, 6).map(([h, v]) => `${h}:${v.kullanilmamis}`);
 console.log("sayılar:", say.kullanilmamis, "kullanılmamış,", say.kullanildi, "kullanılmış,", say.supheli, "şüpheli; en az:", az.join(" "));
 console.log("TAMAM");

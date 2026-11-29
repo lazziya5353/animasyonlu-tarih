@@ -128,5 +128,19 @@ ${soru ? "" : `<span>Takip kodu</span><div><b style="font-family:ui-monospace,Me
     // açıldı → okundu say (rozet düşer)
     if (x.kod && ((turu(x) === "soru" && !x.goruldu) || (turu(x) !== "soru" && x.durum === "yeni"))) o.api("iletisim_guncelle", { kod: x.kod, is: "goruldu" }).then((j) => { if (acik && acik.x.kod === x.kod) { acik.x = { ...acik.x, goruldu: j.kayit.goruldu, durum: j.kayit.durum }; } o.sonra?.(j.kayit, true); }).catch(() => {});
   }
-  window.Detay = { ac, kapat };
+  // 🗑 satır içi sil: <button data-sil-kod data-sil-bid data-sil-banka> → "Silinsin mi? Evet / Hayır" (confirm() yok). Detay.silBagla(kap, api, sonra({kod, banka_id}))
+  const silBtn = (kod, bid, bankadan) => `<button type="button" class="dt-silb" data-sil-kod="${esc(kod || "")}" data-sil-bid="${esc(bid || "")}" data-sil-banka="${bankadan ? 1 : ""}" title="Sil" style="padding:3px 8px;border-radius:8px;border:1px solid #a0453d;background:none;color:inherit;cursor:pointer;font-size:13px">🗑</button>`;
+  function silBagla(kap, api, sonra) {
+    kap.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-sil-kod],[data-sil-evet],[data-sil-hayir]"); if (!b || !kap.contains(b)) return; e.stopPropagation(); e.preventDefault();
+      if (b.dataset.silHayir != null) { const k = b.closest(".dt-silk"); k.replaceWith(k._btn); return; }
+      if (b.dataset.silKod != null) { const k = document.createElement("span"); k.className = "dt-silk"; k._btn = b; k.style.cssText = "display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:13px";
+        k.innerHTML = `<b>Silinsin mi?</b><button type="button" data-sil-evet style="padding:3px 9px;border-radius:8px;border:1px solid #a0453d;background:var(--red-bg,#3a1210);color:inherit;cursor:pointer;font-weight:700">Evet</button><button type="button" data-sil-hayir style="padding:3px 9px;border-radius:8px;border:1px solid var(--cizgi,var(--line));background:none;color:inherit;cursor:pointer">Hayır</button><span class="dt-silm" style="color:#ff8a80"></span>`;
+        b.replaceWith(k); return; }
+      const k = b.closest(".dt-silk"), d = k._btn.dataset, m = k.querySelector(".dt-silm"); b.disabled = true; m.textContent = "";
+      try { await api("iletisim_sil", { kod: d.silKod, banka_id: d.silBid, bankadan: !!d.silBanka }); const sat = k.closest("[data-sil-satir]"); if (sat) sat.remove(); sonra?.({ kod: d.silKod, banka_id: d.silBid }); }
+      catch (err) { b.disabled = false; m.textContent = err.message; }
+    }, true);
+  }
+  window.Detay = { ac, kapat, silBtn, silBagla };
 })();
