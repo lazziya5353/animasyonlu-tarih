@@ -210,12 +210,15 @@ export function oneriTekrar(o, { banka, yedek, eski = [], oneriler = [] } = {}) 
 export const ILETISIM_URL = 'https://animasyonlu-tarih.netlify.app/iletisim';
 export function aciklamaYap({ tema = 'tarih', n, nZor = 0, bolum = '', kanca = '', soranlar = [], link = ILETISIM_URL } = {}) {
   const spor = tema === 'spor', k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim();
-  const S = [...new Set((soranlar || []).map(gonderenNorm).filter((x) => x && x !== 'anonim'))];
+  // soranlar: ["@a"] veya [{harf:"G", soran:"@a"}] — harf varsa "G harfi sorusu: @a" yazilir
+  const S = [], H = [];
+  for (const it of soranlar || []) { const o = typeof it === 'string' ? { soran: it } : (it || {}); const g = gonderenNorm(o.soran); if (!g || g === 'anonim') continue; if (o.harf) H.push(`${up(o.harf)} harfi sorusu: ${g}`); else if (!S.includes(g)) S.push(g); }
   const L = [[up(bolum).trim(), k].filter(Boolean).join(' · '), '',
     spor ? 'Her harfe bir spor sorusu! ⚽' : 'Her harfe bir tarih sorusu! 🏛️',
     `${n} soru${nZor ? `, ${nZor} ZOR soru 🔥` : ''}. Bakalım kaçını bileceksin? 🤔`,
     'Videoyu durdurmak yok, puanını yorumlara yaz 👇', ''];
-  if (S.length) L.push(`Soru önerenler: ${S.join(', ')} (Sen de iletisim linkinden soru öner)`);
+  if (H.length) { L.push('🙌 Soru önerenler:', ...H, '(Sen de iletişim linkinden soru öner)'); }
+  else if (S.length) L.push(`Soru önerenler: ${S.join(', ')} (Sen de iletisim linkinden soru öner)`);
   L.push(`💡 Soru öner / iletişim: ${link}`);
   return L.join('\n');
 }

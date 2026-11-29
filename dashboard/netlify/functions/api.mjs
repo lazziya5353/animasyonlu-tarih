@@ -591,7 +591,7 @@ export default async (req) => {
         { // açıklama otomatik (kural 54): bölüm kapakla AYNI, kapak kancası, soru/ZOR sayısı, soru önerenler, iletişim linki
           const bolumM = sc.kapak?.bolum || `${n}. BÖLÜM`;
           if (sc.kapak) sc.kapak.bolum = bolumM; else sc.bolum_no = Number(n) || null; // eski kapak: quiz_kapak.py bolum_no'yu yazar
-          sc.aciklama = BK.aciklamaYap({ tema, n: Q.length, nZor: Q.filter((q) => q.zorluk === "zor").length, bolum: bolumM, kanca: sc.kapak?.kanca || "", soranlar: Q.map((q) => q.soran).filter(Boolean) });
+          sc.aciklama = BK.aciklamaYap({ tema, n: Q.length, nZor: Q.filter((q) => q.zorluk === "zor").length, bolum: bolumM, kanca: sc.kapak?.kanca || "", soranlar: Q.filter((q) => q.soran).map((q) => ({ harf: q.harf, soran: q.soran })) });
         }
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });

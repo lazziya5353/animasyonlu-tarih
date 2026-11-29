@@ -50,7 +50,7 @@ const Q = [["A", "Ankara hangi yıl başkent oldu?", "ANKARA"], ["B", "Bursa'yı
 [s, j] = await cagir({ action: "studyo_olustur", tema: "tarih", ses: "ahmet", sorular: Q, kapak: { baslik: "", kanca: "{n} SORU · KAÇINI BİLECEKSİN?", bolum: "7. BÖLÜM" } }, "1.1.1.1", TOK);
 assert.equal(s, 200, JSON.stringify(j)); const SC = JSON.parse(yazilan[`projects/${j.slug}/script.json`]);
 assert.equal(SC.sahneler[3].soran, "@kaan.t"); assert.ok(!SC.sahneler[5].soran, "anonim yazılmaz");
-assert.equal(SC.kapak.bolum, "1. BÖLÜM"); assert.ok(SC.aciklama.startsWith("1. BÖLÜM · 4 SORU"), SC.aciklama); assert.match(SC.aciklama, /1 ZOR/); assert.match(SC.aciklama, /Soru önerenler: @kaan\.t \(/);
+assert.equal(SC.kapak.bolum, "1. BÖLÜM"); assert.ok(SC.aciklama.startsWith("1. BÖLÜM · 4 SORU"), SC.aciklama); assert.match(SC.aciklama, /1 ZOR/); assert.match(SC.aciklama, /harfi sorusu: @kaan\.t/);
 [s, j] = await cagir({ action: "studyo_olustur", tema: "tarih", ses: "ahmet", sorular: Q }, "1.1.1.1", TOK); const SC2 = JSON.parse(yazilan[`projects/${j.slug}/script.json`]); assert.equal(SC2.bolum_no, 1); assert.ok(SC2.aciklama.startsWith("1. BÖLÜM"));
 console.log(SC.aciklama);
 await srv.stop(); console.log("iletisim_api.test: tamam");
