@@ -22,6 +22,8 @@
   .dt-msj{font-size:13px;margin-top:8px;min-height:1em}.dt-msj.h{color:#ff8a80}.dt-msj.o{color:#8fe0a8}
   html[data-tema=parsomen] .dt-msj.h{color:#a3201a}html[data-tema=parsomen] .dt-msj.o{color:#1d6b42}html[data-tema=parsomen] .dt-arka{background:#3a2a1499}
   .dt-roz{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid var(--cizgi,var(--line))}
+  .dt-tp{border:1px solid var(--v,var(--gold));border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--v2,var(--card2))}.dt-tp .sat{margin:7px 0}.dt-tp .sat>small{color:var(--mut);font-weight:700}
+  .dt-tp .es{font-size:12.5px;color:var(--mut);margin:2px 0}.dt-tp del{background:#a0453d44;color:inherit}.dt-tp ins{background:#3c8f5a55;text-decoration:none}.dt-tp .uy{font-size:13px;margin:3px 0}
   @media (max-width:640px){.dt-arka{padding:0}.dt-kutu{width:100%;height:100%;max-height:none;border-radius:0;border:0}.dt-alan{grid-template-columns:92px 1fr}}`;
   const turu = (x) => x.tur || (x.soru != null || x.cevap != null || x.harf ? "soru" : "mesaj");
   const KAY = { banka: "Panel bankası", yedek: "Excel (yedek banka)", quiz: "Yayınlanan quiz", oneri: "Başka öneri" };
@@ -36,6 +38,19 @@
       return `<div class="dt-tk" style="margin-bottom:6px"><b>${bas}</b> <small style="color:var(--mut)">${esc(KAY[e.kaynak] || "")}${e.tur === "cevap" ? " · aynı cevap" : ""}</small><div style="margin-top:5px">${e.harf ? "<b>" + esc(e.harf) + "</b> · " : ""}${esc(e.soru)} <b>→ ${esc(e.cevap)}</b></div>${dg}</div>`; }).join("");
   }
   const silHtml = (o) => `<div class="dt-h">Sil</div><div class="dt-dug" id="dt-sil">${o.silOnay ? `<span style="align-self:center;font-weight:700">Emin misin? Geri alınamaz.</span><button class="red" data-dt="sil_evet">🗑 Evet, sil</button><button data-dt="sil_vazgec">Vazgeç</button>` : `<button class="red" data-dt="sil">🗑 Sil</button>`}</div>`;
+  // kelime düzeyinde fark (LCS): eski → yeni, silinen <del>, eklenen <ins>
+  function fark(a, b) { const A = String(a || "").split(/(\s+)/), B = String(b || "").split(/(\s+)/), n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0, o = ""; while (i < n || j < m) { if (i < n && j < m && A[i] === B[j]) { o += esc(A[i]); i++; j++; } else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { o += `<ins>${esc(B[j++])}</ins>`; } else o += `<del>${esc(A[i++])}</del>`; } return o; }
+  const ALAN = [["harf", "Harf"], ["soru", "Soru"], ["cevap", "Cevap"], ["kisa", "Göbek (kısa)"], ["alt", "Alt bilgi"]];
+  function toparlaHtml(t) { const O = t.orijinal, Y = t.sonuc.oneri, E = t.esl || [];
+    const uy = [...t.sonuc.uyarilar, ...E.map((e) => `Olası tekrar: ${KAY[e.kaynak] || e.kaynak}${e.id ? " " + e.id : e.kod ? " " + e.kod : ""} — ${e.soru} → ${e.cevap}`)];
+    return `<div class="dt-tp" id="dt-tp"><b>🪄 Düzenle önerisi</b> <small style="color:var(--mut)">kural tabanlı · olgular/sayılar/isimler değişmez · düzenleyebilirsin</small>
+      ${ALAN.map(([k, ad]) => `<div class="sat"><small>${ad}</small>${k === "kisa" ? "" : `<div class="es">${O[k] === Y[k] ? "✓ değişiklik yok" : "Fark: " + fark(O[k], Y[k])}</div>`}<input type="text" data-tp="${k}" value="${esc(Y[k])}" ${k === "harf" ? 'maxlength="1" style="width:56px;text-align:center;font-weight:800"' : ""} ${k === "kisa" ? "readonly" : ""}></div>`).join("")}
+      <div class="uy">⏱ ~${t.sonuc.sure.once} sn${t.sonuc.kisaltildi ? ` → ~${t.sonuc.sure.sonra} sn (kısaltıldı)` : ""}</div>
+      ${uy.length ? uy.map((u) => `<div class="uy">⚠️ ${esc(u)}</div>`).join("") : '<div class="uy">✓ Uyarı yok</div>'}
+      <div class="dt-dug"><button class="ok" data-dt="tp_onay">✓ Böyle onayla</button><button data-dt="tp_orijinal">Orijinali onayla</button><button data-dt="tp_vazgec">Vazgeç</button></div></div>`; }
+  let BKm = null; const bkYukle = () => (BKm ||= import(new URL("banka.mjs", document.baseURI).href));
   let acik = null;
   function kapat() { if (!acik) return; acik.el.remove(); document.removeEventListener("keydown", acik.tus); document.body.style.overflow = acik.ov; const f = acik.odak; acik = null; f?.focus?.(); }
   function gecmis(x) {
@@ -61,7 +76,7 @@ ${soru ? "" : `<span>Takip kodu</span><div><b style="font-family:ui-monospace,Me
         <div class="dt-g2"><span></span><input type="text" data-a="alt" value="${esc(x.alt || "")}" aria-label="alt bilgi" placeholder="alt bilgi / kaynak"></div>
 `;
       h += `<div class="dt-h">İşlem</div><textarea data-a="not" placeholder="Not (isteğe bağlı — reddetme sebebi vb., gönderen takipte görür)">${esc(x.not || "")}</textarea>
-        <div class="dt-dug">${x.durum !== "bankaya_eklendi" && x.kod ? '<button class="ok" data-dt="bankaya_ekle">✅ Onayla (bankaya ekle)</button>' : ""}${x.durum !== "reddedildi" && x.kod ? '<button class="red" data-dt="reddet">❌ Reddet</button>' : ""}${o.listeyeEkle ? `<button class="alt" data-dt="liste">${o.listede ? "✓ Listede (yeniden ekle)" : "➕ Listeye ekle"}</button>` : ""}${x.kod ? '<button data-dt="kaydet">✏️ Kaydet</button>' : ""}${x.durum !== "daha_once_sorulmus" ? '<button data-dt="tekrar">🔁 Daha önce sorulmuş</button>' : ""}${x.durum !== "inceleniyor" && x.durum !== "bankaya_eklendi" ? '<button data-dt="geri">↩︎ Beklemeye al</button>' : ""}</div>`;
+        <div id="dt-tpk"></div><div class="dt-dug">${x.durum !== "bankaya_eklendi" && x.kod ? '<button class="ok" data-dt="bankaya_ekle">✅ Onayla (bankaya ekle)</button><button class="alt" data-dt="toparla">🪄 Toparla</button>' : ""}${x.durum !== "reddedildi" && x.kod ? '<button class="red" data-dt="reddet">❌ Reddet</button>' : ""}${o.listeyeEkle ? `<button class="alt" data-dt="liste">${o.listede ? "✓ Listede (yeniden ekle)" : "➕ Listeye ekle"}</button>` : ""}${x.kod ? '<button data-dt="kaydet">✏️ Kaydet</button>' : ""}${x.durum !== "daha_once_sorulmus" ? '<button data-dt="tekrar">🔁 Daha önce sorulmuş</button>' : ""}${x.durum !== "inceleniyor" && x.durum !== "bankaya_eklendi" ? '<button data-dt="geri">↩︎ Beklemeye al</button>' : ""}</div>`;
     } else {
       h += `<div class="dt-h">Mesaj</div><div class="dt-metin">${esc(x.mesaj)}</div>
         <div class="dt-h">Cevap yaz</div><textarea data-a="cevap" placeholder="Gönderen takip kodu / cihazından görür">${esc(x.cevap_admin || "")}</textarea>
@@ -91,10 +106,19 @@ ${soru ? "" : `<span>Takip kodu</span><div><b style="font-family:ui-monospace,Me
         try { await o.api("iletisim_sil", { kod: X.kod || "", banka_id: X.banka_id || "", bankadan: !X.kod }); o.silindi?.(X); o.sonra?.({ ...X, silindi: true }); kapat(); }
         catch (err) { b.disabled = false; o.silOnay = false; ciz(); const m2 = ic.querySelector("#dt-msj"); m2.className = "dt-msj h"; m2.textContent = err.message; } return; }
       if (is === "kopya") { navigator.clipboard?.writeText(X.kod); b.textContent = "✓"; return; }
+      if (is === "toparla" || (is === "bankaya_ekle" && !o.tpGec)) { const BK = await bkYukle(), q = (a) => ic.querySelector(`[data-a="${a}"]`)?.value ?? "";
+        const orj = { harf: q("harf"), soru: q("soru"), cevap: q("cevap"), alt: q("alt") }; orj.kisa = BK.kisaCevap(orj.cevap);
+        const t = { orijinal: orj, sonuc: BK.soruToparla(orj), esl: X.eslesmeler || [] };
+        const k = ic.querySelector("#dt-tpk"); k.innerHTML = toparlaHtml(t); k.querySelector("#dt-tp").scrollIntoView?.({ block: "nearest" });
+        k.querySelector('[data-tp="cevap"]').addEventListener("input", (ev) => { k.querySelector('[data-tp="kisa"]').value = BK.kisaCevap(BK.up(ev.target.value)); }); return; }
+      if (is === "tp_vazgec") { ic.querySelector("#dt-tpk").innerHTML = ""; return; }
+      if (is === "tp_onay" || is === "tp_orijinal") { const k = ic.querySelector("#dt-tpk");
+        if (is === "tp_onay") for (const a of ["harf", "soru", "cevap", "alt"]) { const el = ic.querySelector(`[data-a="${a}"]`); if (el) el.value = k.querySelector(`[data-tp="${a}"]`).value; }
+        o.tpGec = true; o.tpOrijinal = is === "tp_orijinal"; k.innerHTML = ""; ic.querySelector('[data-dt="bankaya_ekle"]')?.click(); o.tpGec = false; return; }
       const v = (a) => ic.querySelector(`[data-a="${a}"]`)?.value, ov = ic.querySelector('[data-a="riza_override"]'), izinli = X.riza === true || X.riza?.verildi === true || (ov ? ov.checked : X.riza_override === true), m = ic.querySelector("#dt-msj");
       if (is === "liste") { o.listeyeEkle({ ...X, gonderen: izinli ? X.gonderen : "anonim", harf: v("harf") || X.harf, soru: v("soru") || X.soru, cevap: v("cevap") || X.cevap, alt: v("alt") ?? X.alt }); o.listede = true; m.className = "dt-msj o"; m.textContent = "✓ Listeye eklendi"; b.textContent = "✓ Listede"; return; }
       const e2 = is === "degistir" ? X.eslesmeler?.[+b.dataset.i] : null;
-      const body = turu(X) === "soru" ? { kod: X.kod, is: is === "kaydet" ? "" : is, ...(e2 ? { hedef_id: e2.id, hedef_kaynak: e2.kaynak } : {}), harf: v("harf"), soru: v("soru"), cevap: v("cevap"), alt: v("alt"), not: v("not"), ...(ov ? { riza_override: ov.checked } : {}) } : { kod: X.kod, is, cevap: v("cevap") };
+      const body = turu(X) === "soru" ? { kod: X.kod, is: is === "kaydet" ? "" : is, ...(e2 ? { hedef_id: e2.id, hedef_kaynak: e2.kaynak } : {}), harf: v("harf"), soru: v("soru"), cevap: v("cevap"), alt: v("alt"), not: v("not"), ...(is === "bankaya_ekle" ? { toparla: !o.tpOrijinal } : {}), ...(ov ? { riza_override: ov.checked } : {}) } : { kod: X.kod, is, cevap: v("cevap") };
       b.disabled = true; m.className = "dt-msj"; m.textContent = "Kaydediliyor…";
       try { const j = await o.api("iletisim_guncelle", body); acik.x = { ...j.kayit, eslesmeler: j.kayit.durum === "inceleniyor" ? X.eslesmeler : [] }; o.sonra?.(j.kayit); ciz();
         const m2 = ic.querySelector("#dt-msj"); m2.className = "dt-msj o"; m2.textContent = is === "bankaya_ekle" || is === "degistir" ? `✓ Onaylandı — bankada (${j.kayit.banka_id}), 👥 Takipçi soruları'nda görünür` : is === "reddet" ? "✓ Reddedildi" : is === "cevap" ? "✓ Cevap gönderildi" : "✓ Kaydedildi"; }

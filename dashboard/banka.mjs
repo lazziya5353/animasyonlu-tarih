@@ -303,3 +303,38 @@ export function bolumSay(rels, tema, haric = '', yayinlanan = null) {
   if (son >= 0) return son + 2;
   return L.length + 1;
 }
+
+// 🪄 Düzenle önerisi (kural tabanlı, LLM yok): takipçi sorusunu toparlar; olguları/sayıları/isimleri değiştirmez.
+// → { oneri:{harf,soru,cevap,kisa,alt}, toparli:{soru,alt} (kısaltmasız), kisaltildi, sure:{once,sonra}, uyarilar:[] }
+const ilkBuyuk = (s) => (s ? up(s[0]) + s.slice(1) : s);
+const B0 = '(?<![A-Za-zÇĞİÖŞÜçğıöşü])';
+const KISALT = [[new RegExp(B0 + 'tarihte\\s+', 'giu'), ''], [new RegExp(B0 + 'ünlü\\s+', 'giu'), ''], [/hangisidir\s*\?$/iu, 'hangisi?'], [/(^|\s)(?![^\s]*[ıiuü]n\s)([^\s]+\s)adı nedir\s*\?$/iu, '$1$2nedir?'], [/\skişi kimdir\s*\?$/iu, ' kimdir?'], [/\solan kimdir\s*\?$/iu, ' kimdir?']];
+export function soruToparla(r, { kisalt = true, limSn = 5.5, limKar = 80 } = {}) {
+  const uyarilar = [];
+  let soru = String(r.soru ?? '').replace(/[|\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/\s+([,.;:?!])/g, '$1').replace(/([,;:?!])(?=[^\s\d?!.,'’")])/gu, '$1 ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/([?!.])\1+/g, '$1');
+  if (/^(ne|kim|hangi|kaç|nere|nasıl|niçin|neden)|\b(mi|mı|mu|mü|midir|mıdır|kimdir|nedir|hangisi(dir)?|kaçtır|nerededir|nereye|nereden|neresidir|kaç|ne|kim|hangi)\b[^\s]*\.?$/iu.test(soru) && !/[?]$/.test(soru)) soru = soru.replace(/[.!]$/, '') + '?';
+  soru = ilkBuyuk(soru);
+  const altTemiz = (a) => String(a ?? '').replace(/[|]+/g, ' - ').replace(/\s+/g, ' ').split(/\s+[-–—·|]\s+|\s*·\s*/).map((x) => x.replace(/^[\s\-–—|.,·]+|[\s\-–—|,·]+$/g, '').replace(/\.$/, '').trim()).filter(Boolean).join(' · ');
+  let alt = altTemiz(r.alt);
+  const cevap = up(String(r.cevap ?? '').replace(/\s+/g, ' ').trim().replace(/[.]+$/, ''));
+  const kisa = kisaCevap(cevap), hc = ilkHarf(cevap); let harf = up(String(r.harf ?? '').trim()).slice(0, 1);
+  if (hc && harf && harf !== hc) uyarilar.push(`Harf ${harf} → ${hc} düzeltildi (cevap "${cevap}" ile başlıyor)`);
+  if (hc) harf = hc; if (!/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(cevap)) uyarilar.push('Cevap harfle başlamıyor gibi görünüyor');
+  const toparli = { soru, alt };
+  const sn = (s) => soruSure({ harf, soru: s, cevap: kisa });
+  const once = sn(soru); let kisaltildi = false;
+  if (kisalt && (once > limSn || soru.length > limKar)) {
+    let s = soru; const ek = [];
+    s = s.replace(/\s*\(([^)]+)\)\s*/g, (m, p) => { ek.push(p.trim()); return ' '; }).replace(/\s+([?.,])/g, '$1').replace(/\s+/g, ' ').trim();
+    for (const [re, y] of KISALT) s = s.replace(re, y);
+    s = ilkBuyuk(s.replace(/\s+/g, ' ').trim());
+    if (s !== soru) { kisaltildi = true; soru = s; if (ek.length) alt = altTemiz([alt, ...ek].filter(Boolean).join(' · ')); }
+  }
+  const sonra = sn(soru);
+  if (sonra > limSn) uyarilar.push(`Hâlâ uzun (~${sonra.toFixed(1)} sn) — elle kısaltmayı düşün`);
+  const harfler = String(r.soru ?? '').replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, '');
+  if (harfler.length >= 6 && harfler === up(harfler)) uyarilar.push('Soru TAMAMEN BÜYÜK harfle yazılmış');
+  if (soru.length < 15) uyarilar.push('Soru çok kısa (<15 karakter)');
+  return { oneri: { harf, soru, cevap, kisa, alt }, toparli, kisaltildi, sure: { once: +once.toFixed(1), sonra: +sonra.toFixed(1) }, uyarilar };
+}

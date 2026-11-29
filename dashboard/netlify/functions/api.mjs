@@ -613,6 +613,7 @@ export default async (req) => {
             x.durum = "bankaya_eklendi"; x.banka_id = yeni.id; x.not = T(b.not, 300); ilBankaOnb = null;
           }
           else if (is === "bankaya_ekle") {
+            if (b.toparla !== false) { const t = BK.soruToparla(x, { kisalt: false }).oneri; x.harf = t.harf || x.harf; x.soru = t.soru || x.soru; x.cevap = t.cevap || x.cevap; x.alt = t.alt; } // güvenlik: aynı kural sunucuda (kısaltmasız)
             let yeni = null;
             await bankaYaz((B) => { const r = BK.bankayaEkle(B, [{ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, zorluk: "Orta", donem: "Öneri" }], "tarih", [], { birebirAtla: true });
               if (!r.ozet.eklenen) return false; yeni = r.banka.sorular[r.banka.sorular.length - 1]; yeni.gonderen = BK.soranGoster(x); yeni.oneri_kod = x.kod; Object.assign(B, r.banka); }, `Soru bankası: öneri ${x.kod} eklendi`);
