@@ -71,3 +71,12 @@ html[data-tema="parsomen"] .igm, html[data-tema="parsomen"] .kpi div { backgroun
 /* sayaç rozetleri (ortak) */
 .say-rozet { display: inline-block; min-width: 18px; text-align: center; font-style: normal; background: var(--rozet); color: #fff !important; border-radius: 10px; padding: 0 6px; margin-left: 6px; font-size: 12px; font-weight: 800; line-height: 18px; vertical-align: middle; }
 .say-rozet[hidden], .say-rozet.gizli { display: none !important; }
+
+/* Kaydırma çubukları: etkin temanın vurgu + zemin renkleri (Parşömen dahil). Firefox: scrollbar-color, Chrome/Safari: ::-webkit-scrollbar */
+html { --kc-izi: var(--card2, var(--kart, #1a1610)); --kc-tut: color-mix(in srgb, var(--v, var(--gold, #c9a24a)) 55%, var(--kc-izi)); --kc-tut-h: var(--v, var(--gold, #c9a24a)); }
+* { scrollbar-color: var(--kc-tut) var(--kc-izi); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--kc-izi); border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: var(--kc-tut); border-radius: 8px; border: 2px solid var(--kc-izi); }
+::-webkit-scrollbar-thumb:hover { background: var(--kc-tut-h); }
+::-webkit-scrollbar-corner { background: var(--kc-izi); }

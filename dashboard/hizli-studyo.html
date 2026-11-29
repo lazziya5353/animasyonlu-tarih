@@ -61,9 +61,14 @@
   .adimlar div { flex: 1; text-align: center; font-size: 11.5px; padding: 7px 2px; border-radius: 8px; background: #ffffff0a; color: var(--mut); }
   .adimlar div.su { background: var(--v2); color: var(--yazi); outline: 1px solid var(--v); }
   .adimlar div.ok { background: var(--v); color: #111; font-weight: 700; }
-  .kopya { position: relative; }
+  .kopya { display: flex; flex-direction: column; }
   .kopya textarea { min-height: 120px; font-size: 13px; }
-  .kopya button { position: absolute; right: 8px; top: 8px; }
+  .kopya > button { order: -1; align-self: flex-end; margin: 0 0 4px; } /* başlık satırı: metnin/kaydırma çubuğunun üstüne binmez */
+  .sq-sil { padding: 1px 6px !important; font-size: 12px !important; margin-left: 4px; }
+  .sq-onay { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--yazi); }
+  .sq-onay .uyar, .sq-toplu .uyar { color: var(--err, #e55); font-weight: 700; }
+  .sq-toplu { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 4px; font-size: 13px; }
+  .sq-toplu input[type=text] { width: 70px; padding: 4px 6px; }
   a { color: var(--v); }
   .indir { display: block; text-align: center; padding: 13px; border-radius: 12px; background: var(--v); color: #111; font-weight: 900; text-decoration: none; margin: 8px 0; }
   .uyari-l { margin: 8px 0; padding-left: 18px; color: #f0c955; font-size: 13.5px; }
@@ -354,7 +359,7 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
 
   <div class="kart" id="sq-kart">
     <h2 id="sq-bas" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px" title="Aç / kapat"><span style="flex:1">🗂️ Son quizler</span><button type="button" id="sq-katla" class="on-katla" style="display:inline-block" aria-expanded="false">▸</button></h2>
-    <div id="sq-ic"><div id="gecmis" class="gecmis mut">Yükleniyor…</div>
+    <div id="sq-ic"><div id="sq-toplu" class="sq-toplu"></div><div id="gecmis" class="gecmis mut">Yükleniyor…</div>
     <div class="mut" style="margin-top:6px">Hepsi panelde <b>Tüm quizler</b> listesinde de görünür.</div></div>
   </div>
 </div>
@@ -538,13 +543,14 @@ function ciz() {
   const OS = okunacakSatirlar(aktif(), cevapOku()); $('okunacak').value = OS.join('\n');
   $('satir-say').textContent = `${OS.length} satır olmalı.`;
 }
+const dkSn = (t) => { t = Math.round(t); return t > 60 ? `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')} (${t} sn)` : `${t} sn`; };
 function sureCiz() {
   const A = aktif(), el = $('sure'), btn = $('olustur'), engel = [];
   if (!A.length) { el.className = 'sure'; el.textContent = 'Soru yok'; btn.disabled = true; $('engel').textContent = ''; return; }
   const n = toplamSure(A, false), s = toplamSure(A, true);
   let fazla = 0; if (s > MAX - 1) { const B = [...A].sort((a, b) => soruSure(b) - soruSure(a)); let L = [...A]; while (L.length && toplamSure(L, true) > MAX - 1) { L = L.filter((x) => x !== B[fazla]); fazla++; } }
   el.className = 'sure ' + (fazla ? 'kotu' : 'iyi');
-  el.innerHTML = `${A.length} soru · tahmini <b>${Math.round(n)} sn</b>` + (n > MAX && !fazla ? ` → hafif hızlandırmayla ~${Math.round(s)} sn` : '') + ` / ${MAX} sn` +
+  el.innerHTML = `${A.length} soru · tahmini <b>${dkSn(n)}</b>` + (n > MAX && !fazla ? ` → hafif hızlandırmayla ~${dkSn(s)}` : '') + ` / ${dkSn(MAX)}` +
     (fazla ? `<div style="margin-top:6px">⛔ <b>${fazla} soru fazla</b>.${S.banka ? `<br><button type="button" class="sigdir-btn" id="bk-sigdir">⚡ Uzun soruları aynı harfin kısa sorusuyla değiştir</button><br>Yine sığmazsa ` : ' '}çıkarmak istediklerinin yanındaki <b>çıkar</b> kutusunu işaretle.</div>` : '') +
     (S.sigMesaj ? `<div style="margin-top:6px;font-weight:600">${S.sigMesaj}</div>` : '') +
     `<div class="bar"><i style="width:${Math.min(100, (fazla ? n : Math.min(n, s)) / MAX * 100)}%"></i></div>`;
@@ -693,7 +699,7 @@ function izle(slug) {
     try {
       const d = await api('studyo_durum', { slug });
       const kayit = d.run?.url ? ` · <a href="${esc(d.run.url)}" target="_blank" rel="noopener">GitHub kaydı</a>` : '';
-      if (d.asama === 'bitti') { clearInterval(S.izle); setTimeout(bankaYukle, 4000); sonucGoster(d); durumGoster(slug, 'bitti', `✅ Hazır!${d.sure ? ` Süre ${Math.round(d.sure)} sn.` : ''}${d.ses_motoru ? ` Ses: ${esc(d.ses_motoru)}.` : ''}`); gecmisYukle(); return; }
+      if (d.asama === 'bitti') { clearInterval(S.izle); setTimeout(bankaYukle, 4000); sonucGoster(d); durumGoster(slug, 'bitti', `✅ Hazır!${d.sure ? ` Süre ${dkSn(d.sure)}.` : ''}${d.ses_motoru ? ` Ses: ${esc(d.ses_motoru)}.` : ''}`); gecmisYukle(); return; }
       if (d.asama === 'hata') { clearInterval(S.izle); durumGoster(slug, 'hata', `❌ Video yapılamadı${d.hata_adim ? ` (${esc(d.hata_adim)})` : ''}:<ul class="uyari-l" style="color:#ff8a80">${(d.hata || []).map((x) => `<li>${esc(x)}</li>`).join('') || '<li>GitHub kaydına bak</li>'}</ul>${kayit}`); return; }
       durumGoster(slug, d.asama, (ADIM_YAZI[d.asama] || d.asama) + kayit);
     } catch (e) { $('durum-metin').textContent = 'Durum alınamadı (' + e.message + '), tekrar denenecek…'; }
@@ -795,14 +801,14 @@ const SQ_IKON = { 'her-harfe': '🔤', 'dogru-yanlis': '✅', 'soz-kimin': '💬
 function sqDurum(q) { const r = q.run; if (q.yayinlandi) return ['yayınlandı', '#5aa9ff']; if (r && r.status !== 'completed') return ['üretiliyor', 'var(--gold,#e0b040)'];
   if (r && r.conclusion === 'failure' && (!q.zaman || new Date(r.started) > new Date(q.zaman))) return ['hata', 'var(--err,#e55)']; return q.mp4 ? ['hazır', '#1fd17a'] : ['taslak', '#888']; }
 function gecmisCiz() {
-  const L = (S.quizler || []).filter((q) => sqTema(q) === S.tema).map((q) => ({ q, t: q.zaman || q.run?.updated || q.run?.started || q.olusturma || null })).sort((a, b) => new Date(b.t || 0) - new Date(a.t || 0)).slice(0, 20);
-  if (!S.quizler) return; if (!L.length) { $('gecmis').textContent = 'Bu sayfada henüz quiz yok'; return; }
+  const L = sqListe().map((q) => ({ q, t: q.zaman || q.run?.updated || q.run?.started || q.olusturma || null })).sort((a, b) => new Date(b.t || 0) - new Date(a.t || 0)).slice(0, 20);
+  if (!S.quizler) return; topluCiz(); if (!L.length) { $('gecmis').textContent = 'Bu sayfada henüz quiz yok'; return; }
   const bug = sqGun(), dun = sqGun(Date.now() - 864e5); let son = null, h = '';
   for (const { q, t } of L) {
     const g = t ? sqGun(t) : '', bas = !t ? 'Tarihsiz' : g === bug ? 'Bugün' : g === dun ? 'Dün' : new Date(t).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' });
     if (bas !== son) { h += `<h4 class="sq-gun" style="margin:10px 0 2px;font-size:12px;color:var(--v);text-transform:uppercase;letter-spacing:.5px">${bas}</h4>`; son = bas; }
     const ik = Object.entries(SQ_IKON).find(([k]) => q.slug.startsWith(k))?.[1] || '🧠', [da, renk] = sqDurum(q);
-    h += `<div data-sqslug="${esc(q.slug)}"><span>${ik} ${esc(q.bolum || q.baslik)} <span class="mut">(${q.soru} soru · ${esc(q.format_ad || '')})</span></span><span><b class="sq-roz" style="background:${renk};color:#000;border-radius:8px;padding:1px 7px;font-size:11px">${da}</b> ${q.mp4 ? `<a href="${esc(q.mp4)}" target="_blank" rel="noopener">indir</a> · ` : ''}<a href="#" data-izle="${esc(q.slug)}">durum</a></span></div>`;
+    h += `<div data-sqslug="${esc(q.slug)}"><span>${ik} ${esc(q.bolum || q.baslik)} <span class="mut">(${q.soru} soru · ${esc(q.format_ad || '')})</span></span><span><b class="sq-roz" style="background:${renk};color:#000;border-radius:8px;padding:1px 7px;font-size:11px">${da}</b> ${S.sqSil === q.slug ? `<span class="sq-onay">${q.yayinlandi ? '<span class="uyar">⚠️ YAYINLANDI!</span> ' : ''}Silinsin mi? <button type="button" class="kucuk" data-sqevet="${esc(q.slug)}">Evet</button><button type="button" class="kucuk" data-sqhayir="1">Hayır</button></span>` : `${q.mp4 ? `<a href="${esc(q.mp4)}" target="_blank" rel="noopener">indir</a> · ` : ''}<a href="#" data-izle="${esc(q.slug)}">durum</a>${da === 'üretiliyor' ? '' : `<button type="button" class="kucuk sq-sil" data-sqsil="${esc(q.slug)}" title="Videoyu ve projeyi sil">🗑</button>`}`}</span></div>`;
   }
   $('gecmis').innerHTML = h;
 }
@@ -813,6 +819,38 @@ async function gecmisYukle() {
     S.quizler = T; gecmisCiz();
   } catch (e) { $('gecmis').textContent = 'Liste alınamadı: ' + e.message; }
 }
+// 🗑 silme: proje klasörü + GitHub release/etiket (sil.yml "hepsi"); yayınlanmamışsa yalnız bu quizde kullanılan banka soruları geri açılır
+const SIL_K = 'hs_silinen';
+const silinen = () => { try { const o = JSON.parse(localStorage.getItem(SIL_K) || '{}'), t = Date.now(); for (const k in o) if (t - o[k] > 20 * 60e3) delete o[k]; return o; } catch { return {}; } };
+function sqListe() { const X = silinen(); return (S.quizler || []).filter((q) => sqTema(q) === S.tema && !X[q.slug]); }
+async function sqSilBir(q) { await api('sil', { slug: q.slug, tur: 'hepsi', onay: q.slug, yayinli_onay: !!q.yayinlandi }); const o = silinen(); o[q.slug] = Date.now(); localStorage.setItem(SIL_K, JSON.stringify(o)); }
+function topluCiz(m) {
+  const L = sqListe().filter((q) => sqDurum(q)[0] !== 'üretiliyor'), Y = L.filter((q) => q.yayinlandi), T = S.sqToplu, el = $('sq-toplu');
+  if (!L.length) { el.innerHTML = m || ''; return; }
+  if (!T) { el.innerHTML = (m || '') + `<button type="button" class="kucuk" id="sq-tum">🗑 Tümünü sil (${L.length})</button>`; return; }
+  const n = T.yay ? L.length : L.length - Y.length;
+  el.innerHTML = `<span><b>${n}</b> video silinecek (bu sayfa).${Y.length ? ` <label><input type="checkbox" id="sq-yay" ${T.yay ? 'checked' : ''}> <span class="uyar">yayınlanmış ${Y.length} videoyu da sil</span></label>` : ''} Onay için <b>SİL</b> yaz:</span><input type="text" id="sq-onay-g" autocomplete="off" value="${esc(T.g || '')}"><button type="button" class="kucuk" id="sq-tum-evet" ${(T.g || '').trim().toLocaleUpperCase('tr-TR') === 'SİL' && n ? '' : 'disabled'}>Sil</button><button type="button" class="kucuk" id="sq-tum-hayir">Vazgeç</button>`;
+}
+$('sq-toplu').addEventListener('input', (e) => { if (e.target.id !== 'sq-onay-g') return; S.sqToplu.g = e.target.value; $('sq-tum-evet').disabled = !(e.target.value.trim().toLocaleUpperCase('tr-TR') === 'SİL'); });
+$('sq-toplu').addEventListener('click', async (e) => {
+  const id = e.target.id;
+  if (id === 'sq-tum') { S.sqToplu = { yay: false, g: '' }; topluCiz(); $('sq-onay-g').focus(); }
+  else if (id === 'sq-tum-hayir') { S.sqToplu = null; topluCiz(); }
+  else if (id === 'sq-yay') { S.sqToplu.yay = e.target.checked; topluCiz(); }
+  else if (id === 'sq-tum-evet') {
+    const L = sqListe().filter((q) => sqDurum(q)[0] !== 'üretiliyor' && (S.sqToplu.yay || !q.yayinlandi)); S.sqToplu = null; let ok = 0, hata = '';
+    for (const q of L) { $('sq-toplu').textContent = `Siliniyor… ${ok + 1}/${L.length}`; try { await sqSilBir(q); ok++; } catch (er) { hata = er.message; } }
+    gecmisCiz(); topluCiz(`<span class="mut">${ok} video silme sırasına alındı${hata ? ` · ❌ ${esc(hata)}` : ''}.</span>`); bolumYukle(); setTimeout(gecmisYukle, 3000);
+  }
+});
+$('gecmis').addEventListener('click', async (e) => {
+  const d = e.target.dataset;
+  if (d.sqsil) { S.sqSil = d.sqsil; gecmisCiz(); return; }
+  if (d.sqhayir) { S.sqSil = null; gecmisCiz(); return; }
+  if (d.sqevet) { const q = (S.quizler || []).find((x) => x.slug === d.sqevet); if (!q) return; e.target.disabled = true; e.target.textContent = 'Siliniyor…';
+    try { await sqSilBir(q); S.sqSil = null; if (S.durum?.slug === q.slug) { clearInterval(S.izle); S.durum = null; $('durum-kart').classList.add('gizli'); $('sonuc').innerHTML = ''; } gecmisCiz(); bolumYukle(); setTimeout(gecmisYukle, 3000); }
+    catch (er) { e.target.closest('.sq-onay').innerHTML = `<span class="uyar">❌ ${esc(er.message)}</span>`; } }
+});
 $('gecmis').addEventListener('click', (e) => { const s = e.target.dataset.izle; if (!s) return; e.preventDefault(); durumGoster(s, 'sirada', 'Bakılıyor…'); izle(s); });
 
 
@@ -1015,7 +1053,7 @@ function ozDongu(now) {
   try { OZ.kare(ozx, OZO, OD.t); } catch (e) { console.error(e); }
   if (document.activeElement !== $('oz-zaman')) $('oz-zaman').value = Math.round(OD.t / OZO.son * 1000);
   if ($('oz-sec').dataset.im !== OZO.im) { $('oz-sec').dataset.im = OZO.im; $('oz-sec').innerHTML = '<option value="">Soru seç…</option><option value="-1">Giriş</option>' + OZO.Q.map((q, i) => `<option value="${i}">${esc(q.harf)} · ${esc(String(q.soru).slice(0, 40))}</option>`).join('') + '<option value="99">Kapanış</option>'; }
-  $('oz-bilgi').textContent = `${OD.t.toFixed(1)} / ${OZO.son.toFixed(1)} sn` + (OZO.ornek ? ' · örnek sorular (liste boş)' : ` · ${OZO.letters.length} soru`) + (() => { let c = -1; OZO.ev.forEach((e, i) => { if (OD.t >= e[0]) c = i; }); return OD.t >= OZO.outro ? ' · kapanış' : c >= 0 ? ` · ${OZO.Q[c].harf} (${c + 1}/${OZO.Q.length})` : ' · giriş'; })();
+  $('oz-bilgi').textContent = `${sn(OD.t)} / ${sn(Math.round(OZO.son))}` + (OZO.ornek ? ' · örnek sorular (liste boş)' : ` · ${OZO.letters.length} soru`) + (() => { let c = -1; OZO.ev.forEach((e, i) => { if (OD.t >= e[0]) c = i; }); return OD.t >= OZO.outro ? ' · kapanış' : c >= 0 ? ` · ${OZO.Q[c].harf} (${c + 1}/${OZO.Q.length})` : ' · giriş'; })();
   kapakKontrol(); requestAnimationFrame(ozDongu);
 }
 $('oz-oynat').onclick = () => { OD.oyna = !OD.oyna; $('oz-oynat').textContent = OD.oyna ? '⏸ Durdur' : '▶ Oynat'; };

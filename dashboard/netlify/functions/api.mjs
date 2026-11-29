@@ -1057,7 +1057,8 @@ export default async (req) => {
         if (!validSlug(b.slug)) return json({ hata: "Geçersiz proje" }, 400);
         if (!["video", "hepsi"].includes(b.tur)) return json({ hata: "Geçersiz silme türü" }, 400);
         if (b.onay !== b.slug) return json({ hata: "Onay tutmadı" }, 400);
-        await dispatch("sil", { slug: b.slug, tur: b.tur });
+        if (b.tur === "hepsi" && !b.yayinli_onay && (await readJson(`projects/${b.slug}/script.json`).catch(() => null))?.yayinlandi) return json({ hata: "Bu video yayınlandı; silmek için ayrıca onay gerekli" }, 400);
+        await dispatch("sil", { slug: b.slug, tur: b.tur }); qListeOnbellek.v = null;
         return json({ ok: true });
       }
       case "arsiv": { // bitmiş videoyu arşive at / arşivden çıkar (hiçbir dosya silinmez)

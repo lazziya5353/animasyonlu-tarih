@@ -18,6 +18,17 @@ for f in ("onizleme.jpg", "out"):
 if os.path.exists(os.path.join(d, "kontrol", "kurgu.json")): os.remove(os.path.join(d, "kontrol", "kurgu.json"))
 
 if a.tur == "hepsi":
+    try: yay = bool(json.load(open(os.path.join(d, "script.json"), encoding="utf-8")).get("yayinlandi"))
+    except Exception: yay = True                                # okunamazsa bankaya dokunma
+    if not yay:                                                 # yayınlanmamış video: sadece bu quizde kullanılan banka sorularını geri aç
+        for bf in ("soru_bankasi.json", "soru_bankasi_yedek.json"):
+            bp = os.path.join(ROOT, "data", bf)
+            if not os.path.exists(bp): continue
+            B = json.load(open(bp, encoding="utf-8")); n = 0
+            for q in B.get("sorular", []):
+                if q.get("durum") == "kullanildi" and q.get("kullanildigi_quiz") == a.slug:
+                    q["durum"] = "kullanilmamis"; q["kullanildigi_quiz"] = None; n += 1
+            if n: open(bp, "w", encoding="utf-8").write(json.dumps(B, ensure_ascii=False, separators=(",", ":")).replace('},{"sayfa"', '},\n{"sayfa"')); print(f"{bf}: {n} soru geri açıldı")
     shutil.rmtree(d)
     k = os.path.join(ROOT, "data", "yayin_kuyrugu.json")      # bu videonun bekleyen paylaşım planları da gitsin
     if os.path.exists(k):
