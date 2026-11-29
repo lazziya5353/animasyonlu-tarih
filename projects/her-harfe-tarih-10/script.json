@@ -1,0 +1,621 @@
+{
+ "baslik": "Her Harfe Bir Tarih Sorusu 10",
+ "hook": "HER HARFE BİR TARİH SORUSU",
+ "slug": "her-harfe-tarih-10",
+ "tema": "tarih",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir tarih sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Sasani ve Gupta ile savaşan, Eftalit de denen Türk devleti hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "AKHUNLAR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. Dünyanın çapını gerçeğe çok yakın hesaplayan büyük İslam bilginidir."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BİRUNİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. 2012'de Higgs bozonunun keşfini duyuran Avrupa araştırma merkezi ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CERN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ç harfi. Konargöçer Türklerin taşınabilir keçe barınağı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÇADIR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. Binicinin oturduğu, Türklerin yaygınlaştırdığı koşum takımı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "EYER."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. 2004'te Mark Zuckerberg'in Harvard'da kurduğu platform hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "FACEBOOK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. 2018'de UNESCO listesine giren Şanlıurfa'daki tarih öncesi alan?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "GÖBEKLİTEPE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. 6 Ağustos 1945'te atom bombası atılan ilk Japon şehri hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HİROŞİMA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. Hazar Kağanlığı'nın başkenti olan, aynı adlı nehrin kıyısındaki şehir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İTİL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. İslam öncesi Irak'ta Hire merkezli, Sasanilere bağlı Arap krallığı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "LAHMİLER."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. 2009'da hayatını kaybederek tüm dünyada yas yaratan Popun Kralı kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MICHAEL JACKSON."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. Attila'nın \"Etzel\" adıyla yer aldığı ünlü Alman destanı hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "NIBELUNGEN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. Osmanlı'da ilk arkeoloji müzesini kuran ünlü ressam kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OSMAN HAMDİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ö harfi. Adaletiyle tanınan, Kudüs'ün fethedildiği dönemin halifesi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÖMER."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. 1957'de Avrupa Ekonomik Topluluğu'nu kuran temel antlaşma hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ROMA ANTLAŞMASI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Eski Türklerde ölenin ardından söylenen ağıt şiirine ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SAGU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ş harfi. 1925'te çağdaş giyim düzenlemesi için çıkarılan yasa hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ŞAPKA KANUNU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. 2023'te hizmete giren Türkiye'nin en büyük savaş gemisi hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "TCG ANADOLU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. 1991'de bağımsızlığını ilan eden Kiev merkezli ülke hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "UKRAYNA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "V harfi. 2011'de 7,2 büyüklüğündeki depremle yıkılan doğu ilimiz hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "VAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. Hicretten önce Medine şehrinin sahip olduğu eski ve tarihi adı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "YESRİB."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Z harfi. Sasanilerin resmi dini olan kadim inanç hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "ZERDÜŞTLÜK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Yorumlara yaz"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir tarih sorusu! Hazır mısın?\nA harfi. Sasani ve Gupta ile savaşan, Eftalit de denen Türk devleti hangisi?\nAKHUNLAR.\nB harfi. Dünyanın çapını gerçeğe çok yakın hesaplayan büyük İslam bilginidir.\nBİRUNİ.\nC harfi. 2012'de Higgs bozonunun keşfini duyuran Avrupa araştırma merkezi ne?\nCERN.\nÇ harfi. Konargöçer Türklerin taşınabilir keçe barınağı ne?\nÇADIR.\nE harfi. Binicinin oturduğu, Türklerin yaygınlaştırdığı koşum takımı ne?\nEYER.\nF harfi. 2004'te Mark Zuckerberg'in Harvard'da kurduğu platform hangisi?\nFACEBOOK.\nG harfi. 2018'de UNESCO listesine giren Şanlıurfa'daki tarih öncesi alan?\nGÖBEKLİTEPE.\nH harfi. 6 Ağustos 1945'te atom bombası atılan ilk Japon şehri hangisi?\nHİROŞİMA.\nİ harfi. Hazar Kağanlığı'nın başkenti olan, aynı adlı nehrin kıyısındaki şehir?\nİTİL.\nL harfi. İslam öncesi Irak'ta Hire merkezli, Sasanilere bağlı Arap krallığı?\nLAHMİLER.\nM harfi. 2009'da hayatını kaybederek tüm dünyada yas yaratan Popun Kralı kim?\nMICHAEL JACKSON.\nN harfi. Attila'nın \"Etzel\" adıyla yer aldığı ünlü Alman destanı hangisi?\nNIBELUNGEN.\nO harfi. Osmanlı'da ilk arkeoloji müzesini kuran ünlü ressam kim?\nOSMAN HAMDİ.\nÖ harfi. Adaletiyle tanınan, Kudüs'ün fethedildiği dönemin halifesi kim?\nÖMER.\nR harfi. 1957'de Avrupa Ekonomik Topluluğu'nu kuran temel antlaşma hangisi?\nROMA ANTLAŞMASI.\nS harfi. Eski Türklerde ölenin ardından söylenen ağıt şiirine ne denir?\nSAGU.\nŞ harfi. 1925'te çağdaş giyim düzenlemesi için çıkarılan yasa hangisi?\nŞAPKA KANUNU.\nT harfi. 2023'te hizmete giren Türkiye'nin en büyük savaş gemisi hangisi?\nTCG ANADOLU.\nU harfi. 1991'de bağımsızlığını ilan eden Kiev merkezli ülke hangisi?\nUKRAYNA.\nV harfi. 2011'de 7,2 büyüklüğündeki depremle yıkılan doğu ilimiz hangisi?\nVAN.\nY harfi. Hicretten önce Medine şehrinin sahip olduğu eski ve tarihi adı ne?\nYESRİB.\nZ harfi. Sasanilerin resmi dini olan kadim inanç hangisi?\nZERDÜŞTLÜK.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "alt_bilgi": {
+  "A": "4-6. Yüzyıl - Akhunlar",
+  "B": "973-1048 - Horasan",
+  "C": "4 Temmuz 2012",
+  "Ç": "Eski Türk Kültürü",
+  "E": "Eski Türk Kültürü",
+  "F": "4 Şubat 2004",
+  "G": "2018 - Şanlıurfa",
+  "H": "6 Ağustos 1945",
+  "İ": "8-10. Yüzyıl - Hazarlar",
+  "L": "3-7. Yüzyıl - Irak",
+  "M": "2009 - Müzik",
+  "N": "Avrupa Hun Dönemi",
+  "O": "19. Yüzyıl - Kültür",
+  "Ö": "634-644 - Hilafet",
+  "R": "25 Mart 1957",
+  "S": "Eski Türk Edebiyatı",
+  "Ş": "25 Kasım 1925",
+  "T": "2023 - Türk donanması",
+  "U": "24 Ağustos 1991",
+  "V": "2011 - Türkiye",
+  "Y": "622 Öncesi - Hicaz",
+  "Z": "3-7. Yüzyıl - Orta Asya"
+ },
+ "aciklama": "",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "banka_ids": [
+  "t0010",
+  "t0078",
+  "t0080",
+  "t0111",
+  "t0179",
+  "t0202",
+  "t0233",
+  "t0286",
+  "t0312",
+  "t0394",
+  "t0402",
+  "t0446",
+  "t0484",
+  "t0511",
+  "t0566",
+  "t0585",
+  "t0632",
+  "t0642",
+  "t0701",
+  "t0728",
+  "t0783",
+  "t0791"
+ ],
+ "ses_secimi": "ahmet",
+ "cevap_oku": true,
+ "karartma": 0,
+ "arka_plan": "ozel",
+ "efektler": {
+  "parilti": true,
+  "parcacik": true
+ },
+ "cevap_anim": "parlama",
+ "cerceve": false,
+ "kapak": {
+  "baslik": "HER HARFE BİR TARİH SORUSU",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "10. BÖLÜM",
+  "renk": "#e8c478",
+  "halka": true,
+  "arka_plan": "ozel"
+ },
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+15%",
+ "tempo": 1.1
+}
