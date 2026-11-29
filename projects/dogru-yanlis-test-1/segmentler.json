@@ -1,0 +1,36 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!",
+   "bas": 0.0,
+   "bit": 2.7
+  },
+  {
+   "satir": "Napolyon çok kısa boyluydu. Doğru mu, yanlış mı?",
+   "bas": 2.95,
+   "bit": 5.94
+  },
+  {
+   "satir": "Yanlış! Boyu yaklaşık bir virgül altmış sekiz ile bir virgül yetmiş metreydi; dönemin ortalamasıydı.",
+   "bas": 6.19,
+   "bit": 11.54
+  },
+  {
+   "satir": "Fatih Sultan Mehmet gemileri karadan yürüttü. Doğru mu, yanlış mı?",
+   "bas": 11.79,
+   "bit": 15.59
+  },
+  {
+   "satir": "Doğru! bin dört yüz elli üçte Haliç'e kızaklarla indirildi.",
+   "bas": 15.84,
+   "bit": 18.97
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+   "bas": 19.22,
+   "bit": 22.57
+  }
+ ]
+}
