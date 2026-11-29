@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: a
-        run: python3 -c "import json;j=json.load(open('jobs/birlestir.json'));print('slug='+j['slug']);print('run='+str(j['run_id']))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json,re;j=json.load(open('jobs/birlestir.json'));s=str(j['slug']);r=str(j['run_id']);assert re.fullmatch(r'[a-z0-9-]{1,60}',s) and re.fullmatch(r'[0-9]{1,15}',r);print('slug='+s);print('run='+r)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Kurulum

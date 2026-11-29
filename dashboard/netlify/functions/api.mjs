@@ -30,7 +30,17 @@ const WORKFLOWS = {
 const ASAMALAR = ["senaryo", "ses", "gorsel", "kurgu", "hepsi"];
 const b64 = (o) => Buffer.from(JSON.stringify(o, null, 1)).toString("base64");
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
-const token = () => crypto.createHmac("sha256", (process.env.PANEL_SIFRE || "").trim()).update("animasyonlu-tarih-panel").digest("hex");
+// Oturum anahtarı: "v2.<bitiş-ms>.<HMAC>" — 30 gün sonra kendiliğinden geçersiz olur; PANEL_SIFRE değişince tüm oturumlar düşer
+const TOK_SURE = 30 * 864e5;
+const tokImza = (exp) => crypto.createHmac("sha256", (process.env.PANEL_SIFRE || "").trim()).update("animasyonlu-tarih-panel|v2|" + exp).digest("hex");
+const token = () => { const exp = Date.now() + TOK_SURE; return `v2.${exp}.${tokImza(exp)}`; };
+const tokGecerli = (t) => { const m = /^v2\.(\d{13})\.([a-f0-9]{64})$/.exec(String(t || "")); return !!(process.env.PANEL_SIFRE || "").trim() && !!m && Number(m[1]) > Date.now() && Number(m[1]) < Date.now() + TOK_SURE + 6e4 && same(m[2], tokImza(m[1])); };
+const ipHash = (req, tur) => { const ip = req.headers.get("x-nf-client-connection-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "yok"; return crypto.createHmac("sha256", tur + "|" + (process.env.PANEL_SIFRE || "")).update(ip).digest("hex").slice(0, 24); };
+async function sinirla(anahtar, limit, pencereMs, adet = 1) { // Blobs'ta kalıcı hız sınırı (fonksiyon örnekleri arasında ortak); true = izin var
+  try { const st = getStore({ name: "sinir", consistency: "strong" }), now = Date.now();
+    const L = ((await st.get(anahtar, { type: "json" }).catch(() => null)) || []).filter((t) => now - t < pencereMs);
+    if (L.length + adet > limit) return false; for (let i = 0; i < adet; i++) L.push(now); await st.setJSON(anahtar, L.slice(-limit)); return true;
+  } catch { return true; } }
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
 async function gh(path, opts = {}) {
@@ -488,13 +498,19 @@ async function iletisimTakip(b) {
 }
 export default async (req) => {
   if (req.method !== "POST") return json({ hata: "POST gerekli" }, 405);
-  let b = {};
-  try { b = await req.json(); } catch {}
+  let b = {}, ham = "";
+  try { ham = await req.text(); } catch {}
+  if (ham.length > 8e6) return json({ hata: "İstek çok büyük" }, 413);
+  try { b = JSON.parse(ham) || {}; } catch {}
+  if (typeof b !== "object" || Array.isArray(b)) b = {};
+  if ((b.action === "iletisim_gonder" || b.action === "iletisim_takip" || b.action === "login") && ham.length > 20000) return json({ hata: "İstek çok büyük" }, 413);
   if (b.action === "login") {
     const now = Date.now(); failed = failed.filter((t) => now - t < 15 * 60e3);
     if (failed.length >= 10) return json({ hata: "Çok fazla yanlış deneme. 15 dakika sonra tekrar dene." }, 429);
-    if (!process.env.PANEL_SIFRE) return json({ hata: "PANEL_SIFRE Netlify'da tanımlı değil ya da yayın yenilenmedi" }, 500);
-    if (!same(String(b.sifre || "").trim(), process.env.PANEL_SIFRE.trim())) { failed.push(now); return json({ hata: "Şifre yanlış" }, 401); }
+    if (!process.env.PANEL_SIFRE) return json({ hata: "Panel şifresi sunucuda tanımlı değil" }, 500);
+    const ipH = ipHash(req, "login");
+    if (!(await sinirla("login/" + ipH, 10, 15 * 60e3, 0)) || !(await sinirla("login/_hepsi", 40, 15 * 60e3, 0))) return json({ hata: "Çok fazla yanlış deneme. 15 dakika sonra tekrar dene." }, 429);
+    if (!same(String(b.sifre || "").trim(), process.env.PANEL_SIFRE.trim())) { failed.push(now); await sinirla("login/" + ipH, 10, 15 * 60e3); await sinirla("login/_hepsi", 40, 15 * 60e3); await new Promise((r) => setTimeout(r, 400)); return json({ hata: "Şifre yanlış" }, 401); }
     return json({ token: token() });
   }
   if ((b.action === "olay" || b.action === "bildirim") && req.headers.get("x-gh-token")) { // ajanlardan canlı olay: GitHub Actions anahtarı bu repoya erişebiliyor mu?
@@ -512,9 +528,14 @@ export default async (req) => {
     if (!Array.isArray(b.olaylar)) return json({ hata: "Olay yok" }, 400);
     try { return json({ ok: true, n: await olayEkle(b.slug, b.olaylar) }); } catch (e) { return json({ hata: String(e.message || e) }, 500); }
   }
-  if (b.action === "iletisim_gonder") return iletisimGonder(req, b);
-  if (b.action === "iletisim_takip") return iletisimTakip(b);
-  if (!same(req.headers.get("x-panel-token") || "", token())) return json({ hata: "Giriş gerekli" }, 401);
+  if (b.action === "iletisim_gonder") { try { return await iletisimGonder(req, b); } catch { return json({ hata: "Şu an gönderilemedi, biraz sonra tekrar dene." }, 500); } }
+  if (b.action === "iletisim_takip") {
+    const n = Math.max(1, Math.min(20, Array.isArray(b.kodlar) ? b.kodlar.length : 1));
+    if (!(await sinirla("takip/" + ipHash(req, "takip"), 120, 3600e3, n))) return json({ hata: "Çok fazla sorgu. Biraz sonra tekrar dene." }, 429);
+    try { return await iletisimTakip(b); } catch { return json({ hata: "Şu an sorgulanamadı, biraz sonra tekrar dene." }, 500); }
+  }
+  if (!tokGecerli(req.headers.get("x-panel-token"))) return json({ hata: "Giriş gerekli" }, 401);
+  if (b.slug != null && b.slug !== "" && !/^[a-z0-9_-]{1,60}$/.test(String(b.slug))) return json({ hata: "Geçersiz proje adı" }, 400); // repo yolu kaçışı (../) engeli
   if (!process.env.GITHUB_TOKEN) return json({ hata: "GITHUB_TOKEN tanımlı değil (Netlify > Site settings > Environment variables)" }, 500);
 
   try {

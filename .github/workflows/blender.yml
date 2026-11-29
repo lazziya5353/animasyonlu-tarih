@@ -24,7 +24,7 @@ jobs:
           slug = os.environ.get("IN_SLUG") or j["slug"]; sahne = os.environ.get("IN_SAHNE") or j["sahne"]
           assert re.fullmatch(r"[a-z0-9-]{1,60}", slug) and re.fullmatch(r"[a-z0-9_]{1,40}", sahne)
           print(f"slug={slug}"); print(f"sahne={sahne}")
-          print(f"w={j.get('w', 720)}"); print(f"h={j.get('h', 1280)}"); print(f"samples={j.get('samples', 24)}")
+          print(f"w={int(j.get('w', 720))}"); print(f"h={int(j.get('h', 1280))}"); print(f"samples={int(j.get('samples', 24))}")
           P
   render:
     needs: ayar

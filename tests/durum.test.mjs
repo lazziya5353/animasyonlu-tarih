@@ -39,7 +39,7 @@ globalThis.fetch = (u, o) => { const s = String(u); if (!s.includes("api.github.
   if (k === "data/soru_bankasi.json") return J({ sorular: [] });
   return J(s.includes("/contents/") ? {} : [], s.includes("/contents/") ? 404 : 200); };
 const { default: api } = await import("../dashboard/netlify/functions/api.mjs");
-const crypto = await import("node:crypto"); const TOK = crypto.createHmac("sha256", "test-sifre").update("animasyonlu-tarih-panel").digest("hex");
+const crypto = await import("node:crypto"); const TOK_EXP = Date.now() + 864e5, TOK = `v2.${TOK_EXP}.` + crypto.createHmac("sha256", "test-sifre").update("animasyonlu-tarih-panel|v2|" + TOK_EXP).digest("hex");
 const cagir = async (body) => { const r = await api(new Request("http://x/api", { method: "POST", headers: { "content-type": "application/json", "x-panel-token": TOK }, body: JSON.stringify(body) })); return [r.status, r.headers.get("content-type")?.includes("json") ? await r.json() : new Uint8Array(await r.arrayBuffer())]; };
 let [st, j] = await cagir({ action: "studyo_durum", slug: "her-harfe-tarih-10" });
 assert.equal(st, 200); assert.equal(j.asama, "bitti"); assert.match(j.aciklama, /^8\. BÖLÜM/, "kayıtlı eski metin değil"); assert.doesNotMatch(j.aciklama, /ESKİ/);

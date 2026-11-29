@@ -15,7 +15,7 @@ globalThis.fetch = (u, o) => { const s = String(u);
   if (s.includes("api.github.com")) { if (s.endsWith("data/soru_bankasi.json")) return Promise.resolve(new Response(JSON.stringify(B), { status: 200 })); return Promise.resolve(new Response("[]", { status: s.includes("/contents/") ? 404 : 200 })); }
   return gf(u, o); };
 const { default: api } = await import("../dashboard/netlify/functions/api.mjs");
-const crypto = await import("node:crypto"); const TOK = crypto.createHmac("sha256", "test-sifre").update("animasyonlu-tarih-panel").digest("hex");
+const crypto = await import("node:crypto"); const TOK_EXP = Date.now() + 864e5, TOK = `v2.${TOK_EXP}.` + crypto.createHmac("sha256", "test-sifre").update("animasyonlu-tarih-panel|v2|" + TOK_EXP).digest("hex");
 const cagir = async (body, ip = "1.2.3.4", tok) => { const r = await api(new Request("http://x/api", { method: "POST", headers: { "content-type": "application/json", "x-nf-client-connection-ip": ip, ...(tok ? { "x-panel-token": tok } : {}) }, body: JSON.stringify(body) })); return [r.status, await r.json()]; };
 let [s, j] = await cagir({ action: "iletisim_gonder", tur: "mesaj", mesaj: "selam", sure_ms: 500 }); assert.equal(s, 400, "çok hızlı");
 [s, j] = await cagir({ action: "iletisim_gonder", tur: "mesaj", mesaj: "selam", sure_ms: 5000, web_sitesi: "spam" }); assert.equal(s, 400, "bal küpü");
@@ -57,5 +57,12 @@ assert.equal(SC.kapak.bolum, "7. BÖLÜM", "kullanıcının yazdığı bölüm d
 [s, j] = await cagir({ action: "studyo_olustur", tema: "tarih", ses: "ahmet", sorular: Q, kapak: { baslik: "B", kanca: "Bunu bilen yok", bolum: "Özel Bölüm" } }, "1.1.1.1", TOK); { const S3 = JSON.parse(yazilan[`projects/${j.slug}/script.json`]); assert.equal(S3.kapak.bolum, "Özel Bölüm"); assert.equal(S3.aciklama.split("\n")[0], "ÖZEL BÖLÜM · BUNU BILEN YOK".replace("BILEN", "BİLEN")); }
 [s, j] = await cagir({ action: "studyo_olustur", tema: "tarih", ses: "ahmet", sorular: Q, kapak: { baslik: "B", kanca: "K", bolum: "" } }, "1.1.1.1", TOK); { const n = j.slug.split("-").pop(), S4 = JSON.parse(yazilan[`projects/${j.slug}/script.json`]); assert.equal(S4.kapak.bolum, `${n}. BÖLÜM`, "boş → sıradaki numara"); assert.ok(S4.aciklama.startsWith(`${n}. BÖLÜM · K`)); }
 console.log(SC.aciklama);
+// güvenlik: eski sabit anahtar ve süresi geçmiş anahtar reddedilir, ../ proje adı reddedilir, takip sorgusu sınırlı
+{ const eski = crypto.createHmac("sha256", "test-sifre").update("animasyonlu-tarih-panel").digest("hex");
+  let [s2] = await cagir({ action: "iletisim_liste" }, "1.1.1.1", eski); assert.equal(s2, 401, "eski sabit anahtar");
+  const ex = Date.now() - 1000; [s2] = await cagir({ action: "iletisim_liste" }, "1.1.1.1", `v2.${ex}.` + crypto.createHmac("sha256", "test-sifre").update("animasyonlu-tarih-panel|v2|" + ex).digest("hex")); assert.equal(s2, 401, "süresi geçmiş");
+  [s2] = await cagir({ action: "project", slug: "../../etc" }, "1.1.1.1", TOK); assert.equal(s2, 400, "yol kaçışı");
+  let son; for (let k = 0; k < 7; k++) [son] = await cagir({ action: "iletisim_takip", kodlar: Array(20).fill("ABCDEF") }, "9.9.9.9"); assert.equal(son, 429, "takip sınırı");
+  [s2] = await cagir({ action: "login", sifre: "yanlis" }, "8.8.8.8"); assert.equal(s2, 401); }
 await srv.stop(); console.log("iletisim_api.test: tamam");
 process.exit(0);
