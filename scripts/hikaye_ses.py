@@ -22,7 +22,8 @@ def main(p):
     sf.write(os.path.join(p, "ses.wav"), a, sr)
     from faster_whisper import WhisperModel
     wm = WhisperModel("small", compute_type="int8")
-    segs, _ = wm.transcribe(os.path.join(p, "ses.wav"), language="tr", word_timestamps=True, initial_prompt=metin)
+    a16 = np.interp(np.arange(0, len(a) / sr, 1 / 16000), np.arange(len(a)) / sr, a).astype(np.float32)
+    segs, _ = wm.transcribe(a16, language="tr", word_timestamps=True, initial_prompt=metin)
     W = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
     O = []  # orijinal kelimeler
     for i, c in enumerate(cum):
