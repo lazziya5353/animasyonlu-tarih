@@ -1,0 +1,35 @@
+name: "Hikaye · Seslendirme"
+run-name: "Hikaye ses · ${{ inputs.slug }}"
+# projects/<slug>/metin.json -> Gemini TTS (tek istek, yedek Edge) + whisper kelime zamanlari -> ses.wav + kelimeler.json commit
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: "Proje klasörü", required: true, default: "hikaye-piri-reis" }
+      edge: { description: "1 = doğrudan Edge TTS", required: false, default: "" }
+permissions:
+  contents: write
+concurrency: { group: repo-yazma, cancel-in-progress: false }
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: "1"
+      SLUG: ${{ inputs.slug }}
+      ZORLA_EDGE: ${{ inputs.edge }}
+    steps:
+      - run: echo "$SLUG" | grep -Eq '^[a-z0-9-]+$' || (echo 'Geçersiz proje adı'; exit 1)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q numpy soundfile faster-whisper edge-tts
+      - name: Ses + kelime zamanları
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/hikaye_ses.py "projects/$SLUG"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
+          git add "projects/$SLUG/ses.wav" "projects/$SLUG/kelimeler.json"
+          git commit -m "hikaye ses: $SLUG" && for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
