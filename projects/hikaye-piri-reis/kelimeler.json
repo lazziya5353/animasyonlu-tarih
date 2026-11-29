@@ -1,741 +1,1009 @@
 {
  "motor": "gemini",
  "ses": "Charon",
- "sure": 70.57095833333334,
- "eslesme": "99/104",
+ "sure": 66.13095833333334,
+ "eslesme": "131/142",
  "kelimeler": [
   {
-   "w": "Kolomb",
+   "w": "Kolomb'dan",
    "cumle": 0,
    "s": 0.0,
-   "e": 0.76
-  },
-  {
-   "w": "Amerika'ya",
-   "cumle": 0,
-   "s": 1.16,
-   "e": 1.88
-  },
-  {
-   "w": "ulaştıktan",
-   "cumle": 0,
-   "s": 1.88,
-   "e": 2.76
-  },
-  {
-   "w": "sadece",
-   "cumle": 0,
-   "s": 2.76,
-   "e": 3.36
+   "e": 0.66
   },
   {
    "w": "yirmi",
    "cumle": 0,
-   "s": 3.36,
-   "e": 3.9
+   "s": 0.66,
+   "e": 1.0
   },
   {
    "w": "bir",
    "cumle": 0,
-   "s": 3.9,
-   "e": 4.24
+   "s": 1.0,
+   "e": 1.24
   },
   {
    "w": "yıl",
    "cumle": 0,
-   "s": 4.24,
-   "e": 4.5
+   "s": 1.24,
+   "e": 1.42
   },
   {
    "w": "sonra,",
    "cumle": 0,
-   "s": 4.5,
-   "e": 4.96
+   "s": 1.42,
+   "e": 1.78
   },
   {
    "w": "bir",
    "cumle": 0,
-   "s": 5.68,
-   "e": 5.96
+   "s": 1.78,
+   "e": 2.44
   },
   {
    "w": "Türk",
    "cumle": 0,
-   "s": 5.96,
-   "e": 6.32
+   "s": 2.44,
+   "e": 2.74
   },
   {
    "w": "denizci",
    "cumle": 0,
-   "s": 6.32,
-   "e": 7.02
+   "s": 2.74,
+   "e": 3.26
   },
   {
-   "w": "o",
+   "w": "Amerika'yı",
    "cumle": 0,
-   "s": 7.42,
-   "e": 7.72
-  },
-  {
-   "w": "kıyıları",
-   "cumle": 0,
-   "s": 7.72,
-   "e": 8.32
+   "s": 3.26,
+   "e": 4.06
   },
   {
    "w": "haritaya",
    "cumle": 0,
-   "s": 8.32,
-   "e": 8.86
+   "s": 4.06,
+   "e": 4.44
   },
   {
    "w": "çizdi.",
    "cumle": 0,
-   "s": 8.86,
-   "e": 9.4
+   "s": 4.44,
+   "e": 4.82
+  },
+  {
+   "w": "Peki",
+   "cumle": 0,
+   "s": 5.36,
+   "e": 5.56
+  },
+  {
+   "w": "nasıl?",
+   "cumle": 0,
+   "s": 5.56,
+   "e": 5.86
   },
   {
    "w": "Yıl",
    "cumle": 1,
-   "s": 10.32,
-   "e": 10.72
+   "s": 6.62,
+   "e": 6.88
   },
   {
    "w": "bin",
    "cumle": 1,
-   "s": 10.72,
-   "e": 11.24
+   "s": 6.88,
+   "e": 7.08
   },
   {
    "w": "beş",
    "cumle": 1,
-   "s": 11.24,
-   "e": 11.54
+   "s": 7.08,
+   "e": 7.32
   },
   {
    "w": "yüz",
    "cumle": 1,
-   "s": 11.54,
-   "e": 11.78
+   "s": 7.32,
+   "e": 7.52
   },
   {
    "w": "on",
    "cumle": 1,
-   "s": 11.78,
-   "e": 12.04
+   "s": 7.52,
+   "e": 7.72
   },
   {
-   "w": "üç.",
+   "w": "üç,",
    "cumle": 1,
-   "s": 12.04,
-   "e": 12.36
+   "s": 7.72,
+   "e": 8.0
   },
   {
-   "w": "Gelibolu'da",
+   "w": "Gelibolu.",
    "cumle": 1,
-   "s": 13.06,
-   "e": 13.9
+   "s": 8.4,
+   "e": 8.8
   },
   {
    "w": "Piri",
    "cumle": 1,
-   "s": 13.9,
-   "e": 14.2
+   "s": 9.56,
+   "e": 10.0
   },
   {
    "w": "Reis,",
    "cumle": 1,
-   "s": 14.2,
-   "e": 14.7
+   "s": 10.0,
+   "e": 10.36
   },
   {
-   "w": "masasının",
+   "w": "kendi",
    "cumle": 1,
-   "s": 15.18,
-   "e": 15.8
+   "s": 10.36,
+   "e": 10.86
   },
   {
-   "w": "başında.",
+   "w": "notlarına",
    "cumle": 1,
-   "s": 15.8,
-   "e": 16.36
+   "s": 10.86,
+   "e": 11.48
   },
   {
-   "w": "Önünde",
+   "w": "göre",
    "cumle": 1,
-   "s": 17.24,
-   "e": 17.78
+   "s": 11.48,
+   "e": 11.66
   },
   {
    "w": "yirmiye",
    "cumle": 1,
-   "s": 17.78,
-   "e": 18.36
+   "s": 11.66,
+   "e": 12.28
   },
   {
    "w": "yakın",
    "cumle": 1,
-   "s": 18.36,
-   "e": 18.72
+   "s": 12.28,
+   "e": 12.58
   },
   {
-   "w": "harita",
+   "w": "haritadan",
    "cumle": 1,
-   "s": 18.72,
-   "e": 19.08
+   "s": 12.58,
+   "e": 13.06
   },
   {
-   "w": "var;",
+   "w": "yararlandı:",
    "cumle": 1,
-   "s": 19.08,
-   "e": 19.36
+   "s": 13.06,
+   "e": 13.72
   },
   {
-   "w": "içlerinden",
+   "w": "Batlamyus,",
    "cumle": 1,
-   "s": 20.14,
-   "e": 20.9
+   "s": 14.1,
+   "e": 14.88
   },
   {
-   "w": "biri",
+   "w": "Arap",
    "cumle": 1,
-   "s": 20.9,
-   "e": 21.22
+   "s": 15.24,
+   "e": 15.44
+  },
+  {
+   "w": "ve",
+   "cumle": 1,
+   "s": 15.44,
+   "e": 15.7
+  },
+  {
+   "w": "Portekiz",
+   "cumle": 1,
+   "s": 15.7,
+   "e": 16.2
+  },
+  {
+   "w": "haritaları,",
+   "cumle": 1,
+   "s": 16.2,
+   "e": 16.72
+  },
+  {
+   "w": "hatta",
+   "cumle": 1,
+   "s": 17.08,
+   "e": 17.42
   },
   {
    "w": "Kolomb'un",
    "cumle": 1,
-   "s": 21.22,
-   "e": 22.28
+   "s": 17.42,
+   "e": 17.96
+  },
+  {
+   "w": "bir",
+   "cumle": 1,
+   "s": 17.96,
+   "e": 18.12
   },
   {
    "w": "haritası.",
    "cumle": 1,
-   "s": 22.28,
-   "e": 22.8
+   "s": 18.12,
+   "e": 18.58
   },
   {
    "w": "Hepsini",
    "cumle": 2,
-   "s": 23.52,
-   "e": 24.08
+   "s": 19.16,
+   "e": 19.7
   },
   {
    "w": "tek",
    "cumle": 2,
-   "s": 24.08,
-   "e": 24.36
+   "s": 19.7,
+   "e": 19.94
   },
   {
    "w": "bir",
    "cumle": 2,
-   "s": 24.36,
-   "e": 24.64
+   "s": 19.94,
+   "e": 20.12
   },
   {
    "w": "haritada",
    "cumle": 2,
-   "s": 24.64,
-   "e": 25.18
+   "s": 20.12,
+   "e": 20.56
   },
   {
    "w": "birleştirdi.",
    "cumle": 2,
-   "s": 25.18,
-   "e": 25.92
+   "s": 20.56,
+   "e": 21.18
   },
   {
-   "w": "Avrupa,",
+   "w": "Ceylan",
    "cumle": 2,
-   "s": 26.8,
-   "e": 27.5
+   "s": 21.9,
+   "e": 22.3
   },
   {
-   "w": "Afrika",
+   "w": "derisi",
    "cumle": 2,
-   "s": 27.96,
-   "e": 28.42
+   "s": 22.3,
+   "e": 22.64
+  },
+  {
+   "w": "üzerine",
+   "cumle": 2,
+   "s": 22.64,
+   "e": 23.1
+  },
+  {
+   "w": "renkli",
+   "cumle": 2,
+   "s": 23.1,
+   "e": 23.6
+  },
+  {
+   "w": "mürekkeplerle",
+   "cumle": 2,
+   "s": 23.6,
+   "e": 24.34
+  },
+  {
+   "w": "çizdi;",
+   "cumle": 2,
+   "s": 24.34,
+   "e": 24.68
+  },
+  {
+   "w": "pusula",
+   "cumle": 2,
+   "s": 25.16,
+   "e": 25.54
+  },
+  {
+   "w": "gülleri",
+   "cumle": 2,
+   "s": 25.54,
+   "e": 26.0
   },
   {
    "w": "ve",
    "cumle": 2,
-   "s": 28.42,
-   "e": 29.08
+   "s": 26.0,
+   "e": 26.12
   },
   {
-   "w": "okyanusun",
+   "w": "rota",
    "cumle": 2,
-   "s": 29.08,
-   "e": 29.98
+   "s": 26.12,
+   "e": 26.5
   },
   {
-   "w": "ötesindeki",
+   "w": "çizgileriyle",
    "cumle": 2,
-   "s": 29.98,
-   "e": 30.78
+   "s": 26.5,
+   "e": 27.16
   },
   {
-   "w": "yeni",
+   "w": "denizcilere",
    "cumle": 2,
-   "s": 30.78,
-   "e": 31.1
+   "s": 27.16,
+   "e": 27.8
   },
   {
-   "w": "kıyılar…",
+   "w": "yön",
    "cumle": 2,
-   "s": 31.1,
-   "e": 31.64
+   "s": 27.8,
+   "e": 28.08
   },
   {
-   "w": "Hepsi",
+   "w": "gösterdi.",
    "cumle": 2,
-   "s": 32.12,
-   "e": 32.94
+   "s": 28.08,
+   "e": 28.64
   },
   {
-   "w": "deri",
-   "cumle": 2,
-   "s": 32.94,
-   "e": 33.34
-  },
-  {
-   "w": "üzerine,",
-   "cumle": 2,
-   "s": 33.34,
-   "e": 33.86
-  },
-  {
-   "w": "renk",
-   "cumle": 2,
-   "s": 33.86,
-   "e": 34.56
-  },
-  {
-   "w": "renk",
-   "cumle": 2,
-   "s": 34.56,
-   "e": 34.88
-  },
-  {
-   "w": "çizildi.",
-   "cumle": 2,
-   "s": 34.88,
-   "e": 35.5
-  },
-  {
-   "w": "Sonra",
+   "w": "Üzerinde",
    "cumle": 3,
-   "s": 36.38,
-   "e": 37.0
+   "s": 29.2,
+   "e": 29.76
   },
   {
-   "w": "harita",
+   "w": "Avrupa",
    "cumle": 3,
-   "s": 37.0,
-   "e": 37.74
+   "s": 29.76,
+   "e": 30.34
   },
   {
-   "w": "kayboldu.",
+   "w": "ve",
    "cumle": 3,
-   "s": 37.74,
-   "e": 38.58
+   "s": 30.34,
+   "e": 30.46
   },
   {
-   "w": "Yaklaşık",
+   "w": "Afrika",
    "cumle": 3,
-   "s": 39.34,
-   "e": 40.0
+   "s": 30.46,
+   "e": 30.88
   },
   {
-   "w": "dört",
+   "w": "kıyıları,",
    "cumle": 3,
-   "s": 40.0,
-   "e": 40.3
+   "s": 30.88,
+   "e": 31.36
   },
   {
-   "w": "yüz",
+   "w": "Güney",
    "cumle": 3,
-   "s": 40.3,
-   "e": 40.54
+   "s": 31.74,
+   "e": 31.92
   },
   {
-   "w": "yıl",
+   "w": "Amerika",
    "cumle": 3,
-   "s": 40.54,
-   "e": 40.78
+   "s": 31.92,
+   "e": 32.18
   },
   {
-   "w": "boyunca",
+   "w": "sahilleri,",
    "cumle": 3,
-   "s": 40.78,
-   "e": 41.36
+   "s": 32.18,
+   "e": 33.08
   },
   {
-   "w": "kimse",
+   "w": "gemi",
    "cumle": 3,
-   "s": 41.36,
-   "e": 41.72
+   "s": 33.42,
+   "e": 33.68
   },
   {
-   "w": "varlığından",
+   "w": "ve",
    "cumle": 3,
-   "s": 41.72,
-   "e": 42.68
+   "s": 33.68,
+   "e": 33.82
   },
   {
-   "w": "haberdar",
+   "w": "hayvan",
    "cumle": 3,
-   "s": 42.68,
-   "e": 43.36
+   "s": 33.82,
+   "e": 34.2
   },
   {
-   "w": "olmadı.",
+   "w": "çizimleri",
    "cumle": 3,
-   "s": 43.36,
-   "e": 43.9
+   "s": 34.2,
+   "e": 34.76
+  },
+  {
+   "w": "ve",
+   "cumle": 3,
+   "s": 34.76,
+   "e": 35.16
+  },
+  {
+   "w": "kenar",
+   "cumle": 3,
+   "s": 35.16,
+   "e": 35.52
+  },
+  {
+   "w": "notları",
+   "cumle": 3,
+   "s": 35.52,
+   "e": 35.92
+  },
+  {
+   "w": "var.",
+   "cumle": 3,
+   "s": 35.92,
+   "e": 36.06
   },
   {
    "w": "Bin",
    "cumle": 4,
-   "s": 44.94,
-   "e": 45.14
+   "s": 36.78,
+   "e": 37.04
   },
   {
-   "w": "dokuz",
+   "w": "beş",
    "cumle": 4,
-   "s": 45.14,
-   "e": 45.56
+   "s": 37.04,
+   "e": 37.24
   },
   {
    "w": "yüz",
    "cumle": 4,
-   "s": 45.56,
-   "e": 45.8
+   "s": 37.24,
+   "e": 37.42
   },
   {
    "w": "yirmi",
    "cumle": 4,
-   "s": 45.8,
-   "e": 46.08
+   "s": 37.42,
+   "e": 37.68
   },
   {
-   "w": "dokuz.",
+   "w": "birde",
    "cumle": 4,
-   "s": 46.08,
-   "e": 46.6
+   "s": 37.68,
+   "e": 38.06
   },
   {
-   "w": "Topkapı",
+   "w": "ise",
    "cumle": 4,
-   "s": 47.32,
-   "e": 47.94
+   "s": 38.06,
+   "e": 38.3
   },
   {
-   "w": "Sarayı",
+   "w": "Kitab-ı",
    "cumle": 4,
-   "s": 47.94,
-   "e": 48.32
+   "s": 38.3,
+   "e": 38.83
   },
   {
-   "w": "müzeye",
+   "w": "Bahriye'yi",
    "cumle": 4,
-   "s": 48.32,
-   "e": 48.78
+   "s": 38.83,
+   "e": 39.36
   },
   {
-   "w": "dönüştürülürken,",
+   "w": "yazdı:",
    "cumle": 4,
-   "s": 48.78,
-   "e": 49.82
+   "s": 39.36,
+   "e": 39.74
   },
   {
-   "w": "tozlu",
+   "w": "kıyıları",
    "cumle": 4,
-   "s": 50.3,
-   "e": 50.84
-  },
-  {
-   "w": "belgelerin",
-   "cumle": 4,
-   "s": 50.84,
-   "e": 51.52
-  },
-  {
-   "w": "arasından",
-   "cumle": 4,
-   "s": 51.52,
-   "e": 52.12
-  },
-  {
-   "w": "katlanmış",
-   "cumle": 4,
-   "s": 52.12,
-   "e": 53.24
-  },
-  {
-   "w": "eski",
-   "cumle": 4,
-   "s": 53.24,
-   "e": 53.68
-  },
-  {
-   "w": "bir",
-   "cumle": 4,
-   "s": 53.68,
-   "e": 53.86
-  },
-  {
-   "w": "parça",
-   "cumle": 4,
-   "s": 53.86,
-   "e": 54.28
-  },
-  {
-   "w": "çıktı.",
-   "cumle": 4,
-   "s": 54.28,
-   "e": 54.54
-  },
-  {
-   "w": "Bu,",
-   "cumle": 4,
-   "s": 55.290000000000006,
-   "e": 55.88
-  },
-  {
-   "w": "Piri",
-   "cumle": 4,
-   "s": 56.18,
-   "e": 56.6
-  },
-  {
-   "w": "Reis'in",
-   "cumle": 4,
-   "s": 56.6,
-   "e": 57.260000000000005
-  },
-  {
-   "w": "haritasıydı.",
-   "cumle": 4,
-   "s": 57.260000000000005,
-   "e": 57.92
-  },
-  {
-   "w": "Bugün",
-   "cumle": 5,
-   "s": 58.82,
-   "e": 59.18
-  },
-  {
-   "w": "haritanın",
-   "cumle": 5,
-   "s": 59.18,
-   "e": 59.94
-  },
-  {
-   "w": "sadece",
-   "cumle": 5,
-   "s": 59.94,
-   "e": 60.28
-  },
-  {
-   "w": "bir",
-   "cumle": 5,
-   "s": 60.28,
-   "e": 60.74
-  },
-  {
-   "w": "parçası",
-   "cumle": 5,
-   "s": 60.74,
-   "e": 61.34
-  },
-  {
-   "w": "elimizde",
-   "cumle": 5,
-   "s": 61.34,
-   "e": 61.9
+   "s": 40.16,
+   "e": 40.62
   },
   {
    "w": "ve",
-   "cumle": 5,
-   "s": 61.9,
-   "e": 62.68
+   "cumle": 4,
+   "s": 40.62,
+   "e": 40.76
   },
   {
-   "w": "hâlâ",
+   "w": "limanları",
+   "cumle": 4,
+   "s": 40.76,
+   "e": 41.28
+  },
+  {
+   "w": "anlatan",
+   "cumle": 4,
+   "s": 41.28,
+   "e": 41.74
+  },
+  {
+   "w": "bir",
+   "cumle": 4,
+   "s": 41.74,
+   "e": 41.88
+  },
+  {
+   "w": "denizcilik",
+   "cumle": 4,
+   "s": 41.88,
+   "e": 42.5
+  },
+  {
+   "w": "rehberi.",
+   "cumle": 4,
+   "s": 42.5,
+   "e": 42.92
+  },
+  {
+   "w": "Bin",
+   "cumle": 4,
+   "s": 43.52,
+   "e": 43.7
+  },
+  {
+   "w": "beş",
+   "cumle": 4,
+   "s": 43.7,
+   "e": 43.84
+  },
+  {
+   "w": "yüz",
+   "cumle": 4,
+   "s": 43.84,
+   "e": 44.04
+  },
+  {
+   "w": "yirmi",
+   "cumle": 4,
+   "s": 44.04,
+   "e": 44.24
+  },
+  {
+   "w": "altıda",
+   "cumle": 4,
+   "s": 44.24,
+   "e": 44.68
+  },
+  {
+   "w": "genişletip",
+   "cumle": 4,
+   "s": 44.68,
+   "e": 45.3
+  },
+  {
+   "w": "Kanuni'ye",
+   "cumle": 4,
+   "s": 45.3,
+   "e": 45.94
+  },
+  {
+   "w": "sundu.",
+   "cumle": 4,
+   "s": 45.94,
+   "e": 46.26
+  },
+  {
+   "w": "Harita,",
    "cumle": 5,
-   "s": 62.68,
-   "e": 63.26
+   "s": 46.96,
+   "e": 47.26
+  },
+  {
+   "w": "bin",
+   "cumle": 5,
+   "s": 47.26,
+   "e": 47.56
+  },
+  {
+   "w": "beş",
+   "cumle": 5,
+   "s": 47.56,
+   "e": 47.72
+  },
+  {
+   "w": "yüz",
+   "cumle": 5,
+   "s": 47.72,
+   "e": 47.88
+  },
+  {
+   "w": "on",
+   "cumle": 5,
+   "s": 47.88,
+   "e": 48.1
+  },
+  {
+   "w": "yedide",
+   "cumle": 5,
+   "s": 48.1,
+   "e": 48.52
+  },
+  {
+   "w": "Yavuz",
+   "cumle": 5,
+   "s": 48.52,
+   "e": 48.84
+  },
+  {
+   "w": "Sultan",
+   "cumle": 5,
+   "s": 48.84,
+   "e": 49.18
+  },
+  {
+   "w": "Selim'e",
+   "cumle": 5,
+   "s": 49.18,
+   "e": 49.52
+  },
+  {
+   "w": "sunuldu;",
+   "cumle": 5,
+   "s": 49.52,
+   "e": 50.02
+  },
+  {
+   "w": "sonra",
+   "cumle": 5,
+   "s": 50.42,
+   "e": 50.74
+  },
+  {
+   "w": "yaklaşık",
+   "cumle": 5,
+   "s": 50.74,
+   "e": 51.32
+  },
+  {
+   "w": "dört",
+   "cumle": 5,
+   "s": 51.32,
+   "e": 51.54
+  },
+  {
+   "w": "yüz",
+   "cumle": 5,
+   "s": 51.54,
+   "e": 51.589999999999996
+  },
+  {
+   "w": "yıl",
+   "cumle": 5,
+   "s": 51.54,
+   "e": 51.74
+  },
+  {
+   "w": "unutuldu.",
+   "cumle": 5,
+   "s": 51.74,
+   "e": 52.32
+  },
+  {
+   "w": "Bin",
+   "cumle": 6,
+   "s": 52.96,
+   "e": 53.12
+  },
+  {
+   "w": "dokuz",
+   "cumle": 6,
+   "s": 53.12,
+   "e": 53.34
+  },
+  {
+   "w": "yüz",
+   "cumle": 6,
+   "s": 53.34,
+   "e": 53.54
+  },
+  {
+   "w": "yirmi",
+   "cumle": 6,
+   "s": 53.54,
+   "e": 53.76
+  },
+  {
+   "w": "dokuzda,",
+   "cumle": 6,
+   "s": 53.76,
+   "e": 54.28
   },
   {
    "w": "Topkapı",
-   "cumle": 5,
-   "s": 63.26,
-   "e": 63.92
+   "cumle": 6,
+   "s": 54.28,
+   "e": 54.96
+  },
+  {
+   "w": "Sarayı",
+   "cumle": 6,
+   "s": 54.96,
+   "e": 55.3
+  },
+  {
+   "w": "müzeye",
+   "cumle": 6,
+   "s": 55.3,
+   "e": 55.68
+  },
+  {
+   "w": "dönüştürülürken",
+   "cumle": 6,
+   "s": 55.68,
+   "e": 56.52
+  },
+  {
+   "w": "yeniden",
+   "cumle": 6,
+   "s": 56.52,
+   "e": 57.04
+  },
+  {
+   "w": "bulundu.",
+   "cumle": 6,
+   "s": 57.04,
+   "e": 57.5
+  },
+  {
+   "w": "Bugün",
+   "cumle": 7,
+   "s": 57.5,
+   "e": 58.22
+  },
+  {
+   "w": "sadece",
+   "cumle": 7,
+   "s": 58.22,
+   "e": 58.58
+  },
+  {
+   "w": "üçte",
+   "cumle": 7,
+   "s": 58.58,
+   "e": 59.18
+  },
+  {
+   "w": "biri",
+   "cumle": 7,
+   "s": 59.18,
+   "e": 59.34
+  },
+  {
+   "w": "elimizde",
+   "cumle": 7,
+   "s": 59.34,
+   "e": 59.9
+  },
+  {
+   "w": "ve",
+   "cumle": 7,
+   "s": 59.9,
+   "e": 60.3
+  },
+  {
+   "w": "Topkapı",
+   "cumle": 7,
+   "s": 60.3,
+   "e": 60.76
   },
   {
    "w": "Sarayı'nda",
-   "cumle": 5,
-   "s": 63.92,
-   "e": 64.44
+   "cumle": 7,
+   "s": 60.76,
+   "e": 61.26
   },
   {
    "w": "korunuyor.",
-   "cumle": 5,
-   "s": 64.44,
-   "e": 65.14
+   "cumle": 7,
+   "s": 61.26,
+   "e": 61.76
   },
   {
-   "w": "Sence",
-   "cumle": 5,
-   "s": 65.8,
-   "e": 66.64
+   "w": "Bir",
+   "cumle": 7,
+   "s": 62.28,
+   "e": 62.46
   },
   {
-   "w": "kayıp",
-   "cumle": 5,
-   "s": 66.64,
-   "e": 67.3
+   "w": "sonraki",
+   "cumle": 7,
+   "s": 62.46,
+   "e": 62.92
   },
   {
-   "w": "parçalarda",
-   "cumle": 5,
-   "s": 67.3,
-   "e": 68.04
+   "w": "bölümde",
+   "cumle": 7,
+   "s": 62.92,
+   "e": 63.32
   },
   {
-   "w": "ne",
-   "cumle": 5,
-   "s": 68.04,
-   "e": 68.24
+   "w": "Kitab-ı",
+   "cumle": 7,
+   "s": 63.32,
+   "e": 63.81
   },
   {
-   "w": "vardı?",
-   "cumle": 5,
-   "s": 68.24,
-   "e": 68.56
+   "w": "Bahriye'yi",
+   "cumle": 7,
+   "s": 63.81,
+   "e": 64.3
+  },
+  {
+   "w": "anlatalım",
+   "cumle": 7,
+   "s": 64.3,
+   "e": 64.76
+  },
+  {
+   "w": "mı?",
+   "cumle": 7,
+   "s": 64.76,
+   "e": 64.94
   },
   {
    "w": "Yorumlara",
-   "cumle": 5,
-   "s": 69.38,
-   "e": 69.98
+   "cumle": 7,
+   "s": 65.28,
+   "e": 65.72
   },
   {
    "w": "yaz.",
-   "cumle": 5,
-   "s": 69.98,
-   "e": 70.28
+   "cumle": 7,
+   "s": 65.72,
+   "e": 65.94
   }
  ],
  "whisper": [
-  "Kolomb,",
-  "Amerika",
-  "'ya",
-  "ulaştıktan",
-  "sadece",
+  "Kolom'dan",
   "yirmi",
   "bir",
   "yıl",
-  "sonra,",
+  "sonra",
   "bir",
   "Türk",
-  "denizci,",
-  "o",
-  "kıyıları",
+  "denizci",
+  "Amerikayı",
   "haritaya",
   "çizdi.",
+  "Peki",
+  "nasıl?",
   "Yıl",
   "bin",
   "beş",
   "yüz",
   "on",
-  "üç.",
-  "Gelibolu'da",
+  "üç,",
+  "Gelibolu.",
   "Piri",
-  "Reis,",
-  "masasının",
-  "başında.",
-  "Önünde",
+  "reis",
+  "kendi",
+  "notlarına",
+  "göre",
   "yirmiye",
   "yakın",
-  "harita",
-  "var.",
-  "İçlerinden",
-  "biri",
-  "Kolomb",
-  "'un",
+  "haritadan",
+  "yararlandı.",
+  "Batlamyuz,",
+  "Arap",
+  "ve",
+  "Portekiz",
+  "haritaları,",
+  "hatta",
+  "Kolombun",
+  "bir",
   "haritası.",
-  "Hepsini",
+  "Hepsine",
   "tek",
   "bir",
   "haritada",
   "birleştirdi.",
-  "Avrupa,",
-  "Afrika",
-  "ve",
-  "Okyanus",
-  "'un",
-  "ötesindeki",
-  "yeni",
-  "kıyılar.",
-  "Hepsi",
-  "deri",
+  "Ceylan",
+  "derisi",
   "üzerine",
-  "renk",
-  "renk",
-  "çizildi.",
-  "Sonra",
-  "harita",
-  "kayboldu.",
-  "Yaklaşık",
-  "dört",
+  "renkli",
+  "mürekkeplerle",
+  "çizdi.",
+  "Pusula",
+  "gülleri",
+  "ve",
+  "rota",
+  "çizgileriyle",
+  "denizcilere",
+  "yön",
+  "gösterdi.",
+  "Üzerinde",
+  "Avrupa",
+  "ve",
+  "Afrika",
+  "kıyıları,",
+  "Güney",
+  "Amerika",
+  "sahilleri,",
+  "gemi",
+  "ve",
+  "hayvan",
+  "çizimleri",
+  "ve",
+  "kenar",
+  "notları",
+  "var.",
+  "Bin",
+  "beş",
   "yüz",
+  "yirmi",
+  "birde",
+  "ise",
+  "Kitab",
+  "-ı",
+  "Bahriye",
+  "'yi",
+  "yazdı.",
+  "Kıyıları",
+  "ve",
+  "limanları",
+  "anlatan",
+  "bir",
+  "denizcilik",
+  "rehberi.",
+  "Bin",
+  "beş",
+  "yüz",
+  "yirmi",
+  "altıda",
+  "genişletip",
+  "Kanoni",
+  "'ye",
+  "sundu.",
+  "Harita",
+  "bin",
+  "beş",
+  "yüz",
+  "on",
+  "yedi",
+  "de",
+  "Yavuz",
+  "Sultan",
+  "Selime",
+  "sunuldu.",
+  "Sonra",
+  "yaklaşık",
+  "dört",
   "yıl",
-  "boyunca",
-  "kimse",
-  "varlığından",
-  "haberdar",
-  "olmadı.",
+  "unutuldu.",
   "Bin",
   "dokuz",
   "yüz",
   "yirmi",
-  "dokuz.",
+  "dokuzda",
   "Topkapı",
   "Sarayı",
   "müzeye",
-  "dönüştürülürken,",
-  "tozlu",
-  "belgelerin",
-  "arasından",
-  "katlanmış",
-  "eski",
-  "bir",
-  "parça",
-  "çıktı.",
-  "Bu,",
-  "Piri",
-  "Reis",
-  "'in",
-  "haritesiydi.",
+  "dönüştürülürken",
+  "yeniden",
+  "bulundu.",
   "Bugün",
-  "haritanın",
   "sadece",
-  "bir",
-  "parçası",
+  "üçte",
+  "biri",
   "elimizde",
   "ve",
-  "hala",
-  "topkapı",
-  "sarayında",
+  "Topkapı",
+  "Sarayı",
+  "'nda",
   "korunuyor.",
-  "Sence",
-  "kayıp",
-  "parçalarda",
-  "ne",
-  "vardı?",
+  "Bir",
+  "sonraki",
+  "bölümde",
+  "Kitab",
+  "-ı",
+  "Bahriye",
+  "'yi",
+  "anlatalım",
+  "mı?",
   "Yorumlara",
   "yaz."
  ]
