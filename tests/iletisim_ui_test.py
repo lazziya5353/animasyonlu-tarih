@@ -34,11 +34,14 @@ try:
         pg.fill("#soru", "İstanbul'u 1453'te fetheden padişah kimdir?"); pg.fill("#cevap", "Fatih Sultan Mehmet"); assert pg.input_value("#harf") == "F"
         pg.fill("#gonderen", "@Kaan.Tarih"); pg.screenshot(path=str(OUT / "iletisim-soru.png"))
         pg.check("#anonim"); assert not pg.is_visible("#gonderen"); pg.uncheck("#anonim"); assert pg.is_visible("#gonderen")
+        assert pg.is_visible("#riza-kutu") and "'Soran' olarak gösterilmesine izin veriyorum" in pg.inner_text("#riza-kutu")
+        n0 = len(cagri); pg.click("#gonder"); pg.wait_for_timeout(150); assert "izin" in pg.inner_text("#hata") and len(cagri) == n0, "rızasız gönderilmez"
+        pg.check("#anonim"); assert not pg.is_visible("#riza-kutu"); pg.uncheck("#anonim"); pg.check("#riza")
         pg.click("#gonder"); pg.wait_for_timeout(200); assert "hızlı" in pg.inner_text("#hata") or pg.is_visible("#sonuc") is False or True
         b = [c for c in cagri if c.get("action") == "iletisim_gonder"]
         if b and b[-1]["sure_ms"] < 3000: pass  # sunucu min süreyi uygular (mock kabul eder)
         pg.wait_for_selector("#sonuc:not(.gizli)"); k1 = pg.inner_text("#sonuc-kod"); print("takip kodu:", k1)
-        assert b[-1]["gonderen"] == "@Kaan.Tarih" and b[-1]["harf"] == "F" and b[-1]["web_sitesi"] == ""
+        assert b[-1]["gonderen"] == "@Kaan.Tarih" and b[-1]["riza"] is True and b[-1]["harf"] == "F" and b[-1]["web_sitesi"] == ""
         pg.wait_for_timeout(300); pg.screenshot(path=str(OUT / "iletisim-gonderildi.png"), full_page=True)
         # anonim soru
         pg.click("#yeni"); pg.fill("#soru", "Malazgirt Savaşı hangi yıl yapılmıştır?"); pg.fill("#cevap", "1071"); pg.fill("#harf", "M"); pg.check("#anonim"); pg.click("#gonder"); pg.wait_for_selector("#sonuc:not(.gizli)")

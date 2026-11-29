@@ -247,12 +247,13 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <div class="kp-form">
         <label>Başlık<input type="text" id="kp-baslik" maxlength="60"></label>
         <label>Büyük kanca satırı (" · " öncesi küçük beyaz satır olur)<input type="text" id="kp-kanca" maxlength="60"></label>
-        <label>Bölüm (boş = yazma)<input type="text" id="kp-bolum" maxlength="20" placeholder="ör. 7. BÖLÜM"></label>
+        <label>Bölüm (boş = sıradaki numara)<input type="text" id="kp-bolum" maxlength="20" placeholder="ör. 7. BÖLÜM"></label>
         <label>Arka plan<select id="kp-apl"></select></label>
         <label>Vurgu rengi<div class="kp-renk" id="kp-renk"></div></label>
         <label class="cikar" style="display:flex;font-size:14px"><input type="checkbox" id="kp-halka" checked> Harf halkasını göster</label>
         <div class="mut">Instagram ızgarasında görünen orta kısım:</div>
         <div class="kirp"><div><canvas id="kp-45" width="216" height="270" style="height:135px"></canvas><div class="mut">4:5</div></div><div><canvas id="kp-11" width="216" height="216" style="height:108px"></canvas><div class="mut">1:1</div></div></div>
+        <div class="mut" style="font-weight:700">Açıklama önizleme <small>(kapakla aynı bölüm/kanca)</small></div><div class="kopya"><textarea id="ac-oniz" readonly rows="6"></textarea><button type="button" class="kucuk" data-kopya="ac-oniz">Kopyala</button></div>
         <button class="btn2" id="kp-indir">⬇️ Kapağı indir (JPG 1080×1920)</button>
       </div>
     </div>
@@ -767,7 +768,7 @@ function kpSecenekler() {
   $('kp-renk').innerHTML = KP_RENK[S.tema].map(([h, ad]) => `<button type="button" title="${ad}" data-renk="${h}" style="background:${h}" class="${h === r ? 'on' : ''}"></button>`).join('');
 }
 function kapakAyar() {
-  return { baslik: $('kp-baslik').value.trim(), kanca: $('kp-kanca').value.trim(), bolum: $('kp-bolum').value.trim(), renk: S.kp.renk[S.tema] || KP_RENK[S.tema][0][0],
+  return { baslik: $('kp-baslik').value.trim(), kanca: $('kp-kanca').value.trim(), bolum: $('kp-bolum').value.trim() || kpVars().bolum, renk: S.kp.renk[S.tema] || KP_RENK[S.tema][0][0],
     halka: $('kp-halka').checked, arka_plan: S.kp.apl[S.tema] || S.apl[S.tema] };
 }
 const kpObje = () => { const O = OZO || ozKur(); return { ...kapakAyar(), tema: S.tema, letters: O.letters, nz: O.zor ? O.zor.size : 0 }; };
@@ -777,6 +778,7 @@ function kapakKontrol() {
   const c = $('kapak'), x = c.getContext('2d'); x.setTransform(0.5, 0, 0, 0.5, 0, 0); OZ.kapakCiz(x, o);
   const kirp = (id, h) => { const k = $(id), kx = k.getContext('2d'); kx.drawImage(c, 0, (960 - h / 2) / 2 * 1, 540, h / 2, 0, 0, k.width, k.height); };
   kirp('kp-45', 1350); kirp('kp-11', 1080);
+  const A = aktif(); $('ac-oniz').value = BK.aciklamaYap({ tema: S.tema, n: A.length, nZor: A.filter((q) => q.zor).length, bolum: o.bolum, kanca: o.kanca, soranlar: A.filter((q) => q.soran).map((q) => ({ harf: q.harf, soran: q.soran })) });
 }
 ['kp-baslik', 'kp-kanca', 'kp-bolum'].forEach((id) => $(id).addEventListener('input', () => { S.kp.elle[S.tema + id.slice(3)] = $(id).value; }));
 $('kp-apl').onchange = (e) => { S.kp.apl[S.tema] = e.target.value; };

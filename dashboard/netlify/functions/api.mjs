@@ -436,6 +436,7 @@ async function iletisimGonder(req, b) {
     if (x.soru.length < 8 || !x.cevap) return json({ hata: "Soru ve doğru cevap gerekli" }, 400);
     x.harf = BK.up(T(b.harf, 2)).slice(0, 1) || BK.ilkHarf(x.cevap); if (!BK.ABC.includes(x.harf)) x.harf = BK.ilkHarf(x.cevap);
     x.gonderen = b.anonim ? "anonim" : BK.gonderenNorm(b.gonderen) || "anonim";
+    if (x.gonderen !== "anonim") { if (b.riza !== true) return json({ hata: "İsmin görünmesi için izin kutusunu işaretle (ya da anonim gönder)" }, 400); x.riza = { verildi: true, metin: BK.RIZA_METIN, zaman: x.zaman, ip_hash: ipH }; }
     let tk = null; try { const V = await ilTekrarVeri(); tk = BK.oneriTekrar(x, { ...V, oneriler: (await ilListe()).filter((y) => y.tur === "soru") }); } catch {}
     if (tk) { x.durum = "daha_once_sorulmus"; x.not = tk.tur === "quiz" ? "Bu soru daha önce bir quizde soruldu." : tk.tur === "oneri" ? "Bu soru daha önce önerildi." : "Bu soru zaten soru bankamızda var."; x.tekrar = tk.kaynak; if (tk.eslesen) x.tekrar_eslesen = tk.eslesen; }
     else x.durum = "inceleniyor";
@@ -521,7 +522,7 @@ export default async (req) => {
       }
       case "oneri_liste": { // Hızlı Stüdyo çekmecesi: bekleyen + bankaya eklenen öneriler (telefon/ip yok)
         const L = (await ilListe()).filter((x) => x.tur === "soru" && ["inceleniyor", "bankaya_eklendi"].includes(x.durum));
-        return json({ liste: L.map((x) => ({ kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, gonderen: x.gonderen, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman, goruldu: !!x.goruldu, not: x.not || "", tekrar: x.tekrar || "", tekrar_eslesen: x.tekrar_eslesen || null, gecmis: x.gecmis || [] })) });
+        return json({ liste: L.map((x) => ({ kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, gonderen: BK.soranGoster(x), riza: !!x.riza?.verildi, riza_override: !!x.riza_override, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman, goruldu: !!x.goruldu, not: x.not || "", tekrar: x.tekrar || "", tekrar_eslesen: x.tekrar_eslesen || null, gecmis: x.gecmis || [] })) });
       }
       case "iletisim_guncelle": { // admin: okundu / cevap / öneri düzenle / reddet / daha önce sorulmuş / bankaya ekle
         const st = ilStore(), kod = String(b.kod || "").toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(kod)) return json({ hata: "Geçersiz kod" }, 400);
@@ -533,13 +534,14 @@ export default async (req) => {
         } else if (x.tur === "soru") {
           if (b.soru != null) x.soru = T(b.soru, 200) || x.soru; if (b.cevap != null) x.cevap = T(b.cevap, 60) || x.cevap;
           if (b.harf != null) x.harf = BK.up(T(b.harf, 2)).slice(0, 1) || BK.ilkHarf(x.cevap); if (b.alt != null) x.alt = T(b.alt, 120);
+          if (typeof b.riza_override === "boolean") x.riza_override = b.riza_override;
           if (is === "reddet") { x.durum = "reddedildi"; x.not = T(b.not, 300); }
           else if (is === "tekrar") { x.durum = "daha_once_sorulmus"; x.not = T(b.not, 300) || "Bu soru daha önce sorulmuş."; }
           else if (is === "geri") { x.durum = "inceleniyor"; x.not = ""; }
           else if (is === "bankaya_ekle") {
             let yeni = null;
             await bankaYaz((B) => { const r = BK.bankayaEkle(B, [{ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt, zorluk: "Orta", donem: "Öneri" }], "tarih", [], { birebirAtla: true });
-              if (!r.ozet.eklenen) return false; yeni = r.banka.sorular[r.banka.sorular.length - 1]; yeni.gonderen = x.gonderen || "anonim"; yeni.oneri_kod = x.kod; Object.assign(B, r.banka); }, `Soru bankası: öneri ${x.kod} eklendi`);
+              if (!r.ozet.eklenen) return false; yeni = r.banka.sorular[r.banka.sorular.length - 1]; yeni.gonderen = BK.soranGoster(x); yeni.oneri_kod = x.kod; Object.assign(B, r.banka); }, `Soru bankası: öneri ${x.kod} eklendi`);
             if (!yeni) return json({ hata: "Bankada birebir aynısı var, eklenmedi" }, 409);
             x.durum = "bankaya_eklendi"; x.banka_id = yeni.id; x.not = T(b.not, 300);
           }
@@ -584,7 +586,7 @@ export default async (req) => {
         if (OZ && b.ozel_arka?.cerceve) sc.cerceve = false; // arka planın kendi çerçevesi var: bizim çerçeve çizilmez
         if (b.kapak && typeof b.kapak === "object") { // Kapak kartı → quiz_kapak.py (panel önizlemesiyle aynı çizim)
           const K = b.kapak, t = (x, m) => String(x || "").replace(/\s+/g, " ").trim().slice(0, m);
-          const bolum = /^\d+\.\s*BÖLÜM$/i.test(t(K.bolum, 20)) ? `${Number(n) || t(K.bolum, 20).split(".")[0]}. BÖLÜM` : t(K.bolum, 20);
+          const bolum = t(K.bolum, 20) || `${n}. BÖLÜM`; // kullanıcı ne yazdıysa o (numara değiştirilmez); boşsa sıradaki numara
           sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum, renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: K.halka !== false };
           if (APL[tema].includes(K.arka_plan) || (K.arka_plan === "ozel" && OZ)) sc.kapak.arka_plan = K.arka_plan;
         }

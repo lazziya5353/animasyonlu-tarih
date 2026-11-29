@@ -19,7 +19,8 @@ const crypto = await import("node:crypto"); const TOK = crypto.createHmac("sha25
 const cagir = async (body, ip = "1.2.3.4", tok) => { const r = await api(new Request("http://x/api", { method: "POST", headers: { "content-type": "application/json", "x-nf-client-connection-ip": ip, ...(tok ? { "x-panel-token": tok } : {}) }, body: JSON.stringify(body) })); return [r.status, await r.json()]; };
 let [s, j] = await cagir({ action: "iletisim_gonder", tur: "mesaj", mesaj: "selam", sure_ms: 500 }); assert.equal(s, 400, "çok hızlı");
 [s, j] = await cagir({ action: "iletisim_gonder", tur: "mesaj", mesaj: "selam", sure_ms: 5000, web_sitesi: "spam" }); assert.equal(s, 400, "bal küpü");
-[s, j] = await cagir({ action: "iletisim_gonder", tur: "soru", soru: "<script>x</script>Fatih'in babası kimdir acaba?", cevap: "Uydurmahan Qwe", alt: "<b>not</b>", gonderen: "@Kaan.T", sure_ms: 5000 });
+[s, j] = await cagir({ action: "iletisim_gonder", tur: "soru", soru: "<script>x</script>Fatih'in babası kimdir acaba?", cevap: "Uydurmahan Qwe", alt: "<b>not</b>", gonderen: "@Kaan.T", sure_ms: 5000 }, "7.7.7.7"); assert.equal(s, 400, "isim var, rıza yok → red"); assert.match(j.hata, /izin/);
+[s, j] = await cagir({ action: "iletisim_gonder", tur: "soru", soru: "<script>x</script>Fatih'in babası kimdir acaba?", cevap: "Uydurmahan Qwe", alt: "<b>not</b>", gonderen: "@Kaan.T", riza: true, sure_ms: 5000 });
 assert.equal(s, 200, JSON.stringify(j)); assert.match(j.kod, /^[A-HJKMNP-Z2-9]{6}$/); assert.equal(j.durum, "inceleniyor"); const kodS = j.kod;
 const b0 = B.sorular[3];
 [s, j] = await cagir({ action: "iletisim_gonder", tur: "soru", soru: b0.soru, cevap: b0.cevap, anonim: true, gonderen: "@gizli", sure_ms: 5000 }); assert.equal(j.durum, "daha_once_sorulmus", "bankada var"); const kodT = j.kod;
@@ -39,6 +40,7 @@ const S0 = j.liste.find((x) => x.kod === kodS); assert.equal(S0.gonderen, "@kaan
 [s, j] = await cagir({ action: "iletisim_guncelle", kod: kodS, is: "goruldu" }, "1.1.1.1", TOK); assert.ok(j.kayit.goruldu); assert.equal(j.kayit.durum, "inceleniyor"); assert.equal(j.kayit.gecmis.at(-1).olay, "goruldu");
 [s, j] = await cagir({ action: "iletisim_guncelle", kod: kodR, is: "goruldu" }, "1.1.1.1", TOK); assert.equal(j.kayit.durum, "okundu");
 [s, j] = await cagir({ action: "iletisim_sayac" }, "1.1.1.1", TOK); assert.equal(j.oneri_yeni, 0); assert.equal(j.oneri_bekleyen, 1); assert.equal(j.reklam_yeni, 0); assert.equal(j.toplam, 3);
+[s, j] = await cagir({ action: "iletisim_liste", tur: "soru" }, "1.1.1.1", TOK); { const R = j.liste.find((x) => x.kod === kodS).riza; assert.equal(R.verildi, true); assert.equal(R.metin, "Kullanıcı adımın/ismimin videoda ve açıklamada 'Soran' olarak gösterilmesine izin veriyorum."); assert.ok(R.zaman && R.ip_hash); assert.ok(!j.liste.find((x) => x.kod === kodT).riza, "anonimde rıza yok"); }
 [s, j] = await cagir({ action: "iletisim_liste", tur: "mesaj" }, "1.1.1.1", TOK); assert.ok(j.liste.find((x) => x.kod === kodR).telefon.includes("0555"), "admin telefonu görür");
 [s, j] = await cagir({ action: "iletisim_guncelle", kod: kodR, is: "cevap", cevap: "Teşekkürler, dönüş yapacağız." }, "1.1.1.1", TOK); assert.equal(j.kayit.durum, "cevaplandi"); assert.equal(j.kayit.gecmis.at(-1).metin, "Teşekkürler, dönüş yapacağız.");
 [s, j] = await cagir({ action: "iletisim_guncelle", kod: kodS, is: "reddet", not: "Bilgi doğrulanamadı" }, "1.1.1.1", TOK); assert.equal(j.kayit.durum, "reddedildi");
@@ -50,8 +52,10 @@ const Q = [["A", "Ankara hangi yıl başkent oldu?", "ANKARA"], ["B", "Bursa'yı
 [s, j] = await cagir({ action: "studyo_olustur", tema: "tarih", ses: "ahmet", sorular: Q, kapak: { baslik: "", kanca: "{n} SORU · KAÇINI BİLECEKSİN?", bolum: "7. BÖLÜM" } }, "1.1.1.1", TOK);
 assert.equal(s, 200, JSON.stringify(j)); const SC = JSON.parse(yazilan[`projects/${j.slug}/script.json`]);
 assert.equal(SC.sahneler[3].soran, "@kaan.t"); assert.ok(!SC.sahneler[5].soran, "anonim yazılmaz");
-assert.equal(SC.kapak.bolum, "1. BÖLÜM"); assert.ok(SC.aciklama.startsWith("1. BÖLÜM · 4 SORU"), SC.aciklama); assert.match(SC.aciklama, /1 ZOR/); assert.match(SC.aciklama, /harfi sorusu: @kaan\.t/);
+assert.equal(SC.kapak.bolum, "7. BÖLÜM", "kullanıcının yazdığı bölüm değişmez"); assert.ok(SC.aciklama.startsWith("7. BÖLÜM · 4 SORU"), SC.aciklama); assert.match(SC.aciklama, /1 ZOR/); assert.match(SC.aciklama, /harfi sorusu: @kaan\.t/);
 [s, j] = await cagir({ action: "studyo_olustur", tema: "tarih", ses: "ahmet", sorular: Q }, "1.1.1.1", TOK); const SC2 = JSON.parse(yazilan[`projects/${j.slug}/script.json`]); assert.equal(SC2.bolum_no, 1); assert.ok(SC2.aciklama.startsWith("1. BÖLÜM"));
+[s, j] = await cagir({ action: "studyo_olustur", tema: "tarih", ses: "ahmet", sorular: Q, kapak: { baslik: "B", kanca: "Bunu bilen yok", bolum: "Özel Bölüm" } }, "1.1.1.1", TOK); { const S3 = JSON.parse(yazilan[`projects/${j.slug}/script.json`]); assert.equal(S3.kapak.bolum, "Özel Bölüm"); assert.equal(S3.aciklama.split("\n")[0], "ÖZEL BÖLÜM · BUNU BILEN YOK".replace("BILEN", "BİLEN")); }
+[s, j] = await cagir({ action: "studyo_olustur", tema: "tarih", ses: "ahmet", sorular: Q, kapak: { baslik: "B", kanca: "K", bolum: "" } }, "1.1.1.1", TOK); { const n = j.slug.split("-").pop(), S4 = JSON.parse(yazilan[`projects/${j.slug}/script.json`]); assert.equal(S4.kapak.bolum, `${n}. BÖLÜM`, "boş → sıradaki numara"); assert.ok(S4.aciklama.startsWith(`${n}. BÖLÜM · K`)); }
 console.log(SC.aciklama);
 await srv.stop(); console.log("iletisim_api.test: tamam");
 process.exit(0);

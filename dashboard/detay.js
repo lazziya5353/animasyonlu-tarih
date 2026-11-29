@@ -37,6 +37,7 @@
       <span>Takip kodu</span><div><b style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em">${esc(x.kod)}</b> <button type="button" data-dt="kopya" style="margin-left:6px;padding:2px 8px;border-radius:7px;border:1px solid var(--cizgi,var(--line));background:none;color:inherit;cursor:pointer;font-size:12px">📋</button></div>
       <span>Tarih</span><div>${esc(tarih(x.zaman))}</div>
       <span>${soru ? "Soran" : x.tur === "reklam" ? "Firma" : "Gönderen"}</span><div><b>${esc(kim)}</b></div>
+      ${soru ? `<span>İzin</span><div>${kim === "anonim" ? "Anonim" : x.riza?.verildi ? `✅ Gösterim izni verdi — ${esc(tarih(x.riza.zaman))}<div style="font-size:12px;color:var(--mut)">“${esc(x.riza.metin || "")}”</div>` : `⚠️ İzin kaydı yok <small style="color:var(--mut)">(videoda/açıklamada anonim)</small><label style="display:block;font-size:13px;margin-top:4px"><input type="checkbox" data-a="riza_override" ${x.riza_override ? "checked" : ""}> Yönetici onayı: Soran olarak göster</label>`}</div>` : ""}
       ${x.instagram ? `<span>Instagram</span><div>${esc(x.instagram)}</div>` : ""}
       ${x.telefon ? `<span>📞 Telefon</span><div><a href="tel:${esc(x.telefon)}">${esc(x.telefon)}</a> <small style="color:var(--mut)">(yalnız yönetici görür)</small></div>` : ""}
       ${x.banka_id ? `<span>Banka id</span><div>${esc(x.banka_id)}</div>` : ""}
@@ -71,10 +72,10 @@
       const b = e.target.closest("[data-dt]"); if (!b) return; const is = b.dataset.dt; const X = acik.x;
       if (is === "kapat") return kapat();
       if (is === "kopya") { navigator.clipboard?.writeText(X.kod); b.textContent = "✓"; return; }
-      const v = (a) => ic.querySelector(`[data-a="${a}"]`)?.value, m = ic.querySelector("#dt-msj");
-      if (is === "liste") { o.listeyeEkle({ ...X, harf: v("harf") || X.harf, soru: v("soru") || X.soru, cevap: v("cevap") || X.cevap, alt: v("alt") ?? X.alt }); o.listede = true; m.className = "dt-msj o"; m.textContent = "✓ Listeye eklendi"; b.textContent = "✓ Listede"; return; }
+      const v = (a) => ic.querySelector(`[data-a="${a}"]`)?.value, ov = ic.querySelector('[data-a="riza_override"]'), izinli = X.riza === true || X.riza?.verildi === true || (ov ? ov.checked : X.riza_override === true), m = ic.querySelector("#dt-msj");
+      if (is === "liste") { o.listeyeEkle({ ...X, gonderen: izinli ? X.gonderen : "anonim", harf: v("harf") || X.harf, soru: v("soru") || X.soru, cevap: v("cevap") || X.cevap, alt: v("alt") ?? X.alt }); o.listede = true; m.className = "dt-msj o"; m.textContent = "✓ Listeye eklendi"; b.textContent = "✓ Listede"; return; }
       if (is === "reddet" && !String(v("not") || "").trim() && !confirm("Not yazmadan reddedilsin mi?")) return;
-      const body = X.tur === "soru" ? { kod: X.kod, is: is === "kaydet" ? "" : is, harf: v("harf"), soru: v("soru"), cevap: v("cevap"), alt: v("alt"), not: v("not") } : { kod: X.kod, is, cevap: v("cevap") };
+      const body = X.tur === "soru" ? { kod: X.kod, is: is === "kaydet" ? "" : is, harf: v("harf"), soru: v("soru"), cevap: v("cevap"), alt: v("alt"), not: v("not"), ...(ov ? { riza_override: ov.checked } : {}) } : { kod: X.kod, is, cevap: v("cevap") };
       b.disabled = true; m.className = "dt-msj"; m.textContent = "Kaydediliyor…";
       try { const j = await o.api("iletisim_guncelle", body); acik.x = j.kayit; o.sonra?.(j.kayit); ciz();
         const m2 = ic.querySelector("#dt-msj"); m2.className = "dt-msj o"; m2.textContent = is === "bankaya_ekle" ? `✓ Bankaya eklendi (${j.kayit.banka_id})` : is === "cevap" ? "✓ Cevap gönderildi" : "✓ Kaydedildi"; }

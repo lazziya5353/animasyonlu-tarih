@@ -208,6 +208,9 @@ export function oneriTekrar(o, { banka, yedek, eski = [], oneriler = [] } = {}) 
 }
 // video açıklaması (caption): bölüm (kapakla aynı), kapak kancası, soru + ZOR sayısı, soru önerenlere teşekkür, iletişim linki
 export const ILETISIM_URL = 'https://animasyonlu-tarih.netlify.app/iletisim';
+export const RIZA_METIN = "Kullanıcı adımın/ismimin videoda ve açıklamada 'Soran' olarak gösterilmesine izin veriyorum.";
+// Soran yalnız rıza (veya yönetici elle onayı) varsa gösterilir; rızasız eski kayıt = anonim
+export function soranGoster(x) { const g = gonderenNorm(x?.gonderen); if (!g || g === 'anonim') return 'anonim'; return (x.riza?.verildi === true || x.riza_override === true) ? g : 'anonim'; }
 export function aciklamaYap({ tema = 'tarih', n, nZor = 0, bolum = '', kanca = '', soranlar = [], link = ILETISIM_URL } = {}) {
   const spor = tema === 'spor', k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim();
   // soranlar: ["@a"] veya [{harf:"G", soran:"@a"}] — harf varsa "G harfi sorusu: @a" yazilir

@@ -76,6 +76,7 @@
       </div>
       <label>Alt bilgi / kaynak <small>(isteğe bağlı)</small><input type="text" id="alt" maxlength="120" placeholder="ör. 29 Mayıs 1453"></label>
       <label id="gonderen-kutu">Instagram kullanıcı adı veya isim <small>(isteğe bağlı, videoda “Soran: …” olarak yazar)</small><input type="text" id="gonderen" maxlength="40" placeholder="@kullaniciadi"></label>
+      <label class="onay gizli" id="riza-kutu"><input type="checkbox" id="riza"> <span id="riza-metin">Kullanıcı adımın/ismimin videoda ve açıklamada 'Soran' olarak gösterilmesine izin veriyorum.</span> <b style="color:#e66">*</b></label>
       <label class="onay"><input type="checkbox" id="anonim"> Adımın görünmesini istemiyorum</label>
     </div>
 
@@ -139,7 +140,9 @@
   });
   $("cevap").addEventListener("input", () => { if (!harfElle) $("harf").value = ilkHarf($("cevap").value); });
   $("harf").addEventListener("input", () => { harfElle = !!$("harf").value; $("harf").value = up($("harf").value).slice(0, 1); });
-  $("anonim").addEventListener("change", () => $("gonderen-kutu").classList.toggle("gizli", $("anonim").checked));
+  const rizaGuncelle = () => { const g = !$("anonim").checked && !!$("gonderen").value.trim(); $("riza-kutu").classList.toggle("gizli", !g); };
+  $("anonim").addEventListener("change", () => { $("gonderen-kutu").classList.toggle("gizli", $("anonim").checked); rizaGuncelle(); });
+  $("gonderen").addEventListener("input", rizaGuncelle);
   $("m-anonim").addEventListener("change", () => $("isim-kutu").classList.toggle("gizli", $("m-anonim").checked));
 
   function veri() {
@@ -148,7 +151,9 @@
       if (v("soru").length < 8) return "Soruyu yaz (en az 8 karakter).";
       if (!v("cevap")) return "Doğru cevabı yaz.";
       const h = up(v("harf")) || ilkHarf(v("cevap")); if (!ABC.includes(h)) return "Harf Türk alfabesinden bir harf olmalı.";
-      return { soru: v("soru"), cevap: v("cevap"), harf: h, alt: v("alt"), anonim: $("anonim").checked, gonderen: $("anonim").checked ? "" : v("gonderen") };
+      const ad = $("anonim").checked ? "" : v("gonderen");
+      if (ad && !$("riza").checked) return "İsminin videoda görünmesi için izin kutusunu işaretle (ya da anonim gönder).";
+      return { soru: v("soru"), cevap: v("cevap"), harf: h, alt: v("alt"), anonim: !ad, gonderen: ad, ...(ad ? { riza: true } : {}) };
     }
     if (tur === "mesaj") { if (v("mesaj").length < 2) return "Mesajını yaz."; return { mesaj: v("mesaj"), anonim: $("m-anonim").checked, isim: $("m-anonim").checked ? "" : v("isim") }; }
     if (!v("firma")) return "Firma adını yaz."; if (v("r-mesaj").length < 2) return "Mesajını yaz.";
@@ -164,7 +169,7 @@
       $("sonuc-kod").textContent = j.kod;
       $("sonuc-durum").textContent = j.durum === "daha_once_sorulmus" ? "Bu soru daha önce sorulmuş görünüyor, yine de teşekkürler! 🙏" : "Teşekkürler, inceleyeceğiz.";
       $("form").classList.add("gizli"); $("sonuc").classList.remove("gizli");
-      $("form").reset(); harfElle = false; $("gonderen-kutu").classList.remove("gizli"); $("isim-kutu").classList.remove("gizli");
+      $("form").reset(); harfElle = false; $("gonderen-kutu").classList.remove("gizli"); rizaGuncelle(); $("isim-kutu").classList.remove("gizli");
       $("sonuc").scrollIntoView({ behavior: "smooth", block: "center" }); yukle();
     } catch (err) { $("hata").textContent = err.message; }
     finally { $("gonder").disabled = false; $("gonder").textContent = "Gönder"; }

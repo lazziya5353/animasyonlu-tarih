@@ -22,6 +22,9 @@ assert.equal(BK.oneriTekrar(yeni, V), null, "yeni öneri temiz");
 assert.equal(BK.oneriTekrar(yeni, { ...V, oneriler: [{ kod: "ABC234", ...yeni, durum: "inceleniyor" }] })?.tur, "oneri");
 assert.equal(BK.oneriTekrar(yeni, { ...V, oneriler: [{ kod: "ABC234", ...yeni, durum: "reddedildi" }] }), null, "reddedilen sayılmaz");
 // açıklama
+// rıza: eski kayıt (rızasız) anonim; rıza veya yönetici onayı varsa gösterilir
+assert.equal(BK.soranGoster({ gonderen: "@eski" }), "anonim"); assert.equal(BK.soranGoster({ gonderen: "@x", riza: { verildi: true } }), "@x");
+assert.equal(BK.soranGoster({ gonderen: "@y", riza_override: true }), "@y"); assert.equal(BK.soranGoster({ gonderen: "anonim", riza: { verildi: true } }), "anonim");
 const a = BK.aciklamaYap({ tema: "tarih", n: 22, nZor: 3, bolum: "9. BÖLÜM", kanca: "{n} SORU · KAÇINI BİLECEKSİN?", soranlar: ["@a", "anonim", "@B", "@a"] });
 console.log(a);
 assert.ok(a.startsWith("9. BÖLÜM · 22 SORU · KAÇINI BİLECEKSİN?"));
