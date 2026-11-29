@@ -573,7 +573,7 @@ $('apl').addEventListener('click', async (e) => {
   if (b.dataset.apl === 'ozel' && S.ozel[S.tema]) OZ.ozelAyarla(await ozelResim(S.ozel[S.tema].url), S.karartma);
   kpImza = ''; aplCiz();
 });
-function temaUygula() { const O = S.ozel[S.tema]; if (O) ozelResim(O.url).then((im) => { OZ.ozelAyarla(im, S.karartma); kpImza = ''; }); else OZ.ozelAyarla(null); aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); }
+function temaUygula() { const O = S.ozel[S.tema]; if (O) ozelResim(O.url).then((im) => { OZ.ozelAyarla(im, S.karartma); kpImza = ''; }); else OZ.ozelAyarla(null); aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); gecmisCiz(); if (S.sonHazir) sonGeriYukle(); }
 secimKur('sayfa', 'tema', temaUygula);
 secimKur('cevapoku', 'cevapoku', ciz);
 secimKur('format', 'format', () => { document.body.classList.toggle('fmt-kart', kartF()); if (kartF() && S.ses === 'kendi') $('ses').querySelector('[data-v="ahmet"]').click(); S.Q = ayir($('metin').value); OZK = null; kpImza = ''; ciz(); });
@@ -598,7 +598,7 @@ $('olustur').addEventListener('click', async () => {
       if (n > 8) throw new Error('Ses dosyası çok büyük (en çok ~25 MB)');
       for (let i = 0; i < n; i++) { durumGoster(j.slug, 'sirada', `Ses yükleniyor ${i + 1}/${n}…`); await api('quiz_ses_yukle', { slug: j.slug, ext, i, n, base64: b.slice(i * P, (i + 1) * P) }); }
     }
-    localStorage.setItem('hs_son', j.slug);
+    localStorage.setItem('hs_son', j.slug); localStorage.setItem('hs_son_' + S.tema, j.slug); S.sonGoster = j.slug;
     durumGoster(j.slug, 'sirada', 'GitHub\'a gönderildi, sırada…'); izle(j.slug);
   } catch (e) { durumGoster('', 'hata', '❌ ' + e.message); }
   S.gonderiliyor = false; sureCiz();
@@ -712,11 +712,28 @@ $('sonuc').addEventListener('change', async (e) => {
   if (m[1] === 'yuklendi') { try { const j = await api('studyo_yayinlandi', { slug: S.durum.slug, geri: !e.target.checked }); S.durum.yayin = j.yayin; $('pk-m').textContent = j.yayin.yayinlandi ? '✓ Yayınlandı olarak işaretlendi; sonraki bölüm numarası buna göre.' : 'Yayın işareti kaldırıldı.'; bolumYukle(); } catch (er) { $('pk-m').textContent = '❌ ' + er.message; } }
 });
 $('kp-indir').addEventListener('click', () => pkIsaretle('kapak'));
+const sqTema = (q) => q.tema === 'spor' || /-spor(-|$)/.test(q.slug) ? 'spor' : 'tarih';
+const sqGun = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(t ? new Date(t) : new Date());
+const SQ_IKON = { 'her-harfe': '🔤', 'dogru-yanlis': '✅', 'soz-kimin': '💬', 'harflerden-bul': '🧩' };
+function sqDurum(q) { const r = q.run; if (q.yayinlandi) return ['yayınlandı', '#5aa9ff']; if (r && r.status !== 'completed') return ['üretiliyor', 'var(--gold,#e0b040)'];
+  if (r && r.conclusion === 'failure' && (!q.zaman || new Date(r.started) > new Date(q.zaman))) return ['hata', 'var(--err,#e55)']; return q.mp4 ? ['hazır', '#1fd17a'] : ['taslak', '#888']; }
+function gecmisCiz() {
+  const L = (S.quizler || []).filter((q) => sqTema(q) === S.tema).map((q) => ({ q, t: q.zaman || q.run?.updated || q.run?.started || q.olusturma || null })).sort((a, b) => new Date(b.t || 0) - new Date(a.t || 0)).slice(0, 20);
+  if (!S.quizler) return; if (!L.length) { $('gecmis').textContent = 'Bu sayfada henüz quiz yok'; return; }
+  const bug = sqGun(), dun = sqGun(Date.now() - 864e5); let son = null, h = '';
+  for (const { q, t } of L) {
+    const g = t ? sqGun(t) : '', bas = !t ? 'Tarihsiz' : g === bug ? 'Bugün' : g === dun ? 'Dün' : new Date(t).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' });
+    if (bas !== son) { h += `<h4 class="sq-gun" style="margin:10px 0 2px;font-size:12px;color:var(--v);text-transform:uppercase;letter-spacing:.5px">${bas}</h4>`; son = bas; }
+    const ik = Object.entries(SQ_IKON).find(([k]) => q.slug.startsWith(k))?.[1] || '🧠', [da, renk] = sqDurum(q);
+    h += `<div data-sqslug="${esc(q.slug)}"><span>${ik} ${esc(q.bolum || q.baslik)} <span class="mut">(${q.soru} soru · ${esc(q.format_ad || '')})</span></span><span><b class="sq-roz" style="background:${renk};color:#000;border-radius:8px;padding:1px 7px;font-size:11px">${da}</b> ${q.mp4 ? `<a href="${esc(q.mp4)}" target="_blank" rel="noopener">indir</a> · ` : ''}<a href="#" data-izle="${esc(q.slug)}">durum</a></span></div>`;
+  }
+  $('gecmis').innerHTML = h;
+}
 async function gecmisYukle() {
   try {
-    const T0 = ((await api('quiz_liste')).quizler || []).filter((q) => q.slug.startsWith('her-harfe-')), L = T0.slice(0, 8);
+    const T = (await api('quiz_liste')).quizler || [], T0 = T.filter((q) => q.slug.startsWith('her-harfe-'));
     S.sonNo = {}; T0.forEach((q) => { const m = q.slug.match(/her-harfe-(tarih|spor)-(\d+)$/); if (m) S.sonNo[m[1]] = Math.max(S.sonNo[m[1]] || 0, +m[2]); });
-    $('gecmis').innerHTML = L.map((q) => `<div><span>${q.tema === 'spor' ? '⚽' : '🏛️'} ${esc(q.baslik)} <span class="mut">(${q.soru} soru)</span></span><span>${q.mp4 ? `<a href="${esc(q.mp4)}" target="_blank" rel="noopener">indir</a> · ` : ''}<a href="#" data-izle="${esc(q.slug)}">durum</a></span></div>`).join('') || 'Henüz yok';
+    S.quizler = T; gecmisCiz();
   } catch (e) { $('gecmis').textContent = 'Liste alınamadı: ' + e.message; }
 }
 $('gecmis').addEventListener('click', (e) => { const s = e.target.dataset.izle; if (!s) return; e.preventDefault(); durumGoster(s, 'sirada', 'Bakılıyor…'); izle(s); });
@@ -1059,7 +1076,12 @@ function sqKatla(k) { $('sq-ic').hidden = k; $('sq-katla').textContent = k ? '�
 $('sq-bas').onclick = () => sqKatla(!$('sq-ic').hidden); sqKatla(localStorage.getItem('hs_sonquiz_katli') !== '0'); igkYukle(); bolumYukle();
 temaUygula(); taslakYukle(); oneriYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
-const son = localStorage.getItem('hs_son'); if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); }
+function sonGeriYukle() { // seçili sayfanın son projesi (eski tek anahtar hs_son, slug'dan sayfası tutuyorsa)
+  const e = localStorage.getItem('hs_son'), son = localStorage.getItem('hs_son_' + S.tema) || (e && sqTema({ slug: e }) === S.tema ? e : null);
+  if (son === S.sonGoster) return; S.sonGoster = son;
+  if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); } else { clearInterval(S.izle); S.durum = null; $('durum-kart').classList.add('gizli'); $('sonuc').innerHTML = ''; }
+}
+sonGeriYukle(); S.sonHazir = true;
 </script>
 </body>
 </html>

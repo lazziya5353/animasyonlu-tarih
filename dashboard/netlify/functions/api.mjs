@@ -434,7 +434,8 @@ async function quizListe() {
     const run = runs.filter((r) => (r.display_title || "").endsWith(`· ${slug}`) || r.display_title === slug).sort((x, y) => new Date(y.created_at) - new Date(x.created_at))[0];
     const o = { slug, format, format_ad: QSEMA[format]?.ad || format, baslik: sc.baslik || slug, soru, tema: sc.tema === "spor" || /-spor(-|$)/.test(slug) ? "spor" : "tarih",
       workflow: qWfKey(format), release: !!R, mp4: a("video.mp4")?.browser_download_url || null, kapak: a("kapak.jpg")?.browser_download_url || null, zaman: R?.published_at || null, run: null,
-      aciklama: sc.aciklama || "", hashtagler: sc.hashtagler || "", sabit_yorum: sc.sabit_yorum || "" };
+      aciklama: sc.aciklama || "", hashtagler: sc.hashtagler || "", sabit_yorum: sc.sabit_yorum || "",
+      bolum: sc.kapak?.bolum || (sc.bolum_no ? `${sc.bolum_no}. BÖLÜM` : ""), yayinlandi: !!sc.yayinlandi, olusturma: sc.olusturma || sc.tarih || null };
     if (run) {
       o.run = { id: run.id, status: run.status, conclusion: run.conclusion, started: run.run_started_at || run.created_at, updated: run.updated_at, url: run.html_url };
       const yeni = !R || new Date(run.created_at) > new Date(R.published_at);
