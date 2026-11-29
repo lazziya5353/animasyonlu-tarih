@@ -46,6 +46,12 @@
   .etiket { font-size: 11px; color: var(--mut); }
   .uyar { grid-column: 2; font-size: 12.5px; color: #f0c955; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .uyar.kirmizi { color: #ff8a80; }
+  .durum { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; }
+  .durum .ds-say { font-weight: 700; margin-right: 4px; }
+  .durum .ds-say.iyi { color: #2fa35f; } .durum .ds-say.kotu { color: #e0524a; }
+  .durum .dr { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--cizgi); max-width: 100%; cursor: default; }
+  .durum .dr b { font-weight: 800; } .durum .dr.ok b { color: #2fa35f; } .durum .dr.no { border-color: #e0524a; } .durum .dr.no b { color: #e0524a; } .durum .dr.cik { opacity: .5; }
+  .durum .dr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 9em; }
   .kucuk { font-size: 12px; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--cizgi); background: #ffffff10; color: var(--yazi); cursor: pointer; }
   .alt { grid-column: 2; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--mut); }
   label.cikar { display: flex; gap: 5px; align-items: center; cursor: pointer; color: var(--yazi); }
@@ -227,6 +233,7 @@
 A - Ankara'nın başkent olduğu yıl? - ANKARA - 13 Ekim 1923
 B | Soru metni | BURSA | alt bilgi
 C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
+    <div id="durum" class="durum gizli" aria-live="polite"></div>
     <div class="mut" style="margin-top:6px">Cevap o harfle başlamalı. Cevap uzunsa göbekte kısa hali yazar, tam adı alt bilgiye geçer (aşağıda düzeltebilirsin). <b>Harfe dokun</b> (ya da ZOR düğmesi) → o soru <b>ZOR</b> olur (en çok 4; süre eklenmez).</div>
     <div class="katla" data-katla="liste" data-acik="1">📋 Soru listesi</div>
     <div id="liste" class="liste"></div>
@@ -512,7 +519,23 @@ function ciz() {
   $('satir-say').textContent = `${OS.length} satır olmalı.`;
 }
 const dkSn = (t) => { t = Math.round(t); return t > 60 ? `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')} (${t} sn)` : `${t} sn`; };
+// her sorunun mevcut doğrulamaya (q.hata / q.tekrar) göre ✓ / ✗ özeti — kuralları değiştirmez, sadece gösterir
+function durumCiz() {
+  const D = $('durum'); if (!D) return;
+  if (!S.Q.length) { D.classList.add('gizli'); D.innerHTML = ''; return; }
+  const A = aktif(); let ok = 0;
+  const satir = S.Q.map((q) => {
+    const ad = kartF() ? (q.soru || '').slice(0, 24) || '(boş)' : q.harf;
+    if (q.cik) return `<span class="dr cik" title="Çıkarıldı">– <span>${esc(ad)}</span></span>`;
+    const neden = q.hata || (q.tekrar && !q.tamam ? 'Daha önce sorulmuş — karar ver' : '');
+    if (!neden) { ok++; return `<span class="dr ok" title="Uygun"><b>✓</b> <span>${esc(ad)}</span></span>`; }
+    return `<span class="dr no" title="${esc(neden)}"><b>✗</b> <span>${esc(ad)}</span></span>`;
+  }).join('');
+  D.classList.remove('gizli');
+  D.innerHTML = `<span class="ds-say ${ok === A.length ? 'iyi' : 'kotu'}">${ok}/${A.length} uygun</span>` + satir;
+}
 function sureCiz() {
+  durumCiz();
   const A = aktif(), el = $('sure'), btn = $('olustur'), engel = [];
   if (!A.length) { el.className = 'sure'; el.textContent = 'Soru yok'; btn.disabled = true; $('engel').textContent = ''; return; }
   const n = toplamSure(A, false), s = toplamSure(A, true);
