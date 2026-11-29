@@ -28,6 +28,35 @@ def sig(d, t, ad, s, mw, smin=30):
     while s > smin and d.textlength(t, font=F(ad, s)) > mw: s -= 2
     return F(ad, s)
 
+IPUCU = ("bas", "bas_orta", "ilk_kelime", "rastgele")   # "kapali" / yok = gosterme
+def ipucu_metin(cev, preset, k):
+    """Bu Soz Kimin? ipucu: hucre listesi [(karakter, goster)] ; kelime arasi (" ", True). onizleme.mjs ipucuMetin ile AYNI."""
+    if preset not in IPUCU: return None
+    c = " ".join(str(cev or "").split()); lo = c.replace("I", "ı").replace("İ", "i").lower()
+    if not c or len(c) > 24 or any(x in lo for x in ("belirsiz", "bilinmiyor", "anonim")): return None
+    c = H.up(c); ws = c.split(" "); h = (k + 1) & 0xFFFFFFFF
+    for ch in c: h = (h*31 + ord(ch)) & 0xFFFFFFFF
+    out = []
+    for j, w in enumerate(ws):
+        L = [i for i, ch in enumerate(w) if ch.isalpha()]; goster = set()
+        if L:
+            if preset == "bas" or (preset in ("bas_orta", "ilk_kelime") and j == 0): goster = {L[0]}
+            elif preset == "bas_orta": goster = {L[len(L)//2]}
+            elif preset == "rastgele": goster = {L[((h + j*7919) & 0xFFFFFFFF) % len(L)]}
+        if j: out.append((" ", True))
+        out += [(ch, (not ch.isalpha()) or i in goster) for i, ch in enumerate(w)]
+    return out
+
+def ipucu_ciz(d, hs, y):
+    s = 56
+    while s > 26 and len(hs)*s*0.8 > 960: s -= 2
+    f = F("Montserrat-900", s); cw = s*0.8; x = CX - len(hs)*cw/2
+    for ch, g in hs:
+        if ch == " ": pass
+        elif g: d.text((x + cw/2, y), ch, font=f, fill=H.GOLD, anchor="ms")
+        else: d.line([(x + cw*0.14, y + 4), (x + cw*0.86, y + 4)], fill=WHITE, width=max(3, s//12))
+        x += cw
+
 def zemin(bg, fmt):
     im = H.base(bg, baslik=False); d = ImageDraw.Draw(im); l1, l2 = BASLIK[fmt]
     ct(d, 235, l1, F("Montserrat-900", 44), WHITE, 9); ct(d, 340, l2, sig(d, l2, "Cinzel-700", 92, 1000), H.GOLD)
@@ -41,24 +70,24 @@ def satirlar(d, t, ad, s0, mw, maxl, smin=30):
 
 def kart(im, fmt, q, k, n):
     d = ImageDraw.Draw(im, "RGBA")
-    d.text((CX, 545), f"{k} / {n}", font=F("Montserrat-900", 40), fill=H.GOLD, anchor="ms")
-    d.rounded_rectangle((90, 600, 990, 1160), 40, fill=(0, 0, 0, 120), outline=H.GOLD + (255,), width=3)
+    d.text((CX, 532), f"{k} / {n}", font=F("Montserrat-900", 44), fill=H.GOLD, anchor="ms")
+    d.rounded_rectangle((50, 565, 1030, 1215), 44, fill=(0, 0, 0, 120), outline=H.GOLD + (255,), width=3)
     if fmt == "soz_kimin":
         qf = F("Cinzel-700", 210)
-        d.text((130, 790), "“", font=qf, fill=H.GOLD + (200,), anchor="ls"); d.text((950, 1200), "”", font=qf, fill=H.GOLD + (200,), anchor="rs")
-        f, ls = satirlar(d, q["soz"], "Cinzel-700", 64, 740, 5, 34)
-    else: f, ls = satirlar(d, q["ifade"], "Montserrat-700", 58, 780, 6, 32)
-    h = int(f.size*1.28); y = 880 - h*len(ls)/2
+        d.text((88, 775), "“", font=qf, fill=H.GOLD + (200,), anchor="ls"); d.text((992, 1290), "”", font=qf, fill=H.GOLD + (200,), anchor="rs")
+        f, ls = satirlar(d, q["soz"], "Cinzel-700", 78, 840, 6, 36)
+    else: f, ls = satirlar(d, q["ifade"], "Montserrat-700", 70, 880, 7, 34)
+    h = int(f.size*1.28); y = 890 - h*len(ls)/2
     for l in ls: d.text((CX, y), l, font=f, fill=WHITE, anchor="mt"); y += h
 
 def zamanlayici(im, p):
-    d = ImageDraw.Draw(im); r = 74; y = 1400
+    d = ImageDraw.Draw(im); r = 74; y = 1510
     d.ellipse((CX-r, y-r, CX+r, y+r), outline=(90, 80, 70), width=10)
     d.arc((CX-r, y-r, CX+r, y+r), -90, -90 + 360*min(1, p), fill=(200, 60, 50), width=10)
 
 def aciklama_ciz(d, t, y0):
     if not t: return
-    f, ls = satirlar(d, t, "Montserrat-700", 36, 860, 3, 24)
+    f, ls = satirlar(d, t, "Montserrat-700", 40, 920, 3, 26)
     for i, l in enumerate(ls): d.text((CX, y0 + i*int(f.size*1.3)), l, font=f, fill=KREM, anchor="mt")
 
 def cevap(im, fmt, q, dt):
@@ -78,16 +107,17 @@ def cevap(im, fmt, q, dt):
         for l in ls: d.text((CX, y), l, font=f, fill=H.GOLD + (255,), anchor="lt" if False else "mt"); y += int(f.size*1.18)
     if sc != 1: lay = lay.resize((int(W*sc), int(lay.height*sc)), Image.LANCZOS)
     if al < 1: lay.putalpha(lay.getchannel("A").point(lambda v: int(v*al)))
-    im.paste(lay, (CX - lay.width//2, 1205 - (lay.height - 420)//2), lay)
-    d = ImageDraw.Draw(im); y = 1560
+    im.paste(lay, (CX - lay.width//2, 1130 - (lay.height - 420)//2), lay)
+    d = ImageDraw.Draw(im, "RGBA"); y = 1480
     if fmt == "soz_kimin" and q.get("yanlis"):
-        t = f"Sanılan: {q['yanlis']}"; f = sig(d, t, "Montserrat-900", 40, 820, 24); tw = d.textlength(t, font=f)
-        d.text((CX - 30, 1535), t, font=f, fill=KIRMIZI, anchor="ms")
+        t = f"Sanılan: {q['yanlis']}"; f = sig(d, t, "Montserrat-900", 58, 840, 30); tw = d.textlength(t, font=f); s = f.size; yb = 1520
+        d.rounded_rectangle((CX - 30 - tw/2 - 30, yb - s*0.95, CX - 30 + tw/2 + 30 + 60, yb + s*0.3), 22, fill=(0, 0, 0, 150), outline=KIRMIZI + (255,), width=3)
+        d.text((CX - 30, yb), t, font=f, fill=(255, 92, 80), anchor="ms")
         pre = d.textlength("Sanılan: ", font=f); x0 = CX - 30 - tw/2 + pre; x1 = CX - 30 + tw/2
-        d.line([(x0, 1535 - f.size*0.33), (x1, 1535 - f.size*0.33)], fill=KIRMIZI, width=5)
-        cx = x1 + 34; cy = 1535 - f.size*0.35; r = 14
-        d.line([(cx - r, cy - r), (cx + r, cy + r)], fill=KIRMIZI, width=6); d.line([(cx - r, cy + r), (cx + r, cy - r)], fill=KIRMIZI, width=6)
-        y = 1575
+        d.line([(x0, yb - s*0.33), (x1, yb - s*0.33)], fill=(255, 92, 80), width=6)
+        cx = x1 + 38; cy = yb - s*0.35; r = 17
+        d.line([(cx - r, cy - r), (cx + r, cy + r)], fill=(255, 92, 80), width=8); d.line([(cx - r, cy + r), (cx + r, cy - r)], fill=(255, 92, 80), width=8)
+        y = 1572
     if dt > 0.15: aciklama_ciz(d, q.get("aciklama", ""), y)
 
 def ana(fmt_beklenen=None):
@@ -158,7 +188,10 @@ def ana(fmt_beklenen=None):
             if ck not in onb: onb.clear(); im0 = B.copy(); kart(im0, fmt, q, cur + 1, n); onb[ck] = im0
             im = onb[ck].copy(); d = ImageDraw.Draw(im)
             if t < as_:
-                ct(d, 1265, SORU[fmt], F("Montserrat-700", 48), WHITE)
+                ct(d, 1290, SORU[fmt], F("Montserrat-700", 52), WHITE)
+                if fmt == "soz_kimin" and t >= qe:
+                    hs = ipucu_metin(q.get("sahip"), q.get("ipucu") or SJ.get("ipucu"), cur)
+                    if hs: ipucu_ciz(d, hs, 1385)
                 if t >= qe: zamanlayici(im, (t - qe)/(as_ - qe))
                 else: zamanlayici(im, 0)
             else: cevap(im, fmt, q, t - as_)
@@ -166,7 +199,7 @@ def ana(fmt_beklenen=None):
             al = min(1, (t - qs)/0.25, max(0, (gone - t)/0.25))
             if al < 1: im = Image.blend(B, im, al)
         if not a.no_wm:
-            wx = int(CX - WM.width/2 + 230*math.sin(t*0.21)); wy = int(H.CY - WM.height/2 + 330*math.sin(t*0.13 + 1.1))
+            wx = int(CX - WM.width/2 + 230*math.sin(t*0.21)); wy = int(418 - WM.height/2 + 12*math.sin(t*0.13 + 1.1))   # guvenli bant: baslik ile sayac arasi (kart/yay/cevaba girmez)
             im = im.convert("RGBA"); im.alpha_composite(WM, (wx, wy)); im = im.convert("RGB")
         p.stdin.write(im.tobytes())
     p.stdin.close(); p.wait(); os.remove(tmpa)

@@ -240,6 +240,7 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <label>Soru yazısı<select id="soru-anim"><option value="yok">Yok (mevcut)</option><option value="daktilo">Yazı makinesi (harf harf)</option><option value="kelime">Kelime kelime</option><option value="kayma">Aşağıdan kayarak</option></select></label>
       <label>Cevap açılışı<select id="cevap-anim"><option value="yok">Yok (mevcut)</option><option value="buyume">Büyüyerek</option><option value="donme">Dönerek</option><option value="parlama">Parlayarak</option></select></label>
     </div>
+    <label id="ipucu-kutu" class="gizli" style="display:block;margin-top:10px">💡 İpucu <small class="mut">(düşünme süresinde, cevapta gizlenir)</small><select id="ipucu" style="width:100%"><option value="kapali">Kapalı</option><option value="bas">Hepsi baştan (J _ _ &nbsp; S _ _ _ _)</option><option value="bas_orta">Baş + orta</option><option value="ilk_kelime">Sadece ilk kelime</option><option value="rastgele">Rastgele 1'er harf</option></select></label>
     <div class="mut" style="margin:10px 0 6px">Animasyonlar</div>
     <div class="efk">
       <label><input type="checkbox" data-ef="parilti"> Cevap parıltısı</label>
@@ -377,7 +378,7 @@ function cizKart() {
     return `<div class="soru ${q.cik ? 'cik' : ''} ${t && !q.cik ? 'tekrar' : ''} ${q.hata ? 'hata' : ''}" data-i="${i}">
       <div class="harf">${i + 1}</div>
       <input type="text" data-k="soru" value="${esc(q.soru)}" aria-label="${S.format === 'dogru_yanlis' ? 'ifade' : 'söz'}">
-      <div class="satir2"><div><div class="etiket">${S.format === 'dogru_yanlis' ? 'Cevap (DOĞRU/YANLIŞ)' : 'Gerçek sahibi'}</div><input type="text" data-k="cevap" value="${esc(q.cevap)}"></div>${S.format === 'soz_kimin' ? `<div><div class="etiket">Yaygın yanlış atıf</div><input type="text" data-k="yanlis" value="${esc(q.yanlis || '')}"></div>` : ''}<div><div class="etiket">Açıklama (kısa, kaynaklı)</div><input type="text" data-k="alt" value="${esc(q.alt)}"></div></div>
+      <div class="satir2"><div><div class="etiket">${S.format === 'dogru_yanlis' ? 'Cevap (DOĞRU/YANLIŞ)' : 'Gerçek sahibi'}</div><input type="text" data-k="cevap" value="${esc(q.cevap)}"></div>${S.format === 'soz_kimin' ? `<div><div class="etiket">Yaygın yanlış atıf</div><input type="text" data-k="yanlis" value="${esc(q.yanlis || '')}"></div>` : ''}<div><div class="etiket">Açıklama (kısa, kaynaklı)</div><input type="text" data-k="alt" value="${esc(q.alt)}"></div>${S.format === 'soz_kimin' ? `<div><div class="etiket">💡</div><select data-k="ipucu">${[['', 'Genel'], ['kapali', 'Kapalı'], ['bas', 'Hepsi baştan'], ['bas_orta', 'Baş + orta'], ['ilk_kelime', 'İlk kelime'], ['rastgele', "Rastgele 1'er"]].map(([v, l]) => `<option value="${v}" ${(q.ipucu || '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>` : ''}</div>
       ${q.hata ? `<div class="uyar kirmizi">⛔ ${esc(q.hata)}</div>` : ''}
       ${t && !q.cik ? `<div class="uyar">⚠️ daha önce sorulmuş (${esc(quizAdi(t.kaynak))}) <button class="kucuk" data-is="cik">Çıkar</button><button class="kucuk" data-is="tamam">Yine de kullan</button></div>` : ''}
       <div class="alt"><span>~${soruSure(q).toFixed(1)} sn ses + 3 sn düşünme${cevapOku() ? '' : ' + 2,5 sn sessiz cevap'}</span><label class="cikar"><input type="checkbox" data-is="cikT" ${q.cik ? 'checked' : ''}> çıkar</label></div>
@@ -590,7 +591,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
+    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a'].includes(ext)) throw new Error('Ses dosyası mp3, wav ya da m4a olmalı');
@@ -923,11 +924,11 @@ function ozKur() { // TÜM sorular; süreler = süre tahmini (toplamSure ile ayn
 let OZK = null;
 function ozKurKart() { // yeni formatlar: kart_quiz.py zamanlaması (sessiz cevap 2,5 sn)
   const A0 = aktif().filter((q) => q.soru && q.cevap), A = A0.length ? A0 : [{ soru: 'Örnek ifade / söz', cevap: S.format === 'dogru_yanlis' ? 'DOĞRU' : 'Örnek Kişi', yanlis: '', alt: 'Kısa açıklama' }], co = cevapOku();
-  const im = S.format + '|' + S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.soru, q.cevap, q.yanlis, q.alt, q.soran || ''])) + '|' + S.apl[S.tema];
+  const im = S.format + '|' + S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.soru, q.cevap, q.yanlis, q.alt, q.soran || '', q.ipucu || ''])) + '|' + S.apl[S.tema] + '|' + $('ipucu').value;
   if (OZK && OZK.im === im) return OZK;
   const sik = toplamSure(A, false) > MAX, k = sik ? 1.2 : 1, h = sik ? 0.3 : 0.5, ev = []; let t = kar(GIRIS()) * SN_KAR / k + 0.2;
   for (const q of A) { const [a, b] = kartSatir(q), qe = t + kar(a) * SN_KAR / k, as_ = qe + 3, ae = as_ + (co ? kar(b) * SN_KAR / k : 1.95), gone = ae + (co ? h + 0.25 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
-  return (OZK = { im, format: S.format, tema: S.tema, apl: S.apl[S.tema], Q: A, ev, letters: A.map((q, i) => String(i + 1)), outro: t, son: t + kar(KAPANIS()) * SN_KAR / k + 1.0, ornek: !A0.length });
+  return (OZK = { im, format: S.format, tema: S.tema, apl: S.apl[S.tema], Q: A, ev, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : 'kapali', letters: A.map((q, i) => String(i + 1)), outro: t, son: t + kar(KAPANIS()) * SN_KAR / k + 1.0, ornek: !A0.length });
 }
 let OZO = null;
 function ozDongu(now) {
@@ -985,7 +986,8 @@ OZC.addEventListener('click', (e) => {
 function katlaAc(id, ac) { const b = document.querySelector(`[data-katla="${id}"]`), g = $(id); if (!b || !g) return; g.classList.toggle('gizli', !ac); b.dataset.durum = ac ? '1' : '0';
   b.querySelector('b.ok')?.remove(); b.insertAdjacentHTML('beforeend', `<b class="ok">${ac ? '▾ Gizle' : '▸ Göster'}</b>`); localStorage.setItem('hs_katla_' + id, ac ? '1' : '0'); }
 document.querySelectorAll('[data-katla]').forEach((b) => { const id = b.dataset.katla, v = localStorage.getItem('hs_katla_' + id); katlaAc(id, v == null ? b.dataset.acik === '1' : v === '1'); b.addEventListener('click', () => katlaAc(id, b.dataset.durum !== '1')); });
-['soru-anim', 'cevap-anim'].forEach((id) => $(id).addEventListener('change', () => { OZK = null; }));
+setInterval(() => { const k = $('ipucu-kutu'); if (k) k.classList.toggle('gizli', S.format !== 'soz_kimin'); }, 500);
+['soru-anim', 'cevap-anim', 'ipucu'].forEach((id) => $(id).addEventListener('change', () => { OZK = null; }));
 // 📝 Hazır taslaklar (data/taslaklar.json) → tek tıkla yükle
 async function taslakYukle() {
   try { S.taslaklar = (await api('taslak_liste')).taslaklar || []; } catch { S.taslaklar = []; }

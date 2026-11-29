@@ -234,6 +234,25 @@ function satirBol(ctx, t, tip, s0, mw, maxl, min = 30) {
   for (; s >= min; s -= 2) { ctx.font = FONT[tip](s); L = []; let c = ''; for (const w of String(t).split(/\s+/)) { const d = (c + ' ' + w).trim(); if (ctx.measureText(d).width <= mw || !c) c = d; else { L.push(c); c = w; } } L.push(c); if (L.length <= maxl && L.every((l) => ctx.measureText(l).width <= mw)) break; }
   return [Math.max(s, min), L];
 }
+// Bu Söz Kimin? ipucu (kart_quiz.py ipucu_metin ile AYNI): [[karakter, göster]]
+const IPUCU = ['bas', 'bas_orta', 'ilk_kelime', 'rastgele'];
+export function ipucuMetin(cev, preset, k) {
+  if (!IPUCU.includes(preset)) return null;
+  let c = String(cev || '').split(/\s+/).filter(Boolean).join(' '); const lo = c.toLocaleLowerCase('tr-TR');
+  if (!c || [...c].length > 24 || ['belirsiz', 'bilinmiyor', 'anonim'].some((x) => lo.includes(x))) return null;
+  c = up(c); let h = (k + 1) >>> 0; for (const ch of c) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
+  const harf = (ch) => /\p{L}/u.test(ch), out = [];
+  c.split(' ').forEach((w0, j) => {
+    const w = [...w0], L = w.map((ch, i) => (harf(ch) ? i : -1)).filter((i) => i >= 0); let g = -1;
+    if (L.length) { if (preset === 'bas' || ((preset === 'bas_orta' || preset === 'ilk_kelime') && j === 0)) g = L[0]; else if (preset === 'bas_orta') g = L[Math.floor(L.length / 2)]; else if (preset === 'rastgele') g = L[Number((BigInt(h) + BigInt(j * 7919)) & 0xFFFFFFFFn) % L.length]; }
+    if (j) out.push([' ', true]); w.forEach((ch, i) => out.push([ch, !harf(ch) || i === g]));
+  });
+  return out;
+}
+function ipucuCiz(ctx, hs, y, G) {
+  let s = 56; while (s > 26 && hs.length * s * 0.8 > 960) s -= 2; const cw = s * 0.8; let x = CX - hs.length * cw / 2;
+  for (const [ch, g] of hs) { if (ch !== ' ') { if (g) yaz(ctx, ch, x + cw / 2, y, 'M9', s, rgb(G)); else { ctx.beginPath(); ctx.moveTo(x + cw * 0.14, y + 4); ctx.lineTo(x + cw * 0.86, y + 4); ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(3, Math.floor(s / 12)); ctx.stroke(); } } x += cw; }
+}
 export function kareKart(ctx, o, t) {
   const T = TEMALAR[o.tema], G = T.vurgu, n = o.Q.length, f = o.format;
   ctx.drawImage(arkaPlan(o.tema, o.apl), 0, 0); yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
@@ -246,31 +265,34 @@ export function kareKart(ctx, o, t) {
   } else {
     let cur = 0; o.ev.forEach((e, i) => { if (t >= e[0]) cur = i; }); const [qs, qe, as_, , gone] = o.ev[cur], q = o.Q[cur];
     ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (t - qs) / 0.25, (gone - t) / 0.25));
-    yaz(ctx, `${cur + 1} / ${n}`, CX, 545, 'M9', 40, rgb(G));
-    ctx.beginPath(); ctx.roundRect(90, 600, 900, 560, 40); ctx.fillStyle = 'rgba(0,0,0,0.47)'; ctx.fill(); ctx.strokeStyle = rgb(G); ctx.lineWidth = 3; ctx.stroke();
+    yaz(ctx, `${cur + 1} / ${n}`, CX, 532, 'M9', 44, rgb(G));
+    ctx.beginPath(); ctx.roundRect(50, 565, 980, 650, 44); ctx.fillStyle = 'rgba(0,0,0,0.47)'; ctx.fill(); ctx.strokeStyle = rgb(G); ctx.lineWidth = 3; ctx.stroke();
     const soz = f === 'soz_kimin';
-    if (soz) { ctx.font = FONT.C(210); ctx.fillStyle = rgb(G, 0.78); ctx.textAlign = 'left'; ctx.fillText('“', 130, 790); ctx.textAlign = 'right'; ctx.fillText('”', 950, 1200); }
-    const [s, L] = satirBol(ctx, q.soru, soz ? 'C' : 'M7', soz ? 64 : 58, soz ? 740 : 780, soz ? 5 : 6, soz ? 34 : 32), h = Math.floor(s * 1.28); let y = 880 - h * L.length / 2;
+    if (soz) { ctx.font = FONT.C(210); ctx.fillStyle = rgb(G, 0.78); ctx.textAlign = 'left'; ctx.fillText('“', 88, 775); ctx.textAlign = 'right'; ctx.fillText('”', 992, 1290); }
+    const [s, L] = satirBol(ctx, q.soru, soz ? 'C' : 'M7', soz ? 78 : 70, soz ? 840 : 880, soz ? 6 : 7, soz ? 36 : 34), h = Math.floor(s * 1.28); let y = 890 - h * L.length / 2;
     for (const l of L) { yaz(ctx, l, CX, y, soz ? 'C' : 'M7', s, '#fff', 'mt'); y += h; }
     if (t < as_) {
-      yaz(ctx, KSOR[f], CX, 1265, 'M7', 48, '#fff');
-      ctx.beginPath(); ctx.arc(CX, 1400, 69, 0, 7); ctx.strokeStyle = 'rgb(90,80,70)'; ctx.lineWidth = 10; ctx.stroke();
-      if (t >= qe) { ctx.beginPath(); ctx.arc(CX, 1400, 69, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(1, (t - qe) / (as_ - qe))); ctx.strokeStyle = 'rgb(200,60,50)'; ctx.stroke(); }
+      yaz(ctx, KSOR[f], CX, 1290, 'M7', 52, '#fff');
+      if (soz && t >= qe) { const hs = ipucuMetin(q.cevap, q.ipucu || o.ipucu, cur); if (hs) ipucuCiz(ctx, hs, 1385, G); }
+      ctx.beginPath(); ctx.arc(CX, 1510, 69, 0, 7); ctx.strokeStyle = 'rgb(90,80,70)'; ctx.lineWidth = 10; ctx.stroke();
+      if (t >= qe) { ctx.beginPath(); ctx.arc(CX, 1510, 69, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(1, (t - qe) / (as_ - qe))); ctx.strokeStyle = 'rgb(200,60,50)'; ctx.stroke(); }
     } else {
-      const dt = t - as_, p = Math.min(1, dt / 0.25), sc = 1.6 - 0.6 * (1 - (1 - p) ** 3); let ay = 1560;
-      ctx.save(); ctx.globalAlpha *= Math.min(1, dt / 0.15); ctx.translate(CX, 1415); ctx.scale(sc, sc);
+      const dt = t - as_, p = Math.min(1, dt / 0.25), sc = 1.6 - 0.6 * (1 - (1 - p) ** 3); let ay = 1480;
+      ctx.save(); ctx.globalAlpha *= Math.min(1, dt / 0.15); ctx.translate(CX, 1340); ctx.scale(sc, sc);
       if (!soz) { const ok = /^D/.test(q.cevap), c = ok ? [70, 200, 120] : [226, 64, 52], tx = (ok ? '✓ ' : '✗ ') + (ok ? 'DOĞRU' : 'YANLIŞ'); ctx.rotate(-6 * Math.PI / 180); ctx.font = FONT.M9(96); const w = ctx.measureText(tx).width + 90;
         ctx.beginPath(); ctx.roundRect(-w / 2, -90, w, 180, 28); ctx.fillStyle = rgb(c, 0.16); ctx.fill(); ctx.strokeStyle = rgb(c); ctx.lineWidth = 12; ctx.stroke(); yaz(ctx, tx, 0, 0, 'M9', 96, rgb(c), 'mm'); }
       else { const [s2, L2] = satirBol(ctx, up(q.cevap), 'C', 84, 900, 2, 36); let yy = -Math.floor(s2 * 1.18) * L2.length / 2; for (const l of L2) { yaz(ctx, l, 0, yy, 'C', s2, rgb(G), 'mt'); yy += Math.floor(s2 * 1.18); } }
       ctx.restore();
-      if (soz && q.yanlis) { const tx = `Sanılan: ${q.yanlis}`; let fs = 40; while (fs > 24 && olc(ctx, tx, 'M9', fs) > 820) fs -= 2; const w = olc(ctx, tx, 'M9', fs), pre = olc(ctx, 'Sanılan: ', 'M9', fs);
-        yaz(ctx, tx + '  ✗', CX, 1535, 'M9', fs, 'rgb(226,64,52)'); ctx.beginPath(); ctx.moveTo(CX - w / 2 - olc(ctx, '  ✗', 'M9', fs) / 2 + pre, 1535 - fs * 0.33); ctx.lineTo(CX + w / 2 - olc(ctx, '  ✗', 'M9', fs) / 2, 1535 - fs * 0.33); ctx.strokeStyle = 'rgb(226,64,52)'; ctx.lineWidth = 5; ctx.stroke(); ay = 1575; }
-      if (dt > 0.15 && q.alt) { const [s3, L3] = satirBol(ctx, q.alt, 'M7', 36, 860, 3, 24); L3.forEach((l, i) => yaz(ctx, l, CX, ay + i * Math.floor(s3 * 1.3), 'M7', s3, rgb(KREM), 'mt')); }
+      if (soz && q.yanlis) { const tx = `Sanılan: ${q.yanlis}`, yb = 1520, R = 'rgb(255,92,80)'; let fs = 58; while (fs > 30 && olc(ctx, tx, 'M9', fs) > 840) fs -= 2; const w = olc(ctx, tx, 'M9', fs), pre = olc(ctx, 'Sanılan: ', 'M9', fs), x1 = CX - 30 + w / 2;
+        ctx.beginPath(); ctx.roundRect(CX - 30 - w / 2 - 30, yb - fs * 0.95, w + 120, fs * 1.25, 22); ctx.fillStyle = 'rgba(0,0,0,0.59)'; ctx.fill(); ctx.strokeStyle = 'rgb(226,64,52)'; ctx.lineWidth = 3; ctx.stroke();
+        yaz(ctx, tx, CX - 30, yb, 'M9', fs, R); ctx.strokeStyle = R; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(CX - 30 - w / 2 + pre, yb - fs * 0.33); ctx.lineTo(x1, yb - fs * 0.33); ctx.stroke();
+        const cx = x1 + 38, cy = yb - fs * 0.35; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(cx - 17, cy - 17); ctx.lineTo(cx + 17, cy + 17); ctx.moveTo(cx - 17, cy + 17); ctx.lineTo(cx + 17, cy - 17); ctx.stroke(); ay = 1572; }
+      if (dt > 0.15 && q.alt) { const [s3, L3] = satirBol(ctx, q.alt, 'M7', 40, 920, 3, 26); L3.forEach((l, i) => yaz(ctx, l, CX, ay + i * Math.floor(s3 * 1.3), 'M7', s3, rgb(KREM), 'mt')); }
     }
     if (q.soran) soranCiz(ctx, q.soran);
     ctx.restore();
   }
-  ctx.font = FONT.M9(44); const w = ctx.measureText(T.hesap).width + 8, wx = CX - w / 2 + 230 * Math.sin(t * 0.21), wy = CY - 30 + 330 * Math.sin(t * 0.13 + 1.1);
+  ctx.font = FONT.M9(44); const w = ctx.measureText(T.hesap).width + 8, wx = CX - w / 2 + 230 * Math.sin(t * 0.21), wy = 418 - 30 + 12 * Math.sin(t * 0.13 + 1.1);
   ctx.fillStyle = 'rgba(255,255,255,0.17)'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(T.hesap, wx + 4, wy + 4 + 0.7 * 44);
 }
 

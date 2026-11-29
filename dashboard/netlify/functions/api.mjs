@@ -186,11 +186,12 @@ let sorulanOnbellek = null;
 // ───────── Hızlı Stüdyo yeni formatlar: "Doğru mu Yanlış mı?" (dogru_yanlis) ve "Bu Söz Kimin?" (soz_kimin) → dy_quiz.py / soz_quiz.py ─────────
 const KART_FMT = { dogru_yanlis: { on: "dogru-yanlis", giris: "Doğru mu yanlış mı? Bakalım kaçını bileceksin!", soru: "Doğru mu, yanlış mı?" }, soz_kimin: { on: "soz-kimin", giris: "Bu söz kimin? Bakalım kaçını bileceksin!", soru: "Sence bu söz kimin?" } };
 const okunus = (x) => String(x || "").replace(/(\d+),(\d+)/g, "$1 virgül $2").replace(/(\d)\s*[-–]\s*(\d)/g, "$1 ile $2").replace(/(\d)\s*m'(\w+)/g, "$1 metre$2").replace(/\s*\(([^)]*)\)/g, ", $1").replace(/\s+/g, " ").trim();
+const IPC = ["kapali", "bas", "bas_orta", "ilk_kelime", "rastgele"];
 async function kartOlustur(b) {
   const fmt = b.format, F = KART_FMT[fmt], tema = b.tema === "spor" ? "spor" : "tarih", ses = ["ahmet", "gemini"].includes(b.ses) ? b.ses : "ahmet", t = (x, m) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, m);
   const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => fmt === "dogru_yanlis"
     ? { ifade: t(q.soru, 200), dogru: /^d/i.test(String(q.cevap || "").toLocaleLowerCase("tr")), aciklama: t(q.alt, 140), ...(BK.gonderenNorm(q.soran) && BK.gonderenNorm(q.soran) !== "anonim" ? { soran: BK.gonderenNorm(q.soran) } : {}) }
-    : { soz: t(q.soru, 200), sahip: t(q.cevap, 70), yanlis: t(q.yanlis, 60), aciklama: t(q.alt, 140), ...(BK.gonderenNorm(q.soran) && BK.gonderenNorm(q.soran) !== "anonim" ? { soran: BK.gonderenNorm(q.soran) } : {}) });
+    : { soz: t(q.soru, 200), sahip: t(q.cevap, 70), yanlis: t(q.yanlis, 60), aciklama: t(q.alt, 140), ...(IPC.includes(q.ipucu) ? { ipucu: q.ipucu } : {}), ...(BK.gonderenNorm(q.soran) && BK.gonderenNorm(q.soran) !== "anonim" ? { soran: BK.gonderenNorm(q.soran) } : {}) });
   if (Q.length < 2) return { hata: "En az 2 soru gerekli" };
   if (Q.some((q) => !(q.ifade || q.soz) || (fmt === "soz_kimin" && !q.sahip))) return { hata: "Boş ifade/söz ya da sahip var" };
   const slug = await quizSiradaki(`${F.on}-${tema}`), n = slug.split("-").pop(), co = b.cevap_oku !== false;
@@ -204,6 +205,7 @@ async function kartOlustur(b) {
   const sc = { format: fmt, baslik: `${fmt === "dogru_yanlis" ? "Doğru mu Yanlış mı?" : "Bu Söz Kimin?"} ${tema === "spor" ? "Spor" : "Tarih"} ${n}`, slug, tema, sahneler: sah, sorular: Q, otomatik: true,
     dusunme: 3, bekleme: 0.5, dusunme_sabit: true, durum: "onaylandi", kaynak: "hizli-studyo", sade: true, ses_secimi: ses, cevap_oku: co, seslendirme_metni: sah.map((x) => x.lines[0]).join("\n"), aciklama: "", hashtagler: "",
     ses_modu: "satir", ...(ses === "ahmet" ? { ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 } : { ses_motoru: "gemini" }) };
+  if (fmt === "soz_kimin" && IPC.includes(b.ipucu)) sc.ipucu = b.ipucu;
   const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"] };
   if (APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
   const OZ = b.arka_plan === "ozel" || b.kapak?.arka_plan === "ozel" ? ozelJpg(b.ozel_arka?.jpg) : null;
