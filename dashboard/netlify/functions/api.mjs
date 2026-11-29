@@ -741,13 +741,13 @@ export default async (req) => {
         if (OZ && b.ozel_arka?.cerceve) sc.cerceve = false; // arka planın kendi çerçevesi var: bizim çerçeve çizilmez
         if (b.kapak && typeof b.kapak === "object") { // Kapak kartı → quiz_kapak.py (panel önizlemesiyle aynı çizim)
           const K = b.kapak, t = (x, m) => String(x || "").replace(/\s+/g, " ").trim().slice(0, m);
-          const bolum = t(K.bolum, 20) || `${bN}. BÖLÜM`; // kullanıcı ne yazdıysa o (numara değiştirilmez); boşsa sıradaki numara
+          const bolum = t(K.bolum, 20); // kullanıcı ne yazdıysa o; BOŞ bırakılırsa kapakta ve açıklamada bölüm yazmaz
           sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum, renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: K.halka !== false };
           if (APL[tema].includes(K.arka_plan) || (K.arka_plan === "ozel" && OZ)) sc.kapak.arka_plan = K.arka_plan;
         }
         { // açıklama otomatik (kural 54): bölüm kapakla AYNI, kapak kancası, soru/ZOR sayısı, soru önerenler, iletişim linki
-          const bolumM = sc.kapak?.bolum || `${bN}. BÖLÜM`;
-          if (sc.kapak) sc.kapak.bolum = bolumM; else sc.bolum_no = Number(bN) || null; // eski kapak: quiz_kapak.py bolum_no'yu yazar
+          const bolumM = sc.kapak ? sc.kapak.bolum : `${bN}. BÖLÜM`;
+          if (!sc.kapak) sc.bolum_no = Number(bN) || null; // eski kapak: quiz_kapak.py bolum_no'yu yazar
           sc.aciklama = BK.aciklamaYap({ hesap: sc.hesap, tema, n: Q.length, nZor: Q.filter((q) => q.zorluk === "zor").length, bolum: bolumM, kanca: sc.kapak?.kanca || "", soranlar: Q.filter((q) => q.soran).map((q) => ({ harf: q.harf, soran: q.soran })) });
         }
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
@@ -816,11 +816,11 @@ export default async (req) => {
           }
           // açıklama HER ZAMAN güncel kapak ayarı (bölüm/kanca) + bu projenin soranlarından üretilir (kayıtlı eski metin değil)
           const tema = BK.temaN(sc?.tema);
-          const bolumV = sc?.kapak?.bolum || sc?.bolum_no ? "" : await ghJson(`/repos/${REPO}/releases?per_page=100`).then((R) => { const i = R.filter((r) => r.tag_name?.startsWith(`video-her-harfe-${tema}-`) && !r.draft && (r.assets || []).some((x) => x.name === "video.mp4")).sort((x, y) => String(x.published_at).localeCompare(String(y.published_at))).findIndex((r) => r.tag_name === `video-${b.slug}`); return i < 0 ? "" : `${i + 1}. BÖLÜM`; }).catch(() => "");
+          const bolumV = sc?.kapak || sc?.bolum_no ? "" : await ghJson(`/repos/${REPO}/releases?per_page=100`).then((R) => { const i = R.filter((r) => r.tag_name?.startsWith(`video-her-harfe-${tema}-`) && !r.draft && (r.assets || []).some((x) => x.name === "video.mp4")).sort((x, y) => String(x.published_at).localeCompare(String(y.published_at))).findIndex((r) => r.tag_name === `video-${b.slug}`); return i < 0 ? "" : `${i + 1}. BÖLÜM`; }).catch(() => "");
           const [zam, seg] = await Promise.all([readJson(`projects/${b.slug}/zamanlar.json`).catch(() => null), readJson(`projects/${b.slug}/segmentler.json`).catch(() => null)]);
           const soranlar = BK.projeSoranlar(sc), n = Math.max(0, Math.floor(((sc?.sahneler || []).length - 2) / 2));
           return json({ ...o, asama: "bitti", mp4: a("video.mp4"), kapak: a("kapak.jpg"), aciklama: sc ? BK.projeAciklama(sc, bolumV) : "", hashtagler: sc?.hashtagler || "",
-            kapak_ayar: { baslik: sc?.kapak?.baslik || sc?.hook || "", kanca: sc?.kapak?.kanca || "", bolum: sc?.kapak?.bolum || (sc?.bolum_no ? `${sc.bolum_no}. BÖLÜM` : bolumV) },
+            kapak_ayar: { baslik: sc?.kapak?.baslik || sc?.hook || "", kanca: sc?.kapak?.kanca || "", bolum: sc?.kapak ? (sc.kapak.bolum || "") : (sc?.bolum_no ? `${sc.bolum_no}. BÖLÜM` : bolumV) },
             soranlar, sabit_yorum: BK.sabitYorum(soranlar, n), n, zamanlar: BK.harfZamanlari(zam, seg, sc || {}), tema,
             yayin: { yayinlandi: !!sc?.yayinlandi, tarih: sc?.yayin_tarihi || null } });
         }
