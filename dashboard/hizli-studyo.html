@@ -1072,7 +1072,7 @@ function kpSecenekler() {
   $('kp-renk').innerHTML = KP_RENK[S.tema].map(([h, ad]) => `<button type="button" title="${ad}" data-renk="${h}" style="background:${h}" class="${h === r ? 'on' : ''}"></button>`).join('');
 }
 function kapakAyar() {
-  return { baslik: $('kp-baslik').value.trim(), kanca: $('kp-kanca').value.trim(), bolum: $('kp-bolum').value.trim(), // boş bırakılırsa kapakta/açıklamada bölüm yazmaz renk: S.kp.renk[S.tema] || KP_RENK[S.tema][0][0],
+  return { baslik: $('kp-baslik').value.trim(), kanca: $('kp-kanca').value.trim(), bolum: $('kp-bolum').value.trim() /* boşsa bölüm yazmaz */, renk: S.kp.renk[S.tema] || KP_RENK[S.tema][0][0],
     halka: $('kp-halka').checked, arka_plan: S.kp.apl[S.tema] || S.apl[S.tema] };
 }
 const kpObje = () => { const O = OZO || ozKur(); return { ...kapakAyar(), tema: S.tema, letters: O.letters, nz: O.zor ? O.zor.size : 0, ...(kartF() ? { halka: false } : {}) }; };
