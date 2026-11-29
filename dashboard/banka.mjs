@@ -452,3 +452,35 @@ export function metinDuzelt(metin, format = 'harf') {
   for (const y of String(metin ?? '').split('\n').map((x) => x.trim()).filter((x) => x.startsWith('#'))) if (!out.includes(y)) out.push(y); // eski notlar kalsın
   return { metin: out.join('\n'), n: tut.length, anlasilmayan, fazla };
 }
+
+// ───────── 🧠 Ajan kontrolü (soru_incele) yardımcıları ─────────
+export const INCELE_PARCA = 12;
+export const inceleGirdi = (Q, { tema = 'tarih', format = 'harf' } = {}) => Q.map((q, i) => ({ i, harf: String(q.harf || ''), soru: String(q.soru || '').slice(0, 400), cevap: String(q.cevap || '').slice(0, 120), alt: String(q.alt || '').slice(0, 300), sayfa: temaN(tema), format }));
+export function inceleParcala(L, n = INCELE_PARCA) { const o = []; for (let k = 0; k < L.length; k += n) o.push(L.slice(k, k + n)); return o; }
+// Gemini cevabını doğrula: yalnız geçerli i, sorun listesi; öneri harfi korumalı ve gerçekten farklı olmalı
+export function inceleBirlestir(Q, ham) {
+  const L = Array.isArray(ham?.sonuclar) ? ham.sonuclar : Array.isArray(ham) ? ham : [], gor = new Map();
+  for (const x of L) {
+    const i = Number(x?.i); if (!Number.isInteger(i) || i < 0 || i >= Q.length || gor.has(i)) continue;
+    const sorunlar = (Array.isArray(x.sorunlar) ? x.sorunlar : []).map((s) => String(s || '').trim()).filter(Boolean).slice(0, 6);
+    if (!sorunlar.length) continue;
+    const q = Q[i]; let oneri = null;
+    if (x.oneri && typeof x.oneri === 'object') {
+      const o = { soru: String(x.oneri.soru || '').trim() || q.soru, cevap: String(x.oneri.cevap || '').trim() || q.cevap, alt: String(x.oneri.alt ?? '').trim() || q.alt || '' };
+      if (o.soru !== q.soru || o.cevap !== q.cevap || o.alt !== (q.alt || '')) oneri = o;
+    }
+    const g = Number(x.guven); gor.set(i, { i, harf: q.harf, sorunlar, oneri, guven: Number.isFinite(g) ? Math.max(0, Math.min(1, g > 1 ? g / 100 : g)) : null });
+  }
+  return [...gor.values()].sort((a, b) => a.i - b.i);
+}
+export const inceleUygula = (q, oneri) => (oneri ? { ...q, soru: oneri.soru, cevap: oneri.cevap, alt: oneri.alt, tamam: false } : q);
+// kelime farkı: [{t, d}] d: 0 aynı, -1 silinen, 1 eklenen (LCS)
+export function kelimeFark(a, b) {
+  const A = String(a || '').split(/(\s+)/), B = String(b || '').split(/(\s+)/), m = A.length, n = B.length;
+  const T = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) T[i][j] = A[i] === B[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+  const o = []; let i = 0, j = 0;
+  while (i < m && j < n) { if (A[i] === B[j]) { o.push({ t: A[i], d: 0 }); i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) o.push({ t: A[i++], d: -1 }); else o.push({ t: B[j++], d: 1 }); }
+  while (i < m) o.push({ t: A[i++], d: -1 }); while (j < n) o.push({ t: B[j++], d: 1 });
+  return o;
+}

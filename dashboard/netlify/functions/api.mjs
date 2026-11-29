@@ -120,10 +120,12 @@ async function geminiKey() {
   let v = null; try { const enc = await getStore({ name: "ayar", consistency: "strong" }).get("gemini_anahtar"); if (enc) v = igCoz(enc); } catch {}
   v = v || process.env.GEMINI_API_KEY || null; gKeyOnb = { t: Date.now(), v }; return v;
 }
-async function gemini(text, { arama = false, ms = 9000 } = {}) {
+async function gemini(text, { arama = false, ms = 9000, sema = null, sicaklik = null } = {}) {
   const key = await geminiKey(); if (!key) throw new Error("anahtar yok");
   const body = { contents: [{ parts: [{ text }] }], generationConfig: arama ? { temperature: 0.2 } : { temperature: 0.6, responseMimeType: "application/json" } };
   if (arama) body.tools = [{ google_search: {} }];
+  if (sema && !arama) body.generationConfig.responseSchema = sema;
+  if (sicaklik != null) body.generationConfig.temperature = sicaklik;
   const son = Date.now() + ms; let hata = "";
   for (const m of METIN_MODELLER) {
     const kalan = son - Date.now(); if (kalan < 1500) break;
@@ -881,6 +883,29 @@ export default async (req) => {
         const yeni = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 60).map((x) => ({ q: String(x.q || "").slice(0, 300), a: String(x.a || "").slice(0, 80), harf: String(x.harf || "").slice(0, 2), t: new Date().toISOString().slice(0, 10) })).filter((x) => x.a);
         const st = studyoStore(); const A = (await st.get("studyo_sorulanlar", { type: "json" })) || [];
         A.push(...yeni); await st.setJSON("studyo_sorulanlar", A.slice(-3000)); return json({ ok: true, n: A.length });
+      }
+      case "soru_incele": { // 🧠 Ajan kontrolü: istemci 12'lik parçalar halinde sırayla çağırır (tek Gemini isteği, ~9 sn)
+        const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 15).map((x, k) => ({ i: Number.isInteger(x?.i) ? x.i : k, harf: String(x?.harf || "").slice(0, 2), soru: String(x?.soru || "").slice(0, 400), cevap: String(x?.cevap || "").slice(0, 120), alt: String(x?.alt || "").slice(0, 300), sayfa: String(x?.sayfa || "tarih").slice(0, 10), format: String(x?.format || "harf").slice(0, 20) }));
+        if (!Q.length) return json({ hata: "Soru yok" }, 400);
+        const istem = `Sen titiz bir Türkçe quiz editörüsün. Aşağıdaki quiz sorularını incele (format: harf = "Her harfe bir soru", cevap o harfle başlamalı; dogru_yanlis = ifade + DOĞRU/YANLIŞ; soz_kimin = söz + gerçek sahibi). Her öğe için şu sorunları ara:
+(a) birden fazla geçerli cevap var / soru belirsiz
+(b) soru cevabı ele veriyor (cevabı içeriyor ya da ilk harfini söylüyor)
+(c) bir soru listedeki başka bir sorunun cevabını ele veriyor
+(d) cevap belirtilen harfle başlamıyor (yalnız harf formatı)
+(e) satır karışık/bozuk (alanlar yer değiştirmiş, iki soru birleşmiş vb.)
+(f) muhtemel bilgi hatası — TEMKİNLİ ol; yalnız gerçekten şüpheliyse "kontrol et: <neden>" yaz
+(g) soru seslendirme için çok uzun (yaklaşık 85 karakterden fazla)
+Sorunları kısa Türkçe cümlelerle, başında harf koduyla yaz (ör. "(b) Soru cevabı içeriyor"). Sorunlu her öğe için düzeltilmiş bir öneri ver (soru/cevap/alt); harfi ve bilgileri koru, ASLA bilgi uydurma. Emin değilsen öneri null olsun, yalnız işaretle. Sorunsuz öğeleri listeye KOYMA. "i" alanını aynen geri yaz. guven 0-1 arası.
+${JSON.stringify(Q)}`;
+        const sema = { type: "OBJECT", properties: { sonuclar: { type: "ARRAY", items: { type: "OBJECT", properties: { i: { type: "INTEGER" }, sorunlar: { type: "ARRAY", items: { type: "STRING" } }, oneri: { type: "OBJECT", nullable: true, properties: { soru: { type: "STRING" }, cevap: { type: "STRING" }, alt: { type: "STRING" } } }, guven: { type: "NUMBER" } }, required: ["i", "sorunlar"] } } }, required: ["sonuclar"] };
+        try { const r = await gemini(istem, { ms: 9000, sema, sicaklik: 0.2 }); return json({ ok: true, sonuclar: Array.isArray(r.sonuclar) ? r.sonuclar : [] }); }
+        catch (e) {
+          const m = e.message || "";
+          if (m === "anahtar yok") return json({ hata: "Gemini anahtarı tanımlı değil (🔑 Gemini anahtarı)" }, 502);
+          if (/429|RESOURCE_EXHAUSTED|quota/i.test(m)) return json({ hata: "Gemini kotası doldu, biraz sonra (ya da yarın) tekrar dene", kota: true }, 429);
+          if (/zaman aşımı|timeout/i.test(m)) return json({ hata: "Gemini zamanında yanıt vermedi", zaman: true }, 504);
+          return json({ hata: `Gemini yanıt vermedi (${m.slice(0, 200)})` }, 502);
+        }
       }
       case "studyo_kisalt": {
         const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 40).map((x) => ({ harf: String(x.harf || ""), soru: String(x.soru || "").slice(0, 400), cevap: String(x.cevap || "").slice(0, 80) }));
