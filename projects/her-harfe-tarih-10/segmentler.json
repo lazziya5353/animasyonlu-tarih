@@ -1,0 +1,236 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir tarih sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.45
+  },
+  {
+   "satir": "A harfi. Sasani ve Gupta ile savaşan, Eftalit de denen Türk devleti hangisi?",
+   "bas": 2.7,
+   "bit": 7.18
+  },
+  {
+   "satir": "AKHUNLAR.",
+   "bas": 7.43,
+   "bit": 8.09
+  },
+  {
+   "satir": "B harfi. Dünyanın çapını gerçeğe çok yakın hesaplayan büyük İslam bilginidir.",
+   "bas": 8.34,
+   "bit": 12.71
+  },
+  {
+   "satir": "BİRUNİ.",
+   "bas": 12.96,
+   "bit": 13.5
+  },
+  {
+   "satir": "C harfi. iki bin on ikide Higgs bozonunun keşfini duyuran Avrupa araştırma merkezi ne?",
+   "bas": 13.75,
+   "bit": 18.27
+  },
+  {
+   "satir": "CERN.",
+   "bas": 18.52,
+   "bit": 18.93
+  },
+  {
+   "satir": "Ç harfi. Konargöçer Türklerin taşınabilir keçe barınağı ne?",
+   "bas": 19.18,
+   "bit": 22.55
+  },
+  {
+   "satir": "ÇADIR.",
+   "bas": 22.8,
+   "bit": 23.27
+  },
+  {
+   "satir": "E harfi. Binicinin oturduğu, Türklerin yaygınlaştırdığı koşum takımı ne?",
+   "bas": 23.52,
+   "bit": 27.59
+  },
+  {
+   "satir": "EYER.",
+   "bas": 27.84,
+   "bit": 28.21
+  },
+  {
+   "satir": "F harfi. iki bin dörtte Mark Zuckerberg'in Harvard'da kurduğu platform hangisi?",
+   "bas": 28.46,
+   "bit": 32.67
+  },
+  {
+   "satir": "FACEBOOK.",
+   "bas": 32.92,
+   "bit": 33.47
+  },
+  {
+   "satir": "G harfi. iki bin on sekizde UNESCO listesine giren Şanlıurfa'daki tarih öncesi alan?",
+   "bas": 33.72,
+   "bit": 38.23
+  },
+  {
+   "satir": "GÖBEKLİTEPE.",
+   "bas": 38.48,
+   "bit": 39.29
+  },
+  {
+   "satir": "H harfi. altı Ağustos bin dokuz yüz kırk beşte atom bombası atılan ilk Japon şehri hangisi?",
+   "bas": 39.54,
+   "bit": 44.61
+  },
+  {
+   "satir": "HİROŞİMA.",
+   "bas": 44.86,
+   "bit": 45.44
+  },
+  {
+   "satir": "İ harfi. Hazar Kağanlığı'nın başkenti olan, aynı adlı nehrin kıyısındaki şehir?",
+   "bas": 45.69,
+   "bit": 50.04
+  },
+  {
+   "satir": "İTİL.",
+   "bas": 50.29,
+   "bit": 50.69
+  },
+  {
+   "satir": "L harfi. İslam öncesi Irak'ta Hire merkezli, Sasanilere bağlı Arap krallığı?",
+   "bas": 50.94,
+   "bit": 55.58
+  },
+  {
+   "satir": "LAHMİLER.",
+   "bas": 55.83,
+   "bit": 56.49
+  },
+  {
+   "satir": "M harfi. iki bin dokuzda hayatını kaybederek tüm dünyada yas yaratan Popun Kralı kim?",
+   "bas": 56.74,
+   "bit": 61.3
+  },
+  {
+   "satir": "MICHAEL JACKSON.",
+   "bas": 61.55,
+   "bit": 62.52
+  },
+  {
+   "satir": "N harfi. Attila'nın \"Etzel\" adıyla yer aldığı ünlü Alman destanı hangisi?",
+   "bas": 62.77,
+   "bit": 66.99
+  },
+  {
+   "satir": "NIBELUNGEN.",
+   "bas": 67.24,
+   "bit": 67.94
+  },
+  {
+   "satir": "O harfi. Osmanlı'da ilk arkeoloji müzesini kuran ünlü ressam kim?",
+   "bas": 68.19,
+   "bit": 72.01
+  },
+  {
+   "satir": "OSMAN HAMDİ.",
+   "bas": 72.26,
+   "bit": 73.11
+  },
+  {
+   "satir": "Ö harfi. Adaletiyle tanınan, Kudüs'ün fethedildiği dönemin halifesi kim?",
+   "bas": 73.36,
+   "bit": 77.43
+  },
+  {
+   "satir": "ÖMER.",
+   "bas": 77.68,
+   "bit": 78.16
+  },
+  {
+   "satir": "R harfi. bin dokuz yüz elli yedide Avrupa Ekonomik Topluluğu'nu kuran temel antlaşma hangisi?",
+   "bas": 78.41,
+   "bit": 83.22
+  },
+  {
+   "satir": "ROMA ANTLAŞMASI.",
+   "bas": 83.47,
+   "bit": 84.62
+  },
+  {
+   "satir": "S harfi. Eski Türklerde ölenin ardından söylenen ağıt şiirine ne denir?",
+   "bas": 84.87,
+   "bit": 89.07
+  },
+  {
+   "satir": "SAGU.",
+   "bas": 89.32,
+   "bit": 89.82
+  },
+  {
+   "satir": "Ş harfi. bin dokuz yüz yirmi beşte çağdaş giyim düzenlemesi için çıkarılan yasa hangisi?",
+   "bas": 90.07,
+   "bit": 94.86
+  },
+  {
+   "satir": "ŞAPKA KANUNU.",
+   "bas": 95.11,
+   "bit": 96.06
+  },
+  {
+   "satir": "T harfi. iki bin yirmi üçte hizmete giren Türkiye'nin en büyük savaş gemisi hangisi?",
+   "bas": 96.31,
+   "bit": 100.85
+  },
+  {
+   "satir": "TCG ANADOLU.",
+   "bas": 101.1,
+   "bit": 102.14
+  },
+  {
+   "satir": "U harfi. bin dokuz yüz doksan birde bağımsızlığını ilan eden Kiev merkezli ülke hangisi?",
+   "bas": 102.39,
+   "bit": 107.1
+  },
+  {
+   "satir": "UKRAYNA.",
+   "bas": 107.35,
+   "bit": 107.99
+  },
+  {
+   "satir": "V harfi. iki bin on birde yedi,iki büyüklüğündeki depremle yıkılan doğu ilimiz hangisi?",
+   "bas": 108.24,
+   "bit": 112.73
+  },
+  {
+   "satir": "VAN.",
+   "bas": 112.98,
+   "bit": 113.38
+  },
+  {
+   "satir": "Y harfi. Hicretten önce Medine şehrinin sahip olduğu eski ve tarihi adı ne?",
+   "bas": 113.63,
+   "bit": 118.06
+  },
+  {
+   "satir": "YESRİB.",
+   "bas": 118.31,
+   "bit": 118.88
+  },
+  {
+   "satir": "Z harfi. Sasanilerin resmi dini olan kadim inanç hangisi?",
+   "bas": 119.13,
+   "bit": 122.79
+  },
+  {
+   "satir": "ZERDÜŞTLÜK.",
+   "bas": 123.04,
+   "bit": 123.76
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+   "bas": 124.01,
+   "bit": 127.36
+  }
+ ]
+}
