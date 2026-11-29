@@ -80,3 +80,93 @@ html { --kc-izi: var(--card2, var(--kart, #1a1610)); --kc-tut: color-mix(in srgb
 ::-webkit-scrollbar-thumb { background: var(--kc-tut); border-radius: 8px; border: 2px solid var(--kc-izi); }
 ::-webkit-scrollbar-thumb:hover { background: var(--kc-tut-h); }
 ::-webkit-scrollbar-corner { background: var(--kc-izi); }
+
+/* ───────── Sayfa dekoru (tema.js <div class="sayfa-dekor"> ekler; body.spor / body.astro, yoksa tarih) ─────────
+   Yalnız transform/opacity animasyonu; sekme gizliyken (html.sekme-gizli) ve prefers-reduced-motion'da durur.
+   Parşömen (açık) ve Dünya haritası (fotoğraf) panel temalarında gösterilmez; orada eski görünüm kalır. */
+.sayfa-dekor { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background-color: var(--bg); contain: strict; }
+.sayfa-dekor > * { position: absolute; display: none; will-change: transform, opacity; }
+html.dekor-acik, html.dekor-acik body { background-color: transparent !important; background-image: none !important; }
+html.dekor-acik { background-color: var(--bg) !important; }
+html[data-tema="parsomen"] .sayfa-dekor, html[data-tema="harita"] .sayfa-dekor { display: none; }
+.sekme-gizli .sayfa-dekor *, .sekme-gizli .sayfa-dekor { animation-play-state: paused !important; }
+
+/* 🏛️ tarih: parşömen + portolan haritası + rüzgâr gülü + çini deseni (İznik kırmızısı, turkuaz, lacivert, altın) */
+body:not(.spor):not(.astro) .sayfa-dekor { background-image: radial-gradient(ellipse at 50% 45%, #0000 40%, #00000080 100%), radial-gradient(ellipse at 20% 0, #2a8f8614, #0000 55%), radial-gradient(ellipse at 90% 100%, #a8322a14, #0000 55%); }
+body:not(.spor):not(.astro) .sayfa-dekor .d-parsomen { display: block; inset: 0; opacity: .07; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .68 0 0 0 0 .40 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 600px 600px; }
+body:not(.spor):not(.astro) .sayfa-dekor .d-harita { display: block; inset: -6%; background: url("dekor/portolan.svg") center / cover no-repeat; opacity: .24; animation: dk-suzul 160s ease-in-out infinite alternate; }
+body:not(.spor):not(.astro) .sayfa-dekor .d-gul { display: block; width: min(78vmin, 640px); aspect-ratio: 1; left: 50%; top: 50%; margin: calc(min(78vmin, 640px) / -2) 0 0 calc(min(78vmin, 640px) / -2); background: url("dekor/ruzgar-gulu.svg") center / contain no-repeat; opacity: .07; animation: dk-don 600s linear infinite; }
+body:not(.spor):not(.astro) .sayfa-dekor .d-cini { display: block; inset: 0; background: url("dekor/cini.svg") 0 0 / 132px 132px; opacity: .085;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, #0000 30%, #000 95%); mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, #0000 30%, #000 95%); }
+@keyframes dk-suzul { from { transform: translate3d(-1.5%, -1%, 0) scale(1.02); } to { transform: translate3d(1.5%, 1%, 0) scale(1.06); } }
+@keyframes dk-don { to { transform: rotate(360deg); } }
+
+/* ⚽ spor: saha çizgileri + biçilmiş çim şeritleri + yavaş nabız atan stat ışıkları */
+body.spor .sayfa-dekor { background-image: repeating-linear-gradient(180deg, #ffffff06 0 70px, #0000 70px 140px), radial-gradient(ellipse at 50% 120%, #1f6a4a40, #0000 60%); }
+body.spor .sayfa-dekor .d-saha { display: block; inset: 2% 4%; background: url("dekor/saha.svg") center / contain no-repeat; opacity: .07; }
+body.spor .sayfa-dekor .d-isik { display: block; width: 70vmax; height: 70vmax; border-radius: 50%; background: radial-gradient(circle, #e6fff245 0, #9dffd01c 30%, #0000 62%); opacity: .5; animation: dk-nabiz 9s ease-in-out infinite; }
+body.spor .sayfa-dekor .i1 { left: -30vmax; top: -34vmax; } body.spor .sayfa-dekor .i2 { right: -30vmax; top: -34vmax; animation-delay: -3s; }
+body.spor .sayfa-dekor .i3 { left: -34vmax; bottom: -40vmax; animation-delay: -5s; animation-duration: 11s; } body.spor .sayfa-dekor .i4 { right: -34vmax; bottom: -40vmax; animation-delay: -7.5s; animation-duration: 11s; }
+@keyframes dk-nabiz { 0%, 100% { opacity: .3; transform: scale(.96); } 50% { opacity: .75; transform: scale(1.03); } }
+
+/* 🔮 astro: Samanyolu kuşağı + göz kırpan yıldızlar + ara sıra kayan yıldız */
+body.astro .sayfa-dekor { background-image: radial-gradient(ellipse at 80% 0, #3b1d6e55, #0000 60%), radial-gradient(ellipse at 0 100%, #1d2a6e40, #0000 60%); }
+body.astro .sayfa-dekor .d-samanyolu { display: block; left: -40%; right: -40%; top: 50%; height: 46vmin; margin-top: -23vmin; transform: rotate(-28deg); opacity: .55;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, #c9b6ff1f, #0000 70%), radial-gradient(ellipse 22% 30% at 35% 46%, #ffe8c41a, #0000 70%), radial-gradient(ellipse 18% 22% at 62% 56%, #b4d0ff1c, #0000 70%), radial-gradient(ellipse 40% 8% at 50% 52%, #0a051880, #0000 80%); animation: dk-kusak 120s ease-in-out infinite alternate; }
+body.astro .sayfa-dekor .d-yildiz { display: block; inset: 0; animation: dk-kirp 5s ease-in-out infinite; }
+body.astro .sayfa-dekor .y1 { background: url("dekor/yildiz-1.svg") 0 0 / 419px 419px; opacity: .6; }
+body.astro .sayfa-dekor .y2 { background: url("dekor/yildiz-2.svg") 37px 91px / 523px 523px; animation-duration: 7s; animation-delay: -2s; }
+body.astro .sayfa-dekor .y3 { background: url("dekor/yildiz-3.svg") 211px 13px / 647px 647px; animation-duration: 9s; animation-delay: -4s; }
+body.astro .sayfa-dekor .d-meteor { display: block; top: 12%; left: 8%; width: 160px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #0000, #fff8 70%, #fff); opacity: 0; transform: rotate(24deg) translateX(0); transform-origin: left center; animation: dk-meteor 17s linear infinite; animation-delay: 4s; }
+body.astro .sayfa-dekor .m2 { top: 30%; left: 45%; width: 120px; animation-duration: 29s; animation-delay: 13s; transform: rotate(32deg); }
+@keyframes dk-kirp { 0%, 100% { opacity: .35; } 50% { opacity: .9; } }
+@keyframes dk-kusak { from { transform: rotate(-28deg) translateX(-2%); } to { transform: rotate(-26deg) translateX(2%); } }
+@keyframes dk-meteor { 0%, 94% { opacity: 0; transform: rotate(24deg) translateX(0); } 95% { opacity: .9; } 99% { opacity: 0; transform: rotate(24deg) translateX(45vmax); } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .sayfa-dekor, .sayfa-dekor * { animation: none !important; } body.astro .sayfa-dekor .d-meteor { display: none; } }
+
+/* ───────── 🏛️ Osmanlı ön yüz (yalnız tarih sayfası + Altın/Osmanlı panel temaları) ─────────
+   tezhip çerçeveli kartlar, ince altın çizgiler, kemerli sekmeler/başlıklar, çini renkli vurgular. Davranış değişmez. */
+html:is([data-tema="altin"], [data-tema="osmanli"]) body:not(.spor):not(.astro) { --os-kirmizi: #b8352b; --os-turkuaz: #2a9d8f; --os-lacivert: #16233f; --os-altin: #d4a64a; }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) :is(.kart, .card, .oge, .igk, .pane) {
+  border-color: color-mix(in srgb, var(--os-altin) 45%, transparent);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--os-lacivert) 35%, transparent), transparent 140px);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--kart, var(--card)) 100%, transparent), inset 0 0 0 4px color-mix(in srgb, var(--os-altin) 22%, transparent), 0 6px 18px #0006; }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) .kart > h2:first-child { position: relative; padding-bottom: 8px; border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--os-altin) 15%, var(--os-turkuaz) 50%, var(--os-altin) 85%, transparent) 1; }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) .kart > h2:first-child::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 7px; height: 7px; margin-left: -3.5px; transform: rotate(45deg); background: var(--os-kirmizi); border: 1px solid var(--os-altin); }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) h1 { text-shadow: 0 1px 0 #0008, 0 0 18px color-mix(in srgb, var(--os-altin) 25%, transparent); }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) .no { background: radial-gradient(circle at 35% 30%, #f3d58a, var(--os-altin) 60%, #8a6420); box-shadow: 0 0 0 2px var(--os-lacivert), 0 0 0 3px var(--os-turkuaz); }
+/* kemerli sekme / seçim düğmeleri (üst köşeler sivri kemer gibi) */
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) :is(.sec button, .sek button, .segm button, .tabs button) { border-radius: 22px 22px 8px 8px / 16px 16px 8px 8px; }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) :is(.sec button.on, .sek button.on) { background: linear-gradient(180deg, color-mix(in srgb, var(--os-turkuaz) 22%, var(--v2, var(--card2))), var(--v2, var(--card2))); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--os-altin) 60%, transparent), inset 0 -2px 0 var(--os-kirmizi); }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) :is(.btn, .indir:not(.ikincil), button.gold) { background-image: linear-gradient(180deg, #f1d488, var(--os-altin) 55%, #a87a2c); box-shadow: inset 0 0 0 1px #fff3, inset 0 -3px 0 #0003, 0 0 0 1px var(--os-lacivert), 0 0 0 2px color-mix(in srgb, var(--os-altin) 55%, transparent); text-shadow: 0 1px 0 #fff4; }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) :is(.btn2, .indir.ikincil) { border-color: var(--os-altin); background-image: linear-gradient(180deg, color-mix(in srgb, var(--os-turkuaz) 18%, transparent), transparent); }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) :is(input[type=text], input[type=password], input:not([type]), textarea, select):focus { outline: none; border-color: var(--os-altin) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--os-turkuaz) 45%, transparent); }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) :is(.adimlar div.su) { outline-color: var(--os-turkuaz); }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) .harf { box-shadow: inset 0 0 0 2px var(--os-lacivert), inset 0 0 0 3px color-mix(in srgb, var(--os-turkuaz) 60%, transparent); }
+
+/* ───────── 📈 video ilerleme çubuğu (hızlı stüdyo) ───────── */
+.ilerleme { margin: 2px 0 10px; } .ilerleme[hidden] { display: none; }
+.il-bar { position: relative; height: 12px; border-radius: 7px; background: #ffffff12; overflow: hidden; border: 1px solid var(--cizgi, var(--line)); }
+.il-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--v, var(--gold)) 70%, #000), var(--v, var(--gold))); border-radius: 6px; transition: width .8s ease; }
+.il-bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, #0000 30%, #ffffff40 50%, #0000 70%); background-size: 220% 100%; animation: il-par 2.2s linear infinite; }
+.ilerleme.bitti .il-bar i::after, .ilerleme.hata .il-bar i::after { display: none; } .ilerleme.hata .il-bar i { background: #e0574f; }
+.il-yazi { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 13px; color: var(--mut); } .il-yazi b { color: var(--v, var(--gold)); font-variant-numeric: tabular-nums; }
+@keyframes il-par { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .il-bar i { transition: none; } .il-bar i::after { animation: none; } }
+:is(html[data-tema="altin"], html[data-tema="osmanli"]) body:not(.spor):not(.astro) .il-bar i { background: linear-gradient(90deg, #8a6420, var(--os-altin) 60%, #f1d488); box-shadow: inset 0 -2px 0 var(--os-kirmizi); }
+.kutlama-ac { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--mut); cursor: pointer; min-height: 40px; margin-left: auto; font-weight: 400; }
+.kutlama-ac input { width: 18px; height: 18px; accent-color: var(--v, var(--gold)); margin: 0; }
+canvas.kutlama { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 90; }
+
+/* ───────── 📱 dokunma hedefleri (telefon): düğmeler en az ~40px, onay kutuları büyük, "← Panel" bağlantısı geniş ─────────
+   Yalnız boyut/dolgu; davranış ve sıralama aynı. */
+@media (max-width: 600px) {
+  button:not(.tema-menu button):not(.kp-renk button):not(.apl .sil), .gelen-k, .gelen-btn, .tema-sec > button { min-height: 40px; min-width: 40px; }
+  .kp-renk button { width: 36px; height: 36px; }
+  .igk header button, #sq-katla, .on-katla, .on-kapat { display: inline-flex; align-items: center; justify-content: center; }
+  .gelen-k { display: inline-flex; align-items: center; justify-content: center; }
+  input[type=checkbox], input[type=radio] { width: 20px; height: 20px; }
+  a[href="./"].mut, a.logo { display: inline-block; padding: 11px 6px 11px 0; }
+}
