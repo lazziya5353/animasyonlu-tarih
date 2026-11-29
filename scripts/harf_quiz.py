@@ -22,7 +22,7 @@ TEMA = TEMALAR["tarih"]
 def tema_uygula(ad, hesap=None):
     global GOLD, TEMA
     TEMA = TEMALAR.get(ad or "tarih", TEMALAR["tarih"]); GOLD = TEMA["vurgu"]
-    if ad == "astro" and hesap: TEMA = dict(TEMA, hesap=str(hesap)[:30])
+    if hesap: TEMA = dict(TEMA, hesap=str(hesap)[:30])  # panel "Filigran (hesap adı)", her sayfa
 
 def baslik_font(d, t, s=92):
     """Cinzel baslik; uzun baslik (ASTROLOJİ SORUSU) 1000 px'e sigana kadar kuculur (tarih/spor zaten sigar: boyut degismez)."""

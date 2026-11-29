@@ -72,7 +72,7 @@ def ic_durak(a, maks=0.3):
 def main(slug):
     P = os.path.join(ROOT, "projects", slug); S = json.load(open(os.path.join(P, "script.json")))
     motor = S.get("ses_motoru", "gemini")
-    ses = S.get("ses") or ("tr-TR-AhmetNeural" if motor == "edge" else os.environ.get("GEMINI_VOICE") or "Charon")
+    ses = S.get("ses_ses") or S.get("edge_voice") or S.get("ses") or ("tr-TR-AhmetNeural" if motor == "edge" else os.environ.get("GEMINI_VOICE") or "Charon")
     hiz = S.get("ses_hizi", "+0%")
     os.makedirs(os.path.join(P, "audio"), exist_ok=True)
     parcalar, seg, t, yeni = [], [], 0.0, 0

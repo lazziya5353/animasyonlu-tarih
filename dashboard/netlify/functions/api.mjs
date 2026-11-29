@@ -89,7 +89,9 @@ async function bankaYaz(degistir, mesaj, yol = BANKA) { // okur → degistir(B) 
   }
 }
 const OZEL_DIR = "dashboard/arkaplan/ozel";
-const hesapN = (h) => { const x = String(h || "").trim().replace(/[^\w.@]/g, "").slice(0, 30); return x ? (x.startsWith("@") ? x : "@" + x) : "@astroloji"; };
+const HESAP_VARS = { tarih: "@animasyon.tarih", spor: "@animasyon.spor", astro: "@astroloji" };
+const hesapN = (h, tema = "astro") => { const x = String(h || "").trim().toLowerCase().replace(/^@+/, "").replace(/[^a-z0-9._]/g, "").slice(0, 29); return x ? "@" + x : HESAP_VARS[tema] || HESAP_VARS.tarih; };
+const EDGE = { ahmet: "tr-TR-AhmetNeural", emel: "tr-TR-EmelNeural" };
 function ozelJpg(x) { // base64 JPG doğrula (FFD8 başlığı, ≤ 600 KB) → temiz base64 ya da null
   const t = String(x || "").replace(/^data:image\/jpeg;base64,/, ""); if (!t || t.length > 820000) return null;
   const B = Buffer.from(t, "base64"); return B.length > 1000 && B[0] === 0xff && B[1] === 0xd8 ? B.toString("base64") : null;
@@ -190,7 +192,7 @@ const KART_FMT = { dogru_yanlis: { on: "dogru-yanlis", giris: "Doğru mu yanlı�
 const okunus = (x) => String(x || "").replace(/(\d+),(\d+)/g, "$1 virgül $2").replace(/(\d)\s*[-–]\s*(\d)/g, "$1 ile $2").replace(/(\d)\s*m'(\w+)/g, "$1 metre$2").replace(/\s*\(([^)]*)\)/g, ", $1").replace(/\s+/g, " ").trim();
 const IPC = ["kapali", "bas", "bas_orta", "ilk_kelime", "rastgele"];
 async function kartOlustur(b) {
-  const fmt = b.format, F = KART_FMT[fmt], tema = BK.temaN(b.tema), ses = ["ahmet", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet", t = (x, m) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, m);
+  const fmt = b.format, F = KART_FMT[fmt], tema = BK.temaN(b.tema), ses = ["ahmet", "emel", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet", t = (x, m) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, m);
   const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => fmt === "dogru_yanlis"
     ? { ifade: t(q.soru, 200), dogru: /^d/i.test(String(q.cevap || "").toLocaleLowerCase("tr")), aciklama: t(q.alt, 140), ...(BK.gonderenNorm(q.soran) && BK.gonderenNorm(q.soran) !== "anonim" ? { soran: BK.gonderenNorm(q.soran) } : {}) }
     : { soz: t(q.soru, 200), sahip: t(q.cevap, 70), yanlis: t(q.yanlis, 60), aciklama: t(q.alt, 140), ...(IPC.includes(q.ipucu) ? { ipucu: q.ipucu } : {}), ...(BK.gonderenNorm(q.soran) && BK.gonderenNorm(q.soran) !== "anonim" ? { soran: BK.gonderenNorm(q.soran) } : {}) });
@@ -206,8 +208,8 @@ async function kartOlustur(b) {
   sah.push(sahne(BK.kapanis(tema)));
   const sc = { format: fmt, baslik: `${fmt === "dogru_yanlis" ? "Doğru mu Yanlış mı?" : "Bu Söz Kimin?"} ${{ spor: "Spor", astro: "Astroloji" }[tema] || "Tarih"} ${n}`, slug, tema, sahneler: sah, sorular: Q, otomatik: true,
     dusunme: 3, bekleme: 0.5, dusunme_sabit: true, durum: "onaylandi", kaynak: "hizli-studyo", sade: true, ses_secimi: ses, cevap_oku: co, seslendirme_metni: sah.map((x) => x.lines[0]).join("\n"), aciklama: "", hashtagler: "",
-    ...(ses === "kendi" ? { ses_modu: "kendi", tempo: 1.0 } : { ses_modu: "satir", ...(ses === "ahmet" ? { ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 } : { ses_motoru: "gemini" }) }) };
-  if (tema === "astro") sc.hesap = hesapN(b.hesap);
+    ...(ses === "kendi" ? { ses_modu: "kendi", tempo: 1.0 } : { ses_modu: "satir", ...(EDGE[ses] ? { ses_motoru: "edge", ses: EDGE[ses], edge_voice: EDGE[ses], ses_hizi: "+15%", tempo: 1.1 } : { ses_motoru: "gemini" }) }) };
+  { const h = hesapN(b.hesap, tema); if (tema === "astro" || h !== HESAP_VARS[tema]) sc.hesap = h; } // varsayılan tarih/spor: script.json değişmez
   if (fmt === "soz_kimin" && IPC.includes(b.ipucu)) sc.ipucu = b.ipucu;
   const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"], astro: ["burc", "yildizli"] };
   if (APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
@@ -710,7 +712,7 @@ export default async (req) => {
       }
       case "studyo_olustur": { // Hızlı Stüdyo TEK akış: sorular -> projects/her-harfe-<tema>-<n>/script.json -> quiz.yml (kendi seste ses yüklenince başlar)
         if (KART_FMT[b.format]) return json(await kartOlustur(b));
-        const tema = BK.temaN(b.tema), ses = ["ahmet", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet";
+        const tema = BK.temaN(b.tema), ses = ["ahmet", "emel", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet";
         const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => ({ harf: String(q.harf || "").trim(), soru: String(q.soru || "").replace(/\s+/g, " ").trim().slice(0, 300), cevap: String(q.cevap || "").replace(/\s+/g, " ").trim().slice(0, 60), alt_bilgi: String(q.alt || "").replace(/\s+/g, " ").trim().slice(0, 90), ...(q.zor === true ? { zorluk: "zor" } : {}), ...(BK.gonderenNorm(q.soran) && BK.gonderenNorm(q.soran) !== "anonim" ? { soran: BK.gonderenNorm(q.soran) } : {}) }));
         if (Q.length < 4) return json({ hata: "En az 4 soru gerekli" }, 400);
         const up = (x) => x.toLocaleUpperCase("tr");
@@ -719,7 +721,7 @@ export default async (req) => {
         const sc = await quizEskiScript("her-harfe", slug, tema, Q, "", n, ""); const bN = await bolumSirasi(tema, slug).catch(() => null) || n; if (sc.hata) return json({ hata: sc.hata }, 400);
         const bIds = (Array.isArray(b.sorular) ? b.sorular : []).map((q) => String(q.banka_id || "")).filter((x) => /^[a-z]{1,3}\d{1,6}$/.test(x)).slice(0, 40);
         if (bIds.length) sc.banka_ids = bIds;
-        if (tema === "astro") sc.hesap = hesapN(b.hesap); // 🔮 filigran/hesap adı (panel "Astroloji hesabı")
+        { const h = hesapN(b.hesap, tema); if (tema === "astro" || h !== HESAP_VARS[tema]) sc.hesap = h; } // varsayılan tarih/spor: script.json değişmez // 🔮 filigran/hesap adı (panel "Astroloji hesabı")
         sc.kaynak = "hizli-studyo"; sc.ses_secimi = ses; sc.cevap_oku = b.cevap_oku !== false; // Hayır: cevap sessiz (satir_ses/harici_ses/harf_quiz)
         const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"], astro: ["burc", "yildizli"] };
         if (APL[tema].includes(b.arka_plan) && APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
@@ -746,9 +748,10 @@ export default async (req) => {
         { // açıklama otomatik (kural 54): bölüm kapakla AYNI, kapak kancası, soru/ZOR sayısı, soru önerenler, iletişim linki
           const bolumM = sc.kapak?.bolum || `${bN}. BÖLÜM`;
           if (sc.kapak) sc.kapak.bolum = bolumM; else sc.bolum_no = Number(bN) || null; // eski kapak: quiz_kapak.py bolum_no'yu yazar
-          sc.aciklama = BK.aciklamaYap({ tema, n: Q.length, nZor: Q.filter((q) => q.zorluk === "zor").length, bolum: bolumM, kanca: sc.kapak?.kanca || "", soranlar: Q.filter((q) => q.soran).map((q) => ({ harf: q.harf, soran: q.soran })) });
+          sc.aciklama = BK.aciklamaYap({ hesap: sc.hesap, tema, n: Q.length, nZor: Q.filter((q) => q.zorluk === "zor").length, bolum: bolumM, kanca: sc.kapak?.kanca || "", soranlar: Q.filter((q) => q.soran).map((q) => ({ harf: q.harf, soran: q.soran })) });
         }
         if (ses === "ahmet") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: "tr-TR-AhmetNeural", ses_hizi: "+15%", tempo: 1.1 });
+        if (ses === "emel") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: EDGE.emel, edge_voice: EDGE.emel, ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });
         if (ses === "gemini" && !sc.cevap_oku) Object.assign(sc, { ses_modu: "satir", ses_motoru: "gemini" }); // cevapsız ses satır satır olmalı (tek istek cevapları da okur)
         await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${ses})`);

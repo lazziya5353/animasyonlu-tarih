@@ -6,7 +6,8 @@ export const TEMALAR = {
   spor: { vurgu: [94, 224, 181], baslik: 'SPOR SORUSU', hesap: '@animasyon.spor', isik: [16, 64, 46], kapak_isik: [40, 130, 95], zemin: [6, 14, 11] },
   astro: { vurgu: [236, 200, 120], baslik: 'ASTROLOJİ SORUSU', hesap: '@astroloji', isik: [58, 30, 104], kapak_isik: [104, 66, 160], zemin: [12, 7, 28] },
 };
-export function hesapAyarla(h) { TEMALAR.astro.hesap = h || '@astroloji'; } // panel "Astroloji hesabı" (script.json "hesap")
+const HESAP0 = { tarih: '@animasyon.tarih', spor: '@animasyon.spor', astro: '@astroloji' };
+export function hesapAyarla(h, tema = 'astro') { if (TEMALAR[tema]) TEMALAR[tema].hesap = h || HESAP0[tema]; } // panel "Astroloji hesabı" (script.json "hesap")
 const WHITE = [255, 255, 255], KREM = [225, 210, 190];
 const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const up = (t) => String(t || '').toLocaleUpperCase('tr-TR');
