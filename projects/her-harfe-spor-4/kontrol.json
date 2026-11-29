@@ -1,0 +1,12 @@
+{
+ "sure": 176.6,
+ "uyarilar": [
+  "B: alt bilgi görünmüyor",
+  "F: alt bilgi görünmüyor"
+ ],
+ "ham": [
+  "B: alt bilgi satiri gorunmuyor",
+  "F: alt bilgi satiri gorunmuyor"
+ ],
+ "ses": "Edge TTS tr-TR-AhmetNeural"
+}
