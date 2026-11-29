@@ -319,7 +319,8 @@ const MAX = 177;
 const S = { tema: new URLSearchParams(location.search).get('tema') === 'spor' ? 'spor' : 'tarih', ses: 'ahmet', cevapoku: 'evet', Q: [], eski: null, yayinda: [], izle: null };
 
 // ───────── 1. yapıştırılan metni sorulara ayır ─────────
-function ayir(metin) {
+function ayir(metin) { return ayir0(metin).map((q) => { try { const t = BK.soruToparla(q, { kisalt: false }).oneri; return { ...q, soru: t.soru || q.soru, alt: t.alt ?? q.alt }; } catch { return q; } }); }
+function ayir0(metin) {
   const t = String(metin || '').replace(/\r/g, '').replace(/[​ ]/g, ' ');
   const out = [];
   if (/Soru\s*:/i.test(t)) { // "X - Soru: ...?Cevap: ..." (boş satırlar olabilir)
