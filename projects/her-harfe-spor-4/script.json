@@ -581,5 +581,7 @@
  "ses_motoru": "edge",
  "ses": "tr-TR-AhmetNeural",
  "ses_hizi": "+15%",
- "tempo": 1.1
+ "tempo": 1.1,
+ "yayinlandi": true,
+ "yayin_tarihi": "2026-11-29T15:46:59.437Z"
 }
