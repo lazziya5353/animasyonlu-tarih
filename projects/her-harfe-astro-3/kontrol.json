@@ -1,0 +1,12 @@
+{
+ "sure": 161.6,
+ "uyarilar": [
+  "F sesi cevaba benzemiyor, dinle",
+  "O sesi soruya benzemiyor, dinle"
+ ],
+ "ham": [
+  "F cevap: ses ekrandaki cevapla uyusmuyor (' abone olmayı unutmayın')",
+  "O soru: ses ekrandaki soruyla uyusmuyor (' o harfi geçi ile simgelenen bu çangisidir')"
+ ],
+ "ses": "Edge TTS tr-TR-EmelNeural"
+}
