@@ -213,7 +213,9 @@ def safe_w(y0, y1):
     return int(min(SAFE_W, 2*math.sqrt(max(0, SAFE_R**2 - dy**2)))) if dy < SAFE_R else 0
 KUTU = []   # son center() cagrisinda cizilen metin kutulari (x0,y0,x1,y1), kontrol icin
 
-def center(im, k, n, q, ans, hint, a_alpha, a_scale):
+def center(im, k, n, q, ans, hint, a_alpha, a_scale, q_anim=None, rot=0.0, glow=0.0):
+    """q_anim = (mod, p): soru yazisi animasyonu (daktilo/kelime/kayma, p 0..1; yerlesim TAM metne gore, kayma yok).
+    rot: cevap donusu (derece, saat yonu +; pivot (CX, top+60)); glow: cevap parlamasi (0..1). Hepsi 0 = eski gorunum."""
     d = ImageDraw.Draw(im); KUTU.clear()
     MW = SAFE_W
     if k is not None:
@@ -224,8 +226,21 @@ def center(im, k, n, q, ans, hint, a_alpha, a_scale):
             f, ls = fitlines(d, q, "Montserrat-700", sz, MW, 3, sz)
             h = int(f.size*1.3)
             if all(d.textlength(l, font=f) <= safe_w(y + i*h, y + i*h + f.size) for i, l in enumerate(ls)) and len(ls) <= 3: break
+        mod, qp = q_anim if q_anim else ("yok", 1.0)
+        qp = max(0.0, min(1.0, qp))
+        if mod == "daktilo": kalan = int(round(sum(len(l) for l in ls)*qp))           # harf harf
+        elif mod == "kelime": kalan = int(math.ceil(sum(len(l.split()) for l in ls)*qp - 1e-9))  # kelime kelime
+        else: kalan = None
+        e = 1 - (1 - qp)**3; dy = int(round(60*(1 - e))) if mod == "kayma" else 0
+        da = ImageDraw.Draw(im, "RGBA")
         for l in ls:
-            d.text((CX, y), l, font=f, fill=WHITE, anchor="mt"); b = d.textbbox((CX, y), l, font=f, anchor="mt"); KUTU.append(b); y += int(f.size*1.3)
+            if mod in ("daktilo", "kelime"):
+                if mod == "daktilo": g = l[:max(0, kalan)]; kalan -= len(l)
+                else: w_ = l.split(); g = " ".join(w_[:max(0, kalan)]); kalan -= len(w_)
+                if g: d.text((CX - d.textlength(l, font=f)/2, y), g, font=f, fill=WHITE, anchor="lt")
+            elif mod == "kayma": da.text((CX, y + dy), l, font=f, fill=(255, 255, 255, int(255*min(1, qp/0.6))), anchor="mt")
+            else: d.text((CX, y), l, font=f, fill=WHITE, anchor="mt")
+            b = d.textbbox((CX, y), l, font=f, anchor="mt"); KUTU.append(b); y += int(f.size*1.3)
     if ans and a_alpha > 0:
         lay = Image.new("RGBA", (W, 620), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
         top = max(y + 20, 1060 - 10) if len(q or "") else 1000
@@ -246,6 +261,12 @@ def center(im, k, n, q, ans, hint, a_alpha, a_scale):
             lay = lay.resize((int(W*a_scale), int(lay.height*a_scale)), Image.LANCZOS)
         if a_alpha < 1: lay.putalpha(lay.getchannel("A").point(lambda v: int(v*a_alpha)))
         ox, oy = CX - lay.width//2, top + int((1 - a_scale)*60)
+        if rot:   # "Donerek": pivot (CX, top+60), tasma olmasin diye dikey pay
+            big = Image.new("RGBA", (lay.width, lay.height + 800), (0, 0, 0, 0)); big.paste(lay, (0, 400))
+            lay = big.rotate(-rot, resample=Image.BICUBIC, center=(CX - ox, top + 60 - oy + 400)); oy -= 400
+        if glow > 0:  # "Parlayarak": yazinin arkasinda sicak beyaz isilti, sonup gider
+            ga = lay.getchannel("A").filter(ImageFilter.GaussianBlur(14)).point(lambda v: min(255, int(v*1.6*glow)))
+            gl = Image.new("RGBA", lay.size, (255, 240, 200, 0)); gl.putalpha(ga); im.paste(gl, (ox, oy), gl)
         im.paste(lay, (ox, oy), lay)
         for b in lb: KUTU.append((int(ox + b[0]*a_scale), int(oy + b[1]*a_scale), int(ox + b[2]*a_scale + 1), int(oy + b[3]*a_scale + 1)))
 
@@ -266,6 +287,22 @@ def sikistir(sg, SR):
             j = e
         else: j += 1
     return np.concatenate(out + [sg[son*k:]])
+
+def soru_ilerleme(mod, t, qs, qe):
+    """Soru animasyonu ilerlemesi 0..1. daktilo/kelime: okuma suresinin %85'inde tamamlanir (sesle birlikte); kayma: 0.45 sn."""
+    if mod == "kayma": return min(1.0, max(0.0, (t - qs)/0.45))
+    return min(1.0, max(0.0, (t - qs)/max(0.3, 0.85*(qe - qs))))
+
+def cevap_anim(mod, dt):
+    """Cevap acilis animasyonu -> (alfa, olcek, donus derece, isilti). Hepsi 0.35 sn'de biter (kontrol kutulari as+0.35'te alinir)."""
+    p = min(1.0, max(0.0, dt/0.35)); e = 1 - (1 - p)**3
+    if mod == "buyume":
+        c1 = 1.70158; b = 1 + (c1 + 1)*(p - 1)**3 + c1*(p - 1)**2   # easeOutBack
+        return min(1.0, p/0.2), 0.25 + 0.75*b, 0.0, 0.0
+    if mod == "donme": return min(1.0, p/0.25), 0.6 + 0.4*e, -180*(1 - e), 0.0
+    k = min(1.0, dt/0.3)
+    if mod == "parlama": return k, 0.9 + 0.1*k, 0.0, max(0.0, 1 - dt/0.8)
+    return k, 0.9 + 0.1*k, 0.0, 0.0
 
 TR = str.maketrans("iı", "İI")
 def up(t): return t.translate(TR).upper()
@@ -312,6 +349,9 @@ def main():
     if BGSRC is None and APL: BGSRC = arka_plan_ciz(APL)
     if APL: print("arka plan:", APL, "| efektler:", ",".join(k for k, v in EF.items() if v) or "yok")
     PAR = Parcacik() if EF["parcacik"] else None
+    QAN = SJ.get("soru_anim") if SJ.get("soru_anim") in ("daktilo", "kelime", "kayma") else None   # yazi animasyonlari: sure DEGISMEZ
+    AAN = SJ.get("cevap_anim") if SJ.get("cevap_anim") in ("buyume", "donme", "parlama") else None
+    if QAN or AAN: print("yazi animasyonu: soru", QAN or "yok", "| cevap", AAN or "yok")
     B = base(arkaplan_kare(BGSRC, 0, 1, False) if BGSRC is not None else None)
     if EF["baslik_giris"]: B0 = base(arkaplan_kare(BGSRC, 0, 1, False) if BGSRC is not None else None, baslik=False); BL = baslik_katman()
     if a.kapak:
@@ -477,10 +517,12 @@ def main():
             if qe <= t < as_ and SJ.get("geri_sayim", False):  # buyuk geri sayim rakami (3-2-1), sorunun altinda, halkanin icinde
                 kal = as_ - t; rk = str(max(1, math.ceil(kal))); fz = 1 - (math.ceil(kal) - kal)
                 cf = F("Cinzel-700", int(110 + 20*max(0, fz - 0.8)/0.2)); ImageDraw.Draw(im).text((CX, 1215), rk, font=cf, fill=GOLD, anchor="mm")
+            qan = (QAN, soru_ilerleme(QAN, t, qs, qe)) if QAN else None
             if ansv:
-                k = min(1, (t - as_)/0.3); center(im, cur+1, n, Q[cur][1], Q[cur][2], up(HINT.get(Q[cur][0], "")), k, 0.9 + 0.1*k)
+                k, sc_, rot, gl = cevap_anim(AAN, t - as_)
+                center(im, cur+1, n, Q[cur][1], Q[cur][2], up(HINT.get(Q[cur][0], "")), k, sc_, q_anim=qan, rot=rot, glow=gl)
             else:
-                center(im, cur+1, n, Q[cur][1], "", "", 0, 1)
+                center(im, cur+1, n, Q[cur][1], "", "", 0, 1, q_anim=qan)
             if cur in ZOR and qs <= t < qs + 1.2:  # kisa "ZOR SORU" flasi: sayacin ustunde kirmizi hap, parlayip soner
                 fa = min(1, (t - qs)/0.15, (qs + 1.2 - t)/0.3); fl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); fd = ImageDraw.Draw(fl)
                 ff = F("Montserrat-900", 40); w = fd.textlength("ZOR SORU", font=ff) + 50; yb = 770

@@ -101,10 +101,20 @@ export function arkaPlan(tema, ad) {
 // ───────── halka, göbek, efektler (harf_quiz.py ring/center/parilti/Parcacik) ─────────
 export function pos(i, n) { const st = 360 / n, a = (90 + st / 2 + i * st) * Math.PI / 180; return [CX + RAD * Math.cos(a), CY + RAD * Math.sin(a)]; }
 const halka = (ctx, x, y, r, fill, stroke, w) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); } };
-export function ring(ctx, G, letters, done, cur, pulse = 0, pop = null) {
+const ZOR_RENK = [196, 48, 40];
+function zorEtiket(ctx, G, x, y) { // harf_quiz.py zor_etiket: balonun altında küçük kırmızı "ZOR" hapı
+  ctx.font = FONT.M9(17); const w = ctx.measureText('ZOR').width + 16; ctx.beginPath(); ctx.roundRect(x - w / 2, y + RR + 15, w, 22, 11);
+  ctx.fillStyle = rgb(ZOR_RENK); ctx.fill(); ctx.strokeStyle = rgb(G); ctx.lineWidth = 1; ctx.stroke(); yaz(ctx, 'ZOR', x, y + RR + 26, 'M9', 17, 'rgb(250,235,210)', 'mm');
+}
+export function zorFlas(ctx, G, fa) { // "ZOR SORU" flaşı (harf_quiz.py ile aynı: yb 770, hap 60 px)
+  ctx.font = FONT.M9(40); const w = ctx.measureText('ZOR SORU').width + 50, yb = 770; ctx.beginPath(); ctx.roundRect(CX - w / 2, yb - 30, w, 60, 30);
+  ctx.fillStyle = rgb(ZOR_RENK, 235 / 255 * fa); ctx.fill(); ctx.strokeStyle = rgb(G, fa); ctx.lineWidth = 3; ctx.stroke(); yaz(ctx, 'ZOR SORU', CX, yb + 2, 'M9', 40, `rgba(255,240,215,${fa})`, 'mm');
+}
+export function ring(ctx, G, letters, done, cur, pulse = 0, pop = null, zor = null) {
   const n = letters.length;
   letters.forEach((L, i) => {
     const [x, y] = pos(i, n);
+    if (zor && zor.has(i)) zorEtiket(ctx, G, x, y);
     if (pop && i === pop[0] && done.has(i)) {
       const p = pop[1], R2 = RR * (1 + 0.2 * Math.sin(Math.PI * p)), m = (a, b) => a.map((v, j) => Math.round(v + (b[j] - v) * p));
       halka(ctx, x, y, R2, rgb(m(G, [40, 120, 70])), rgb(m(WHITE, [80, 190, 120])), 4); yaz(ctx, L, x, y + 2, 'M9', Math.round(34 * R2 / RR), p > 0.35 ? '#fff' : 'rgb(20,14,8)', 'mm'); return;
@@ -118,18 +128,39 @@ const SAFE_R = RAD - RR - 40, SAFE_W = Math.min(720, 2 * SAFE_R);
 const safeW = (y0, y1) => { const dy = Math.max(Math.abs(y0 - CY), Math.abs(y1 - CY)); return dy < SAFE_R ? Math.floor(Math.min(SAFE_W, 2 * Math.sqrt(SAFE_R ** 2 - dy ** 2))) : 0; };
 function wrap(ctx, t, tip, s, mw) { const out = []; let cur = ''; for (const w of t.split(/\s+/).filter(Boolean)) { const s2 = (cur + ' ' + w).trim(); if (olc(ctx, s2, tip, s) <= mw || !cur) cur = s2; else { out.push(cur); cur = w; } } return [...out, cur]; }
 function fitlines(ctx, t, tip, size, mw, maxl, min) { for (;;) { const ls = wrap(ctx, t, tip, size, mw); if ((ls.length <= maxl && ls.every((l) => olc(ctx, l, tip, size) <= mw)) || size <= min) return [size, ls]; size -= 4; } }
-export function center(ctx, G, k, n, q, ans, hint, aAlpha, aScale) {
+// qAnim = [mod, p] (daktilo/kelime/kayma); rot: cevap dönüşü (derece, saat yönü +, pivot (CX, top+60)); glow 0..1 — harf_quiz.py center ile aynı
+export function soruIlerleme(mod, t, qs, qe) { return mod === 'kayma' ? clip((t - qs) / 0.45, 0, 1) : clip((t - qs) / Math.max(0.3, 0.85 * (qe - qs)), 0, 1); }
+export function cevapAnim(mod, dt) { // → [alfa, ölçek, dönüş, ışıltı]; hepsi 0,35 sn'de biter
+  const p = clip(dt / 0.35, 0, 1), e = 1 - (1 - p) ** 3;
+  if (mod === 'buyume') { const c1 = 1.70158, b = 1 + (c1 + 1) * (p - 1) ** 3 + c1 * (p - 1) ** 2; return [Math.min(1, p / 0.2), 0.25 + 0.75 * b, 0, 0]; }
+  if (mod === 'donme') return [Math.min(1, p / 0.25), 0.6 + 0.4 * e, -180 * (1 - e), 0];
+  const k = Math.min(1, dt / 0.3); return [k, 0.9 + 0.1 * k, 0, mod === 'parlama' ? Math.max(0, 1 - dt / 0.8) : 0];
+}
+export function center(ctx, G, k, n, q, ans, hint, aAlpha, aScale, qAnim = null, rot = 0, glow = 0) {
   if (k != null) yaz(ctx, `${k} / ${n}`, CX, 840, 'M9', 40, rgb(G));
   let y = 875;
   if (q) {
     let sz = 50, ls = [];
     for (let s0 = 50; s0 > 33; s0 -= 2) { [sz, ls] = fitlines(ctx, q, 'M7', s0, SAFE_W, 3, s0); const h = Math.floor(sz * 1.3); if (ls.length <= 3 && ls.every((l, i) => olc(ctx, l, 'M7', sz) <= safeW(y + i * h, y + i * h + sz))) break; }
-    for (const l of ls) { yaz(ctx, l, CX, y, 'M7', sz, '#fff', 'mt'); y += Math.floor(sz * 1.3); }
+    const [mod, qp0] = qAnim || ['yok', 1], qp = clip(qp0, 0, 1);
+    let kalan = mod === 'daktilo' ? Math.round(ls.reduce((a, l) => a + [...l].length, 0) * qp) : mod === 'kelime' ? Math.ceil(ls.reduce((a, l) => a + l.split(' ').length, 0) * qp - 1e-9) : 0;
+    const e = 1 - (1 - qp) ** 3, dy = mod === 'kayma' ? Math.round(60 * (1 - e)) : 0;
+    for (const l of ls) {
+      if (mod === 'daktilo' || mod === 'kelime') {
+        let g; if (mod === 'daktilo') { g = [...l].slice(0, Math.max(0, kalan)).join(''); kalan -= [...l].length; } else { const w_ = l.split(' '); g = w_.slice(0, Math.max(0, kalan)).join(' '); kalan -= w_.length; }
+        if (g) { ctx.font = FONT.M7(sz); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(g, CX - ctx.measureText(l).width / 2, y + KAP.M7 * sz); }
+      } else if (mod === 'kayma') yaz(ctx, l, CX, y + dy, 'M7', sz, `rgba(255,255,255,${Math.min(1, qp / 0.6)})`, 'mt');
+      else yaz(ctx, l, CX, y, 'M7', sz, '#fff', 'mt');
+      y += Math.floor(sz * 1.3);
+    }
   }
   if (ans && aAlpha > 0) {
     const top = q ? Math.max(y + 20, 1050) : 1000; let yy = 10, sz = 84;
     for (sz = 84; sz > 25; sz -= 2) if (olc(ctx, ans, 'C', sz) <= safeW(top + yy, top + yy + sz)) break;
-    ctx.save(); ctx.globalAlpha *= aAlpha; ctx.translate(CX - W * aScale / 2, top + (1 - aScale) * 60); ctx.scale(aScale, aScale);
+    ctx.save(); ctx.globalAlpha *= aAlpha;
+    if (rot) { ctx.translate(CX, top + 60); ctx.rotate(rot * Math.PI / 180); ctx.translate(-CX, -(top + 60)); }
+    ctx.translate(CX - W * aScale / 2, top + (1 - aScale) * 60); ctx.scale(aScale, aScale);
+    if (glow > 0) { ctx.save(); ctx.shadowColor = `rgba(255,240,200,${Math.min(1, 1.6 * glow)})`; ctx.shadowBlur = 28; yaz(ctx, ans, CX, yy, 'C', sz, rgb(G), 'mt'); ctx.restore(); }
     yaz(ctx, ans, CX, yy, 'C', sz, rgb(G), 'mt'); yy += Math.floor(sz * 1.18);
     if (hint) {
       const ht = `•  ${hint}  •`; yy += 18; let hs = 34, hl = [ht];
@@ -172,15 +203,18 @@ export function kare(ctx, o, t) {
   yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
   if (ef.parcacik) parcacik(ctx, G, t);
   const ev = o.ev;
-  if (t >= o.outro) { ring(ctx, G, o.letters, new Set(o.letters.keys()), null); center(ctx, G, null, n, '', 'KAÇINI BİLDİN?', 'YORUMLARA YAZ', Math.min(1, (t - o.outro) / 0.3), 1); }
-  else if (!ev.length || t < ev[0][0]) { ring(ctx, G, o.letters, new Set(), null); center(ctx, G, null, n, '', `${n} HARF`, `${n} SORU`, Math.min(1, t / 0.4), 1); }
+  const Z = o.zor || new Set();
+  if (t >= o.outro) { ring(ctx, G, o.letters, new Set(o.letters.keys()), null, 0, null, Z); center(ctx, G, null, n, '', Z.size ? 'ZORLARIN KAÇINI BİLDİN?' : 'KAÇINI BİLDİN?', Z.size ? `${Z.size} ZOR SORU · YORUMLARA YAZ` : 'YORUMLARA YAZ', Math.min(1, (t - o.outro) / 0.3), 1); }
+  else if (!ev.length || t < ev[0][0]) { ring(ctx, G, o.letters, new Set(), null, 0, null, Z); center(ctx, G, null, n, '', `${n} HARF`, `${n} SORU`, Math.min(1, t / 0.4), 1); }
   else {
     let cur = 0; ev.forEach((e, i) => { if (t >= e[0]) cur = i; }); const [qs, qe, as_, , gone] = ev[cur], ansv = t >= as_, done = new Set([...Array(cur + (ansv ? 1 : 0)).keys()]);
-    ring(ctx, G, o.letters, done, cur, ansv ? 0 : Math.round(3 * Math.sin(t * 8)), ef.harf_pop && ansv && t < as_ + 0.4 ? [cur, (t - as_) / 0.4] : null);
+    ring(ctx, G, o.letters, done, cur, ansv ? 0 : Math.round(3 * Math.sin(t * 8)), ef.harf_pop && ansv && t < as_ + 0.4 ? [cur, (t - as_) / 0.4] : null, Z);
     if (ef.parilti && ansv && t < as_ + 0.6) parilti(ctx, G, (t - as_) / 0.6);
     if (qe <= t && t < as_) { ctx.beginPath(); ctx.arc(CX, CY, 392 - 3, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(1, (t - qe) / (as_ - qe))); ctx.strokeStyle = 'rgb(200,60,50)'; ctx.lineWidth = 6; ctx.stroke(); }
     ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (t - qs) / 0.25, (gone - t) / 0.25)); const q = o.Q[cur];
-    if (ansv) { const k = Math.min(1, (t - as_) / 0.3); center(ctx, G, cur + 1, n, q.soru, up(q.cevap), up(q.alt), k, 0.9 + 0.1 * k); } else center(ctx, G, cur + 1, n, q.soru, '', '', 0, 1);
+    const qan = o.soruAnim && o.soruAnim !== 'yok' ? [o.soruAnim, soruIlerleme(o.soruAnim, t, qs, qe)] : null;
+    if (ansv) { const [k, sc, rot, gl] = cevapAnim(o.cevapAnim, t - as_); center(ctx, G, cur + 1, n, q.soru, up(q.cevap), up(q.alt), k, sc, qan, rot, gl); } else center(ctx, G, cur + 1, n, q.soru, '', '', 0, 1, qan);
+    if (Z.has(cur) && qs <= t && t < qs + 1.2) zorFlas(ctx, G, Math.min(1, (t - qs) / 0.15, (qs + 1.2 - t) / 0.3));
     ctx.restore();
   }
   if (o.wm !== false) { // filigran: %17 beyaz, Montserrat-900 44, ortada süzülür (harf_quiz.py WM)

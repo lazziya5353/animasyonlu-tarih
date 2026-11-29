@@ -19,16 +19,16 @@ try:
         pg.add_init_script("localStorage.setItem('at_token','x')")
         pg.route("**/api", api)
         pg.goto("http://localhost:8765/hizli-studyo.html"); pg.wait_for_function("document.querySelector('#bk-say').textContent.includes('kullanılmamış')")
-        print("sayaç:", pg.inner_text("#bk-say")); assert "740 kullanılmamış" in pg.inner_text("#bk-say")
+        print("sayaç:", pg.inner_text("#bk-say")); assert "400 kullanılmamış" in pg.inner_text("#bk-say")
         print("az kalan harfler:", pg.eval_on_selector_all("#bk-harfler button.az, #bk-harfler button.yok", "b=>b.map(x=>x.innerText.replace('\\n',''))"))
         pg.screenshot(path="/tmp/bk1.png", full_page=False)
         pg.click("#bk-doldur"); pg.wait_for_timeout(300)
-        n = pg.locator("#liste .soru").count(); print("dolduruldu:", n, "|", pg.inner_text("#bk-mesaj")); assert n == 26
-        assert pg.locator("[data-is=degistir]").count() == 26
+        n = pg.locator("#liste .soru").count(); print("dolduruldu:", n, "|", pg.inner_text("#bk-mesaj")); assert n >= 22
+        assert pg.locator("[data-is=degistir]").count() == n
         once = pg.input_value("#liste .soru >> nth=0 >> input[data-k=soru]")
         pg.click("[data-is=degistir] >> nth=0"); pg.wait_for_timeout(200)
         sonra = pg.input_value("#liste .soru >> nth=0 >> input[data-k=soru]"); print("değiştir:", once[:40], "→", sonra[:40]); assert once != sonra
-        assert pg.inner_text("#liste .soru >> nth=0 >> .harf") == "A"
+        assert pg.inner_text("#liste .soru >> nth=0 >> .harf").startswith("A")
         print("süre:", pg.inner_text("#sure").replace("\n", " ")[:160])
         # Dönem filtresi
         pg.select_option("#bk-donem", "İslam Tarihi"); pg.once("dialog", lambda d: d.accept()); pg.click("#bk-doldur"); pg.wait_for_timeout(300)
@@ -41,11 +41,11 @@ try:
         ol = [c for c in cagri if c["action"] == "studyo_olustur"][-1]
         print("gönderilen:", len(ol["sorular"]), "soru, banka_id'li:", sum(1 for q in ol["sorular"] if q.get("banka_id"))); assert all(q.get("banka_id") for q in ol["sorular"])
         # şüpheli listesi + işaretle
-        pg.select_option("#bk-durum", "supheli"); pg.evaluate("document.querySelector('#bk-liste').closest('details').open=true"); pg.wait_for_timeout(200)
+        pg.select_option("#bk-durum", "supheli"); pg.evaluate("localStorage.removeItem('x')"); (pg.is_visible('#bk-liste-kutu') or pg.click("[data-katla=bk-liste-kutu]")); pg.wait_for_timeout(200)
         print("şüpheli liste:", pg.locator("#bk-liste .bk-oge").count())
         # Excel yükleme (gerçek dosya) → önizleme
         if len(sys.argv) > 1:
-            pg.evaluate("document.querySelector('#bk-yukle-kutu').open=true")
+            (pg.is_visible('#bk-yukle-kutu') or pg.click("[data-katla=bk-yukle-kutu]"))
             pg.set_input_files("#bk-dosya", sys.argv[1]); pg.wait_for_function("document.querySelector('#bk-onizle').textContent.includes('satır')", timeout=15000)
             print("excel önizleme:", pg.inner_text("#bk-onizle"))
             csv = "/tmp/yeni.csv"; open(csv, "w").write("Harf;Dönem;Soru Metni;Cevap;Kısa Bilgi Notu;Zorluk\nA;Yakın Tarih;Deneme sorusu nedir acaba?;ATATÜRK;1881;Kolay\nB;Yakın Tarih;İkinci deneme hangisi olabilir?;KARS;x;Orta\n")

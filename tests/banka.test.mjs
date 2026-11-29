@@ -3,10 +3,13 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import * as BK from "../dashboard/banka.mjs";
 const B = JSON.parse(fs.readFileSync(new URL("../data/soru_bankasi.json", import.meta.url)));
-const S = B.sorular;
-assert.equal(S.length, 800);
-assert.equal(new Set(S.map((x) => x.id)).size, 800, "id tekil");
-for (const x of S) {
+const S = B.sorular, Y = JSON.parse(fs.readFileSync(new URL("../data/soru_bankasi_yedek.json", import.meta.url))).sorular;
+assert.equal(S.length, 400, "panel bankası 400"); assert.equal(Y.length, 400, "yedek 400");
+assert.equal(new Set([...S, ...Y].map((x) => x.id)).size, 800, "id tekil (panel + yedek)");
+assert.ok(S.every((x) => x.durum === "kullanilmamis" && !x.supheli), "panel bankası temiz");
+for (const x of [...S, ...Y]) { assert.ok(x.soru.length <= 80, `${x.id} soru uzun`); if (x.orijinal_soru) assert.notEqual(x.orijinal_soru, x.soru); }
+const ein = Y.concat(S).find((x) => x.id === "t0191"); assert.equal(ein.kisa, "EINSTEIN"); assert.equal(BK.ilkHarf(ein.kisa), "E");
+for (const x of [...S, ...Y]) {
   assert.ok(BK.ABC.includes(x.harf), x.id);
   assert.equal(BK.ilkHarf(x.kisa), x.harf, `${x.id} kisa harfle başlamalı`);
   assert.ok(x.kisa.length <= 16 || x.kisa.split(" ").length <= 2, `${x.id} kisa`);
@@ -19,9 +22,9 @@ assert.equal(BK.ogeYap({ harf: "i", soru: "x", cevap: "İNEBAHTI" }, "tarih").su
 // yeniden içe aktarma: birebir tekrarlar eklenmez
 const tekrar = BK.bankayaEkle(B, S.slice(0, 50).map((x) => ({ ...x, alt: x.alt })), "tarih");
 assert.equal(tekrar.ozet.eklenen, 0); assert.equal(tekrar.ozet.atlanan, 50);
-const yeni = BK.bankayaEkle(B, [{ harf: "A", soru: "Yepyeni bir soru metni burada mı?", cevap: "ARJANTİN", alt: "", zorluk: "kolay" }], "tarih");
-assert.equal(yeni.ozet.tekrar, 1, "aynı cevap → yakın tekrar"); assert.equal(yeni.banka.sorular.at(-1).id, "t0801");
-assert.equal(BK.bankayaEkle(B, [{ harf: "A", soru: "s", cevap: "ARJANTİN" }], "spor").ozet.tekrar, 0, "spor ayrı sayfa");
+const yeni = BK.bankayaEkle(B, [{ harf: S[0].harf, soru: "Yepyeni bir soru metni burada mı?", cevap: S[0].cevap, alt: "", zorluk: "kolay" }], "tarih");
+assert.equal(yeni.ozet.tekrar, 1, "aynı cevap → yakın tekrar"); assert.match(yeni.banka.sorular.at(-1).id, /^t\d{4}$/);
+assert.equal(BK.bankayaEkle(B, [{ harf: S[0].harf, soru: "s", cevap: S[0].cevap }], "spor").ozet.tekrar, 0, "spor ayrı sayfa");
 // doldur: her harfe bir, kullanılmış/şüpheli yok, en çok 4 Zor, tohumlu
 let tohum = 7; const rnd = () => ((tohum = (tohum * 16807) % 2147483647) / 2147483647);
 for (let k = 0; k < 30; k++) {
@@ -59,7 +62,7 @@ assert.equal(d1.length, 6); assert.equal(BK.kullanildiIsaretle(K, "her-harfe-tar
 assert.equal(K.sorular.find((x) => x.id === ids[0]).kullanildigi_quiz, "her-harfe-tarih-9");
 assert.equal(BK.kullanildiIsaretle(K, "her-harfe-spor-9", "spor", ids).length, 0, "sayfa ayrı");
 // sayılar
-const say = BK.sayilar(B, "tarih"); assert.equal(say.kullanilmamis + say.kullanildi + say.supheli, 800);
+const say = BK.sayilar(B, "tarih"); assert.equal(say.kullanilmamis + say.kullanildi + say.supheli, 400);
 const az = Object.entries(say.harf).sort((a, b) => a[1].kullanilmamis - b[1].kullanilmamis).slice(0, 6).map(([h, v]) => `${h}:${v.kullanilmamis}`);
 console.log("sayılar:", say.kullanilmamis, "kullanılmamış,", say.kullanildi, "kullanılmış,", say.supheli, "şüpheli; en az:", az.join(" "));
 console.log("TAMAM");

@@ -66,13 +66,13 @@ const validSlug = (s) => /^[a-z0-9-]{1,60}$/.test(s || "");
 import QSEMA from "../../quiz/semalar.json" with { type: "json" };
 import * as BK from "../../banka.mjs";
 // Soru Bankası: data/soru_bankasi.json (repo); okuma/yazma bu fonksiyondan, video bitince kullanılanlar işaretlenir
-const BANKA = "data/soru_bankasi.json";
+const BANKA = "data/soru_bankasi.json", BANKA_YEDEK = "data/soru_bankasi_yedek.json"; // panel yalnız BANKA'yı okur (400 soru); yedek 400 panelde yüklenmez
 const bankaMetin = (B) => JSON.stringify(B).replace(/\},\{/g, "},\n{");
-async function bankaYaz(degistir, mesaj) { // okur → degistir(B) (false dönerse yazmaz) → yazar; çakışmada bir kez yeniden dener
+async function bankaYaz(degistir, mesaj, yol = BANKA) { // okur → degistir(B) (false dönerse yazmaz) → yazar; çakışmada bir kez yeniden dener
   for (let d = 0; d < 2; d++) {
-    const B = (await readJsonBuyuk(BANKA)) || { surum: 1, sorular: [] }; // okunamazsa YAZMA (bankayı boşla ezme)
+    const B = (await readJsonBuyuk(yol)) || { surum: 1, sorular: [] }; // okunamazsa YAZMA (bankayı boşla ezme)
     const r = degistir(B); if (r === false) return { B, yazildi: false };
-    try { await writeFile(BANKA, Buffer.from(bankaMetin(B)).toString("base64"), mesaj); return { B, yazildi: true, r }; }
+    try { await writeFile(yol, Buffer.from(bankaMetin(B)).toString("base64"), mesaj); return { B, yazildi: true, r }; }
     catch (e) { if (d || !/409|sha/i.test(String(e.message))) throw e; }
   }
 }
@@ -449,7 +449,7 @@ export default async (req) => {
       }
       case "studyo_olustur": { // Hızlı Stüdyo TEK akış: sorular -> projects/her-harfe-<tema>-<n>/script.json -> quiz.yml (kendi seste ses yüklenince başlar)
         const tema = b.tema === "spor" ? "spor" : "tarih", ses = ["ahmet", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet";
-        const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => ({ harf: String(q.harf || "").trim(), soru: String(q.soru || "").replace(/\s+/g, " ").trim().slice(0, 300), cevap: String(q.cevap || "").replace(/\s+/g, " ").trim().slice(0, 60), alt_bilgi: String(q.alt || "").replace(/\s+/g, " ").trim().slice(0, 90) }));
+        const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => ({ harf: String(q.harf || "").trim(), soru: String(q.soru || "").replace(/\s+/g, " ").trim().slice(0, 300), cevap: String(q.cevap || "").replace(/\s+/g, " ").trim().slice(0, 60), alt_bilgi: String(q.alt || "").replace(/\s+/g, " ").trim().slice(0, 90), ...(q.zor === true ? { zorluk: "zor" } : {}) }));
         if (Q.length < 4) return json({ hata: "En az 4 soru gerekli" }, 400);
         const up = (x) => x.toLocaleUpperCase("tr");
         const kotu = Q.find((q) => !q.soru || !q.cevap || up(q.cevap)[0] !== up(q.harf)); if (kotu) return json({ hata: `${kotu.harf || "?"}: cevap bu harfle başlamalı ve soru boş olmamalı` }, 400);
@@ -470,6 +470,10 @@ export default async (req) => {
         }
         const ef = Object.fromEntries(["parilti", "harf_pop", "parcacik", "baslik_giris"].filter((k) => b.efektler && b.efektler[k] === true).map((k) => [k, true]));
         if (Object.keys(ef).length) sc.efektler = ef;
+        sc.zor_ek = 0; // ZOR: etiket + flaş, süre eklenmez (kural 17)
+        if (["daktilo", "kelime", "kayma"].includes(b.soru_anim)) sc.soru_anim = b.soru_anim;
+        if (["buyume", "donme", "parlama"].includes(b.cevap_anim)) sc.cevap_anim = b.cevap_anim;
+        if (OZ && b.ozel_arka?.cerceve) sc.cerceve = false; // arka planın kendi çerçevesi var: bizim çerçeve çizilmez
         if (b.kapak && typeof b.kapak === "object") { // Kapak kartı → quiz_kapak.py (panel önizlemesiyle aynı çizim)
           const K = b.kapak, t = (x, m) => String(x || "").replace(/\s+/g, " ").trim().slice(0, m);
           const bolum = /^\d+\.\s*BÖLÜM$/i.test(t(K.bolum, 20)) ? `${Number(n) || t(K.bolum, 20).split(".")[0]}. BÖLÜM` : t(K.bolum, 20);
@@ -505,6 +509,7 @@ export default async (req) => {
           if (!bankaBitti.has(b.slug)) { // video bitti → bu quizde kullanılan banka soruları "kullanildi" (idempotent: zaten işaretliyse yazmaz)
             const tema = sc?.tema === "spor" ? "spor" : "tarih", Qs = sorulanCikar(b.slug, sc || {}).map((x) => ({ harf: x.harf, a: x.a }));
             await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc?.banka_ids || [], Qs); return d.length ? d : false; }, `Soru bankası: ${b.slug} soruları kullanıldı`).then(() => bankaBitti.add(b.slug)).catch(() => {});
+            if (sc?.banka_ids?.length) await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc.banka_ids, []); return d.length ? d : false; }, `Yedek banka: ${b.slug} soruları kullanıldı`, BANKA_YEDEK).catch(() => {});
           }
           return json({ ...o, asama: "bitti", mp4: a("video.mp4"), kapak: a("kapak.jpg"), aciklama: sc?.aciklama || "", hashtagler: sc?.hashtagler || "" });
         }
@@ -516,7 +521,8 @@ export default async (req) => {
       case "arkaplan_liste": { // kendi arka planlar kütüphanesi (dashboard/arkaplan/ozel/<tema>-<ad>.jpg)
         const tema = b.tema === "spor" ? "spor" : "tarih";
         const L = await ghJson(`/repos/${REPO}/contents/${OZEL_DIR}`).catch(() => []);
-        return json({ liste: (Array.isArray(L) ? L : []).filter((x) => x.type === "file" && x.name.startsWith(tema + "-") && x.name.endsWith(".jpg")).map((x) => ({ ad: x.name, boyut: x.size })) });
+        const META = (await readJson(`${OZEL_DIR}/meta.json`).catch(() => null)) || {}; // {ad: {baslik, cerceve, efektsiz, karartma, kucuk}}
+        return json({ liste: (Array.isArray(L) ? L : []).filter((x) => x.type === "file" && x.name.startsWith(tema + "-") && x.name.endsWith(".jpg")).map((x) => ({ ad: x.name, boyut: x.size, ...(META[x.name] || {}) })) });
       }
       case "arkaplan_al": {
         if (!/^(tarih|spor)-[a-z0-9-]{1,40}\.jpg$/.test(b.ad || "")) return json({ hata: "Geçersiz ad" }, 400);
@@ -529,6 +535,9 @@ export default async (req) => {
         const m = await ghJson(`/repos/${REPO}/contents/${OZEL_DIR}/${b.ad}`);
         await ghJson(`/repos/${REPO}/contents/${OZEL_DIR}/${b.ad}`, { method: "DELETE", body: JSON.stringify({ message: `Arka plan kütüphanesi: ${b.ad} silindi`, sha: m.sha }) });
         return json({ ok: true });
+      }
+      case "taslak_liste": { // 📝 Hazır taslaklar (data/taslaklar.json): panel tek tıkla yükler
+        const T = await readJson("data/taslaklar.json").catch(() => null); return json({ taslaklar: (T && T.taslaklar) || [] });
       }
       case "banka_oku": {
         try { const B = (await readJsonBuyuk(BANKA)) || { surum: 1, sorular: [] }; return json({ banka: B }); }

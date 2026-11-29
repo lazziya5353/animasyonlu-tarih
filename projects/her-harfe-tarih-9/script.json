@@ -1,0 +1,616 @@
+{
+ "baslik": "Her Harfe Bir Tarih Sorusu 9",
+ "hook": "HER HARFE BİR TARİH SORUSU",
+ "slug": "her-harfe-tarih-9",
+ "tema": "tarih",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir tarih sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. 1969'da insanı Ay'a ulaştıran Amerikan uzay görevi hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "APOLLO 11."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. 2010'da Dubai'de açılan dünyanın en yüksek gökdeleni hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BURÇ HALİFE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. 656'da yaşanan, adını Hz. Aişe'nin devesinden alan olay ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CEMEL VAKASI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ç harfi. 1986'da Ukrayna'da yaşanan nükleer santral felaketi hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÇERNOBİL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "D harfi. 1040'ta Selçukluların Gaznelileri yendiği savaş hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "DANDANAKAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. Topkapı Sarayı'nda devlet adamı yetiştiren okulun adı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ENDERUN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. 451'de Attila'ya karşı savaşan Batı Roma başkomutanı kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "FLAVIUS AETIUS."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. 1492'de düşen, Endülüs'teki son Müslüman şehir hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "GIRNATA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. 1187'de Selahaddin Eyyubi'nin Haçlıları yendiği savaş hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HITTİN SAVAŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. Mukaddime eseriyle sosyolojinin kurucusu sayılan düşünür kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İBNİ HALDUN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "K harfi. 751 Talas'ta Müslümanları destekleyen Türk boyu hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "KARLUKLAR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. 1957'de uzay yörüngesine gönderilen ilk canlı köpeğin adı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "LAYKA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. Müslümanların Bizans ile karşılaştığı ilk büyük savaş hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MUTE SAVAŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. 1945-1946'da Nazi savaş suçluları hangi şehirde yargılandı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "NÜRNBERG."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. 1473'te Fatih'in Uzun Hasan'ı yendiği savaş hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OTLUKBELİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "P harfi. Sicilya Emirliği'nin başkenti olan şehir hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "PALERMO."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. Osmanlı'da vergi veren yönetilen halka ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "REAYA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Emevilerle savaşan ünlü Türgiş hükümdarı kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SULU KAĞAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. 868'de Mısır'da kurulan ilk Türk-İslam devleti hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TOLUNOĞULLARI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. Soğd yazısından uyarlanan eski Türk alfabesi hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "UYGUR ALFABESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. 636'da Halid bin Velid'in Bizans'ı yendiği savaş hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "YERMÜK SAVAŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Z harfi. 1606'da Avusturya ile eşitliği kabul eden antlaşma hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "ZİTVATOROK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Yorumlara yaz"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun.",
+ "seslendirme_metni": "Her harfe bir tarih sorusu! Hazır mısın?\nA harfi. 1969'da insanı Ay'a ulaştıran Amerikan uzay görevi hangisi?\nAPOLLO 11.\nB harfi. 2010'da Dubai'de açılan dünyanın en yüksek gökdeleni hangisi?\nBURÇ HALİFE.\nC harfi. 656'da yaşanan, adını Hz. Aişe'nin devesinden alan olay ne?\nCEMEL VAKASI.\nÇ harfi. 1986'da Ukrayna'da yaşanan nükleer santral felaketi hangisi?\nÇERNOBİL.\nD harfi. 1040'ta Selçukluların Gaznelileri yendiği savaş hangisi?\nDANDANAKAN.\nE harfi. Topkapı Sarayı'nda devlet adamı yetiştiren okulun adı ne?\nENDERUN.\nF harfi. 451'de Attila'ya karşı savaşan Batı Roma başkomutanı kim?\nFLAVIUS AETIUS.\nG harfi. 1492'de düşen, Endülüs'teki son Müslüman şehir hangisi?\nGIRNATA.\nH harfi. 1187'de Selahaddin Eyyubi'nin Haçlıları yendiği savaş hangisi?\nHITTİN SAVAŞI.\nİ harfi. Mukaddime eseriyle sosyolojinin kurucusu sayılan düşünür kim?\nİBNİ HALDUN.\nK harfi. 751 Talas'ta Müslümanları destekleyen Türk boyu hangisi?\nKARLUKLAR.\nL harfi. 1957'de uzay yörüngesine gönderilen ilk canlı köpeğin adı ne?\nLAYKA.\nM harfi. Müslümanların Bizans ile karşılaştığı ilk büyük savaş hangisi?\nMUTE SAVAŞI.\nN harfi. 1945-1946'da Nazi savaş suçluları hangi şehirde yargılandı?\nNÜRNBERG.\nO harfi. 1473'te Fatih'in Uzun Hasan'ı yendiği savaş hangisi?\nOTLUKBELİ.\nP harfi. Sicilya Emirliği'nin başkenti olan şehir hangisi?\nPALERMO.\nR harfi. Osmanlı'da vergi veren yönetilen halka ne denir?\nREAYA.\nS harfi. Emevilerle savaşan ünlü Türgiş hükümdarı kim?\nSULU KAĞAN.\nT harfi. 868'de Mısır'da kurulan ilk Türk-İslam devleti hangisi?\nTOLUNOĞULLARI.\nU harfi. Soğd yazısından uyarlanan eski Türk alfabesi hangisi?\nUYGUR ALFABESİ.\nY harfi. 636'da Halid bin Velid'in Bizans'ı yendiği savaş hangisi?\nYERMÜK SAVAŞI.\nZ harfi. 1606'da Avusturya ile eşitliği kabul eden antlaşma hangisi?\nZİTVATOROK.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "alt_bilgi": {
+  "A": "20 Temmuz 1969",
+  "B": "2010 - Dubai",
+  "C": "656 - Basra Yakınları",
+  "Ç": "26 Nisan 1986",
+  "D": "23 Mayıs 1040",
+  "E": "Osmanlı Saray Okulu",
+  "F": "451 - Avrupa Hun",
+  "G": "1492 - Elhamra",
+  "H": "4 Temmuz 1187",
+  "İ": "1332-1406 - Tunus",
+  "K": "751 - Karluklar",
+  "L": "3 Kasım 1957",
+  "M": "629 - Ürdün",
+  "N": "1945-1946 dönemi",
+  "O": "11 Ağustos 1473",
+  "P": "831 - Sicilya",
+  "R": "Osmanlı Toplum Yapısı",
+  "S": "717-738 - Türgişler",
+  "T": "868-905 - Mısır",
+  "U": "8. Yüzyıl - Uygurlar",
+  "Y": "636 - Suriye",
+  "Z": "11 Kasım 1606"
+ },
+ "aciklama": "Her harfe bir tarih sorusu! 🏛️ Apollo 11'den Zitvatorok'a, Cemel Vakası'ndan Çernobil'e 22 soru, 4'ü ZOR. Kaçını bildin? Skorunu yorumlara yaz, ZOR soruların kaçını bildiğini de söyle! 👇\nKaçırmamak için @animasyon.tarih'i takip et.",
+ "hashtagler": "#tarih #tarihquiz #herharfebirsoru #passaparola #bilgiyarışması #osmanlı #islamtarihi #türktarihi #genelkültür #quiz #animasyontarih #keşfet",
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "banka_ids": [
+  "t0029",
+  "t0046",
+  "t0103",
+  "t0125",
+  "t0144",
+  "t0183",
+  "t0208",
+  "t0261",
+  "t0278",
+  "t0328",
+  "t0342",
+  "t0388",
+  "t0435",
+  "t0458",
+  "t0486",
+  "t0542",
+  "t0557",
+  "t0591",
+  "t0663",
+  "t0689",
+  "t0782",
+  "t0799"
+ ],
+ "ses_secimi": "ahmet",
+ "cevap_oku": true,
+ "arka_plan": "ozel",
+ "karartma": 0.1,
+ "cerceve": false,
+ "kapak": {
+  "baslik": "HER HARFE BİR TARİH SORUSU",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "9. BÖLÜM",
+  "renk": "#e8c478",
+  "halka": true,
+  "arka_plan": "ozel"
+ },
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+15%",
+ "tempo": 1.1
+}

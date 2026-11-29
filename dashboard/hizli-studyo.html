@@ -96,6 +96,16 @@
   .kp-renk button.on { border-color: #fff; outline: 2px solid var(--v); }
   .kp-form { display: grid; gap: 8px; }
   .kp-form label { font-size: 12px; color: var(--mut); display: grid; gap: 3px; }
+  .katla { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #ffffff0c; border: 1px solid var(--cizgi); cursor: pointer; font-size: 13px; color: var(--yazi); user-select: none; }
+  .katla b.ok { color: var(--v); font-size: 12.5px; white-space: nowrap; }
+  .harf { cursor: pointer; position: relative; }
+  .soru.zor .harf { border-color: #c43028; box-shadow: 0 0 0 2px #c4302855; }
+  .harf .zr { position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); background: #c43028; color: #fae6d2; font-size: 9px; font-weight: 900; padding: 0 4px; border-radius: 6px; border: 1px solid var(--v); }
+  .kucuk.zor-on { background: #c43028; border-color: #e8c478; color: #fff; }
+  .satir-msj { grid-column: 2; font-size: 12.5px; color: #ffb4ad; }
+  .satir-msj.ok { color: #8fe0a8; }
+  .sigdir-btn { display: inline-block; margin: 6px 0; padding: 10px 14px; border-radius: 10px; border: 2px solid #ffb4ad; background: #3a1210; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .taslak { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -126,13 +136,16 @@
       <button id="bk-doldur" class="btn2">📥 Bankadan doldur</button>
     </div>
     <div id="bk-mesaj" class="mut" style="margin-top:6px"></div>
-    <details style="margin-top:8px"><summary>Bankadaki sorular (filtreye göre)</summary><div id="bk-liste"></div></details>
-    <details style="margin-top:8px" id="bk-yukle-kutu"><summary>📄 Excel / CSV yükle (bankaya yeni soru ekle)</summary>
+    <div class="katla" data-katla="bk-liste-kutu" data-acik="0">📚 Bankadaki sorular (filtreye göre)</div>
+    <div id="bk-liste-kutu"><div id="bk-liste"></div></div>
+    <div class="katla" data-katla="bk-yukle-kutu" data-acik="0">📄 Excel / CSV yükle (bankaya yeni soru ekle)</div>
+    <div id="bk-yukle-kutu">
       <div class="mut" style="margin:6px 0">Sütunlar: No, Harf, Dönem, Soru Metni, Cevap, Kısa Bilgi Notu, Zorluk (başlık satırı olsun ya da olmasın). Ya da her satıra "HARF | Soru | CEVAP | Alt". Yeni sorular <b>kullanılmamış</b> eklenir, aynısı bankada varsa eklenmez, benzeri sarı işaretlenir.</div>
       <div class="bk-filtre" style="grid-template-columns:1fr 2fr"><label>Sayfa<select id="bk-sayfa"><option value="tarih">🏛️ Tarih</option><option value="spor">⚽ Spor</option></select></label><label>Dosya<input type="file" id="bk-dosya" accept=".xlsx,.csv,.tsv,.txt"></label></div>
       <div id="bk-onizle" class="mut"></div>
       <button id="bk-ekle" class="kucuk gizli" style="margin-top:6px;font-size:14px;padding:8px 14px">➕ Bankaya ekle</button>
-    </details>
+    </div>
+    <div class="taslak" id="taslaklar"></div>
   </div>
 
   <div class="kart">
@@ -141,7 +154,8 @@
 A - Ankara'nın başkent olduğu yıl? - ANKARA - 13 Ekim 1923
 B | Soru metni | BURSA | alt bilgi
 C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
-    <div class="mut" style="margin-top:6px">Cevap o harfle başlamalı. Cevap uzunsa göbekte kısa hali yazar, tam adı alt bilgiye geçer (aşağıda düzeltebilirsin).</div>
+    <div class="mut" style="margin-top:6px">Cevap o harfle başlamalı. Cevap uzunsa göbekte kısa hali yazar, tam adı alt bilgiye geçer (aşağıda düzeltebilirsin). <b>Harfe dokun</b> (ya da ZOR düğmesi) → o soru <b>ZOR</b> olur (en çok 4; süre eklenmez).</div>
+    <div class="katla" data-katla="liste" data-acik="1">📋 Soru listesi</div>
     <div id="liste" class="liste"></div>
   </div>
 
@@ -173,6 +187,10 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <label class="mut" style="display:flex;align-items:center;gap:8px">🌓 Karartma <input type="range" id="ozel-kar" min="0" max="80" value="45" style="flex:1"> <b id="ozel-kar-y">%45</b></label>
       <div class="mut" id="ozel-bilgi"></div>
     </div>
+    <div class="bk-filtre" style="grid-template-columns:1fr 1fr;margin-top:10px">
+      <label>Soru yazısı<select id="soru-anim"><option value="yok">Yok (mevcut)</option><option value="daktilo">Yazı makinesi (harf harf)</option><option value="kelime">Kelime kelime</option><option value="kayma">Aşağıdan kayarak</option></select></label>
+      <label>Cevap açılışı<select id="cevap-anim"><option value="yok">Yok (mevcut)</option><option value="buyume">Büyüyerek</option><option value="donme">Dönerek</option><option value="parlama">Parlayarak</option></select></label>
+    </div>
     <div class="mut" style="margin:10px 0 6px">Animasyonlar</div>
     <div class="efk">
       <label><input type="checkbox" data-ef="parilti"> Cevap parıltısı</label>
@@ -184,7 +202,8 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
 
   <div class="kart" id="oniz-kart">
     <h2>👁 Önizleme <small class="mut">(tüm video: giriş, bütün sorular, kapanış · ses yok, süreler tahmini)</small></h2>
-    <div class="oniz">
+    <div class="katla" data-katla="oniz-govde" data-acik="1">Önizleme</div>
+    <div class="oniz" id="oniz-govde">
       <canvas id="oniz" width="540" height="960"></canvas>
       <div>
         <div class="mut">Seçtiğin sayfa, arka plan ve animasyonlarla videonun nasıl görüneceği. Seçenek değişince hemen güncellenir.</div>
@@ -197,7 +216,8 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
 
   <div class="kart" id="kapak-kart">
     <h2>🖼 Kapak <small class="mut">(videoyla birlikte kapak.jpg bu ayarlarla üretilir)</small></h2>
-    <div class="oniz">
+    <div class="katla" data-katla="kapak-govde" data-acik="1">Kapak ayarları</div>
+    <div class="oniz" id="kapak-govde">
       <canvas id="kapak" width="540" height="960"></canvas>
       <div class="kp-form">
         <label>Başlık<input type="text" id="kp-baslik" maxlength="60"></label>
@@ -299,15 +319,24 @@ async function eskiYukle() {
   } catch (e) { S.eski = []; S.eskiHata = e.message; }
   ciz();
 }
+// Hızlı tekrar kontrolü: geçmiş sorular BİR KEZ normalize edilir (eskiden her banka sorusu × her geçmiş soru için regex'ler
+// yeniden çalışıyordu → 🔄 Değiştir / ⚡ sığdır telefonda saniyelerce donuyordu, "hiçbir şey olmuyor" sanılıyordu)
+let ESKI_N = null, ESKI_REF = null;
+function eskiN() {
+  if (ESKI_REF === S.eski && ESKI_N) return ESKI_N; ESKI_REF = S.eski;
+  ESKI_N = { cev: new Map(), L: (S.eski || []).filter((x) => x.q).map((x) => ({ x, K: new Set(kok(x.q)) })) };
+  for (const x of S.eski || []) { const xa = norm(x.a); if (xa && xa.length >= 3 && !ESKI_N.cev.has(xa)) ESKI_N.cev.set(xa, x); }
+  return ESKI_N;
+}
 function tekrarBul(q) {
-  if (!S.eski) return null; const a = norm(q.tam || q.cevap), a2 = norm(q.cevap);
-  for (const x of S.eski) {
-    const xa = norm(x.a);
-    if (xa && xa.length >= 3 && (xa === a || xa === a2)) return x;
-    if (x.q && benzer(q.soru, x.q) >= 0.75 && kok(q.soru).length >= 3) return x;
-  }
+  if (!S.eski) return null; const E = eskiN(), a = norm(q.tam || q.cevap), a2 = norm(q.cevap);
+  const c = E.cev.get(a) || E.cev.get(a2); if (c) return c;
+  const A = new Set(kok(q.soru)); if (A.size < 3) return null;
+  for (const { x, K } of E.L) { if (!K.size) continue; let k = 0; A.forEach((y) => K.has(y) && k++); if (k / Math.min(A.size, K.size) >= 0.75) return x; }
   return null;
 }
+const HARIC = new Map(); // banka id → geçmişte sorulmuş mu (önbellek; banka/geçmiş yenilenince temizlenir)
+const bkHaric = (x) => { const k = x.id + '|' + (S.eski ? S.eski.length : -1); if (!HARIC.has(k)) HARIC.set(k, !!tekrarBul({ harf: x.harf, soru: x.soru, cevap: x.kisa, tam: x.cevap })); return HARIC.get(k); };
 
 // ───────── 3. süre tahmini (Ahmet: 6b/6c ölçümü 0,0627 sn/karakter @+15%, tempo 1,1) ─────────
 const SN_KAR = 0.0627 / 1.1;
@@ -325,6 +354,12 @@ function toplamSure(L, sikis) { // sikis: renderer'ın otomatik sıkıştırmas�
   return kon / k + 0.2 + L.length * (3 + (cevapOku() ? h + 0.25 : 1.2)) + 1.0;
 }
 const aktif = () => S.Q.filter((q) => !q.cik);
+const MAX_ZOR = 4;
+function zorDegistir(i) { // harfe / ZOR düğmesine dokun → ZOR aç/kapa (en çok 4)
+  const q = S.Q[i]; S.Q.forEach((x) => { x.msj = ''; });
+  if (!q.zor && aktif().filter((x) => x.zor).length >= MAX_ZOR) { q.msj = `En çok ${MAX_ZOR} ZOR soru olabilir; önce başka bir harfin ZOR'unu kaldır.`; q.msjOk = false; return ciz(); }
+  q.zor = !q.zor; ciz();
+}
 
 // ───────── çizim ─────────
 let ayirZaman = null;
@@ -343,13 +378,14 @@ function ciz() {
     const t = q.tamam ? null : tekrarBul(q); q.tekrar = t;
     const hata = up(q.cevap)[0] !== q.harf ? 'Cevap bu harfle başlamıyor' : !q.soru ? 'Soru boş' : harfSay[q.harf] > 1 ? 'Bu harf iki kez var' : '';
     q.hata = q.cik ? '' : hata;
-    return `<div class="soru ${q.cik ? 'cik' : ''} ${t && !q.cik ? 'tekrar' : ''} ${q.hata ? 'hata' : ''}" data-i="${i}">
-      <div class="harf">${esc(q.harf)}</div>
+    return `<div class="soru ${q.cik ? 'cik' : ''} ${t && !q.cik ? 'tekrar' : ''} ${q.hata ? 'hata' : ''} ${q.zor ? 'zor' : ''}" data-i="${i}">
+      <div class="harf" data-is="zor" title="Dokun: ZOR yap / kaldır">${esc(q.harf)}${q.zor ? '<span class="zr">ZOR</span>' : ''}</div>
       <input type="text" data-k="soru" value="${esc(q.soru)}" aria-label="soru">
       <div class="satir2"><div><div class="etiket">Göbekte cevap</div><input type="text" data-k="cevap" value="${esc(q.cevap)}"></div><div><div class="etiket">Alt bilgi</div><input type="text" data-k="alt" value="${esc(q.alt)}"></div></div>
       ${q.hata ? `<div class="uyar kirmizi">⛔ ${esc(q.hata)}</div>` : ''}
       ${t && !q.cik ? `<div class="uyar">⚠️ daha önce sorulmuş (${esc(quizAdi(t.kaynak))}: “${esc(t.a)}”) <button class="kucuk" data-is="cik">Çıkar</button><button class="kucuk" data-is="tamam">Yine de kullan</button></div>` : ''}
-      <div class="alt"><span>${S.banka && bkVarMi(q) ? `<button class="kucuk" data-is="degistir" title="aynı harften başka kullanılmamış soru">🔄 Değiştir</button> ` : ''}${q.banka_id ? `<span class="rozet">banka ${esc(q.banka_id)}</span> ` : ''}~${soruSure(q).toFixed(1)} sn ses + 3 sn düşünme${cevapOku() ? '' : ' + 1,6 sn sessiz cevap'}</span><label class="cikar"><input type="checkbox" data-is="cikT" ${q.cik ? 'checked' : ''}> çıkar</label></div>
+      ${q.msj ? `<div class="satir-msj ${q.msjOk ? 'ok' : ''}">${esc(q.msj)}</div>` : ''}
+      <div class="alt"><span><button class="kucuk ${q.zor ? 'zor-on' : ''}" data-is="zor" title="Zor soru: harfin altında ZOR etiketi + ZOR SORU flaşı">${q.zor ? '🔥 ZOR' : 'ZOR'}</button> ${S.banka ? `<button class="kucuk" data-is="degistir" title="aynı harften başka kullanılmamış soru">🔄 Değiştir</button> ` : ''}${q.banka_id ? `<span class="rozet">banka ${esc(q.banka_id)}</span> ` : ''}~${soruSure(q).toFixed(1)} sn ses + 3 sn düşünme${cevapOku() ? '' : ' + 1,6 sn sessiz cevap'}</span><label class="cikar"><input type="checkbox" data-is="cikT" ${q.cik ? 'checked' : ''}> çıkar</label></div>
     </div>`;
   }).join('') + (S.eskiHata ? `<div class="mut">Tekrar kontrolü yapılamadı: ${esc(S.eskiHata)}</div>` : '');
   sureCiz();
@@ -363,7 +399,8 @@ function sureCiz() {
   let fazla = 0; if (s > MAX - 1) { const B = [...A].sort((a, b) => soruSure(b) - soruSure(a)); let L = [...A]; while (L.length && toplamSure(L, true) > MAX - 1) { L = L.filter((x) => x !== B[fazla]); fazla++; } }
   el.className = 'sure ' + (fazla ? 'kotu' : 'iyi');
   el.innerHTML = `${A.length} soru · tahmini <b>${Math.round(n)} sn</b>` + (n > MAX && !fazla ? ` → hafif hızlandırmayla ~${Math.round(s)} sn` : '') + ` / ${MAX} sn` +
-    (fazla ? `<div style="margin-top:6px">⛔ <b>${fazla} soru fazla</b>: ${S.banka ? `önce <button class="kucuk" id="bk-sigdir">⚡ Uzun soruları aynı harfin kısa sorusuyla değiştir</button>, yine sığmazsa ` : ''}çıkarmak istediklerinin yanındaki <b>çıkar</b> kutusunu işaretle.</div>` : '') +
+    (fazla ? `<div style="margin-top:6px">⛔ <b>${fazla} soru fazla</b>.${S.banka ? `<br><button type="button" class="sigdir-btn" id="bk-sigdir">⚡ Uzun soruları aynı harfin kısa sorusuyla değiştir</button><br>Yine sığmazsa ` : ' '}çıkarmak istediklerinin yanındaki <b>çıkar</b> kutusunu işaretle.</div>` : '') +
+    (S.sigMesaj ? `<div style="margin-top:6px;font-weight:600">${S.sigMesaj}</div>` : '') +
     `<div class="bar"><i style="width:${Math.min(100, (fazla ? n : Math.min(n, s)) / MAX * 100)}%"></i></div>`;
   if (fazla) engel.push(`${fazla} soru fazla`);
   if (A.length < 4) engel.push('en az 4 soru');
@@ -379,9 +416,10 @@ $('liste').addEventListener('input', (e) => {
   S.Q[i][k] = e.target.value.trim(); if (k === 'cevap') { S.Q[i].tamam = false; } clearTimeout(S.ct); S.ct = setTimeout(ciz, 600); sureCiz();
 });
 $('liste').addEventListener('click', (e) => {
-  const is = e.target.dataset.is, i = +e.target.closest('.soru')?.dataset.i; if (!is || isNaN(i)) return;
+  const el = e.target.closest('[data-is]'), is = el?.dataset.is, i = +e.target.closest('.soru')?.dataset.i; if (!is || isNaN(i)) return;
   if (is === 'degistir') return bkDegistir(i);
-  if (is === 'cik') S.Q[i].cik = true; if (is === 'tamam') S.Q[i].tamam = true; if (is === 'cikT') S.Q[i].cik = e.target.checked;
+  if (is === 'zor') return zorDegistir(i);
+  if (is === 'cik') S.Q[i].cik = true; if (is === 'tamam') S.Q[i].tamam = true; if (is === 'cikT') S.Q[i].cik = el.checked;
   ciz();
 });
 $('metin').addEventListener('input', metinDegisti);
@@ -395,14 +433,20 @@ S.apl = { tarih: 'harita', spor: 'varsayilan' };
 S.ozel = { tarih: null, spor: null }; S.ozelKut = { tarih: null, spor: null }; S.karartma = 0.45;
 function aplCiz() {
   const O = S.ozel[S.tema], K = S.ozelKut[S.tema] || [];
-  const kut = K.filter((x) => !O || x.ad !== O.ad).map((x) => `<button data-ozkut="${esc(x.ad)}"><img src="${x.url || 'icon.svg'}" alt="" style="aspect-ratio:9/16;object-fit:cover">Kayıtlı<span class="sil" data-ozsil="${esc(x.ad)}" title="Kütüphaneden sil">×</span></button>`).join('');
+  const kut = K.filter((x) => !O || x.ad !== O.ad).map((x) => `<button data-ozkut="${esc(x.ad)}"><img src="${x.kucuk || x.url || 'icon.svg'}" alt="" style="aspect-ratio:9/16;object-fit:cover">${esc(x.baslik || 'Kayıtlı')}${x.kucuk ? '' : `<span class="sil" data-ozsil="${esc(x.ad)}" title="Kütüphaneden sil">×</span>`}</button>`).join('');
   $('apl').innerHTML = `<button class="ekle" data-ozekle="1">➕<br>Kendi arka planım</button>` + APL[S.tema].map(([v, ad]) => `<button data-apl="${v}" class="${S.apl[S.tema] === v ? 'on' : ''}"><img src="arkaplan/${S.tema}-${v}.jpg" alt="">${ad}</button>`).join('') +
-    (O ? `<button data-apl="ozel" class="${S.apl[S.tema] === 'ozel' ? 'on' : ''}"><img src="${O.url}" alt="" style="aspect-ratio:9/16;object-fit:cover">Kendi resmim</button>` : '') + kut;
+    (O ? `<button data-apl="ozel" class="${S.apl[S.tema] === 'ozel' ? 'on' : ''}"><img src="${O.url}" alt="" style="aspect-ratio:9/16;object-fit:cover">${esc(O.baslik || 'Kendi resmim')}</button>` : '') + kut;
   $('ozel-kutu').classList.toggle('gizli', S.apl[S.tema] !== 'ozel'); if (typeof kpSecenekler === 'function' && S.kp) kpSecenekler();
-  $('ozel-bilgi').textContent = O ? `${O.kb} KB · 1080×1920 · ${O.kut ? 'kütüphaneden' : 'Oluştur\'a basınca projeye ve kütüphaneye kaydedilir'}` : '';
+  $('ozel-bilgi').textContent = O ? `${O.kb} KB · 1080×1920 · ${O.kut ? 'kütüphaneden' : 'Oluştur\'a basınca projeye ve kütüphaneye kaydedilir'}${O.cerceve ? ' · kendi çerçevesi var (bizim çerçeve çizilmez)' : ''}${O.efektsiz ? ' · durağan (efekt yok)' : ''}` : '';
 }
 async function ozelResim(url) { const im = new Image(); im.src = url; await im.decode(); return im; }
-async function ozelUygula(O) { S.ozel[S.tema] = O; S.apl[S.tema] = 'ozel'; OZ.ozelAyarla(await ozelResim(O.url), S.karartma); kpImza = ''; aplCiz(); }
+async function ozelUygula(O) {
+  if (O.karartma != null) { S.karartma = O.karartma; $('ozel-kar').value = Math.round(O.karartma * 100); $('ozel-kar-y').textContent = '%' + Math.round(O.karartma * 100); }
+  if (O.efektsiz) document.querySelectorAll('[data-ef]').forEach((x) => { x.checked = false; }); // durağan arka plan: parçacık/efekt yok
+  S.ozel[S.tema] = O; S.apl[S.tema] = 'ozel'; OZ.ozelAyarla(await ozelResim(O.url), S.karartma); kpImza = ''; aplCiz();
+}
+async function kutJpg(x) { if (!x.jpg) { const j = await api('arkaplan_al', { ad: x.ad }); x.jpg = j.jpg; x.url = 'data:image/jpeg;base64,' + j.jpg; } return x; }
+const kutOzel = (x) => ({ jpg: x.jpg, url: x.url, kb: Math.round(x.jpg.length * 0.75 / 1024), ad: x.ad, kut: true, baslik: x.baslik, cerceve: !!x.cerceve, efektsiz: !!x.efektsiz, karartma: x.karartma });
 async function ozelDosya(f) {
   if (!/^image\/(jpeg|png|webp)$/.test(f.type) && !/\.(jpe?g|png|webp)$/i.test(f.name)) { alert('Resim JPG, PNG ya da WEBP olmalı'); return; }
   const bm = await createImageBitmap(f), c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
@@ -412,8 +456,8 @@ async function ozelDosya(f) {
   await ozelUygula({ jpg: b64, url: 'data:image/jpeg;base64,' + b64, kb: Math.round(b64.length * 0.75 / 1024), ad: f.name.replace(/\.[^.]+$/, ''), kut: false });
 }
 async function ozelKutYukle(tema) {
-  try { const L = (await api('arkaplan_liste', { tema })).liste || []; S.ozelKut[tema] = L.map((x) => ({ ad: x.ad })); if (tema === S.tema) aplCiz();
-    for (const x of S.ozelKut[tema]) { try { const j = await api('arkaplan_al', { ad: x.ad }); x.jpg = j.jpg; x.url = 'data:image/jpeg;base64,' + j.jpg; if (tema === S.tema) aplCiz(); } catch {} }
+  try { const L = (await api('arkaplan_liste', { tema })).liste || []; S.ozelKut[tema] = L.map((x) => ({ ...x })); if (tema === S.tema) aplCiz();
+    for (const x of S.ozelKut[tema]) { if (x.kucuk) continue; try { await kutJpg(x); if (tema === S.tema) aplCiz(); } catch {} } // küçük resmi olanlar seçilince indirilir
   } catch (e) { console.warn('arka plan kütüphanesi', e.message); }
 }
 $('ozel-dosya').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) ozelDosya(f).catch((er) => alert('Resim açılamadı: ' + er.message)); };
@@ -422,7 +466,7 @@ $('apl').addEventListener('click', async (e) => {
   const sil = e.target.closest('[data-ozsil]'); if (sil) { e.stopPropagation(); const ad = sil.dataset.ozsil; if (!confirm('Bu arka plan kütüphaneden silinsin mi?')) return;
     try { await api('arkaplan_sil', { ad }); S.ozelKut[S.tema] = (S.ozelKut[S.tema] || []).filter((x) => x.ad !== ad); aplCiz(); } catch (er) { alert('Silinemedi: ' + er.message); } return; }
   if (e.target.closest('[data-ozekle]')) { $('ozel-dosya').click(); return; }
-  const k = e.target.closest('[data-ozkut]'); if (k) { const x = (S.ozelKut[S.tema] || []).find((y) => y.ad === k.dataset.ozkut); if (x?.jpg) ozelUygula({ jpg: x.jpg, url: x.url, kb: Math.round(x.jpg.length * 0.75 / 1024), ad: x.ad, kut: true }); return; }
+  const k = e.target.closest('[data-ozkut]'); if (k) { const x = (S.ozelKut[S.tema] || []).find((y) => y.ad === k.dataset.ozkut); if (x) { try { ozelUygula(kutOzel(await kutJpg(x))); } catch (er) { $('ozel-bilgi').textContent = 'Resim alınamadı: ' + er.message; $('ozel-kutu').classList.remove('gizli'); } } return; }
   const b = e.target.closest('[data-apl]'); if (!b) return; S.apl[S.tema] = b.dataset.apl;
   if (b.dataset.apl === 'ozel' && S.ozel[S.tema]) OZ.ozelAyarla(await ozelResim(S.ozel[S.tema].url), S.karartma);
   kpImza = ''; aplCiz();
@@ -443,7 +487,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad } } : {}), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt, banka_id: q.banka_id || undefined })) });
+    const j = await api('studyo_olustur', { tema: S.tema, ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), sorular: A.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a'].includes(ext)) throw new Error('Ses dosyası mp3, wav ya da m4a olmalı');
@@ -500,7 +544,7 @@ async function bankaYukle() {
   $('bk-say').textContent = 'yükleniyor…'; S.bankaHata = '';
   try {
     const j = await api('banka_oku'); if (!j.banka || !Array.isArray(j.banka.sorular)) throw new Error(j.hata || 'sunucu boş yanıt döndü');
-    S.banka = j.banka; S.bkHarita = new Map(S.banka.sorular.map((x) => [x.harf + '|' + x.soru, x.id])); $('bk-mesaj').innerHTML = '';
+    S.banka = j.banka; HARIC.clear(); S.bkHarita = new Map(S.banka.sorular.map((x) => [x.harf + '|' + x.soru, x.id])); $('bk-mesaj').innerHTML = '';
   } catch (e) { S.banka = null; S.bankaHata = e.message; $('bk-say').textContent = 'yüklenemedi'; bkHataGoster(); }
   try { bkCiz(); } catch (e) { console.error(e); } ciz();
 }
@@ -513,8 +557,7 @@ $('bk-sayi').addEventListener('change', () => { // seçici bankadan bağımsız:
   if (!S.Q.length || S.Q.every((q) => q.banka_id)) { S.bkSessiz = true; bkDoldur(); S.bkSessiz = false; }
   else $('bk-mesaj').innerHTML = `Soru sayısı: <b>${esc($('bk-sayi').selectedOptions[0].textContent)}</b> — listeyi bu sayıyla değiştirmek için <b>📥 Bankadan doldur</b>'a bas.`;
 });
-const bkOpt = () => ({ sayfa: S.tema, donem: $('bk-donem').value, zorluk: $('bk-zorluk').value, maxZor: 4, co: cevapOku(), tema: S.tema,
-  haric: (x) => !!tekrarBul({ harf: x.harf, soru: x.soru, cevap: x.kisa, tam: x.cevap }) });
+const bkOpt = () => ({ sayfa: S.tema, donem: $('bk-donem').value, zorluk: $('bk-zorluk').value, maxZor: 4, co: cevapOku(), tema: S.tema, haric: bkHaric });
 const bkVarMi = (q) => BK.adaylar(S.banka, { ...bkOpt(), haric: null }).some((x) => x.harf === q.harf && x.id !== q.banka_id);
 function bkCiz() {
   if (!S.banka) return;
@@ -533,8 +576,8 @@ function bkListe() {
     && (!dn || x.donem === dn) && (!z || (z === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === z)) && (!S.bkHarf || x.harf === S.bkHarf));
   $('bk-liste').innerHTML = `<div class="mut" style="margin:6px 0">${L.length} soru${L.length > 80 ? ' (ilk 80)' : ''}${S.bkHarf ? ` · harf ${esc(S.bkHarf)} <button class="kucuk" data-bk="harfsil">tüm harfler</button>` : ''}</div>` + L.slice(0, 80).map((x) => `<div class="bk-oge" data-id="${esc(x.id)}"><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.kisa)}</b> <span class="rozet">${esc(x.zorluk)}</span> <span class="rozet">${esc(x.donem)}</span>${x.kullanildigi_quiz ? ` <span class="rozet">${esc(quizAdi(x.kullanildigi_quiz))}</span>` : ''}${x.notlar ? `<div class="n">⚠️ ${esc(x.notlar)}</div>` : ''}</div><div>${x.durum !== 'kullanildi' && !x.supheli ? '<button class="kucuk" data-bk="kullan">➕ Kullan</button> ' : ''}<button class="kucuk" data-bk="${x.supheli ? 'supheli_degil' : 'supheli'}">${x.supheli ? '✓ Şüpheli değil' : '⚠️ Şüpheli'}</button>${x.durum === 'kullanildi' ? ' <button class="kucuk" data-bk="kullanilmamis">↩︎ Kullanılmamış yap</button>' : ''}</div></div>`).join('');
 }
-const bkSatir = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap, alt: o.alt || '', banka_id: o.id, tamam: false });
-function metinYaz() { $('metin').value = S.Q.map((q) => [q.harf, q.soru, q.cevap, q.alt].map((x) => String(x || '').replace(/\|/g, '/')).join(' | ')).join('\n'); }
+const bkSatir = (o) => ({ harf: o.harf, soru: o.soru, cevap: o.kisa || o.cevap, alt: o.alt || '', banka_id: o.id, tamam: false, zor: o.zorluk === 'Zor' });
+function metinYaz() { S.sigMesaj = ''; $('metin').value = S.Q.map((q) => [q.harf, q.soru, q.cevap, q.alt].map((x) => String(x || '').replace(/\|/g, '/')).join(' | ')).join('\n'); }
 function bkDoldur() {
   if (!S.banka) { bkHataGoster(); return; }
   if (S.Q.length && !S.bkSessiz && !confirm('Mevcut soru listesi bankadan gelen sorularla değiştirilsin mi?')) return;
@@ -544,28 +587,31 @@ function bkDoldur() {
     (r.eksik.length ? ` <b>Bu filtrede sorusu kalmayan harf:</b> ${r.eksik.map(esc).join(', ')}.` : '') + (r.enFazla != null ? ` <b style="color:#ffb4ad">⚠️ ${esc($('bk-sayi').value)} soru en kısa sorularla bile 2:57'ye sığmıyor — en fazla ${r.enFazla} soru sığar.</b>` : '') + (r.fazla ? ` <b style="color:#ffb4ad">En kısa sorularla bile ~${r.fazla} soru fazla</b> — aşağıda çıkarmak istediklerini işaretle.` : '');
 }
 function bkDegistir(i) {
+  if (!S.banka) { bkHataGoster(); return; }
+  S.Q.forEach((x) => { x.msj = ''; });
   const q = S.Q[i], dig = new Set(S.Q.filter((_, j) => j !== i).map((x) => BK.norm(x.tam || x.cevap)));
   const S2 = S.banka.sorular.filter((x) => x.id !== q.banka_id && dig.has(BK.norm(x.cevap))).map((x) => BK.norm(x.cevap)); S2.forEach((c) => dig.add(c));
   S.bkDenenen ||= {}; const den = (S.bkDenenen[q.harf] ||= new Set()); if (q.banka_id) den.add(q.banka_id);
   const opt = bkOpt(), h0 = opt.haric; opt.haric = (x) => den.has(x.id) || h0(x);
   let y = BK.degistir(S.banka, { ...q, id: q.banka_id }, dig, opt);
   if (!y) { den.clear(); y = BK.degistir(S.banka, { ...q, id: q.banka_id }, dig, { ...bkOpt() }); }
-  if (!y) { alert(`${q.harf} harfinde bu filtreye uyan başka kullanılmamış soru yok.`); return; }
-  S.Q[i] = bkSatir(y); metinYaz(); ciz();
+  if (!y) { q.msj = `⛔ ${q.harf} harfinde bu filtreye (Dönem/Zorluk) uyan başka kullanılmamış soru yok.${$('bk-donem').value || $('bk-zorluk').value ? ' Filtreyi "Karışık" yapıp tekrar dene.' : ''}`; q.msjOk = false; ciz(); return; }
+  const yeni = bkSatir(y); yeni.zor = !!q.zor; yeni.msj = `✓ Değişti (banka ${y.id}). Beğenmezsen tekrar 🔄.`; yeni.msjOk = true; S.Q[i] = yeni; metinYaz(); ciz();
 }
 function bkSigdir() {
   const A = aktif(), map = A.map((q) => ({ id: q.banka_id || null, harf: q.harf, soru: q.soru, cevap: q.tam || q.cevap, kisa: q.cevap, zorluk: S.banka.sorular.find((x) => x.id === q.banka_id)?.zorluk || 'Orta', _q: q }));
   const dig = new Set(S.Q.filter((q) => q.cik).map((q) => BK.norm(q.cevap)));
   const opt = bkOpt(), h0 = opt.haric; opt.haric = (x) => dig.has(BK.norm(x.cevap)) || h0(x);
   const r = BK.sigdir(S.banka, map, opt); let n = 0;
-  r.secim.forEach((o, k) => { if (o !== map[k]) { const i = S.Q.indexOf(map[k]._q); S.Q[i] = bkSatir(o); n++; } });
+  r.secim.forEach((o, k) => { if (o !== map[k]) { const i = S.Q.indexOf(map[k]._q); const z = S.Q[i].zor; S.Q[i] = bkSatir(o); S.Q[i].zor = z; n++; } });
   metinYaz(); ciz();
-  $('bk-mesaj').innerHTML = n ? `⚡ ${n} uzun soru aynı harfin daha kısa sorusuyla değişti.` + (r.fazla ? ` Yine de ~${r.fazla} soru fazla: çıkarmak istediklerini işaretle.` : ' Artık sığıyor.') : 'Daha kısa soru bulunamadı; çıkarmak istediklerini işaretle.';
+  const m = n ? `⚡ ${n} uzun soru aynı harfin daha kısa sorusuyla değişti.` + (r.fazla ? ` Yine de ~${r.fazla} soru fazla: çıkarmak istediklerini işaretle.` : ' ✓ Artık sığıyor.') : '⛔ Daha kısa soru bulunamadı (bankada bu harflerin kısa kullanılmamış sorusu yok); çıkarmak istediklerini işaretle.';
+  $('bk-mesaj').innerHTML = m; S.sigMesaj = m; sureCiz(); setTimeout(() => { S.sigMesaj = ''; }, 8000);
 }
 $('bk-doldur').addEventListener('click', bkDoldur);
-document.addEventListener('click', (e) => { if (e.target.id === 'bk-sigdir') bkSigdir(); });
+document.addEventListener('click', (e) => { if (e.target.closest('#bk-sigdir')) { e.target.disabled = true; e.target.textContent = '⏳ Değiştiriliyor…'; setTimeout(bkSigdir, 30); } });
 ['bk-donem', 'bk-zorluk', 'bk-durum'].forEach((id) => $(id).addEventListener('change', () => { bkListe(); ciz(); }));
-$('bk-harfler').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; S.bkHarf = S.bkHarf === b.dataset.h ? null : b.dataset.h; $('bk-liste').closest('details').open = true; bkCiz(); });
+$('bk-harfler').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; S.bkHarf = S.bkHarf === b.dataset.h ? null : b.dataset.h; katlaAc('bk-liste-kutu', true); bkCiz(); });
 $('bk-liste').addEventListener('click', async (e) => {
   const is = e.target.dataset.bk; if (!is) return;
   if (is === 'harfsil') { S.bkHarf = null; return bkCiz(); }
@@ -656,12 +702,12 @@ const OZC = $('oniz'), ozx = OZC.getContext('2d'); ozx.scale(0.5, 0.5);
 const OD = { t: 0, oyna: true, son: performance.now() };
 function ozKur() { // TÜM sorular; süreler = süre tahmini (toplamSure ile aynı; 177 sn aşılırsa renderer'ın sıkıştırması)
   const A0 = aktif().filter((q) => q.soru && q.cevap), A = A0.length ? A0 : ORNEK[S.tema], co = cevapOku();
-  const im = S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.harf, q.soru, q.cevap, q.alt])) + '|' + S.apl[S.tema] + '|' + JSON.stringify(efSec());
+  const im = S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.harf, q.soru, q.cevap, q.alt, !!q.zor])) + '|' + S.apl[S.tema] + '|' + JSON.stringify(efSec()) + '|' + $('soru-anim').value + $('cevap-anim').value;
   if (OZK && OZK.im === im) return OZK;
   const sik = toplamSure(A, false) > MAX, k = sik ? 1.2 : 1, h = sik ? 0.3 : 0.5;
   const ev = []; let t = kar(GIRIS()) * SN_KAR / k + 0.2;
   for (const q of A) { const qe = t + kar(`${q.harf} harfi. ${q.soru}`) * SN_KAR / k, as_ = qe + 3, ae = as_ + (co ? kar(q.cevap + '.') * SN_KAR / k : 0.65), gone = ae + (co ? h + 0.25 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
-  return (OZK = { im, tema: S.tema, apl: S.apl[S.tema], ef: efSec(), Q: A, ev, letters: A.map((q) => q.harf), outro: t, son: t + kar(KAPANIS()) * SN_KAR / k + 1.0, ornek: !A0.length });
+  return (OZK = { im, tema: S.tema, apl: S.apl[S.tema], ef: efSec(), Q: A, ev, letters: A.map((q) => q.harf), zor: new Set(A.map((q, i) => (q.zor ? i : -1)).filter((i) => i >= 0)), soruAnim: $('soru-anim').value, cevapAnim: $('cevap-anim').value, outro: t, son: t + kar(KAPANIS()) * SN_KAR / k + 1.0, ornek: !A0.length });
 }
 let OZK = null;
 let OZO = null;
@@ -694,7 +740,7 @@ function kapakAyar() {
   return { baslik: $('kp-baslik').value.trim(), kanca: $('kp-kanca').value.trim(), bolum: $('kp-bolum').value.trim(), renk: S.kp.renk[S.tema] || KP_RENK[S.tema][0][0],
     halka: $('kp-halka').checked, arka_plan: S.kp.apl[S.tema] || S.apl[S.tema] };
 }
-const kpObje = () => ({ ...kapakAyar(), tema: S.tema, letters: (OZO || ozKur()).letters, nz: 0 });
+const kpObje = () => { const O = OZO || ozKur(); return { ...kapakAyar(), tema: S.tema, letters: O.letters, nz: O.zor ? O.zor.size : 0 }; };
 let kpImza = '';
 function kapakKontrol() {
   kpAlanlar(); const o = kpObje(), im = JSON.stringify(o); if (im === kpImza) return; kpImza = im;
@@ -710,9 +756,38 @@ $('kp-indir').onclick = () => {
   c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `kapak-${S.tema}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/jpeg', 0.93);
 };
 OZ.fontlariYukle().then(() => { kpImza = ''; });
+// 👁 halkadaki harfe dokun → ZOR aç/kapa
+OZC.addEventListener('click', (e) => {
+  const O = OZO || ozKur(); if (O.ornek) return; const r = OZC.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1080, y = (e.clientY - r.top) / r.height * 1920;
+  O.letters.forEach((L, i) => { const [px, py] = OZ.pos(i, O.letters.length); if (Math.hypot(px - x, py - y) < 60) { const q = O.Q[i], k = S.Q.indexOf(q); if (k >= 0) zorDegistir(k); } });
+});
+// ▾ Gizle / ▸ Göster çubukları (localStorage'da hatırlanır)
+function katlaAc(id, ac) { const b = document.querySelector(`[data-katla="${id}"]`), g = $(id); if (!b || !g) return; g.classList.toggle('gizli', !ac); b.dataset.durum = ac ? '1' : '0';
+  b.querySelector('b.ok')?.remove(); b.insertAdjacentHTML('beforeend', `<b class="ok">${ac ? '▾ Gizle' : '▸ Göster'}</b>`); localStorage.setItem('hs_katla_' + id, ac ? '1' : '0'); }
+document.querySelectorAll('[data-katla]').forEach((b) => { const id = b.dataset.katla, v = localStorage.getItem('hs_katla_' + id); katlaAc(id, v == null ? b.dataset.acik === '1' : v === '1'); b.addEventListener('click', () => katlaAc(id, b.dataset.durum !== '1')); });
+['soru-anim', 'cevap-anim'].forEach((id) => $(id).addEventListener('change', () => { OZK = null; }));
+// 📝 Hazır taslaklar (data/taslaklar.json) → tek tıkla yükle
+async function taslakYukle() {
+  try { S.taslaklar = (await api('taslak_liste')).taslaklar || []; } catch { S.taslaklar = []; }
+  $('taslaklar').innerHTML = S.taslaklar.map((t, i) => `<button class="btn2" style="width:auto;padding:9px 12px;font-size:14px" data-taslak="${i}">📝 Hazır taslak: ${esc(t.ad)} <small class="mut">(${t.sorular.length} soru)</small></button>`).join('');
+}
+$('taslaklar').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-taslak]'); if (!b) return; const T = S.taslaklar[+b.dataset.taslak];
+  if (S.Q.length && !confirm(`Liste "${T.ad}" taslağıyla değiştirilsin mi?`)) return;
+  if (T.tema && T.tema !== S.tema) { S.tema = T.tema; temaUygula(); }
+  const bs = (id, v) => [...$(id).children].forEach((x) => x.classList.toggle('on', x.dataset.v === v));
+  if (T.ses) { S.ses = T.ses; bs('ses', T.ses); $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); }
+  S.cevapoku = T.cevap_oku === false ? 'hayir' : 'evet'; bs('cevapoku', S.cevapoku);
+  document.querySelectorAll('[data-ef]').forEach((x) => { x.checked = !!(T.efektler || {})[x.dataset.ef]; });
+  $('soru-anim').value = T.soru_anim || 'yok'; $('cevap-anim').value = T.cevap_anim || 'yok'; OZK = null;
+  S.Q = T.sorular.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt || '', banka_id: q.banka_id, zor: !!q.zor, tamam: true })); metinYaz(); ciz();
+  if (T.arka_plan_kut) { const x = (S.ozelKut[S.tema] || []).find((y) => y.ad === T.arka_plan_kut); if (x) { try { await ozelUygula(kutOzel(await kutJpg(x))); } catch {} } else $('bk-mesaj').textContent = 'Taslağın arka planı kütüphanede bulunamadı: ' + T.arka_plan_kut; }
+  else if (T.arka_plan) { S.apl[S.tema] = T.arka_plan; aplCiz(); }
+  $('bk-mesaj').innerHTML = `✓ "${esc(T.ad)}" taslağı yüklendi: ${T.sorular.length} soru, ${T.sorular.filter((q) => q.zor).length} ZOR. Kontrol et, <b>🎬 Oluştur</b>'a bas.`;
+});
 
 if (!TOKEN) document.querySelector('.sar').insertAdjacentHTML('afterbegin', '<div class="kart" style="border-color:#e0574f">Önce <a href="./">panele</a> giriş yap.</div>');
-temaUygula(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
+temaUygula(); taslakYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 const son = localStorage.getItem('hs_son'); if (son) { durumGoster(son, 'sirada', 'Son quiz kontrol ediliyor…'); izle(son); }
 </script>
