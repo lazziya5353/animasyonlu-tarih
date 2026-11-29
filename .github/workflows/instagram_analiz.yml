@@ -1,7 +1,7 @@
 name: "Instagram Analiz (3 saatte bir)"
 on:
   schedule:
-    - cron: "40 */3 * * *"   # 3 saatte bir (büyüme grafiği için)
+    - cron: "40 6 * * *"   # Günde 1 kez 09:40 İstanbul (Meta otomasyon uyarısı sonrası seyrekleştirildi)
   workflow_dispatch:
 permissions:
   contents: write

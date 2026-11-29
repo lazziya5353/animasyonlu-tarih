@@ -2,10 +2,10 @@
 // app.js'teki $, esc, api, sayi, O kullanılır. Panel ve anahtar aynı zamanlayıcıyı paylaşır: API çağrısı asla ikiye katlanmaz.
 const CL = { panel: false, anlik: false, aralik: 30, timer: null, sonTik: 0, sonDetay: 0, sinir: false, hata: "", calisiyor: false,
   ilk: null, onceki: null, oturum: null, durdu: false, views: {}, gorulen: null, feed: [] };
-try { CL.anlik = localStorage.getItem("iganlik") === "1"; const a = +localStorage.getItem("igaralik"); if ([10, 20, 30, 60].includes(a)) CL.aralik = a; } catch {}
+try { CL.anlik = false; localStorage.removeItem("iganlik"); const a = +localStorage.getItem("igaralik"); if ([10, 20, 30, 60].includes(a)) CL.aralik = a; } catch {}
 const canliAnlikAcik = () => CL.anlik;
 const clGerek = () => ((CL.panel && !CL.durdu) || CL.anlik) && !document.hidden;
-const clGecikme = () => (CL.sinir || CL.hata ? 60 : Math.max(10, CL.aralik)) * 1000;
+const clGecikme = () => 15 * 60 * 1000; // Meta otomasyon uyarısı: canlı yenileme en sık 15 dk
 
 function clPlanla() {
   clearTimeout(CL.timer); CL.timer = null;
