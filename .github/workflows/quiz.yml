@@ -36,10 +36,19 @@ jobs:
         run: pip install -q numpy soundfile pillow faster-whisper edge-tts
       - name: Ses
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           SES: ${{ inputs.ses }}
         run: |
           P=projects/$SLUG
+          # 🔑 Gemini anahtari: script.json gemini_anahtar "2" ise GEMINI_API_KEY_2, yoksa (varsayilan) GEMINI_API_KEY. Anahtarlar arasi otomatik gecis YOK.
+          GK=$(python -c "import json,sys;print('2' if str(json.load(open(sys.argv[1])).get('gemini_anahtar',''))=='2' else '1')" $P/script.json)
+          if [ "$GK" = "2" ]; then export GEMINI_API_KEY="$GEMINI_API_KEY_2"; GKAD="İkinci"
+            [ -n "$GEMINI_API_KEY" ] || { echo "UYARI: İkinci Gemini anahtarı seçildi ama GEMINI_API_KEY_2 secret'ı boş/yok -> Edge sesi (Benim anahtarına GEÇİLMEZ)"; UYARI2="İkinci Gemini anahtarı (GEMINI_API_KEY_2) GitHub'da eklenmemiş; Edge sesi kullanıldı"; export GEMINI_ANAHTAR_YOK=1; }
+          else export GEMINI_API_KEY="$GEMINI_API_KEY_1"; GKAD="Benim"; fi
+          UYARI2="${UYARI2:-}"
+          unset GEMINI_API_KEY_1 GEMINI_API_KEY_2
+          export GEMINI_SAYAC=/tmp/gemini_sayac.json; rm -f "$GEMINI_SAYAC"
           # panelden gelen (otomatik) projeler: seslendirme metni sahnelerden (sayilar yaziyla) + bos aciklama/hashtag sablonu
           python scripts/quiz_hazirla.py "$SLUG"
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
@@ -56,20 +65,21 @@ jobs:
           elif [ "$MOD" = "satir" ]; then
             # satir satir TTS: her satir ayri istek, audio/ altinda onbellek, sinirlar segmentler.json
             # cevap_oku=false ise cevap satirlari seslendirilmez (giris + sorular + kapanis); Gemini satir hatasinda Edge'e duser
-            python scripts/satir_ses.py "$SLUG" || { echo "UYARI: Gemini satir sesi uretilemedi -> Edge TTS"; echo "Gemini sesi üretilemedi; video Ahmet sesiyle yapıldı" > "$P/ses.uyari"
+            python scripts/satir_ses.py "$SLUG" || { echo "UYARI: Gemini satir sesi uretilemedi -> Edge TTS"; python scripts/gemini_sayac.py edge || true; echo "${UYARI2:-Gemini sesi üretilemedi; video Ahmet sesiyle yapıldı}" > "$P/ses.uyari"
               python -c "import json,sys;p=sys.argv[1];s=json.load(open(p));s.update(ses_motoru='edge',ses='tr-TR-AhmetNeural',ses_hizi='+15%',tempo=1.1);json.dump(s,open(p,'w'),ensure_ascii=False,indent=1)" $P/script.json
               python scripts/satir_ses.py "$SLUG"; }
-            python -c "import json,sys;s=json.load(open(sys.argv[1]));print(('Edge TTS '+s.get('ses','tr-TR-AhmetNeural')) if s.get('ses_motoru')=='edge' else 'Gemini '+s.get('ses','Charon')+' (satır satır)')" $P/script.json > "$P/ses.motor"
+            python -c "import json,sys;s=json.load(open(sys.argv[1]));print(('Edge TTS '+s.get('ses','tr-TR-AhmetNeural')) if s.get('ses_motoru')=='edge' else 'Gemini '+s.get('ses','Charon')+' (satır satır) · 🔑 Anahtar: '+sys.argv[2])" $P/script.json "$GKAD" > "$P/ses.motor"
             git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
             git add "projects/$SLUG/audio" "projects/$SLUG/segmentler.json"; git commit -m "Quiz satır sesleri: $SLUG" && (git pull --rebase -q; git push) || true
           elif [ "$SES" = "1" ] || [ ! -f "$P/ses.wav" ] || [ "$(cat $P/ses.kaynak 2>/dev/null)" != "$OZ" ]; then
             rm -f "$P/ses.wav"
             set +e; python scripts/generate_assets.py --slug "$SLUG" --ses; set -e
-            if [ -s "$P/ses.wav" ]; then echo "$OZ" > "$P/ses.kaynak"; echo "Gemini Charon (tek istek)" > "$P/ses.motor"
+            [ -z "$GEMINI_API_KEY" ] || python scripts/gemini_sayac.py ekle 1 || true
+            if [ -s "$P/ses.wav" ]; then echo "$OZ" > "$P/ses.kaynak"; echo "Gemini Charon (tek istek) · 🔑 Anahtar: $GKAD" > "$P/ses.motor"
             else
               # Gemini kotasi/hatasi: Edge TTS satir satir (kotasiz). Kullanilan ses ses.motor'a yazilir, release notunda gorunur.
               echo "UYARI: Gemini ses uretemedi -> Edge TTS (tr-TR-AhmetNeural) satir satir"
-              echo "Gemini sesi üretilemedi (günlük ücretsiz kota dolmuş olabilir ya da anahtar hatalı); video Ahmet sesiyle yapıldı" > "$P/ses.uyari"
+              echo "${UYARI2:-Gemini sesi üretilemedi (günlük ücretsiz kota dolmuş olabilir ya da anahtar hatalı); video Ahmet sesiyle yapıldı}" > "$P/ses.uyari"; python scripts/gemini_sayac.py edge || true
               python -c "import json,sys;p=sys.argv[1];s=json.load(open(p));s.update(ses_modu='satir',ses_motoru='edge',ses_hizi=s.get('ses_hizi') or '+15%',tempo=s.get('tempo') or 1.1);json.dump(s,open(p,'w'),ensure_ascii=False,indent=1)" $P/script.json
               python scripts/satir_ses.py "$SLUG"; echo "Edge TTS tr-TR-AhmetNeural (satır satır, Gemini kotası yetmedi)" > "$P/ses.motor"
             fi
@@ -77,6 +87,8 @@ jobs:
             git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
             git add "projects/$SLUG"; git commit -m "Quiz sesi: $SLUG" && (git pull --rebase -q; git push) || true
           fi
+          # 📊 Gemini kullanim sayaci (tahmini): kontrol.json "gemini" alanina tasinir, panel Blobs'a gun/anahtar bazinda yazar
+          if [ -f "$GEMINI_SAYAC" ]; then python scripts/gemini_sayac.py yaz "$GK" "$P/gemini_kullanim.json" || true; fi
       - name: Video + kapak
         env: { BOLUM: "${{ inputs.bolum }}" }
         run: |
@@ -102,6 +114,8 @@ jobs:
           u = os.path.join(p, "ses.uyari")
           if os.path.exists(u): k["uyarilar"].insert(0, open(u).read().strip())
           k["ses"] = open(os.path.join(p, "ses.motor")).read().strip() if os.path.exists(os.path.join(p, "ses.motor")) else ""
+          g = os.path.join(p, "gemini_kullanim.json")
+          if os.path.exists(g): k["gemini"] = json.load(open(g)); os.remove(g)
           json.dump(k, open(f, "w"), ensure_ascii=False, indent=1)
           PY
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"

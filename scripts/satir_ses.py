@@ -15,17 +15,27 @@ MODELLER = [os.environ.get("GEMINI_TTS_MODEL") or "gemini-2.5-flash-preview-tts"
 STIL = "Türkçe, net ve enerjik bir quiz sunucusu gibi, normal konuşma hızında oku: "
 STIL_GIRIS = "Türkçe, neşeli, enerjik ve meydan okuyan bir quiz sunucusu gibi oku: "
 
+def _sayac_ekle():
+    try: import gemini_sayac; gemini_sayac.ekle(1)
+    except Exception: pass
+def _sayac_kota():
+    try: import gemini_sayac; gemini_sayac.kota()
+    except Exception: pass
+
 def tts(metin, ses, stil):
-    key = os.environ["GEMINI_API_KEY"]; son = ""
+    key = os.environ.get("GEMINI_API_KEY") or ""; son = ""
+    if not key: sys.exit("HATA: seçilen Gemini anahtarı tanımlı değil")
     body = {"contents": [{"parts": [{"text": stil + metin}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": ses}}}}}
     for deneme in range(6):
         for m in MODELLER:
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", data=json.dumps(body).encode(),
                                          headers={"content-type": "application/json", "x-goog-api-key": key})
+            _sayac_ekle()
             try: r = json.load(urllib.request.urlopen(req, timeout=180))
             except urllib.error.HTTPError as e:
                 son = f"{m} {e.code}: {e.read().decode()[:200]}"
+                if e.code == 429: _sayac_kota()
                 if e.code in (429, 500, 503, 404): continue
                 sys.exit(f"HATA: Gemini ses üretmedi ({son})")
             except Exception as e: son = f"{m}: {e}"; continue

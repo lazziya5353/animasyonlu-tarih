@@ -227,6 +227,7 @@ async function kartOlustur(b) {
   const K = b.kapak && typeof b.kapak === "object" ? b.kapak : {};
   sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum: t(K.bolum, 20), renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: false, ...(APL[tema].includes(K.arka_plan) || (K.arka_plan === "ozel" && OZ) ? { arka_plan: K.arka_plan } : {}) };
   sc.aciklama = BK.aciklamaYap({ format: fmt, tema, n: Q.length, bolum: sc.kapak.bolum, kanca: sc.kapak.kanca, soranlar: Q.map((q) => q.soran).filter(Boolean) });
+  if (ses === "gemini" && b.gemini_anahtar === "2") sc.gemini_anahtar = "2"; // 🔑 İkinci anahtar (GEMINI_API_KEY_2); yoksa alan yazılmaz = Benim
   hizUygula(sc, b.ses_hiz);
   await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${fmt})`);
   await baslikYaz(slug, sc.baslik).catch(() => {});
@@ -235,6 +236,25 @@ async function kartOlustur(b) {
   return { ok: true, slug };
 }
 const STUDYO_SLUG = /^(her-harfe|dogru-yanlis|soz-kimin)-/;
+// 📊 Gemini kullanım sayacı (tahmini; Google kalan kota vermez): Blobs "ayar"/gemini_kullanim → { gun: {YYYY-MM-DD(LA): {"1": {istek, video, kota}}}, ort: {"1": istek/video}, limit: {"1": n}, kayit: {slug|istek|gun: 1} }
+const laGun = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+const GK_LIMIT = 100, GK_ORT = 30;
+async function gkOku() { const v = await studyoStore().get("gemini_kullanim", { type: "json" }).catch(() => null); return v && typeof v === "object" ? v : {}; }
+async function gkKaydet(slug, g) {
+  if (!g || !["1", "2"].includes(g.anahtar) || !/^\d{4}-\d{2}-\d{2}$/.test(g.gun || "")) return;
+  const U = await gkOku(), id = `${slug}|${g.gun}|${g.istek}|${g.edge ? 1 : 0}`; U.kayit = U.kayit || {}; if (U.kayit[id]) return;
+  U.kayit[id] = 1; const ks = Object.keys(U.kayit); if (ks.length > 300) for (const k of ks.slice(0, ks.length - 300)) delete U.kayit[k];
+  U.gun = U.gun || {}; for (const d of Object.keys(U.gun)) if (d < g.gun && Object.keys(U.gun).length > 7) delete U.gun[d];
+  const G = (U.gun[g.gun] = U.gun[g.gun] || {}), K = (G[g.anahtar] = G[g.anahtar] || { istek: 0, video: 0, kota: false });
+  const n = Math.max(0, Math.min(2000, Number(g.istek) || 0)); K.istek += n;
+  if (g.kota || (g.edge && !g.anahtar_yok)) K.kota = true;
+  if (n > 0 && !g.edge) { K.video += 1; U.ort = U.ort || {}; const o = U.ort[g.anahtar] || GK_ORT; U.ort[g.anahtar] = Math.round((o * 3 + n) / 4 * 10) / 10; } // tamamlanan Gemini videoları: hareketli ortalama
+  await studyoStore().setJSON("gemini_kullanim", U);
+}
+function gkOzet(U) { const g = laGun(), G = U.gun?.[g] || {}, o = {};
+  for (const k of ["1", "2"]) { const K = G[k] || { istek: 0, video: 0, kota: false }, lim = Number(U.limit?.[k]) || GK_LIMIT, ort = Number(U.ort?.[k]) || GK_ORT;
+    o[k] = { istek: K.istek, video: K.video, doldu: !!K.kota, limit: lim, ort, kalan_video: K.kota ? 0 : Math.max(0, Math.floor((lim - K.istek) / ort)) }; }
+  return { gun: g, anahtar: o }; }
 function sorulanCikar(slug, d) {
   const out = []; const t = (x) => String(x ?? "").trim();
   if (Array.isArray(d?.sorular)) for (const q of d.sorular) {
@@ -770,6 +790,7 @@ export default async (req) => {
         if (ses === "emel") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: EDGE.emel, edge_voice: EDGE.emel, ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });
         if (ses === "gemini" && !sc.cevap_oku) Object.assign(sc, { ses_modu: "satir", ses_motoru: "gemini" }); // cevapsız ses satır satır olmalı (tek istek cevapları da okur)
+        if (ses === "gemini" && b.gemini_anahtar === "2") sc.gemini_anahtar = "2"; // 🔑 İkinci anahtar (GEMINI_API_KEY_2); yoksa alan yazılmaz = Benim
         hizUygula(sc, b.ses_hiz);
         await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${ses})`);
         await baslikYaz(slug, sc.baslik).catch(() => {});
@@ -812,6 +833,12 @@ export default async (req) => {
         const st = studyoStore(), Y = await yayinlananlar(); if (geri) delete Y[b.slug]; else Y[b.slug] = tarih; await st.setJSON("yayinlanan", Y);
         return json({ ok: true, yayin: { yayinlandi: !geri, tarih } });
       }
+      case "gemini_kullanim": return json(gkOzet(await gkOku())); // 📊 panel ses bölümü: anahtar başına bugünkü tahmini kullanım
+      case "gemini_limit": { // günlük istek sınırı (anahtar başına, kullanıcı girer)
+        if (!["1", "2"].includes(b.anahtar)) return json({ hata: "Geçersiz anahtar" }, 400);
+        const n = Math.round(Number(b.limit)); if (!(n >= 1 && n <= 100000)) return json({ hata: "Sınır 1–100000 olmalı" }, 400);
+        const U = await gkOku(); U.limit = { ...(U.limit || {}), [b.anahtar]: n }; await studyoStore().setJSON("gemini_kullanim", U); return json(gkOzet(U));
+      }
       case "studyo_durum": { // panel her ~20 sn sorar: sırada / ses / video / kontrol / bitti / hata
         if (!validSlug(b.slug) || !STUDYO_SLUG.test(b.slug)) return json({ hata: "Geçersiz proje" }, 400);
         const [runs, rel, sc, kon] = await Promise.all([
@@ -821,6 +848,7 @@ export default async (req) => {
         const run = runs.filter((r) => (r.display_title || "").endsWith(`· ${b.slug}`)).sort((x, y) => new Date(y.created_at) - new Date(x.created_at))[0];
         const a = (nm) => rel?.assets?.find((x) => x.name === nm)?.browser_download_url || null;
         const o = { slug: b.slug, asama: "sirada", run: run ? { status: run.status, conclusion: run.conclusion, url: run.html_url } : null, uyarilar: kon?.uyarilar || [], sure: kon?.sure ?? null, ses_motoru: kon?.ses || null };
+        if (kon?.gemini) await gkKaydet(b.slug, kon.gemini).catch(() => {});
         if (!run) { o.asama = sc?.ses_modu === "kendi" && !sc?.ses_yuklendi ? "ses_bekliyor" : "sirada"; return json(o); }
         if (run.status !== "completed") {
           const j = ((await ghJson(`/repos/${REPO}/actions/runs/${run.id}/jobs`).catch(() => ({}))).jobs || [])[0], st = j?.steps || [];

@@ -144,6 +144,9 @@
   .satir-msj { grid-column: 2; font-size: 12.5px; color: #ffb4ad; }
   .satir-msj.ok { color: #8fe0a8; }
   .sigdir-btn { display: inline-block; margin: 6px 0; padding: 10px 14px; border-radius: 10px; border: 2px solid #ffb4ad; background: #3a1210; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .gk-sat { margin-top: 6px; } .gk-sat .gk-y { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; overflow-wrap: anywhere; }
+  .gk-bar { height: 8px; border-radius: 6px; background: var(--cizgi); overflow: hidden; margin-top: 4px; } .gk-bar i { display: block; height: 100%; background: var(--v); }
+  .gk-sat.doldu .gk-bar i { background: #e55; } .gk-lim { width: 84px; min-height: 40px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); padding: 0 8px; font-size: 15px; }
   .taslak { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   /* 💡 Önerilen sorular: masaüstünde sağda sabit panel, telefonda açılır çekmece */
   .on-ac { position: fixed; right: 14px; bottom: 16px; z-index: 40; background: var(--v); color: #111; border: 0; border-radius: 26px; padding: 12px 16px; font-weight: 800; font-size: 14px; box-shadow: 0 6px 20px #0008; cursor: pointer; }
@@ -255,6 +258,12 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <button data-v="emel">👩 Emel (kadın, ücretsiz)<small>her satır ayrı, kota yok</small></button>
       <button data-v="gemini">✨ Gemini<small>günlük ücretsiz kota var</small></button>
       <button data-v="kendi">🎤 Kendi sesim<small>kendi kaydını / CapCut / Clipchamp / ElevenLabs sesini yükle → seçince yükleme alanı ve "Ses nasıl yapılır?" açılır</small></button>
+    </div>
+    <div id="gkey-kutu" class="gizli" style="margin-top:10px">
+      <div class="mut" style="margin-bottom:6px">🔑 Gemini anahtarı</div>
+      <div class="sec" id="gkey"><button type="button" data-v="1" class="on">Benim</button><button type="button" data-v="2">İkinci</button></div>
+      <div class="mut" style="margin-top:4px;overflow-wrap:anywhere">İkinci anahtar GitHub'da GEMINI_API_KEY_2 olarak eklenmeli. Seçilen anahtar çalışmazsa video Edge sesiyle yapılır (diğer anahtara geçilmez).</div>
+      <div id="gk-kul" style="margin-top:8px"></div>
     </div>
     <div id="kendi-kutu" class="gizli" style="margin-top:10px">
       <div class="mut">Aşağıdaki satırları sırayla oku (her satır ayrı cümle), <b>satırlar arasında ~1 sn boşluk bırak</b>. <span id="satir-say"></span> Tek dosya yükle (mp3 / m4a / wav / aac ya da video: mp4 / mov / webm, en çok 60 MB).</div>
@@ -713,7 +722,7 @@ function hizBtn() { return `<button type="button" class="hiz-kontrol" data-hizgi
 document.addEventListener('click', (e) => { if (!e.target.closest('[data-hizgit]')) return; const k = $('hiz-sat'); k.scrollIntoView({ behavior: 'smooth', block: 'center' });
   k.classList.remove('hiz-vurgu'); void k.offsetWidth; k.classList.add('hiz-vurgu'); setTimeout(() => k.classList.remove('hiz-vurgu'), 1700); setTimeout(() => $('ses-hiz').focus({ preventScroll: true }), 350); });
 secimKur('format', 'format', () => { document.body.classList.toggle('fmt-kart', kartF()); S.Q = ayir($('metin').value); OZK = null; kpImza = ''; ciz(); });
-secimKur('ses', 'ses', () => { localStorage.setItem('hs_ses_' + S.tema, S.ses); $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); if (S.ses === 'kendi') $('kendi-kutu').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); sureCiz(); });
+secimKur('ses', 'ses', () => { localStorage.setItem('hs_ses_' + S.tema, S.ses); $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); $('gkey-kutu').classList.toggle('gizli', S.ses !== 'gemini'); if (S.ses === 'kendi') $('kendi-kutu').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); sureCiz(); });
 $('dosya').addEventListener('change', sureCiz);
 // ElevenLabs: satırlar arasına <break time="1.0s" /> (harici_ses.py ~1 sn sessizlikten böler)
 $('eleven-kopya').onclick = (e) => navigator.clipboard.writeText($('okunacak').value.split('\n').filter(Boolean).join(' <break time="1.0s" />\n')).then(() => { e.target.textContent = 'Kopyalandı ✓'; setTimeout(() => (e.target.textContent = 'ElevenLabs için kopyala'), 1500); });
@@ -729,8 +738,21 @@ $('hesap').addEventListener('blur', () => { $('hesap').value = hesapAl(); $('hes
 // 🎙 ses: her sayfa için hatırlanır (tarih/spor Ahmet, astro Emel)
 const SES_VARS = { tarih: 'ahmet', spor: 'ahmet', astro: 'emel' };
 function sesYukle() { const v = localStorage.getItem('hs_ses_' + S.tema); S.ses = ['ahmet', 'emel', 'gemini', 'kendi'].includes(v) ? v : SES_VARS[S.tema];
-  [...$('ses').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.ses)); $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); }
-hesapYukle(); sesYukle();
+  [...$('ses').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.ses)); $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); $('gkey-kutu').classList.toggle('gizli', S.ses !== 'gemini');
+  const g = localStorage.getItem('hs_gkey_' + S.tema); S.gkey = g === '1' || g === '2' ? g : GKEY_VARS[S.tema]; [...$('gkey').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.gkey)); }
+// 🔑 Gemini anahtarı (yalnız Gemini sesi): her sayfa için hatırlanır (astro İkinci, tarih/spor Benim) → script.json gemini_anahtar
+const GKEY_VARS = { tarih: '1', spor: '1', astro: '2' };
+secimKur('gkey', 'gkey', () => { localStorage.setItem('hs_gkey_' + S.tema, S.gkey); });
+// 📊 tahmini Gemini kullanımı (anahtar başına, Google günlük sıfırlaması = gece yarısı Los Angeles); sınır sunucuda saklanır
+function gkCiz(d) { const A = d?.anahtar; if (!A) { $('gk-kul').innerHTML = ''; return; }
+  $('gk-kul').innerHTML = [['1', 'Benim'], ['2', 'İkinci']].map(([k, ad]) => { const x = A[k], y = Math.min(100, Math.round(x.istek / x.limit * 100));
+    return `<div class="gk-sat${x.doldu ? ' doldu' : ''}"><div class="gk-y"><span>🔑 ${ad}: bugün ${x.istek}/${x.limit} istek · ${x.doldu ? '<b>bugün doldu</b>' : `~${x.kalan_video} video daha`}</span>
+      <label class="mut">sınır <input class="gk-lim" type="number" min="1" max="100000" inputmode="numeric" data-gklim="${k}" value="${x.limit}" aria-label="${ad} anahtarı günlük istek sınırı"></label></div>
+      <div class="gk-bar" title="ortalama ~${x.ort} istek/video (tahmini)"><i style="width:${y}%"></i></div></div>`; }).join('') + '<div class="mut" style="font-size:12px;margin-top:4px">Tahmini sayım (Google kalan kotayı söylemez); her gün gece yarısı (ABD Pasifik) sıfırlanır.</div>'; }
+async function gkYukle() { try { gkCiz(await api('gemini_kullanim')); } catch { $('gk-kul').innerHTML = ''; } }
+$('gk-kul').addEventListener('change', async (e) => { const i = e.target.closest('[data-gklim]'); if (!i) return; try { gkCiz(await api('gemini_limit', { anahtar: i.dataset.gklim, limit: Number(i.value) })); } catch (er) { alert('Kaydedilemedi: ' + er.message); } });
+$('ses').addEventListener('click', () => { if (S.ses === 'gemini') gkYukle(); });
+hesapYukle(); sesYukle(); if (S.ses === 'gemini') gkYukle();
 const UYG = { clipchamp: [(L) => L.map((x) => x.replace(/[.\s]+$/, '') + ' ...').join('\n'), 'Clipchamp: yapıştır; duraklama kısa kalırsa satır sonlarına "Duraklatma ekle 1.0 sn".'],
   capcut: [(L) => L.join('\n\n'), 'CapCut: her paragrafı ayrı metin klibi olarak yapıştır → Metinden sese; klipler arasında ~1 sn boşluk bırak.'] };
 document.querySelectorAll('[data-uygkopya]').forEach((b) => b.addEventListener('click', () => { const [f, ip] = UYG[b.dataset.uygkopya], t0 = b.textContent;
@@ -746,7 +768,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, hesap: hesapAl(), ses: S.ses, cevap_oku: cevapOku(), ...(S.hiz !== 100 ? { ses_hiz: S.hiz } : {}), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
+    const j = await api('studyo_olustur', { tema: S.tema, hesap: hesapAl(), ses: S.ses, ...(S.ses === 'gemini' ? { gemini_anahtar: S.gkey } : {}), cevap_oku: cevapOku(), ...(S.hiz !== 100 ? { ses_hiz: S.hiz } : {}), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a', 'aac', 'mp4', 'mov', 'webm'].includes(ext)) throw new Error('Dosya mp3, m4a, wav, aac ya da video (mp4 / mov / webm) olmalı');
