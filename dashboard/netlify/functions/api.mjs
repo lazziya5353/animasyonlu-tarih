@@ -193,9 +193,9 @@ let sorulanOnbellek = null;
 const KART_FMT = { dogru_yanlis: { on: "dogru-yanlis", giris: "Doğru mu yanlış mı? Bakalım kaçını bileceksin!", soru: "Doğru mu, yanlış mı?" }, soz_kimin: { on: "soz-kimin", giris: "Bu söz kimin? Bakalım kaçını bileceksin!", soru: "Sence bu söz kimin?" } };
 const okunus = (x) => String(x || "").replace(/(\d+),(\d+)/g, "$1 virgül $2").replace(/(\d)\s*[-–]\s*(\d)/g, "$1 ile $2").replace(/(\d)\s*m'(\w+)/g, "$1 metre$2").replace(/\s*\(([^)]*)\)/g, ", $1").replace(/\s+/g, " ").trim();
 const IPC = ["kapali", "bas", "bas_orta", "ilk_kelime", "rastgele"];
-// 🎚 Ses hızı (panel %85–120, adım 5): Edge'de rate (ses_hizi), Gemini/kendi seste renderer atempo (ses_carpan, perde değişmez). %100 = script.json değişmez
+// 🎚 Ses hızı (panel %85–120, adım 1): Edge'de rate (ses_hizi), Gemini/kendi seste renderer atempo (ses_carpan, perde değişmez). %100 = script.json değişmez
 function hizUygula(sc, v) {
-  const h = Math.round(Number(v)); if (!Number.isFinite(h) || h === 100 || h < 85 || h > 120 || h % 5) return;
+  const h = Math.round(Number(v)); if (!Number.isFinite(h) || h === 100 || h < 85 || h > 120) return;
   if (sc.ses_motoru === "edge") { const b = parseInt(sc.ses_hizi || "+0%", 10) || 0, r = Math.round((1 + b / 100) * (h / 100) * 100 - 100); sc.ses_hizi = (r >= 0 ? "+" : "") + r + "%"; }
   else sc.ses_carpan = h / 100;
   sc.ses_hiz = h;

@@ -179,7 +179,7 @@
   .igk .art { color: var(--ok); font-size: 11.5px; font-weight: 700; } .igk .eks { color: var(--err); font-size: 11.5px; font-weight: 700; } .igk .tam { grid-column: 1 / -1; }
   @media (min-width: 1400px) { .igk { position: fixed; left: 12px; top: 12px; width: 210px; margin: 0; z-index: 30; } .igk .ic { grid-template-columns: 1fr; } .sar { margin-left: max(240px, calc(50vw - 380px - 170px)); } }
   body.fmt-kart #banka-kart, body.fmt-kart .yalniz-harf { display: none !important; }
-.hiz-sat{display:flex;align-items:center;gap:10px;min-height:44px}.hiz-sat input{flex:1;min-width:0;height:40px}.hiz-sat b{min-width:48px;text-align:right}
+.hiz-sat{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:12px}.hiz-sat .hiz-ad{min-width:42px;min-height:42px;padding:0;border-radius:10px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font-size:20px;font-weight:800;cursor:pointer;flex:none}.hiz-vurgu{animation:hizPuls 1.6s ease-out 1}@keyframes hizPuls{0%{box-shadow:0 0 0 0 var(--v)}40%{box-shadow:0 0 0 8px color-mix(in srgb,var(--v) 45%,transparent)}100%{box-shadow:0 0 0 0 transparent}}.hiz-kontrol{display:inline-block;margin:6px 0;padding:9px 12px;min-height:40px;border-radius:10px;border:2px solid var(--v);background:var(--v2);color:var(--yazi);font-weight:700;font-size:14px;cursor:pointer;max-width:100%;white-space:normal;text-align:left}.hiz-ipucu{font-size:12px;color:var(--mut);margin-top:2px}#tz-onay{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}#tz-onay button,#taslak-temizle{min-height:40px}.hiz-sat input{flex:1;min-width:0;height:40px}.hiz-sat b{min-width:48px;text-align:right}
 .hiz-sure{font-size:13px;margin-top:2px}.hiz-sure.kotu{color:#e2574c;font-weight:700}
 </style>
 <link rel="stylesheet" href="tema.css?v=2"><script src="detay.js?v=5"></script><script src="tema.js?v=2"></script>
@@ -235,7 +235,7 @@
 
   <div class="kart">
     <h2><span class="no">2</span> Sorular</h2>
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><button type="button" id="duzelt" class="kucuk" title="Yapıştırdığın her biçimi tek satır 'H | Soru | CEVAP | Alt bilgi' biçimine çevirir, alfabe sırasına dizer">🪄 Düzelt</button><button type="button" id="duzelt-geri" class="kucuk gizli">↩ Geri al</button><button type="button" id="ajan-kontrol" class="kucuk" title="Gemini her soruyu kontrol eder: belirsizlik, cevabı ele verme, harf uyumu, bilgi hatası, uzunluk">🧠 Ajan kontrolü</button><span id="duzelt-sonuc" class="mut" style="font-size:12px"></span></div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><button type="button" id="duzelt" class="kucuk" title="Yapıştırdığın her biçimi tek satır 'H | Soru | CEVAP | Alt bilgi' biçimine çevirir, alfabe sırasına dizer">🪄 Düzelt</button><button type="button" id="duzelt-geri" class="kucuk gizli">↩ Geri al</button><button type="button" id="ajan-kontrol" class="kucuk" title="Gemini her soruyu kontrol eder: belirsizlik, cevabı ele verme, harf uyumu, bilgi hatası, uzunluk">🧠 Ajan kontrolü</button><button type="button" id="taslak-temizle" class="kucuk" title="Bu sayfanın kayıtlı taslağını siler (sorular, biçim, arka plan, efektler, kapak yazıları)">🧹 Temizle / yeni başla</button><span id="tz-onay" class="gizli"></span><span id="duzelt-sonuc" class="mut" style="font-size:12px"></span></div>
     <div id="ajan-panel" class="gizli" style="border:1px solid #444;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px"></div>
     <style>#ajan-panel .ak{border-top:1px solid #333;padding:6px 0}#ajan-panel del{background:#5a1f1f;color:#ffb4b4;text-decoration:line-through}#ajan-panel ins{background:#1f4a2a;color:#b4ffc4;text-decoration:none}#ajan-panel .sr{color:#f0b35a;font-size:12px}</style>
     <textarea id="metin" placeholder="Her satıra bir soru. Örnekler:
@@ -305,7 +305,7 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <button data-v="evet">Açık<small>cevap açılınca okunur</small></button>
     </div>
     <div class="etiket" style="margin-top:10px">🎚 Ses hızı</div>
-    <div class="hiz-sat"><input type="range" id="ses-hiz" min="85" max="120" step="5" value="100" aria-label="Ses hızı"><b id="ses-hiz-y">%100</b></div>
+    <div class="hiz-sat" id="hiz-sat"><button type="button" class="hiz-ad" id="ses-hiz-eksi" aria-label="Ses hızını %1 azalt">−</button><input type="range" id="ses-hiz" min="85" max="120" step="1" value="100" aria-label="Ses hızı"><button type="button" class="hiz-ad" id="ses-hiz-arti" aria-label="Ses hızını %1 artır">+</button><b id="ses-hiz-y">%100</b></div>
     <div id="hiz-sure" class="hiz-sure"></div>
   </div>
 
@@ -415,7 +415,7 @@ const up = (s) => String(s || '').toLocaleUpperCase('tr-TR');
 const ABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 const MAX = 177;
 
-const S = { format: 'harf', tema: BK.temaN(new URLSearchParams(location.search).get('tema')), ses: 'ahmet', cevapoku: localStorage.getItem('hs_cevapoku') === 'evet' ? 'evet' : 'hayir', hiz: Math.min(120, Math.max(85, Math.round((Number(localStorage.getItem('hs_ses_hiz')) || 100) / 5) * 5)), Q: [], eski: null, yayinda: [], izle: null };
+const S = { format: 'harf', tema: BK.temaN(new URLSearchParams(location.search).get('tema')), ses: 'ahmet', cevapoku: localStorage.getItem('hs_cevapoku') === 'evet' ? 'evet' : 'hayir', hiz: Math.min(120, Math.max(85, Math.round(Number(localStorage.getItem('hs_ses_hiz')) || 100))), Q: [], eski: null, yayinda: [], izle: null };
 
 // ───────── 1. yapıştırılan metni sorulara ayır ─────────
 function ayir(metin) { if (kartF()) return ayirKart(metin); return ayir0(metin).map((q) => { try { const t = BK.soruToparla(q, { kisalt: false }).oneri; return { ...q, soru: t.soru || q.soru, alt: t.alt ?? q.alt }; } catch { return q; } }); }
@@ -568,11 +568,12 @@ function sureCiz() {
   let fazla = 0; if (s > MAX - 1) { const B = [...A].sort((a, b) => soruSure(b) - soruSure(a)); let L = [...A]; while (L.length && toplamSure(L, true) > MAX - 1) { L = L.filter((x) => x !== B[fazla]); fazla++; } }
   el.className = 'sure ' + (fazla ? 'kotu' : 'iyi');
   el.innerHTML = `${A.length} soru · tahmini <b>${dkSn(n)}</b>` + (n > MAX && !fazla ? ` → hafif hızlandırmayla ~${dkSn(s)}` : '') + ` / ${dkSn(MAX)}` +
-    (fazla ? `<div style="margin-top:6px">⛔ <b>${fazla} soru fazla</b>.${S.banka ? `<br><button type="button" class="sigdir-btn" id="bk-sigdir">⚡ Uzun soruları aynı harfin kısa sorusuyla değiştir</button><br>Yine sığmazsa ` : ' '}çıkarmak istediklerinin yanındaki <b>çıkar</b> kutusunu işaretle.</div>` : '') +
+    (fazla ? `<div style="margin-top:6px">⛔ <b>${fazla} soru fazla</b>.<br>${hizBtn()}${S.banka ? `<br><button type="button" class="sigdir-btn" id="bk-sigdir">⚡ Uzun soruları aynı harfin kısa sorusuyla değiştir</button><br>Yine sığmazsa ` : ' '}çıkarmak istediklerinin yanındaki <b>çıkar</b> kutusunu işaretle.</div>` : '') +
     (S.sigMesaj ? `<div style="margin-top:6px;font-weight:600">${S.sigMesaj}</div>` : '') +
     `<div class="bar"><i style="width:${Math.min(100, (fazla ? n : Math.min(n, s)) / MAX * 100)}%"></i></div>`;
   { const hs = $('hiz-sure'), tah = n > MAX && !fazla ? s : n, mmss = `${Math.floor(Math.round(tah) / 60)}:${String(Math.round(tah) % 60).padStart(2, '0')}`;
-    hs.className = 'hiz-sure ' + (fazla ? 'kotu' : 'mut'); hs.textContent = `Tahmini süre: ${mmss}` + (fazla ? ` ⛔ ${MAX} sn sınırını aşıyor; hızı artır ya da soru çıkar` : ''); }
+    hs.className = 'hiz-sure ' + (fazla ? 'kotu' : 'mut'); hs.innerHTML = esc(`Tahmini süre: ${mmss}` + (fazla ? ` ⛔ ${MAX} sn sınırını aşıyor; hızı artır ya da soru çıkar` : '')) + (fazla ? '<br>' + hizBtn() : S.hiz < 100 ? `<div class="hiz-ipucu">🐢 %${S.hiz} hız videoyu uzatır.</div>` : ''); }
+  taslakPlanla();
   if (fazla) engel.push(`${fazla} soru fazla`);
   if (A.length < (kartF() ? 2 : 4)) engel.push(kartF() ? 'en az 2 soru' : 'en az 4 soru');
   const h = A.filter((q) => q.hata); if (h.length) engel.push('kırmızı satırları düzelt: ' + h.map((q) => q.harf).join(', '));
@@ -684,7 +685,7 @@ async function ozelDosya(f) {
   await ozelUygula({ jpg: b64, url: 'data:image/jpeg;base64,' + b64, kb: Math.round(b64.length * 0.75 / 1024), ad: f.name.replace(/\.[^.]+$/, ''), kut: false });
 }
 async function ozelKutYukle(tema) {
-  try { const L = (await api('arkaplan_liste', { tema })).liste || []; S.ozelKut[tema] = L.map((x) => ({ ...x })); if (tema === S.tema) aplCiz();
+  try { const L = (await api('arkaplan_liste', { tema })).liste || []; S.ozelKut[tema] = L.map((x) => ({ ...x })); if (tema === S.tema) { aplCiz(); tzOzelGeri(tema); }
     for (const x of S.ozelKut[tema]) { if (x.kucuk) continue; try { await kutJpg(x); if (tema === S.tema) aplCiz(); } catch {} } // küçük resmi olanlar seçilince indirilir
   } catch (e) { console.warn('arka plan kütüphanesi', e.message); }
 }
@@ -700,11 +701,17 @@ $('apl').addEventListener('click', async (e) => {
   kpImza = ''; aplCiz();
 });
 function temaUygula() { try { hesapYukle(); sesYukle(); } catch {} const O = S.ozel[S.tema]; if (O) ozelResim(O.url).then((im) => { OZ.ozelAyarla(im, S.karartma); kpImza = ''; }); else OZ.ozelAyarla(null); aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); document.body.classList.toggle('astro', S.tema === 'astro'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); gecmisCiz(); if (S.sonHazir) sonGeriYukle(); }
-secimKur('sayfa', 'tema', temaUygula);
+secimKur('sayfa', 'tema', () => temaUygula());
 secimKur('cevapoku', 'cevapoku', () => { localStorage.setItem('hs_cevapoku', S.cevapoku); ciz(); });
 [...$('cevapoku').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.cevapoku));
 $('ses-hiz').value = S.hiz; $('ses-hiz-y').textContent = '%' + S.hiz;
-$('ses-hiz').addEventListener('input', (e) => { S.hiz = +e.target.value; $('ses-hiz-y').textContent = '%' + S.hiz; localStorage.setItem('hs_ses_hiz', String(S.hiz)); ciz(); });
+function hizAyarla(v) { S.hiz = Math.min(120, Math.max(85, Math.round(+v) || 100)); $('ses-hiz').value = S.hiz; $('ses-hiz-y').textContent = '%' + S.hiz; try { localStorage.setItem('hs_ses_hiz', String(S.hiz)); } catch {} ciz(); }
+$('ses-hiz').addEventListener('input', (e) => hizAyarla(e.target.value));
+$('ses-hiz-eksi').onclick = () => hizAyarla(S.hiz - 1); $('ses-hiz-arti').onclick = () => hizAyarla(S.hiz + 1);
+// 🎚 "Ses hızını kontrol et": kaydırıcıya kay, kısa vurgula, odakla
+function hizBtn() { return `<button type="button" class="hiz-kontrol" data-hizgit="1">🎚 Ses hızını kontrol et (%${S.hiz})</button>` + (S.hiz < 100 ? `<div class="hiz-ipucu">🐢 %${S.hiz} hız videoyu uzatır.</div>` : ''); }
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-hizgit]')) return; const k = $('hiz-sat'); k.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  k.classList.remove('hiz-vurgu'); void k.offsetWidth; k.classList.add('hiz-vurgu'); setTimeout(() => k.classList.remove('hiz-vurgu'), 1700); setTimeout(() => $('ses-hiz').focus({ preventScroll: true }), 350); });
 secimKur('format', 'format', () => { document.body.classList.toggle('fmt-kart', kartF()); S.Q = ayir($('metin').value); OZK = null; kpImza = ''; ciz(); });
 secimKur('ses', 'ses', () => { localStorage.setItem('hs_ses_' + S.tema, S.ses); $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); if (S.ses === 'kendi') $('kendi-kutu').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); sureCiz(); });
 $('dosya').addEventListener('change', sureCiz);
@@ -1329,7 +1336,59 @@ $('igk-bas').onclick = () => igkKatla(!$('igk').classList.contains('katli'));
 igkKatla(localStorage.getItem('hs_ig_katli') === '1');
 function sqKatla(k) { $('sq-ic').hidden = k; $('sq-katla').textContent = k ? '▸' : '▾'; $('sq-katla').setAttribute('aria-expanded', String(!k)); localStorage.setItem('hs_sonquiz_katli', k ? '1' : '0'); }
 $('sq-bas').onclick = () => sqKatla(!$('sq-ic').hidden); sqKatla(localStorage.getItem('hs_sonquiz_katli') !== '0'); igkYukle(); bolumYukle();
-temaUygula(); taslakYukle(); oneriYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); ozelKutYukle('astro'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
+// 💾 Taslak: her sayfa için ayrı (hs_taslak_<tema>) — sorular, biçim, arka plan, efekt/animasyon, ipucu, kapak yazıları/renk. Ses, hesap, hız, kapak boyutları ayrı anahtarlarda.
+// Kendi yüklediğin (kütüphaneye kaydedilmemiş) resim base64 olarak SAKLANMAZ (kota); kütüphanedeki resim yalnız adıyla saklanır, açılışta kütüphaneden çekilir.
+const TZ = (t) => 'hs_taslak_' + t;
+const TZ_DEF = { ef: efSec(), sa: $('soru-anim').value, ca: $('cevap-anim').value, ip: $('ipucu').value, halka: $('kp-halka').checked, kar: S.karartma };
+const TZ_GECICI = new Set(['tekrar', 'hata', 'msj', 'msjOk']);
+let tzZaman = null, tzKapali = true, tzTema = S.tema;
+function taslakObj(t) {
+  const O = S.ozel[t], apl = S.apl[t];
+  return { v: 1, format: S.format, metin: $('metin').value, Q: S.Q.map((q) => Object.fromEntries(Object.entries(q).filter(([k, v]) => !TZ_GECICI.has(k) && v !== undefined && v !== ''))),
+    apl: apl === 'ozel' ? (O?.kut ? 'ozel' : null) : apl, ozelAd: apl === 'ozel' && O?.kut ? O.ad : undefined, kar: S.karartma, ef: efSec(), sa: $('soru-anim').value, ca: $('cevap-anim').value, ip: $('ipucu').value,
+    kp: { baslik: S.kp.elle[t + 'baslik'], kanca: S.kp.elle[t + 'kanca'], bolum: S.kp.elle[t + 'bolum'], renk: S.kp.renk[t], apl: S.kp.apl[t], halka: $('kp-halka').checked } };
+}
+function taslakYaz(t = tzTema) {
+  clearTimeout(tzZaman); tzZaman = null; if (tzKapali) return;
+  try { localStorage.setItem(TZ(t), JSON.stringify(taslakObj(t))); } catch (e) { // kota: soruları koru, metni at; olmazsa sessizce vazgeç
+    try { const o = taslakObj(t); o.metin = ''; localStorage.setItem(TZ(t), JSON.stringify(o)); } catch { console.warn('taslak kaydedilemedi', e?.message); } }
+}
+function taslakPlanla() { if (tzKapali) return; tzTema = S.tema; clearTimeout(tzZaman); tzZaman = setTimeout(() => taslakYaz(), 300); }
+const tzOku = (t) => { try { const o = JSON.parse(localStorage.getItem(TZ(t)) || 'null'); return o && typeof o === 'object' ? o : null; } catch { return null; } };
+function taslakUygula(o, t) {
+  const bs = (id, v) => [...$(id).children].forEach((x) => x.classList.toggle('on', x.dataset.v === v));
+  S.format = ['harf', 'dogru_yanlis', 'soz_kimin'].includes(o.format) ? o.format : 'harf'; bs('format', S.format); document.body.classList.toggle('fmt-kart', kartF()); $('ipucu-kutu').classList.toggle('gizli', S.format !== 'soz_kimin');
+  $('metin').value = typeof o.metin === 'string' ? o.metin : '';
+  S.Q = Array.isArray(o.Q) ? o.Q.filter((q) => q && typeof q === 'object').map((q) => ({ harf: '', soru: '', cevap: '', alt: '', ...q })) : ayir($('metin').value);
+  if (o.apl && o.apl !== 'ozel' && (APL[t] || []).some(([v]) => v === o.apl)) S.apl[t] = o.apl;
+  if (typeof o.kar === 'number' && o.kar >= 0 && o.kar <= 1) { S.karartma = o.kar; $('ozel-kar').value = Math.round(o.kar * 100); $('ozel-kar-y').textContent = '%' + Math.round(o.kar * 100); }
+  document.querySelectorAll('[data-ef]').forEach((x) => { const v = (o.ef || TZ_DEF.ef)[x.dataset.ef]; x.checked = v == null ? !!TZ_DEF.ef[x.dataset.ef] : !!v; });
+  const sel = (id, v, d) => { $(id).value = v; if ($(id).value !== v) $(id).value = d; }; sel('soru-anim', o.sa || TZ_DEF.sa, TZ_DEF.sa); sel('cevap-anim', o.ca || TZ_DEF.ca, TZ_DEF.ca); sel('ipucu', o.ip || TZ_DEF.ip, TZ_DEF.ip);
+  const k = o.kp || {}; for (const a of ['baslik', 'kanca', 'bolum']) { if (typeof k[a] === 'string') S.kp.elle[t + a] = k[a]; else delete S.kp.elle[t + a]; $('kp-' + a).value = ''; }
+  if (k.renk) S.kp.renk[t] = k.renk; else delete S.kp.renk[t]; if (k.apl != null) S.kp.apl[t] = k.apl; else delete S.kp.apl[t]; $('kp-halka').checked = k.halka == null ? TZ_DEF.halka : !!k.halka;
+  S.tzOzelAd = o.apl === 'ozel' && o.ozelAd ? { t, ad: o.ozelAd } : null; OZK = null; kpImza = '';
+}
+async function tzOzelGeri(t) { const r = S.tzOzelAd; if (!r || r.t !== t || t !== S.tema) return; const x = (S.ozelKut[t] || []).find((y) => y.ad === r.ad); if (!x) return; S.tzOzelAd = null;
+  const k = tzKapali; try { tzKapali = true; await ozelUygula(kutOzel(await kutJpg(x))); } catch {} tzKapali = k; taslakPlanla(); }
+// sayfa değişince: eski sayfanın taslağını hemen yaz, yeni sayfanın taslağı varsa onu aç (yoksa mevcut sorular kalır — eski davranış)
+const temaUygula0 = temaUygula;
+temaUygula = function () { if (tzTema !== S.tema && !tzKapali) { taslakYaz(tzTema); const o = tzOku(S.tema); if (o && (o.metin || (o.Q || []).length)) { tzKapali = true; taslakUygula(o, S.tema); tzKapali = false; } }
+  tzTema = S.tema; try { localStorage.setItem('hs_son_tema', S.tema); } catch {} temaUygula0(); tzOzelGeri(S.tema); };
+['input', 'change', 'click'].forEach((ev) => document.addEventListener(ev, () => taslakPlanla(), true));
+addEventListener('pagehide', () => tzZaman && taslakYaz());
+// ilk açılış: URL'de ?tema yoksa son sayfa; taslak ilk çizimden önce uygulanır
+if (!new URLSearchParams(location.search).get('tema')) { const st = localStorage.getItem('hs_son_tema'); if (st) S.tema = BK.temaN(st); }
+tzTema = S.tema; { const o = tzOku(S.tema); if (o) taslakUygula(o, S.tema); }
+// 🧹 Temizle / yeni başla: sayfa içi onay (window.confirm yok), son temizlenen geri alınabilir
+let tzGeri = null;
+$('taslak-temizle').onclick = () => { const c = $('tz-onay'); c.innerHTML = `<b>Bu sayfanın taslağı silinsin mi?</b> <button type="button" class="kucuk" data-tz="evet">Evet, temizle</button><button type="button" class="kucuk" data-tz="hayir">Vazgeç</button>`; c.classList.remove('gizli'); $('taslak-temizle').classList.add('gizli'); };
+$('tz-onay').addEventListener('click', (e) => { const b = e.target.closest('[data-tz]'); if (!b) return; const c = $('tz-onay'), v = b.dataset.tz;
+  if (v === 'evet') { tzGeri = { t: S.tema, o: taslakObj(S.tema) }; tzKapali = true; try { localStorage.removeItem(TZ(S.tema)); } catch {} if (S.apl[S.tema] === 'ozel') S.apl[S.tema] = APL[S.tema][0][0];
+    taslakUygula({ format: S.format, metin: '', Q: [], apl: S.apl[S.tema], kar: TZ_DEF.kar }, S.tema); duzeltOnce = null; $('duzelt-geri').classList.add('gizli'); AJ = null; ajanCiz(); S.sigMesaj = ''; tzKapali = false; aplCiz(); kpSecenekler(); ciz();
+    c.innerHTML = `<span class="mut">🧹 Temizlendi.</span> <button type="button" class="kucuk" data-tz="geri">↩ Geri al</button>`; return; }
+  if (v === 'geri' && tzGeri && tzGeri.t === S.tema) { tzKapali = true; taslakUygula(tzGeri.o, S.tema); tzKapali = false; tzGeri = null; aplCiz(); kpSecenekler(); ciz(); taslakYaz(); tzOzelGeri(S.tema); }
+  c.classList.add('gizli'); c.innerHTML = ''; $('taslak-temizle').classList.remove('gizli'); });
+temaUygula(); tzKapali = false; taslakYukle(); oneriYukle(); ozelKutYukle('tarih'); ozelKutYukle('spor'); ozelKutYukle('astro'); eskiYukle(); gecmisYukle(); bankaYukle(); requestAnimationFrame(ozDongu);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 function sonGeriYukle() { // seçili sayfanın son projesi (eski tek anahtar hs_son, slug'dan sayfası tutuyorsa)
   const e = localStorage.getItem('hs_son'), son = localStorage.getItem('hs_son_' + S.tema) || (e && sqTema({ slug: e }) === S.tema ? e : null);
