@@ -220,6 +220,7 @@ async function kartOlustur(b) {
     ...(ses === "kendi" ? { ses_modu: "kendi", tempo: 1.0 } : { ses_modu: "satir", ...(EDGE[ses] ? { ses_motoru: "edge", ses: EDGE[ses], edge_voice: EDGE[ses], ses_hizi: "+15%", tempo: 1.1 } : { ses_motoru: "gemini" }) }) };
   { const h = hesapN(b.hesap, tema); if (tema === "astro" || h !== HESAP_VARS[tema]) sc.hesap = h; } // varsayılan tarih/spor: script.json değişmez
   if (fmt === "soz_kimin" && IPC.includes(b.ipucu)) sc.ipucu = b.ipucu;
+  { const bIds = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => String(q.banka_id || "")).filter((x) => /^[a-z]{1,3}\d{1,6}$/.test(x)); if (bIds.length) sc.banka_ids = bIds; } // video bitince bankada "kullanildi"
   const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"], astro: ["burc", "yildizli"] };
   if (APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
   const OZ = b.arka_plan === "ozel" || b.kapak?.arka_plan === "ozel" ? ozelJpg(b.ozel_arka?.jpg) : null;
@@ -857,8 +858,8 @@ export default async (req) => {
           o.adim = cur; return json(o);
         }
         if (run.conclusion === "success" && a("video.mp4")) {
-          if (!bankaBitti.has(b.slug) && !KART_FMT[sc?.format]) { // video bitti → bu quizde kullanılan banka soruları "kullanildi" (idempotent: zaten işaretliyse yazmaz)
-            const tema = BK.temaN(sc?.tema), Qs = sorulanCikar(b.slug, sc || {}).map((x) => ({ harf: x.harf, a: x.a }));
+          if (!bankaBitti.has(b.slug) && (!KART_FMT[sc?.format] || sc?.banka_ids?.length)) { // video bitti → bu quizde kullanılan banka soruları "kullanildi" (idempotent: zaten işaretliyse yazmaz)
+            const tema = BK.temaN(sc?.tema), Qs = KART_FMT[sc?.format] ? [] : sorulanCikar(b.slug, sc || {}).map((x) => ({ harf: x.harf, a: x.a })); // kart formatı: yalnız banka_ids
             await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc?.banka_ids || [], Qs); return d.length ? d : false; }, `Soru bankası: ${b.slug} soruları kullanıldı`).then(() => bankaBitti.add(b.slug)).catch(() => {});
             if (sc?.banka_ids?.length) await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc.banka_ids, []); return d.length ? d : false; }, `Yedek banka: ${b.slug} soruları kullanıldı`, BANKA_YEDEK).catch(() => {});
           }
@@ -903,13 +904,13 @@ export default async (req) => {
         catch (e) { return json({ hata: e.message }, 502); }
       }
       case "banka_ekle": { // Excel/CSV satırları: [{harf, donem, soru, cevap, alt, zorluk}] → yeni sorular kullanilmamis; birebir tekrar eklenmez, yakın tekrar işaretlenir
-        const sayfa = BK.temaN(b.sayfa);
-        const R = (Array.isArray(b.satirlar) ? b.satirlar : []).slice(0, 3000).map((r) => ({ harf: String(r.harf || ""), donem: String(r.donem || ""), soru: String(r.soru || ""), cevap: String(r.cevap || ""), alt: String(r.alt || ""), zorluk: String(r.zorluk || "") }));
+        const sayfa = BK.temaN(b.sayfa), format = BK.fmtN(b.format); // format: harf (varsayılan) / dogru_yanlis / soz_kimin (📥 Toplu ekle)
+        const R = (Array.isArray(b.satirlar) ? b.satirlar : []).slice(0, 3000).map((r) => ({ harf: String(r.harf || ""), donem: String(r.donem || ""), soru: String(r.soru || ""), cevap: String(r.cevap || ""), alt: String(r.alt || ""), zorluk: String(r.zorluk || ""), ...(r.yanlis ? { yanlis: String(r.yanlis) } : {}) }));
         if (!R.length) return json({ hata: "Satır yok" }, 400);
         const [proje, rels] = await Promise.all([sorulanlar(), ghJson(`/repos/${REPO}/releases?per_page=100`).catch(() => [])]);
         const yayinda = new Set(rels.map((r) => r.tag_name).filter((t) => t.startsWith("video-")).map((t) => t.slice(6)));
         const eski = proje.filter((x) => yayinda.has(x.kaynak)); let ozet;
-        const hr = await digerIdler(); await bankaYaz((B) => { const r = BK.bankayaEkle(B, R, sayfa, eski, { haric: hr }); ozet = r.ozet; if (!ozet.eklenen) return false; Object.assign(B, r.banka); }, `Soru bankası: ${R.length} satır içe aktarıldı (${sayfa})`);
+        const hr = await digerIdler(); await bankaYaz((B) => { const r = BK.bankayaEkle(B, R, sayfa, format === "harf" ? eski : [], { haric: hr, format }); ozet = r.ozet; if (!ozet.eklenen) return false; Object.assign(B, r.banka); }, `Soru bankası: ${R.length} satır içe aktarıldı (${sayfa}${format === "harf" ? "" : ", " + format})`);
         return json({ ok: true, ozet });
       }
       case "banka_isaretle": { // elle: kullanildi / kullanilmamis / supheli aç-kapa

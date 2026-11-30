@@ -29,8 +29,16 @@ export function ogeYap(r, sayfa) {
 }
 
 // iki soru aynı mı? (aynı sayfa + aynı harf + aynı cevap ve benzer soru → birebir tekrar; yalnızca aynı cevap → yakın tekrar)
+export const fmtN = (f) => (f === 'dogru_yanlis' || f === 'soz_kimin' ? f : 'harf');
 export function tekrarTuru(a, b) {
   if (a.sayfa !== b.sayfa) return null;
+  const fa = fmtN(a.format); if (fa !== fmtN(b.format)) return null; // formatlar birbirini etkilemez
+  if (fa !== 'harf') { // kart formatları: ifade/söz metni belirleyici
+    const bz = benzer(a.soru, b.soru), ayni = norm(a.soru) === norm(b.soru);
+    if (ayni || (bz >= 0.85 && kok(a.soru).length >= 4)) return fa === 'soz_kimin' && norm(a.cevap) !== norm(b.cevap) && !ayni ? 'soru' : 'birebir';
+    if (bz >= 0.6 && kok(a.soru).length >= 3) return 'soru';
+    return null;
+  }
   const ca = norm(a.cevap), cb = norm(b.cevap), ayniCevap = ca && ca === cb, bz = benzer(a.soru, b.soru);
   if (ayniCevap && (bz >= 0.6 || norm(a.soru) === norm(b.soru))) return 'birebir';
   if (ayniCevap) return 'cevap';
@@ -49,25 +57,34 @@ export function sorulmusMu(o, eski) {
   return null;
 }
 
+// kart formatı satırı → banka öğesi (harf yok). dogru_yanlis: cevap DOĞRU/YANLIŞ; soz_kimin: cevap = gerçek sahibi, yanlis = yaygın yanlış atıf
+export function kartOgeYap(r, sayfa, format) {
+  const soru = temiz(r.soru, 300).replace(/^["“”']+|["“”']+$/g, ''); let cevap = temiz(r.cevap, 70).replace(/[.]+$/, '');
+  if (format === 'dogru_yanlis') { const d = up(cevap).replace(/[^A-ZÇĞİÖŞÜ]/g, ''); cevap = d.startsWith('D') ? 'DOĞRU' : d.startsWith('Y') ? 'YANLIŞ' : ''; }
+  const o = { format, sayfa: temaN(sayfa), harf: '', donem: temiz(r.donem, 40), soru, cevap, kisa: cevap, alt: temiz(r.alt, 140), zorluk: zorlukNorm(r.zorluk || 'Orta'), durum: 'kullanilmamis', kullanildigi_quiz: null, supheli: false, notlar: '' };
+  if (format === 'soz_kimin' && temiz(r.yanlis, 60)) o.yanlis = temiz(r.yanlis, 60);
+  return o;
+}
 // yeni satırları bankaya ekle (yerinde değil, yeni banka döner). Birebir tekrarlar eklenmez, yakın tekrarlar "tekrar" ile işaretlenir.
 // haric: diğer bankadaki (yedek) id'ler → yeni id iki bankada da tekil olur
-export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAtla = true, haric = [] } = {}) {
+export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAtla = true, haric = [], format = 'harf' } = {}) {
+  const kart = fmtN(format) !== 'harf'; // ozet.sonuc[i]: her satırın sonucu (eklendi / var / bos) + benzer id
   const B = { surum: 1, sorular: [], ...(banka || {}) }; B.sorular = [...(B.sorular || [])];
   const on = onEk || (sayfa === 'spor' ? 's' : sayfa === 'astro' ? 'a' : 't');
   const H = new Set([...haric].map(String)); let no = [...B.sorular.map((x) => x.id), ...H].reduce((m, id) => Math.max(m, +(String(id).match(/(\d+)$/)?.[1] || 0)), 0);
-  const ozet = { okunan: 0, eklenen: 0, atlanan: 0, tekrar: 0, supheli: 0, kullanildi: 0, bos: 0 };
+  const ozet = { okunan: 0, eklenen: 0, atlanan: 0, tekrar: 0, supheli: 0, kullanildi: 0, bos: 0, sonuc: [] };
   for (const r of satirlar || []) {
     ozet.okunan++;
-    const o = ogeYap(r, sayfa); if (!o.soru || !o.cevap || !o.harf) { ozet.bos++; continue; }
+    const o = kart ? kartOgeYap(r, sayfa, fmtN(format)) : ogeYap(r, sayfa); if (!o.soru || !o.cevap || (!kart && !o.harf)) { ozet.bos++; ozet.sonuc.push({ d: 'bos' }); continue; }
     let birebir = null, yakin = null;
     for (const x of B.sorular) { const t = tekrarTuru(o, x); if (t === 'birebir') { birebir = x; break; } if (t && !yakin) yakin = x; }
-    if (birebir && birebirAtla) { ozet.atlanan++; continue; }
+    if (birebir && birebirAtla) { ozet.atlanan++; ozet.sonuc.push({ d: 'var', id: birebir.id }); continue; }
     if (birebir) yakin = birebir;
     do o.id = on + String(++no).padStart(4, '0'); while (H.has(o.id) || B.sorular.some((x) => x.id === o.id));
     if (yakin) { o.tekrar = yakin.id; o.notlar = [o.notlar, `aynı cevap/benzer soru: ${yakin.id}`].filter(Boolean).join('; '); ozet.tekrar++; }
-    const s = sorulmusMu(o, eski); if (s) { o.durum = 'kullanildi'; o.kullanildigi_quiz = s.kaynak || 'önceki quiz'; ozet.kullanildi++; }
+    const s = kart ? null : sorulmusMu(o, eski); if (s) { o.durum = 'kullanildi'; o.kullanildigi_quiz = s.kaynak || 'önceki quiz'; ozet.kullanildi++; }
     if (o.supheli) ozet.supheli++;
-    B.sorular.push(o); ozet.eklenen++;
+    B.sorular.push(o); ozet.eklenen++; ozet.sonuc.push({ d: 'eklendi', id: o.id, ...(yakin ? { benzer: yakin.id } : {}) });
   }
   B.guncelleme = new Date().toISOString().slice(0, 10);
   return { banka: B, ozet };
@@ -167,10 +184,10 @@ export function degistir(banka, mevcut, listedeCevaplar, opt = {}) {
 }
 
 // sayılar: sayfa başına ve harf başına kullanılmamış / kullanılmış / şüpheli
-export function sayilar(banka, sayfa) {
+export function sayilar(banka, sayfa, format = 'harf') {
   const out = { kullanilmamis: 0, kullanildi: 0, supheli: 0, harf: {} };
   for (const x of banka?.sorular || []) {
-    if (x.sayfa !== sayfa) continue; const h = (out.harf[x.harf] ||= { kullanilmamis: 0, kullanildi: 0, supheli: 0 });
+    if (x.sayfa !== sayfa || fmtN(x.format) !== fmtN(format)) continue; const h = (out.harf[x.harf] ||= { kullanilmamis: 0, kullanildi: 0, supheli: 0 });
     if (x.durum === 'kullanildi') { out.kullanildi++; h.kullanildi++; } else if (x.supheli) { out.supheli++; h.supheli++; } else { out.kullanilmamis++; h.kullanilmamis++; }
   }
   return out;
@@ -179,7 +196,7 @@ export function sayilar(banka, sayfa) {
 // video bitti → kullanılan banka öğeleri "kullanildi" (idempotent). ids: script.json'daki banka_ids; sorular: [{harf, a}] (yapıştırılan sorular da eşleşir)
 export function kullanildiIsaretle(banka, slug, tema, ids = [], sorular = []) {
   const I = new Set(ids), deg = [];
-  const eslesen = (x) => I.has(x.id) || sorular.some((q) => (!q.harf || q.harf === x.harf) && q.a && [norm(x.cevap), norm(x.kisa)].includes(norm(String(q.a).replace(/[.]+$/, ''))));
+  const eslesen = (x) => I.has(x.id) || (fmtN(x.format) === 'harf' && sorular.some((q) => (!q.harf || q.harf === x.harf) && q.a && [norm(x.cevap), norm(x.kisa)].includes(norm(String(q.a).replace(/[.]+$/, '')))));
   for (const x of banka?.sorular || []) {
     if (x.sayfa !== tema || !eslesen(x)) continue;
     if (x.durum === 'kullanildi' && x.kullanildigi_quiz) continue;
@@ -431,6 +448,27 @@ export function kartAyir(metin, format) {
     else sorular.push({ harf: '', soru: p[0].replace(/^["“”']+|["“”']+$/g, ''), cevap: p[1], yanlis: p.length > 3 ? p[2] : '', alt: p.length > 3 ? p.slice(3).filter(Boolean).join(' · ') : (p[2] || '') });
   });
   return { sorular, anlasilmayan };
+}
+// 📥 Toplu ekle: yapıştırılan düz metin / .txt → satır satır sonuç [{no, satir, q?, hata?}]. Boş satır, "BÖLÜM 1" gibi başlık ve sütun başlığı satırları atlanır.
+const BASLIK_RE = /^\s*(?:#|(?:b[öo]l[üu]m|k[ıi]s[ıi]m|kategori|konu|ba[şs]l[ıi]k|sayfa)\b[^|\t]*$|(?:no\s*[|\t]\s*)?(?:harf|[iİ]fade|s[öoÖO]z|soru(?:\s*metni)?)\s*[|\t]\s*(?:soru|cevap|do[ğg]ru|sahib|kim)[^]*$)/iu;
+export function topluAyir(metin, format = 'harf') {
+  const f = fmtN(format), out = [];
+  const sat = String(metin ?? '').replace(/^\ufeff/, '').replace(/\r/g, '').split('\n');
+  const tut = (ham) => ham.replace(/\t+/g, '\t').replace(/^\s*\d{1,4}\s*\t/, '').replace(/\t\s*$/, ''); // Excel: "No" sütunu, boş hücreler
+  if (f === 'harf') {
+    const temizS = sat.map((x) => (BASLIK_RE.test(x) ? '' : tut(x)));
+    const { sorular, anlasilmayan } = metinAyir(temizS.join('\n'));
+    for (const q of sorular) out.push({ satir: [q.harf, q.soru, q.cevap].join(' | '), q: { ...q, harf: up(q.harf) }, hata: !q.harf || ilkHarf(q.cevap) !== up(q.harf) ? 'harf cevapla uyuşmuyor' : '' });
+    for (const a of anlasilmayan) out.push({ no: a.no, satir: a.satir, hata: 'anlaşılamadı' });
+    return out;
+  }
+  sat.forEach((ham, i) => {
+    if (!ham.trim() || BASLIK_RE.test(ham)) return;
+    const { sorular } = kartAyir(tut(ham), f), q = sorular[0];
+    let hata = !q ? 'ayraç yok (| ya da tab)' : !q.soru ? 'ifade/söz boş' : f === 'dogru_yanlis' && !['DOĞRU', 'YANLIŞ'].includes(q.cevap) ? 'ikinci sütun DOĞRU/YANLIŞ olmalı' : !q.cevap ? 'söz sahibi boş' : '';
+    out.push({ no: i + 1, satir: ham.trim(), ...(q ? { q } : {}), hata });
+  });
+  return out;
 }
 // 🪄 Düzelt: metni kanonik "H | Soru | CEVAP | Alt" biçimine çevir, alfabe sırası, aynı harften ilkini tut
 export function metinDuzelt(metin, format = 'harf') {
