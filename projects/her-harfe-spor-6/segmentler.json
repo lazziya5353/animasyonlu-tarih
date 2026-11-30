@@ -1,0 +1,236 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir spor sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.57
+  },
+  {
+   "satir": "A harfi. Galatasaray'ın kurucusu kimdir?",
+   "bas": 2.82,
+   "bit": 5.38
+  },
+  {
+   "satir": "ALİ SAMİ YEN.",
+   "bas": 5.63,
+   "bit": 6.52
+  },
+  {
+   "satir": "B harfi. iki bin UEFA Kupası'nı kaldıran kaptan kim?",
+   "bas": 6.77,
+   "bit": 10.08
+  },
+  {
+   "satir": "BÜLENT KORKMAZ.",
+   "bas": 10.33,
+   "bit": 11.37
+  },
+  {
+   "satir": "C harfi. Galatasaray'ın sevilen lakabı nedir?",
+   "bas": 11.62,
+   "bit": 14.72
+  },
+  {
+   "satir": "CİMBOM.",
+   "bas": 14.97,
+   "bit": 15.53
+  },
+  {
+   "satir": "D harfi. iki bin on dörtte Galatasaray'da forma giyen Fildişili yıldız kim?",
+   "bas": 15.78,
+   "bit": 19.9
+  },
+  {
+   "satir": "DROGBA.",
+   "bas": 20.15,
+   "bit": 20.79
+  },
+  {
+   "satir": "E harfi. iki bin kadrosunun genç orta sahası, sonra kaptan olan isim kim?",
+   "bas": 21.04,
+   "bit": 25.58
+  },
+  {
+   "satir": "EMRE BELÖZOĞLU.",
+   "bas": 25.83,
+   "bit": 26.83
+  },
+  {
+   "satir": "F harfi. Galatasaray'a UEFA Kupası'nı kazandıran hoca kim?",
+   "bas": 27.08,
+   "bit": 30.85
+  },
+  {
+   "satir": "FATİH TERİM.",
+   "bas": 31.1,
+   "bit": 31.9
+  },
+  {
+   "satir": "G harfi. Galatasaray hangi okulda kuruldu?",
+   "bas": 32.15,
+   "bit": 35.1
+  },
+  {
+   "satir": "GALATASARAY LİSESİ.",
+   "bas": 35.35,
+   "bit": 36.63
+  },
+  {
+   "satir": "H harfi. \"Karpatların Maradonası\" denen Rumen efsane kim?",
+   "bas": 36.88,
+   "bit": 40.52
+  },
+  {
+   "satir": "HAGİ.",
+   "bas": 40.77,
+   "bit": 41.2
+  },
+  {
+   "satir": "I harfi. Galatasaray'ın Arjantinli golcüsü Mauro kim?",
+   "bas": 41.45,
+   "bit": 44.8
+  },
+  {
+   "satir": "ICARDI.",
+   "bas": 45.05,
+   "bit": 45.68
+  },
+  {
+   "satir": "İ harfi. Fatih Terim'in lakabı nedir?",
+   "bas": 45.93,
+   "bit": 48.52
+  },
+  {
+   "satir": "İMPARATOR.",
+   "bas": 48.77,
+   "bit": 49.55
+  },
+  {
+   "satir": "J harfi. iki bin Süper Kupa'da altın golü atan Brezilyalı kim?",
+   "bas": 49.8,
+   "bit": 53.61
+  },
+  {
+   "satir": "JARDEL.",
+   "bas": 53.86,
+   "bit": 54.5
+  },
+  {
+   "satir": "K harfi. iki bin UEFA Kupası finali hangi şehirde oynandı?",
+   "bas": 54.75,
+   "bit": 58.37
+  },
+  {
+   "satir": "KOPENHAG.",
+   "bas": 58.62,
+   "bit": 59.23
+  },
+  {
+   "satir": "L harfi. Uruguaylı orta saha oyuncusu Torreira'nın adı nedir?",
+   "bas": 59.48,
+   "bit": 63.17
+  },
+  {
+   "satir": "LUCAS.",
+   "bas": 63.42,
+   "bit": 64.01
+  },
+  {
+   "satir": "M harfi. \"Taçsız Kral\" lakaplı efsane golcü kim?",
+   "bas": 64.26,
+   "bit": 67.7
+  },
+  {
+   "satir": "METİN OKTAY.",
+   "bas": 67.95,
+   "bit": 68.8
+  },
+  {
+   "satir": "O harfi. iki bin kadrosunda oynayıp sonra Galatasaray'ın hocası olan isim kim?",
+   "bas": 69.05,
+   "bit": 73.41
+  },
+  {
+   "satir": "OKAN BURUK.",
+   "bas": 73.66,
+   "bit": 74.34
+  },
+  {
+   "satir": "P harfi. iki bin finalinde son penaltıyı atan Rumen kim?",
+   "bas": 74.59,
+   "bit": 77.91
+  },
+  {
+   "satir": "POPESCU.",
+   "bas": 78.16,
+   "bit": 78.78
+  },
+  {
+   "satir": "R harfi. Galatasaray'ı iki bin dokuz-iki bin onda çalıştıran Hollandalı hoca kim?",
+   "bas": 79.03,
+   "bit": 83.63
+  },
+  {
+   "satir": "RİJKAARD.",
+   "bas": 83.88,
+   "bit": 84.45
+  },
+  {
+   "satir": "S harfi. Galatasaray iki binde Real Madrid'i yenerek hangi kupayı aldı?",
+   "bas": 84.7,
+   "bit": 89.01
+  },
+  {
+   "satir": "SÜPER KUPA.",
+   "bas": 89.26,
+   "bit": 90.2
+  },
+  {
+   "satir": "T harfi. iki bin finalinde Galatasaray kalesini koruyan Brezilyalı kim?",
+   "bas": 90.45,
+   "bit": 94.44
+  },
+  {
+   "satir": "TAFFAREL.",
+   "bas": 94.69,
+   "bit": 95.35
+  },
+  {
+   "satir": "U harfi. Galatasaray iki binde hangi Avrupa kupasını kazandı?",
+   "bas": 95.6,
+   "bit": 99.37
+  },
+  {
+   "satir": "UEFA KUPASI.",
+   "bas": 99.62,
+   "bit": 100.65
+  },
+  {
+   "satir": "Y harfi. Galatasaray altyapısından yetişen kanat Yunus'un soyadı ne?",
+   "bas": 100.9,
+   "bit": 105.17
+  },
+  {
+   "satir": "YUNUS AKGÜN.",
+   "bas": 105.42,
+   "bit": 106.25
+  },
+  {
+   "satir": "Z harfi. iki bin yirmi üçte Galatasaray'a gelen Fildişili kanat oyuncusu kim?",
+   "bas": 106.5,
+   "bit": 110.86
+  },
+  {
+   "satir": "ZAHA.",
+   "bas": 111.11,
+   "bit": 111.65
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon spor'u takip et.",
+   "bas": 111.9,
+   "bit": 115.44
+  }
+ ]
+}
