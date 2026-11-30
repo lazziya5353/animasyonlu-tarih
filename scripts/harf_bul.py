@@ -180,8 +180,10 @@ def zor_etiket(d):
     d.text((CX + 150, Y_SAYAC - 19), "ZOR", font=f, fill=(250, 235, 210), anchor="mm")
     return [int(CX + 150 - w/2), Y_SAYAC - 33, int(CX + 150 + w/2), Y_SAYAC - 5]
 
-def kapak(script, out, bolum=None):
+def kapak(script, out, bolum=None, o=None):
+    """o = quiz_kapak.olcekler(...) yazi boyutu carpanlari (baslik/alt/bolum/kucuk/kanca/zor/hesap); hepsi 1 -> eski kapak birebir."""
     S = json.load(open(script)); Q = S["sorular"]; n = len(Q); nz = sum(q.get("zorluk") == "zor" for q in Q)
+    if o and any(v != 1.0 for v in o.values()): return kapak_olcekli(S, out, bolum, o)
     im = base(); d = ImageDraw.Draw(im)
     g = Image.new("L", im.size, 0); ImageDraw.Draw(g).ellipse((CX-380, 1080-380, CX+380, 1080+380), fill=110)
     im = Image.composite(Image.new("RGB", im.size, (150, 110, 60)), im, g.filter(ImageFilter.GaussianBlur(120))); d = ImageDraw.Draw(im)
@@ -194,6 +196,47 @@ def kapak(script, out, bolum=None):
         zf = F("Montserrat-900", 30); t = f"{nz} ZOR SORU"; w = d.textlength(t, font=zf) + 40
         d.rounded_rectangle((CX - w/2, 1510, CX + w/2, 1560), 25, fill=ZOR_RENK, outline=GOLD, width=2)
         d.text((CX, 1536), t, font=zf, fill=(255, 240, 215), anchor="mm")
+    im.save(out, quality=93); print("kapak", out)
+
+def kapak_olcekli(S, out, bolum, o):
+    """Olcekli harf-bul kapagi: her yazi kendi carpaniyla, 940 px'e sigar; ust grup (baslik/alt/bolum/N SORU) kutularin ustunde,
+    alt grup (KACINI / COZEBILECEKSIN? / ZOR hapi) kutularin altinda ve hesabin ustunde kalir; tasarsa kuculur."""
+    Q = S["sorular"]; n = len(Q); nz = sum(q.get("zorluk") == "zor" for q in Q); q = Q[0]; c = up(q["cevap"])
+    im = Image.new("RGB", (W, H), BG)
+    g = Image.new("L", (W, H), 0); ImageDraw.Draw(g).ellipse((CX-620, 1080-620, CX+620, 1080+620), fill=255)
+    im = Image.composite(Image.new("RGB", (W, H), (70, 45, 22)), im, g.filter(ImageFilter.GaussianBlur(260)))
+    g = Image.new("L", im.size, 0); ImageDraw.Draw(g).ellipse((CX-380, 1080-380, CX+380, 1080+380), fill=110)
+    im = Image.composite(Image.new("RGB", im.size, (150, 110, 60)), im, g.filter(ImageFilter.GaussianBlur(120))); d = ImageDraw.Draw(im)
+    lay, s = kutu_yerlesim(c); kt = min(l[3] for l in lay) - 30; ka = max(l[5] for l in lay) + 40
+    def sig(t, ad, sz):
+        sz = max(16, int(sz/2 + 0.5)*2)
+        while sz > 16 and d.textlength(t, font=F(ad, sz)) > 940: sz -= 2
+        return sz
+    def grup(E, y0, y1, ust):  # E: [metin, font, boyut, renk, kapali_hap]; y0..y1 arasina sigdir
+        for _ in range(200):
+            hs = [(52/30 if e[4] else 0.72)*e[2] for e in E]; gs = [12 + 0.45*max(E[i][2], E[i+1][2]) for i in range(len(E)-1)]
+            if sum(hs) + sum(gs) <= y1 - y0 or all(e[2] <= 16 for e in E): break
+            for e in E: e[2] = max(16, e[2] - 2)
+        y = y1 - sum(hs) - sum(gs) if ust else y0
+        for i, e in enumerate(E):
+            f = F(e[1], e[2])
+            if e[4]:
+                w = d.textlength(e[0], font=f) + 40*e[2]/30; d.rounded_rectangle((CX - w/2, y, CX + w/2, y + hs[i]), hs[i]/2, fill=ZOR_RENK, outline=GOLD, width=2)
+                d.text((CX, y + hs[i]/2), e[0], font=f, fill=(255, 240, 215), anchor="mm")
+            else: d.text((CX, int(y + hs[i] + 0.5)), e[0], font=f, fill=e[3], anchor="ms")
+            y += hs[i] + (gs[i] if i < len(gs) else 0)
+        return y
+    U = [["HARFLERDEN BUL", "Cinzel-700", 96*o["baslik"], GOLD, 0], ["kaçını çözebileceksin?", "Montserrat-700", 38*o["alt"], KREM, 0]]
+    if bolum: U.append([f"{bolum}. BÖLÜM", "Montserrat-900", 30*o["bolum"], KREM, 0])
+    U.append([f"{n} SORU", "Montserrat-900", 44*o["kucuk"], WHITE, 0])
+    A = [["KAÇINI", "Cinzel-700", 100*o["kanca"], GOLD, 0], ["ÇÖZEBİLECEKSİN?", "Cinzel-700", 80*o["kanca"], GOLD, 0]]
+    if nz: A.append([f"{nz} ZOR SORU", "Montserrat-900", 30*o["zor"], None, 1])
+    for e in U + A: e[2] = sig(e[0], e[1], e[2])
+    sz = 34 if o["hesap"] == 1.0 else sig("@animasyon.tarih", "Montserrat-700", 34*o["hesap"])
+    yb = grup(U[:2], 263, min(kt, 560), False)   # baslik + alt satir ustte; bolum + N SORU eski yerinde (taban 700), kutulara/alt satira girmez
+    grup(U[2:], yb + 30, min(kt, 700), True); kutular_ciz(d, c, {i for i, ch in enumerate(maske_coz(q)) if ch != "_"}, set(), False)
+    grup(A, max(ka, 1268), 1820 - 0.72*sz - 30, False)
+    d.text((CX, 1820), "@animasyon.tarih", font=F("Montserrat-700", sz), fill=WHITE, anchor="ms")
     im.save(out, quality=93); print("kapak", out)
 
 # ---------- ses ----------

@@ -331,29 +331,57 @@ const sigdir = (ctx, t, tip, s, mw, min = 36) => { while (s > min && olc(ctx, t,
 export const hex2rgb = (h, v) => /^#?[0-9a-f]{6}$/i.test(h || '') ? [0, 2, 4].map((i) => parseInt(h.replace('#', '').slice(i, i + 2), 16)) : v;
 // kapak başlık boyutu çarpanı (quiz_kapak.py olcek_al / baslik_ciz ile AYNI): %80–200; 1 = eski çizim birebir
 export const olcekAl = (v, vars = 1) => { const x = Number(v); return v === '' || v == null || !Number.isFinite(x) ? vars : Math.min(2, Math.max(0.8, x)); };
-function baslikCiz(ctx, l1, l2, k, renk, sp = 9) {
+function baslikCiz(ctx, l1, l2, k, renk, sp = 9, ku = 1) {
   const gen1 = (s) => { ctx.font = FONT.M9(s); return [...l1].reduce((a, ch) => a + ctx.measureText(ch).width, 0) + sp * (l1.length - 1); };
-  let s1 = Math.round(44 * k / 2) * 2; if (l1) while (s1 > 16 && gen1(s1) > 900) s1 -= 2;
+  let s1 = Math.round(44 * k * ku / 2) * 2; if (l1) while (s1 > 16 && gen1(s1) > 900) s1 -= 2;
   let s2 = Math.round(92 * k / 2) * 2;
   const L = l2.split(/\s+/).filter(Boolean).length >= 2 && olc(ctx, l2, 'C', s2) > 960 ? bol2(l2) : [l2];
-  const yer = (s2) => { const y1 = l1 ? 191 + s1 : 235, y = y1 + 105 + 0.75 * (s2 - 92); return [y1, L.map((_, i) => y + i * 1.05 * s2)]; };
+  const yer = (s2) => { const y1 = l1 ? 191 + s1 : 235, y = y1 + 105 + 0.75 * (s2 - 92) + (l1 && ku !== 1 ? 0.75 * (s1 - 44) : 0); return [y1, L.map((_, i) => y + i * 1.05 * s2)]; };
   while (s2 > 20 && (Math.max(...L.map((t) => olc(ctx, t, 'C', s2))) > 960 || yer(s2)[1][L.length - 1] > 560)) s2 -= 2;
+  while (l1 && s1 > 16 && yer(s2)[1][L.length - 1] > 560) s1 -= 2;
   const [y1, ys] = yer(s2);
   if (l1) aralikli(ctx, l1, y1, 'M9', s1, '#fff', sp);
   L.forEach((t, i) => yaz(ctx, t, CX, Math.round(ys[i]), 'C', s2, renk));
 }
-// k = {tema, arka_plan, baslik, kanca, bolum, renk, halka, letters, nz, baslik_olcek}
+// Kapaktaki her yazının çarpanı (quiz_kapak.py YAZI / olcekler / orta_ciz ile AYNI); hepsi 1 → eski çizim birebir
+export const YAZI = ['ust', 'baslik', 'bolum', 'kucuk', 'kanca', 'zor', 'hesap'];
+export function olcekler(k) { const y = k.yazi_olcek && typeof k.yazi_olcek === 'object' ? k.yazi_olcek : {}, o = {}; for (const a of YAZI) o[a] = olcekAl(y[a]); if (y.baslik == null) o.baslik = olcekAl(k.baslik_olcek); return o; }
+const CAPO = { M9: 0.72, C: 0.70 };
+function ortaCiz(ctx, bl, kucuk, buyuk, nz, G, o, halka) {
+  const E = [], w0 = buyuk.split(/\s+/).filter(Boolean);
+  if (bl) E.push(['bolum', 'M9', 28 * o.bolum, bl]);
+  if (kucuk) E.push(['kucuk', 'M9', 40 * o.kucuk, kucuk]);
+  let L = bol2(buyuk); if (L.length === 1 && w0.length >= 2 && olc(ctx, buyuk, 'C', Math.trunc(104 * o.kanca)) > 660) L = [w0[0], w0.slice(1).join(' ')];
+  L.forEach((t, i) => E.push(['kanca', 'C', (i === 0 ? 104 : 88) * o.kanca, t]));
+  if (nz) E.push(['zor', 'M9', 32 * o.zor, `${nz} ZOR SORU`]);
+  for (const e of E) e[2] = Math.max(16, Math.round(e[2] / 2) * 2);
+  const gen = (e) => olc(ctx, e[3], e[1], e[2]) + (e[0] === 'zor' ? 44 * e[2] / 32 : 0), yuk = (e) => e[0] === 'zor' ? 52 * e[2] / 32 : CAPO[e[1]] * e[2];
+  const yer = () => { const hs = E.map(yuk), gs = E.slice(1).map((e, i) => 12 + 0.4 * Math.max(E[i][2], e[2])); let y = 1063 - (hs.reduce((a, b) => a + b, 0) + gs.reduce((a, b) => a + b, 0)) / 2; return hs.map((h, i) => { const r = [y, y + h]; y += h + (gs[i] || 0); return r; }); };
+  const mw = (a, b) => { if (!halka) return 960; const dy = Math.max(Math.abs(a - 1060), Math.abs(b - 1060)); return Math.max(0, 2 * Math.sqrt(Math.max(0, 364 ** 2 - dy ** 2)) - 40); };
+  for (let n = 0; n < 400; n++) {
+    const Y = yer(); let kotu = E.map((e, i) => gen(e) > mw(...Y[i]) && e[2] > 16 ? i : -1).filter((i) => i >= 0);
+    if (Y.length && (Y[0][0] < (halka ? 700 : 600) || Y[Y.length - 1][1] > (halka ? 1420 : 1500))) kotu = E.map((e, i) => e[2] > 16 ? i : -1).filter((i) => i >= 0);
+    if (!kotu.length) break; for (const i of kotu) E[i][2] -= 2;
+  }
+  yer().forEach(([a, b], i) => { const e = E[i];
+    if (e[0] === 'zor') { const w = gen(e); ctx.beginPath(); ctx.roundRect(CX - w / 2, a, w, b - a, (b - a) / 2); ctx.fillStyle = 'rgb(196,48,40)'; ctx.fill(); ctx.strokeStyle = G; ctx.lineWidth = 2; ctx.stroke(); yaz(ctx, e[3], CX, (a + b) / 2, 'M9', e[2], 'rgb(250,235,210)', 'mm'); }
+    else yaz(ctx, e[3], CX, Math.round(b), e[1], e[2], e[0] === 'bolum' ? rgb(KREM) : e[0] === 'kucuk' ? '#fff' : G); });
+}
+// k = {tema, arka_plan, baslik, kanca, bolum, renk, halka, letters, nz, baslik_olcek, yazi_olcek}
 export function kapakCiz(ctx, k) {
   const T = TEMALAR[k.tema], G = hex2rgb(k.renk, T.vurgu), n = k.letters.length;
-  zeminCiz(ctx, k.tema, k.arka_plan, 0); yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
+  const O = olcekler(k); zeminCiz(ctx, k.tema, k.arka_plan, 0);
+  if (O.hesap === 1) yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff'); else { let s = Math.max(16, Math.round(34 * O.hesap / 2) * 2); while (s > 16 && olc(ctx, T.hesap, 'M7', s) > 960) s -= 2; yaz(ctx, T.hesap, CX, 1820, 'M7', s, '#fff'); }
   if (k.halka !== false) ring(ctx, G, k.letters, new Set(k.letters.keys()), null);
   isikCiz(ctx, CX, 1060, 330, 120, T.kapak_isik, 110 / 255);
   const bas = up(k.baslik || `HER HARFE BİR ${T.baslik}`).split(/\s+/).filter(Boolean), l1 = bas.length >= 3 ? bas.slice(0, -2).join(' ') : '', l2 = bas.length >= 3 ? bas.slice(-2).join(' ') : bas.join(' ');
-  const bk = olcekAl(k.baslik_olcek);
-  if (bk !== 1) baslikCiz(ctx, l1, l2, bk, rgb(G));
+  const bk = O.baslik;
+  if (bk !== 1 || O.ust !== 1) baslikCiz(ctx, l1, l2, bk, rgb(G), 9, O.ust);
   else { if (l1) aralikli(ctx, l1, 235, 'M9', sigdir(ctx, l1, 'M9', 44, 900), '#fff', 9); yaz(ctx, l2, CX, 340, 'C', sigdir(ctx, l2, 'C', 92, 1000), rgb(G)); }
-  const bl = up(k.bolum || '').trim(); if (bl) yaz(ctx, bl, CX, 880, 'M9', 28, rgb(KREM));
+  const bl = up(k.bolum || '').trim();
   const kan = up((k.kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)), p = kan.split(' · '), kucuk = p.length > 1 ? p[0] : '', buyuk = p.length > 1 ? p.slice(1).join(' · ') : kan;
+  if (['bolum', 'kucuk', 'kanca', 'zor'].some((x) => O[x] !== 1)) return ortaCiz(ctx, bl, kucuk, buyuk, k.nz, rgb(G), O, k.halka !== false);
+  if (bl) yaz(ctx, bl, CX, 880, 'M9', 28, rgb(KREM));
   if (kucuk) yaz(ctx, kucuk, CX, 945, 'M9', sigdir(ctx, kucuk, 'M9', 40, 640), '#fff');
   const L = bol2(buyuk);
   if (L.length === 1) yaz(ctx, L[0], CX, 1120, 'C', sigdir(ctx, L[0], 'C', 104, 660), rgb(G));

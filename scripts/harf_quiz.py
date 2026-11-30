@@ -187,7 +187,13 @@ def parilti(im, p):
         if k % 2: d.polygon([(x, y-s*2.2), (x+s*0.6, y), (x, y+s*2.2), (x-s*0.6, y)], fill=c); d.polygon([(x-s*2.2, y), (x, y+s*0.6), (x+s*2.2, y), (x, y-s*0.6)], fill=c)
         else: d.ellipse((x-s, y-s, x+s, y+s), fill=c)
 
-def base(bg=None, baslik=True):
+def hesap_ciz(d, k=1.0, y=1820, hesap=None):
+    """Alttaki hesap adi; k = kapak yazi boyutu carpani (1 -> eski 34 px birebir), 960 px'e sigar."""
+    t = hesap or TEMA["hesap"]; s = 34 if k == 1.0 else max(16, int(34*k/2 + 0.5)*2)
+    while s > 16 and d.textlength(t, font=F("Montserrat-700", s)) > 960: s -= 2
+    d.text((CX, y), t, font=F("Montserrat-700", s), fill=WHITE, anchor="ms")
+
+def base(bg=None, baslik=True, hesap_k=1.0):
     if bg is not None: im = bg.copy()
     else:
         im = Image.new("RGB", (W, H), TEMA["zemin"])
@@ -196,6 +202,7 @@ def base(bg=None, baslik=True):
         im = Image.composite(Image.new("RGB", (W, H), TEMA["isik"]), im, g)
     d = ImageDraw.Draw(im)
     if not baslik:
+        if hesap_k != 1.0: hesap_ciz(d, hesap_k); return im
         d.text((CX, 1820), TEMA["hesap"], font=F("Montserrat-700", 34), fill=WHITE, anchor="ms"); return im
     def ct(y, t, f, c, sp=0):
         if sp:

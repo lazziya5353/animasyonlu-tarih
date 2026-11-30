@@ -8,6 +8,7 @@ on:
       ses: { description: "Sesi yeniden üret (1 = evet; ses.wav yoksa her zaman üretilir)", required: false, default: "" }
       bolum: { description: "Kapakta 'N. BÖLÜM' satırı (boş = yok)", required: false, default: "" }
       baslik_olcek: { description: "Kapak başlık boyutu çarpanı 0.8–2.0 (boş = script.json kapak.baslik_olcek, o da yoksa 1.0)", required: false, default: "" }
+      yazi_olcek: { description: 'Diğer kapak yazılarının boyutu, JSON ör. {"bolum":1.5,"hesap":1.2} (ust/bolum/kucuk/kanca/zor/hesap; boş = script.json kapak.yazi_olcek)', required: false, default: "" }
 permissions:
   contents: write
 concurrency: { group: repo-yazma, cancel-in-progress: false }
@@ -21,6 +22,7 @@ jobs:
       PANEL_URL: ${{ vars.PANEL_URL }}
       SLUG: ${{ inputs.slug }}
       OLCEK: ${{ inputs.baslik_olcek }}
+      YAZI_OLCEK: ${{ inputs.yazi_olcek }}
     steps:
       - name: Proje adını kontrol et
         run: echo "$SLUG" | grep -Eq '^[a-z0-9-]+$' || (echo 'Geçersiz proje adı'; exit 1)
@@ -86,7 +88,8 @@ jobs:
           python scripts/$R $P/script.json $P/ses.wav $P/out/video.mp4
           B=""; echo "$BOLUM" | grep -Eq '^[0-9]+$' && B="--bolum $BOLUM"
           O=""; echo "$OLCEK" | grep -Eq '^[0-9]+(\.[0-9]+)?$' && O="--baslik-olcek $OLCEK"
-          python scripts/quiz_kapak.py $P/script.json $P/out/kapak.jpg $B $O
+          Y=(); echo "$YAZI_OLCEK" | grep -Eq '^\{[a-z":0-9., ]*\}$' && Y=(--yazi-olcek "$YAZI_OLCEK")
+          python scripts/quiz_kapak.py $P/script.json $P/out/kapak.jpg $B $O "${Y[@]}"
       - name: Otomatik kontroller
         run: |
           # kontroller kosuyu DURDURMAZ (Hizli Studyo kurali): uyarilar harf harf kontrol.json'a yazilir, panel gosterir; tek sert sinir 177 sn

@@ -209,7 +209,7 @@ def ana(fmt_beklenen=None):
     json.dump([dict(harf=str(i+1), soru_t=round(e[0], 2), soru_bit=round(e[1], 2), cevap_t=round(e[2], 2), cevap_bit=round(e[3], 2)) for i, e in enumerate(ev)], open(a.out + ".times.json", "w"), ensure_ascii=False)
     print("sure", dur)
 
-def kapak(script, out, olcek=None):
+def kapak(script, out, olcek=None, yazi=None):
     """quiz_kapak.py format dali: baslik formata gore, kanca 'N SORU · KACINI BILECEKSIN?' (script.json kapak alanlari gecerli)."""
     SJ = json.load(open(script)); fmt = SJ.get("format"); H.tema_uygula(SJ.get("tema"), SJ.get("hesap")); n = len(SJ.get("sorular") or [])
     K = SJ.get("kapak") if isinstance(SJ.get("kapak"), dict) else {}
@@ -218,18 +218,21 @@ def kapak(script, out, olcek=None):
     except Exception: pass
     tema = SJ.get("tema") or "tarih"; apl = K.get("arka_plan", SJ.get("arka_plan")) or ("burc" if tema == "astro" else None)
     bg = H.ozel_arka_plan(script, SJ, pay=1.0) if apl == "ozel" else H.arka_plan_ciz(apl) if apl in H.ARKA_PLANLAR.get(tema, []) else None
-    im = H.base(bg, baslik=False); d = ImageDraw.Draw(im)
-    bas = H.up(str(K.get("baslik") or " ".join(BASLIK[fmt]))).split(); l1, l2 = (" ".join(bas[:-2]), " ".join(bas[-2:])) if len(bas) >= 3 else ("", " ".join(bas))
     import quiz_kapak as QK
-    k = QK.olcek_al(olcek if olcek is not None else K.get("baslik_olcek"))
-    if k != 1.0: QK.baslik_ciz(d, l1, l2, k, G)
+    O = QK.olcekler(K, yazi, olcek)
+    im = H.base(bg, baslik=False, hesap_k=O["hesap"]); d = ImageDraw.Draw(im)
+    bas = H.up(str(K.get("baslik") or " ".join(BASLIK[fmt]))).split(); l1, l2 = (" ".join(bas[:-2]), " ".join(bas[-2:])) if len(bas) >= 3 else ("", " ".join(bas))
+    k = O["baslik"]
+    if k != 1.0 or O["ust"] != 1.0: QK.baslik_ciz(d, l1, l2, k, G, ku=O["ust"])
     else:
         if l1: ct(d, 235, l1, sig(d, l1, "Montserrat-900", 44, 900), WHITE, 9)
         ct(d, 340, l2, sig(d, l2, "Cinzel-700", 92, 1000), G)
     bl = H.up(str(K.get("bolum") or "").strip())
-    if bl: ct(d, 880, bl, F("Montserrat-900", 28), KREM)
+    if bl and all(O[x] == 1.0 for x in ("bolum", "kucuk", "kanca")): ct(d, 880, bl, F("Montserrat-900", 28), KREM)
     kan = H.up(str(K.get("kanca") or "{n} SORU · KAÇINI BİLECEKSİN?").replace("{n}", str(n))); pr = kan.split(" · ", 1)
     kucuk, buyuk = (pr[0], pr[1]) if len(pr) == 2 else ("", kan)
+    if any(O[x] != 1.0 for x in ("bolum", "kucuk", "kanca")):
+        QK.orta_ciz(d, bl, kucuk, buyuk, 0, G, O, False, KREM); im.convert("RGB").save(out, quality=93); return
     if kucuk: ct(d, 945, kucuk, sig(d, kucuk, "Montserrat-900", 40, 640), WHITE)
     import quiz_kapak as QK
     L = QK.bol2(buyuk)
