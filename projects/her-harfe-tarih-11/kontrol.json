@@ -1,0 +1,12 @@
+{
+ "sure": 176.1,
+ "uyarilar": [
+  "Ş sesi cevaba benzemiyor, dinle",
+  "T sesi cevaba benzemiyor, dinle"
+ ],
+ "ham": [
+  "Ş cevap: ses ekrandaki cevapla uyusmuyor (' shut')",
+  "T cevap: ses ekrandaki cevapla uyusmuyor (' toryu cook')"
+ ],
+ "ses": "Gemini Charon (tek istek)"
+}
