@@ -1,0 +1,136 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!",
+   "bas": 0.0,
+   "bit": 2.97
+  },
+  {
+   "satir": "İstanbul'daki Sultanahmet Camii'ni Mimar Sinan inşa etti. Doğru mu, yanlış mı?",
+   "bas": 3.22,
+   "bit": 8.23
+  },
+  {
+   "satir": "Yanlış! Sultanahmet Camii'ni on yedinci yüzyıl başında başmimar Sedefkâr Mehmed Ağa yaptı",
+   "bas": 8.48,
+   "bit": 14.09
+  },
+  {
+   "satir": "Yeni Türk alfabesi Cumhuriyet'in ilan edildiği bin dokuz yüz yirmi üçte kabul edilmiştir. Doğru mu, yanlış mı?",
+   "bas": 14.34,
+   "bit": 20.64
+  },
+  {
+   "satir": "Yanlış! Yeni Türk harfleri bir Kasım bin dokuz yüz yirmi sekiz tarihli kanunla kabul edilmiştir",
+   "bas": 20.89,
+   "bit": 26.28
+  },
+  {
+   "satir": "Osmanlı'da kahve Fatih Sultan Mehmed döneminde İstanbul'da içilmeye başlandı. Doğru mu, yanlış mı?",
+   "bas": 26.53,
+   "bit": 32.6
+  },
+  {
+   "satir": "Yanlış! Kahve İstanbul'a on altıncı yüzyıl ortalarında, Kanuni Sultan Süleyman döneminde ulaştı",
+   "bas": 32.85,
+   "bit": 38.91
+  },
+  {
+   "satir": "Osmanlı Devleti'nin İstanbul'dan hemen önceki başkenti Bursa'ydı. Doğru mu, yanlış mı?",
+   "bas": 39.16,
+   "bit": 44.69
+  },
+  {
+   "satir": "Yanlış! bin dört yüz elli üçte İstanbul başkent olmadan önce devletin başkenti Edirne'ydi",
+   "bas": 44.94,
+   "bit": 50.33
+  },
+  {
+   "satir": "Rumeli Hisarı, bin dört yüz elli iki yılında yaklaşık dört beş ayda tamamlandı. Doğru mu, yanlış mı?",
+   "bas": 50.58,
+   "bit": 56.47
+  },
+  {
+   "satir": "Doğru! Mart bin dört yüz elli iki sonlarında başlanan hisar, Temmuz-Ağustos bin dört yüz elli ikide tamamlandı",
+   "bas": 56.72,
+   "bit": 63.0
+  },
+  {
+   "satir": "Roma arenalarında gladyatör dövüşleri her zaman ölümle biterdi. Doğru mu, yanlış mı?",
+   "bas": 63.25,
+   "bit": 68.43
+  },
+  {
+   "satir": "Yanlış! Dövüşler beraberlikle bitebilir veya yenilen gladyatör bağışlanarak hayatta kalabilirdi",
+   "bas": 68.68,
+   "bit": 74.52
+  },
+  {
+   "satir": "Büyük Selçuklu Devleti'ni on üçüncü yüzyılda Moğol istilası yıkmıştır. Doğru mu, yanlış mı?",
+   "bas": 74.77,
+   "bit": 80.24
+  },
+  {
+   "satir": "Yanlış! Büyük Selçuklu Devleti, son sultanı Sencer'in bin yüz elli yedideki ölümüyle sona ermiştir",
+   "bas": 80.49,
+   "bit": 86.46
+  },
+  {
+   "satir": "Göbeklitepe, Mısır Piramitleri ile aynı dönemde inşa edilmiştir. Doğru mu, yanlış mı?",
+   "bas": 86.71,
+   "bit": 92.17
+  },
+  {
+   "satir": "Yanlış! Göbeklitepe Milattan önce dokuz bin altı yüz ile sekiz bin iki yüz arasına, yaklaşık on bir bin beş yüz yıl öncesine tarihlenir",
+   "bas": 92.42,
+   "bit": 100.17
+  },
+  {
+   "satir": "Kanuni Sultan Süleyman bin beş yüz yirmi dokuz yılındaki kuşatmada Viyana'yı fethetti. Doğru mu, yanlış mı?",
+   "bas": 100.42,
+   "bit": 106.66
+  },
+  {
+   "satir": "Yanlış! bin beş yüz yirmi dokuz Viyana Kuşatması başarısız oldu, Osmanlı ordusu ekim ayında çekildi",
+   "bas": 106.91,
+   "bit": 112.92
+  },
+  {
+   "satir": "Özgürlük Heykeli bin sekiz yüz seksen altıda tamamlandığında bugünkü gibi yeşil renkteydi. Doğru mu, yanlış mı?",
+   "bas": 113.17,
+   "bit": 119.46
+  },
+  {
+   "satir": "Yanlış! Bakırdan yapıldığı için başlangıçta kahverengiydi; zamanla oksitlenerek yeşile döndü",
+   "bas": 119.71,
+   "bit": 125.64
+  },
+  {
+   "satir": "Napolyon Bonaparte, dönemine göre oldukça kısa boylu bir komutandı. Doğru mu, yanlış mı?",
+   "bas": 125.89,
+   "bit": 131.49
+  },
+  {
+   "satir": "Yanlış! bin sekiz yüz yirmi birde yaklaşık bir virgül altmış sekiz metre boyundaydı; dönemin Fransız erkek ortalamasının üzerindeydi",
+   "bas": 131.74,
+   "bit": 139.3
+  },
+  {
+   "satir": "Oxford Üniversitesi'nde eğitim, Aztek İmparatorluğu'nun başkenti kurulmadan önce başladı. Doğru mu, yanlış mı?",
+   "bas": 139.55,
+   "bit": 146.3
+  },
+  {
+   "satir": "Doğru! Oxford'da eğitim en az bin doksan altıda başladı; Tenochtitlan ise bin üç yüz yirmi beş civarında kuruldu",
+   "bas": 146.55,
+   "bit": 153.31
+  },
+  {
+   "satir": "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+   "bas": 153.56,
+   "bit": 157.47
+  }
+ ]
+}
