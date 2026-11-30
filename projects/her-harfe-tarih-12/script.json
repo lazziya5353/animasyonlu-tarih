@@ -1,0 +1,623 @@
+{
+ "baslik": "Her Harfe Bir Tarih Sorusu 12",
+ "hook": "HER HARFE BİR TARİH SORUSU",
+ "slug": "her-harfe-tarih-12",
+ "tema": "tarih",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir tarih sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Tarihte bilinen ilk teşkilatlı Türk devletinin adı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ASYA HUN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. 2016'da Nobel Edebiyat Ödülü'nü kazanan Amerikalı müzisyen kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "BOB DYLAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. Türkiye'nin üçüncü cumhurbaşkanı olan Demokrat Parti lideri kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CELAL BAYAR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ç harfi. İslam mimarisinde duvarları süsleyen sırlı seramik sanatı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÇİNİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. Hicret eden Müslümanlara kucak açan Medinelilere ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ENSAR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. 16. yüzyılda yaşamış, Leyla ile Mecnun mesnevisinin ünlü divan şairi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "FUZULİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Attila'nın 451'de Batı Roma üzerine büyük sefer düzenlediği Avrupa bölgesi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "GALYA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. Hz. Muhammed'e ilk vahyin geldiği Nur Dağı'ndaki mağaradır."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HİRA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. 1923'te ekonomi politikalarını belirlemek için toplanan kongre hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İZMİR İKTİSAT."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. Lale Devri'nin ünlü nakkaşı ve minyatür ustası kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "LEVNİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. Uygurların hareketli harflerle yararlandığı büyük buluş ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MATBAA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. Osmanlı Divanı'nda padişahın tuğrasını çeken görevli kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "NİŞANCI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. Eski Türklerde hükümdarın oturduğu büyük çadıra ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OTAĞ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ö harfi. Rubaileriyle ve Celali Takvimi'yle tanınan matematikçi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÖMER HAYYAM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. Osmanlı'da 17. yüzyıldan itibaren dışişleri işlerine bakan yetkili?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "REİSÜLKÜTTAB."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. 1919'da cemiyetlerin tek çatı altında birleştiği kongre hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SİVAS KONGRESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ş harfi. Eski Türklerde hanedan üyesi şehzadelere verilen unvan ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ŞAD."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. İlk Türk tarihçisi sayılan ünlü Göktürk veziri kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TONYUKUK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. Eski Türk inancında çocukları ve anneleri koruyan tanrıça kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "UMAY."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ü harfi. Osmanlı Devleti'nin 1913 yılında imzaladığı Londra Antlaşması ile kaybettiği Makedonya şehirlerinden biri hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "soran": "@ilyasemrekumkumoglu"
+  },
+  {
+   "lines": [
+    "ÜSKÜP."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "V harfi. 1955'te Sovyetler liderliğinde kurulan askeri ittifak hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "VARŞOVA PAKTI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. 2017'de Jacinda Ardern'in başbakan seçildiği Okyanusya ülkesi hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "YENİ ZELANDA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Yorumlara yaz"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir tarih sorusu! Hazır mısın?\nA harfi. Tarihte bilinen ilk teşkilatlı Türk devletinin adı ne?\nASYA HUN.\nB harfi. 2016'da Nobel Edebiyat Ödülü'nü kazanan Amerikalı müzisyen kim?\nBOB DYLAN.\nC harfi. Türkiye'nin üçüncü cumhurbaşkanı olan Demokrat Parti lideri kim?\nCELAL BAYAR.\nÇ harfi. İslam mimarisinde duvarları süsleyen sırlı seramik sanatı ne?\nÇİNİ.\nE harfi. Hicret eden Müslümanlara kucak açan Medinelilere ne denir?\nENSAR.\nF harfi. 16. yüzyılda yaşamış, Leyla ile Mecnun mesnevisinin ünlü divan şairi kim?\nFUZULİ.\nG harfi. Attila'nın 451'de Batı Roma üzerine büyük sefer düzenlediği Avrupa bölgesi?\nGALYA.\nH harfi. Hz. Muhammed'e ilk vahyin geldiği Nur Dağı'ndaki mağaradır.\nHİRA.\nİ harfi. 1923'te ekonomi politikalarını belirlemek için toplanan kongre hangisi?\nİZMİR İKTİSAT.\nL harfi. Lale Devri'nin ünlü nakkaşı ve minyatür ustası kim?\nLEVNİ.\nM harfi. Uygurların hareketli harflerle yararlandığı büyük buluş ne?\nMATBAA.\nN harfi. Osmanlı Divanı'nda padişahın tuğrasını çeken görevli kim?\nNİŞANCI.\nO harfi. Eski Türklerde hükümdarın oturduğu büyük çadıra ne denir?\nOTAĞ.\nÖ harfi. Rubaileriyle ve Celali Takvimi'yle tanınan matematikçi kim?\nÖMER HAYYAM.\nR harfi. Osmanlı'da 17. yüzyıldan itibaren dışişleri işlerine bakan yetkili?\nREİSÜLKÜTTAB.\nS harfi. 1919'da cemiyetlerin tek çatı altında birleştiği kongre hangisi?\nSİVAS KONGRESİ.\nŞ harfi. Eski Türklerde hanedan üyesi şehzadelere verilen unvan ne?\nŞAD.\nT harfi. İlk Türk tarihçisi sayılan ünlü Göktürk veziri kim?\nTONYUKUK.\nU harfi. Eski Türk inancında çocukları ve anneleri koruyan tanrıça kim?\nUMAY.\nÜ harfi. Osmanlı Devleti'nin 1913 yılında imzaladığı Londra Antlaşması ile kaybettiği Makedonya şehirlerinden biri hangisi?\nÜSKÜP.\nV harfi. 1955'te Sovyetler liderliğinde kurulan askeri ittifak hangisi?\nVARŞOVA PAKTI.\nY harfi. 2017'de Jacinda Ardern'in başbakan seçildiği Okyanusya ülkesi hangisi?\nYENİ ZELANDA.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "alt_bilgi": {
+  "A": "MÖ 220 · Asya Hun",
+  "B": "2016 · Nobel Edebiyat",
+  "C": "1950-1960 dönemi",
+  "Ç": "İslam Mimarisi",
+  "E": "622 · Medine",
+  "F": "16. Yüzyıl · Edebiyat",
+  "G": "451 · Avrupa Hun",
+  "H": "610 · Mekke",
+  "İ": "17 Şubat 1923",
+  "L": "18. Yüzyıl · Minyatür",
+  "M": "9. Yüzyıl · Uygurlar",
+  "N": "Osmanlı Kalemiye Sınıfı",
+  "O": "Eski Türk Kültürü",
+  "Ö": "1048-1131 · Nişabur",
+  "R": "Osmanlı Dış İlişkileri",
+  "S": "4-11 Eylül 1919",
+  "Ş": "Göktürk Teşkilatı",
+  "T": "646-726 · II. Göktürk",
+  "U": "Eski Türk Mitolojisi",
+  "Ü": "30 Mayıs 1913 · Londra Antlaşması",
+  "V": "14 Mayıs 1955",
+  "Y": "2017 · Okyanusya"
+ },
+ "aciklama": "8. BÖLÜM · 22 SORU · KAÇINI BİLECEKSİN?\n\nHer harfe bir tarih sorusu! 🏛️\n22 soru, 4 ZOR soru 🔥. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n🙌 Soru önerenler:\n🙋 Ü harfi sorusu: @ilyasemrekumkumoglu\n(Sen de iletişim linkinden soru öner)\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "banka_ids": [
+  "t0012",
+  "t0043",
+  "t0095",
+  "t0129",
+  "t0200",
+  "t0215",
+  "t0236",
+  "t0297",
+  "t0325",
+  "t0386",
+  "t0408",
+  "t0452",
+  "t0478",
+  "t0512",
+  "t0559",
+  "t0606",
+  "t0618",
+  "t0653",
+  "t0687",
+  "t0803",
+  "t0743",
+  "t0759"
+ ],
+ "ses_secimi": "gemini",
+ "cevap_oku": true,
+ "efektler": {
+  "parilti": true,
+  "harf_pop": true,
+  "parcacik": true,
+  "baslik_giris": true
+ },
+ "kapak": {
+  "baslik": "HER HARFE BİR TARİH SORUSU",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "8. BÖLÜM",
+  "renk": "#e8c478",
+  "halka": true,
+  "baslik_olcek": 1.1,
+  "yazi_olcek": {
+   "ust": 1.15,
+   "bolum": 1.8,
+   "kucuk": 1.6,
+   "zor": 1.35,
+   "hesap": 1.15
+  },
+  "arka_plan": "harita"
+ }
+}
