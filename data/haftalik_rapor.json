@@ -1,6 +1,94 @@
 {
  "arsiv": [
   {
+   "zaman": "2026-11-30T19:00:06Z",
+   "hafta": "23.11 – 30.11.2026",
+   "ozet": "Bu hafta 10 gönderi, toplam 1.700.627 izlenme (geçen hafta 108.588, değişim %1466). Takipçi değişimi: +10689. En iyi format: Quiz.",
+   "oneriler": [
+    "Quiz formatından bu hafta en az 2 video daha paylaş.",
+    "Paylaşımları Salı 15:00 civarına planla.",
+    "En çok izlenen video (A’dan Z’ye 22 harf, 22 tarih sorusu 🇹🇷) tarzında bir devam videosu çek."
+   ],
+   "kaynak": "şablon",
+   "bu_hafta": {
+    "gonderi": 10,
+    "izlenme": 1700627,
+    "kaydetme": 14547,
+    "paylasim": 19634,
+    "begeni": 31289
+   },
+   "gecen_hafta": {
+    "gonderi": 5,
+    "izlenme": 108588,
+    "kaydetme": 893,
+    "paylasim": 1186,
+    "begeni": 3099
+   },
+   "en_iyi_3": [
+    {
+     "baslik": "A’dan Z’ye 22 harf, 22 tarih sorusu 🇹🇷",
+     "izlenme": 898680,
+     "kaydetme": 8337,
+     "url": "https://www.instagram.com/reel/DgH-s8Std6g/",
+     "kapak": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/921469020_905088019293792_8884459976991895067_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=2cFXrInc0UgQ7kNvwFv6FxI&_nc_oc=AdrkBrmrxQsbwAl78LB3aDbAf0eU60uWoX_Dutyx00O8DiagSCliH2nhAw0eou9oL0g&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQKKmxObgw9yYW2JYMCKZ2NlhB-C_j27B-e9sL_iE5j-kalOXUblfXgnPGnnGd8iN9vjdIvsn5z9fQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQUQY9cfFAmmTt8kovxl_FZASZHbZqB-ER6WHur4Ri5HHw&oe=6B11B610",
+     "format": "Quiz"
+    },
+    {
+     "baslik": "Geçen quiz çok kolay dediniz, bu sefer zorlaştırdık 😏",
+     "izlenme": 297018,
+     "kaydetme": 2817,
+     "url": "https://www.instagram.com/reel/DgKhOCuNdLa/",
+     "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/927278438_1896904021489931_9006708928876616570_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=eKqBi0HjGioQ7kNvwExbHPq&_nc_oc=Ado68YeCtan4s5ALh8i6VQZ1ZJskgBJ_1Zcyik73TtIZ9RH3IEEdFZCDBrke9IIFnNw&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQKzw-T0phwnHWMlR4uBjj3L_n1MRMhijshLiLWdplyQUqE-DLiM2qEDYVdMkpD9Okfiq0YONEhLDQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQVB1XOsmivfsRIJtDzgda-xhqItOwjmhvfQp4kjC1Ig_g&oe=6B11A1FD",
+     "format": "Quiz"
+    },
+    {
+     "baslik": "Her Harfe Bir Tarih Sorusu - Bölüm 3",
+     "izlenme": 271546,
+     "kaydetme": 2156,
+     "url": "https://www.instagram.com/reel/DgNG9zrxwWS/",
+     "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/928812200_1152453580480141_6324247725053980777_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=qlJs6fkIaHQQ7kNvwEB6gM2&_nc_oc=AdpEXk3NxyAQHNMXQVTucTCXqJTPOoXOWBtnpW4SSIf9oNFxTl_q7CUwo8ApN3aHPRs&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQLp6AgKreEfrpBHN50L0TdknGrGgm92PS9te63GGE736KxpVtf1jwbE-s3KB-TI4YDAeZEtRSGJBQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQW6_xjcMvu_83oPA2tKyw0gksPboRAu39Gb_PlEP3hvhg&oe=6B119A46",
+     "format": "Quiz"
+    }
+   ],
+   "en_iyi_format": "Quiz",
+   "formatlar": [
+    {
+     "ad": "Quiz",
+     "ort_izlenme": 237078,
+     "adet": 7
+    },
+    {
+     "ad": "Padişah serisi",
+     "ort_izlenme": 17971,
+     "adet": 3
+    },
+    {
+     "ad": "Harflerden Bul",
+     "ort_izlenme": 15079,
+     "adet": 1
+    },
+    {
+     "ad": "Diğer",
+     "ort_izlenme": 9203,
+     "adet": 14
+    },
+    {
+     "ad": "Harita/Gezi/Yer",
+     "ort_izlenme": 6484,
+     "adet": 2
+    }
+   ],
+   "takipci": 12674,
+   "takipci_artisi": 10689,
+   "takipci_kaynak": "Instagram günlük verisi",
+   "en_iyi_saatler": [
+    "15:00",
+    "22:00",
+    "20:00"
+   ],
+   "en_iyi_gun": "Salı"
+  },
+  {
    "zaman": "2026-11-27T19:58:10Z",
    "hafta": "20.11 – 27.11.2026",
    "ozet": "Harika bir hafta geçirdik! İçerik sayısını 6'dan 11'e çıkararak izlenmemizi 39 bin seviyesinden 1.31 milyon üzerine taşıdık. Özellikle Quiz formatının etkisiyle kaydetmelerimiz 61'den 12.301'e fırladı ve tam 7.170 yeni takipçi kazandık.",
@@ -173,52 +261,52 @@
   }
  ],
  "son": {
-  "zaman": "2026-11-27T19:58:10Z",
-  "hafta": "20.11 – 27.11.2026",
-  "ozet": "Harika bir hafta geçirdik! İçerik sayısını 6'dan 11'e çıkararak izlenmemizi 39 bin seviyesinden 1.31 milyon üzerine taşıdık. Özellikle Quiz formatının etkisiyle kaydetmelerimiz 61'den 12.301'e fırladı ve tam 7.170 yeni takipçi kazandık.",
+  "zaman": "2026-11-30T19:00:06Z",
+  "hafta": "23.11 – 30.11.2026",
+  "ozet": "Bu hafta 10 gönderi, toplam 1.700.627 izlenme (geçen hafta 108.588, değişim %1466). Takipçi değişimi: +10689. En iyi format: Quiz.",
   "oneriler": [
-   "Salı günü saat 20:00'de izlenme rekoru kıran Quiz formatında 'A'dan Z'ye Osmanlı Tarihi Soruları' Reels'ı paylaş.",
-   "Perşembe günü saat 18:00'de etkileşimi yüksek tutmak için 'Zorlaştırılmış Tarih Quiz' serisinin yeni bölümünü yayınla.",
-   "Pazar günü saat 15:00'te performansını artırmak adına Quiz formatı ile Padişahlar serisini birleştiren interaktif bir içerik dene."
+   "Quiz formatından bu hafta en az 2 video daha paylaş.",
+   "Paylaşımları Salı 15:00 civarına planla.",
+   "En çok izlenen video (A’dan Z’ye 22 harf, 22 tarih sorusu 🇹🇷) tarzında bir devam videosu çek."
   ],
-  "kaynak": "gemini",
+  "kaynak": "şablon",
   "bu_hafta": {
-   "gonderi": 11,
-   "izlenme": 1314122,
-   "kaydetme": 12301,
-   "paylasim": 16851,
-   "begeni": 27291
+   "gonderi": 10,
+   "izlenme": 1700627,
+   "kaydetme": 14547,
+   "paylasim": 19634,
+   "begeni": 31289
   },
   "gecen_hafta": {
-   "gonderi": 6,
-   "izlenme": 39008,
-   "kaydetme": 61,
-   "paylasim": 45,
-   "begeni": 349
+   "gonderi": 5,
+   "izlenme": 108588,
+   "kaydetme": 893,
+   "paylasim": 1186,
+   "begeni": 3099
   },
   "en_iyi_3": [
    {
     "baslik": "A’dan Z’ye 22 harf, 22 tarih sorusu 🇹🇷",
-    "izlenme": 789917,
-    "kaydetme": 7453,
+    "izlenme": 898680,
+    "kaydetme": 8337,
     "url": "https://www.instagram.com/reel/DgH-s8Std6g/",
-    "kapak": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/921469020_905088019293792_8884459976991895067_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ROLGo9vpk_cQ7kNvwEjjaWC&_nc_oc=Adp4o8-Q5oULFEZXBaV_iRMg8nY3toVdnnGDGSjSJG1OOLSNsizw8qTCtizLOxQ93Co&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ynes4y21VyRY8ExyJlhTgA&_nc_tpa=Q5bMBQJgf-KRBxAjyWn11fmzba6_2RsSFbwAvIKXu02Ji_K53-M0SaBpIl2BP-jxY-p5foPoZQJ4KJ3KPw&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQW0Is0VxvHPFBUIaudjCm9YhwN9lmb3n_RXlgb5GlgSnQ&oe=6B0F4B50",
+    "kapak": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/921469020_905088019293792_8884459976991895067_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=2cFXrInc0UgQ7kNvwFv6FxI&_nc_oc=AdrkBrmrxQsbwAl78LB3aDbAf0eU60uWoX_Dutyx00O8DiagSCliH2nhAw0eou9oL0g&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQKKmxObgw9yYW2JYMCKZ2NlhB-C_j27B-e9sL_iE5j-kalOXUblfXgnPGnnGd8iN9vjdIvsn5z9fQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQUQY9cfFAmmTt8kovxl_FZASZHbZqB-ER6WHur4Ri5HHw&oe=6B11B610",
     "format": "Quiz"
    },
    {
     "baslik": "Geçen quiz çok kolay dediniz, bu sefer zorlaştırdık 😏",
-    "izlenme": 276402,
-    "kaydetme": 2692,
+    "izlenme": 297018,
+    "kaydetme": 2817,
     "url": "https://www.instagram.com/reel/DgKhOCuNdLa/",
-    "kapak": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/927278438_1896904021489931_9006708928876616570_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=eKqBi0HjGioQ7kNvwEsWzS-&_nc_oc=Adq9tP9TO19CuCusmTNDfaK2-G3M7H5nWtGRbon7Pk3K-uQb0miN2HgtQQxtzgXdRcw&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ynes4y21VyRY8ExyJlhTgA&_nc_tpa=Q5bMBQJfbjs-Um_rJQAtd05TgUsa4ZEs7RleSWNVfEGb0o9G4NdBo9TJ-1Mq1kNGw_JG3VxnIw-FLbmm_w&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQX0FSQeJ37wEJ3PzGkuUQhBHaRXtLWL32ASJaJFZeMCSg&oe=6B0F373D",
+    "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/927278438_1896904021489931_9006708928876616570_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=eKqBi0HjGioQ7kNvwExbHPq&_nc_oc=Ado68YeCtan4s5ALh8i6VQZ1ZJskgBJ_1Zcyik73TtIZ9RH3IEEdFZCDBrke9IIFnNw&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQKzw-T0phwnHWMlR4uBjj3L_n1MRMhijshLiLWdplyQUqE-DLiM2qEDYVdMkpD9Okfiq0YONEhLDQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQVB1XOsmivfsRIJtDzgda-xhqItOwjmhvfQp4kjC1Ig_g&oe=6B11A1FD",
     "format": "Quiz"
    },
    {
     "baslik": "Her Harfe Bir Tarih Sorusu - Bölüm 3",
-    "izlenme": 126841,
-    "kaydetme": 1177,
+    "izlenme": 271546,
+    "kaydetme": 2156,
     "url": "https://www.instagram.com/reel/DgNG9zrxwWS/",
-    "kapak": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/928812200_1152453580480141_6324247725053980777_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=qlJs6fkIaHQQ7kNvwE2vjP9&_nc_oc=AdqfVuFzIFoTD5BZ_g6H6oYfV7ro5v0CvFF3iaBHUHT2xFDdpyn0025uLz4aj06mVV0&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ynes4y21VyRY8ExyJlhTgA&_nc_tpa=Q5bMBQJl-KshnMXdrF8CJokA4uHPasnFNaLjXgU5i4LRUmmA8BaeB-Mx-l_num8ecfupp_qLDxIS1yTAqw&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQWUo0P_uScZRmz1dN6lob9fr33um5CcqzT2PWNHfxTbLw&oe=6B0F67C6",
+    "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/928812200_1152453580480141_6324247725053980777_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=qlJs6fkIaHQQ7kNvwEB6gM2&_nc_oc=AdpEXk3NxyAQHNMXQVTucTCXqJTPOoXOWBtnpW4SSIf9oNFxTl_q7CUwo8ApN3aHPRs&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQLp6AgKreEfrpBHN50L0TdknGrGgm92PS9te63GGE736KxpVtf1jwbE-s3KB-TI4YDAeZEtRSGJBQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQW6_xjcMvu_83oPA2tKyw0gksPboRAu39Gb_PlEP3hvhg&oe=6B119A46",
     "format": "Quiz"
    }
   ],
@@ -226,37 +314,37 @@
   "formatlar": [
    {
     "ad": "Quiz",
-    "ort_izlenme": 243552,
-    "adet": 5
+    "ort_izlenme": 237078,
+    "adet": 7
    },
    {
     "ad": "Padişah serisi",
-    "ort_izlenme": 13963,
+    "ort_izlenme": 17971,
     "adet": 3
    },
    {
+    "ad": "Harflerden Bul",
+    "ort_izlenme": 15079,
+    "adet": 1
+   },
+   {
     "ad": "Diğer",
-    "ort_izlenme": 7771,
-    "adet": 13
+    "ort_izlenme": 9203,
+    "adet": 14
    },
    {
     "ad": "Harita/Gezi/Yer",
-    "ort_izlenme": 5309,
+    "ort_izlenme": 6484,
     "adet": 2
-   },
-   {
-    "ad": "Harflerden Bul",
-    "ort_izlenme": 2437,
-    "adet": 1
    }
   ],
-  "takipci": 9593,
-  "takipci_artisi": 7170,
+  "takipci": 12674,
+  "takipci_artisi": 10689,
   "takipci_kaynak": "Instagram günlük verisi",
   "en_iyi_saatler": [
    "15:00",
-   "20:00",
-   "18:00"
+   "22:00",
+   "20:00"
   ],
   "en_iyi_gun": "Salı"
  }
