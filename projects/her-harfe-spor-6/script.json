@@ -1,0 +1,601 @@
+{
+ "baslik": "Her Harfe Bir Spor Sorusu 6",
+ "hook": "HER HARFE BİR SPOR SORUSU",
+ "slug": "her-harfe-spor-6",
+ "tema": "spor",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir spor sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Galatasaray'ın kurucusu kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ALİ SAMİ YEN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. 2000 UEFA Kupası'nı kaldıran kaptan kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BÜLENT KORKMAZ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. Galatasaray'ın sevilen lakabı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CİMBOM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "D harfi. 2014'te Galatasaray'da forma giyen Fildişili yıldız kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "DROGBA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. 2000 kadrosunun genç orta sahası, sonra kaptan olan isim kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "EMRE BELÖZOĞLU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. Galatasaray'a UEFA Kupası'nı kazandıran hoca kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "FATİH TERİM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Galatasaray hangi okulda kuruldu?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "GALATASARAY LİSESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. \"Karpatların Maradonası\" denen Rumen efsane kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HAGİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "I harfi. Galatasaray'ın Arjantinli golcüsü Mauro kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ICARDI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. Fatih Terim'in lakabı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İMPARATOR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "J harfi. 2000 Süper Kupa'da altın golü atan Brezilyalı kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "JARDEL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "K harfi. 2000 UEFA Kupası finali hangi şehirde oynandı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "KOPENHAG."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. Uruguaylı orta saha oyuncusu Torreira'nın adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "LUCAS."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. \"Taçsız Kral\" lakaplı efsane golcü kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "METİN OKTAY."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. 2000 kadrosunda oynayıp sonra Galatasaray'ın hocası olan isim kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OKAN BURUK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "P harfi. 2000 finalinde son penaltıyı atan Rumen kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "POPESCU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. Galatasaray'ı 2009-2010'da çalıştıran Hollandalı hoca kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "RİJKAARD."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Galatasaray 2000'de Real Madrid'i yenerek hangi kupayı aldı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SÜPER KUPA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. 2000 finalinde Galatasaray kalesini koruyan Brezilyalı kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TAFFAREL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. Galatasaray 2000'de hangi Avrupa kupasını kazandı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "UEFA KUPASI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. Galatasaray altyapısından yetişen kanat Yunus'un soyadı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "YUNUS AKGÜN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Z harfi. 2023'te Galatasaray'a gelen Fildişili kanat oyuncusu kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ZAHA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon spor'u takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Yorumlara yaz"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir spor sorusu! Hazır mısın?\nA harfi. Galatasaray'ın kurucusu kimdir?\nALİ SAMİ YEN.\nB harfi. 2000 UEFA Kupası'nı kaldıran kaptan kim?\nBÜLENT KORKMAZ.\nC harfi. Galatasaray'ın sevilen lakabı nedir?\nCİMBOM.\nD harfi. 2014'te Galatasaray'da forma giyen Fildişili yıldız kim?\nDROGBA.\nE harfi. 2000 kadrosunun genç orta sahası, sonra kaptan olan isim kim?\nEMRE BELÖZOĞLU.\nF harfi. Galatasaray'a UEFA Kupası'nı kazandıran hoca kim?\nFATİH TERİM.\nG harfi. Galatasaray hangi okulda kuruldu?\nGALATASARAY LİSESİ.\nH harfi. \"Karpatların Maradonası\" denen Rumen efsane kim?\nHAGİ.\nI harfi. Galatasaray'ın Arjantinli golcüsü Mauro kim?\nICARDI.\nİ harfi. Fatih Terim'in lakabı nedir?\nİMPARATOR.\nJ harfi. 2000 Süper Kupa'da altın golü atan Brezilyalı kim?\nJARDEL.\nK harfi. 2000 UEFA Kupası finali hangi şehirde oynandı?\nKOPENHAG.\nL harfi. Uruguaylı orta saha oyuncusu Torreira'nın adı nedir?\nLUCAS.\nM harfi. \"Taçsız Kral\" lakaplı efsane golcü kim?\nMETİN OKTAY.\nO harfi. 2000 kadrosunda oynayıp sonra Galatasaray'ın hocası olan isim kim?\nOKAN BURUK.\nP harfi. 2000 finalinde son penaltıyı atan Rumen kim?\nPOPESCU.\nR harfi. Galatasaray'ı 2009-2010'da çalıştıran Hollandalı hoca kim?\nRİJKAARD.\nS harfi. Galatasaray 2000'de Real Madrid'i yenerek hangi kupayı aldı?\nSÜPER KUPA.\nT harfi. 2000 finalinde Galatasaray kalesini koruyan Brezilyalı kim?\nTAFFAREL.\nU harfi. Galatasaray 2000'de hangi Avrupa kupasını kazandı?\nUEFA KUPASI.\nY harfi. Galatasaray altyapısından yetişen kanat Yunus'un soyadı ne?\nYUNUS AKGÜN.\nZ harfi. 2023'te Galatasaray'a gelen Fildişili kanat oyuncusu kim?\nZAHA.\nKaçını bildin? Yorumlara yaz, animasyon spor'u takip et.",
+ "alt_bilgi": {
+  "A": "1905",
+  "B": "Kaptan",
+  "C": "Taraftar ağzı",
+  "D": "Didier Drogba",
+  "E": "Genç yetenek",
+  "F": "2000",
+  "G": "Mekteb-i Sultani",
+  "H": "Gheorghe Hagi",
+  "I": "Arjantinli golcü",
+  "İ": "Hoca",
+  "J": "Real Madrid'e karşı",
+  "K": "Danimarka",
+  "L": "Lucas Torreira",
+  "M": "Taçsız Kral",
+  "O": "Oyuncu ve hoca",
+  "P": "Gheorghe Popescu",
+  "R": "Frank Rijkaard",
+  "S": "Monako",
+  "T": "Kaleci",
+  "U": "Arsenal'i yendi",
+  "Y": "Altyapı ürünü",
+  "Z": "Wilfried Zaha"
+ },
+ "aciklama": "22 SORU · KAÇINI BİLECEKSİN?\n\nHer harfe bir spor sorusu! ⚽\n22 soru. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "ses_secimi": "ahmet",
+ "cevap_oku": true,
+ "karartma": 0.5,
+ "arka_plan": "ozel",
+ "efektler": {
+  "parilti": true,
+  "harf_pop": true,
+  "parcacik": true,
+  "baslik_giris": true
+ },
+ "cevap_anim": "parlama",
+ "kapak": {
+  "baslik": "HER HARFE BİR SPOR SORUSU GALATASARAY",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "",
+  "renk": "#ffffff",
+  "halka": true,
+  "baslik_olcek": 1.15,
+  "yazi_olcek": {
+   "ust": 1.25,
+   "bolum": 1.6,
+   "kucuk": 1.35
+  },
+  "arka_plan": "ozel"
+ },
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+7%",
+ "tempo": 1.1,
+ "ses_hiz": 93
+}
