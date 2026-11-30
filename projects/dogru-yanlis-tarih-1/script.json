@@ -1,0 +1,354 @@
+{
+ "format": "dogru_yanlis",
+ "baslik": "Doğru mu Yanlış mı? Tarih 1",
+ "slug": "dogru-yanlis-tarih-1",
+ "tema": "tarih",
+ "sahneler": [
+  {
+   "lines": [
+    "Doğru mu yanlış mı? Bakalım kaçını bileceksin!"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Napolyon çok kısa boyluydu. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Yaklaşık 1 virgül 69 metreydi; döneminin ortalama boyundaydı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Vikingler savaşta boynuzlu miğfer takardı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Boynuzlu miğfer, 19. yüzyıl opera kostümlerinden çıktı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Çin Seddi uzaydan çıplak gözle görülür. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Astronotlar yörüngeden bile çıplak gözle seçemiyor."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kleopatra, Makedon kökenli bir hanedandan geliyordu. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Ptolemaios hanedanı, Büyük İskender'in Makedon generalinden gelir."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Orta Çağ'da insanlar dünyanın düz olduğuna inanırdı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Orta Çağ âlimleri dünyanın yuvarlak olduğunu biliyordu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Einstein okulda matematikten kalmıştı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! On beş yaşından önce kalkülüsü öğrenmişti."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Marie Antoinette \"Ekmek yoksa pasta yesinler\" dedi. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Bu sözü söylediğine dair hiçbir kanıt yok."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Oxford Üniversitesi, Aztek başkentinden daha eskidir. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Oxford'da eğitim 1096'da, Tenochtitlan 1325'te başladı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Truva Atı'nın hikâyesi İlyada'da anlatılır. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! İlyada attan önce biter; at, Odysseia'da geçer."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Mozart'ın Türk Marşı, gerçek bir mehter marşıdır. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Mozart'ın kendi bestesidir, mehterden esinlenmiştir."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kleopatra, Ay'a inişe piramitlerden daha yakın yaşadı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Büyük Piramit'ten yaklaşık 2500 yıl sonra doğdu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "sorular": [
+  {
+   "ifade": "Napolyon çok kısa boyluydu.",
+   "dogru": false,
+   "aciklama": "Yaklaşık 1,69 metreydi; döneminin ortalama boyundaydı."
+  },
+  {
+   "ifade": "Vikingler savaşta boynuzlu miğfer takardı.",
+   "dogru": false,
+   "aciklama": "Boynuzlu miğfer, 19. yüzyıl opera kostümlerinden çıktı."
+  },
+  {
+   "ifade": "Çin Seddi uzaydan çıplak gözle görülür.",
+   "dogru": false,
+   "aciklama": "Astronotlar yörüngeden bile çıplak gözle seçemiyor."
+  },
+  {
+   "ifade": "Kleopatra, Makedon kökenli bir hanedandan geliyordu.",
+   "dogru": true,
+   "aciklama": "Ptolemaios hanedanı, Büyük İskender'in Makedon generalinden gelir."
+  },
+  {
+   "ifade": "Orta Çağ'da insanlar dünyanın düz olduğuna inanırdı.",
+   "dogru": false,
+   "aciklama": "Orta Çağ âlimleri dünyanın yuvarlak olduğunu biliyordu."
+  },
+  {
+   "ifade": "Einstein okulda matematikten kalmıştı.",
+   "dogru": false,
+   "aciklama": "On beş yaşından önce kalkülüsü öğrenmişti."
+  },
+  {
+   "ifade": "Marie Antoinette \"Ekmek yoksa pasta yesinler\" dedi.",
+   "dogru": false,
+   "aciklama": "Bu sözü söylediğine dair hiçbir kanıt yok."
+  },
+  {
+   "ifade": "Oxford Üniversitesi, Aztek başkentinden daha eskidir.",
+   "dogru": true,
+   "aciklama": "Oxford'da eğitim 1096'da, Tenochtitlan 1325'te başladı."
+  },
+  {
+   "ifade": "Truva Atı'nın hikâyesi İlyada'da anlatılır.",
+   "dogru": false,
+   "aciklama": "İlyada attan önce biter; at, Odysseia'da geçer."
+  },
+  {
+   "ifade": "Mozart'ın Türk Marşı, gerçek bir mehter marşıdır.",
+   "dogru": false,
+   "aciklama": "Mozart'ın kendi bestesidir, mehterden esinlenmiştir."
+  },
+  {
+   "ifade": "Kleopatra, Ay'a inişe piramitlerden daha yakın yaşadı.",
+   "dogru": true,
+   "aciklama": "Büyük Piramit'ten yaklaşık 2500 yıl sonra doğdu."
+  }
+ ],
+ "otomatik": true,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "dusunme_sabit": true,
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_secimi": "ahmet",
+ "cevap_oku": false,
+ "seslendirme_metni": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!\nNapolyon çok kısa boyluydu. Doğru mu, yanlış mı?\nYanlış! Yaklaşık 1 virgül 69 metreydi; döneminin ortalama boyundaydı.\nVikingler savaşta boynuzlu miğfer takardı. Doğru mu, yanlış mı?\nYanlış! Boynuzlu miğfer, 19. yüzyıl opera kostümlerinden çıktı.\nÇin Seddi uzaydan çıplak gözle görülür. Doğru mu, yanlış mı?\nYanlış! Astronotlar yörüngeden bile çıplak gözle seçemiyor.\nKleopatra, Makedon kökenli bir hanedandan geliyordu. Doğru mu, yanlış mı?\nDoğru! Ptolemaios hanedanı, Büyük İskender'in Makedon generalinden gelir.\nOrta Çağ'da insanlar dünyanın düz olduğuna inanırdı. Doğru mu, yanlış mı?\nYanlış! Orta Çağ âlimleri dünyanın yuvarlak olduğunu biliyordu.\nEinstein okulda matematikten kalmıştı. Doğru mu, yanlış mı?\nYanlış! On beş yaşından önce kalkülüsü öğrenmişti.\nMarie Antoinette \"Ekmek yoksa pasta yesinler\" dedi. Doğru mu, yanlış mı?\nYanlış! Bu sözü söylediğine dair hiçbir kanıt yok.\nOxford Üniversitesi, Aztek başkentinden daha eskidir. Doğru mu, yanlış mı?\nDoğru! Oxford'da eğitim 1096'da, Tenochtitlan 1325'te başladı.\nTruva Atı'nın hikâyesi İlyada'da anlatılır. Doğru mu, yanlış mı?\nYanlış! İlyada attan önce biter; at, Odysseia'da geçer.\nMozart'ın Türk Marşı, gerçek bir mehter marşıdır. Doğru mu, yanlış mı?\nYanlış! Mozart'ın kendi bestesidir, mehterden esinlenmiştir.\nKleopatra, Ay'a inişe piramitlerden daha yakın yaşadı. Doğru mu, yanlış mı?\nDoğru! Büyük Piramit'ten yaklaşık 2500 yıl sonra doğdu.\nKaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+ "aciklama": "11 SORU · KAÇINI BİLECEKSİN?\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nDoğru mu yanlış mı? ✅❌\nHer ifadeyi oku, 3 saniyede karar ver!\n11 soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": "",
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "edge_voice": "tr-TR-AhmetNeural",
+ "ses_hizi": "+15%",
+ "tempo": 1.1,
+ "kapak": {
+  "baslik": "",
+  "kanca": "",
+  "bolum": "",
+  "renk": "",
+  "halka": false
+ }
+}
