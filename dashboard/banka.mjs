@@ -232,14 +232,14 @@ export const HESAP_VARS = { tarih: '@animasyon.tarih', spor: '@animasyon.spor', 
 const hesapSatir = (tema, hesap) => (hesap && hesap !== (HESAP_VARS[tema] || HESAP_VARS.tarih) ? [`📲 Takip et: ${hesap}`] : []);
 export function aciklamaYap({ hesap = '', tema = 'tarih', n, nZor = 0, bolum = '', kanca = '', soranlar = [], link = ILETISIM_URL, format = '' } = {}) {
   if (FORMAT_ACIK[format]) { // yeni formatlar: kendi başlığı, harf yok
-    const k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim(), G = [...new Set((soranlar || []).map((o) => gonderenNorm(typeof o === 'string' ? o : o?.soran)).filter((g) => g && g !== 'anonim'))];
+    const k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim(), G = (soranlar || []).map((o) => gonderenNorm(typeof o === 'string' ? o : o?.soran)).filter((g) => g && g !== 'anonim');
     return [[up(bolum).trim(), k].filter(Boolean).join(' · '), '', FORMAT_ACIK[format][0], FORMAT_ACIK[format][1], `${n} soru. Bakalım kaçını bileceksin? 🤔`, 'Puanını yorumlara yaz 👇', '',
-      ...(G.length ? [`Soru önerenler: ${G.join(', ')}`] : []), `💡 Soru öner / iletişim: ${link}`, ...hesapSatir(tema, hesap)].join('\n');
+      ...(G.length ? ['🙌 Soru önerenler:', ...G.map((g) => `🙋 Soru: ${g}`), ''] : []), `💡 Soru öner / iletişim: ${link}`, ...hesapSatir(tema, hesap)].join('\n');
   }
   const spor = tema === 'spor', k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim();
-  // soranlar: ["@a"] veya [{harf:"G", soran:"@a"}] — harf varsa "G harfi sorusu: @a" yazilir
+  // soranlar: ["@a"] veya [{harf:"G", soran:"@a"}] — harf varsa "🙋 G harfi sorusu: @a" yazilir (soru başına bir satır; cevap asla yazılmaz)
   const S = [], H = [];
-  for (const it of soranlar || []) { const o = typeof it === 'string' ? { soran: it } : (it || {}); const g = gonderenNorm(o.soran); if (!g || g === 'anonim') continue; if (o.harf) H.push(`${up(o.harf)} harfi sorusu: ${g}`); else if (!S.includes(g)) S.push(g); }
+  for (const it of soranlar || []) { const o = typeof it === 'string' ? { soran: it } : (it || {}); const g = gonderenNorm(o.soran); if (!g || g === 'anonim') continue; if (o.harf) H.push(`🙋 ${up(o.harf)} harfi sorusu: ${g}`); else if (!S.includes(g)) S.push(g); }
   const L = [[up(bolum).trim(), k].filter(Boolean).join(' · '), '',
     spor ? 'Her harfe bir spor sorusu! ⚽' : tema === 'astro' ? 'Her harfe bir astroloji sorusu! 🔮' : 'Her harfe bir tarih sorusu! 🏛️',
     `${n} soru${nZor ? `, ${nZor} ZOR soru 🔥` : ''}. Bakalım kaçını bileceksin? 🤔`,

@@ -488,12 +488,15 @@ function zorDegistir(i) { // harfe / ZOR düğmesine dokun → ZOR aç/kapa (en 
 
 // ───────── çizim ─────────
 let ayirZaman = null;
+// 🙋 soran (öneri kredisi) sorusuyla yaşar: 🪄 Düzelt / ↩ Geri al / elle düzeltmede metin değişse de aynı harf + aynı cevap → kredi taşınır; soru silinir/değişirse kredi de gider
+const cvN = (c) => String(c || '').trim().toLocaleUpperCase('tr').replace(/\s+/g, ' ');
+const krediTasi = (q, aday) => (aday.length === 1 ? { ...q, soran: aday[0].soran, ...(aday[0].oneri ? { oneri: aday[0].oneri } : {}) } : q);
 function metinDegisti() {
   clearTimeout(ayirZaman);
   ayirZaman = setTimeout(() => {
-    if (kartF()) { const e = new Map(S.Q.map((q) => [q.soru, q])); S.Q = ayir($('metin').value).map((q) => { const o = e.get(q.soru); return o && o.cevap === q.cevap ? o : q; }); return ciz(); }
-    const eski = new Map(S.Q.map((q) => [q.harf + '|' + q.soru, q]));
-    S.Q = ayir($('metin').value).map((q) => { const o = eski.get(q.harf + '|' + q.soru); if (o) return o; const id = S.bkHarita?.get(q.harf + '|' + q.soru); if (id) q.banka_id = id; return kisalt(q); })
+    if (kartF()) { const e = new Map(S.Q.map((q) => [q.soru, q])), K = S.Q.filter((q) => q.soran); S.Q = ayir($('metin').value).map((q) => { const o = e.get(q.soru); return o && o.cevap === q.cevap ? o : krediTasi(q, K.filter((y) => cvN(y.cevap) === cvN(q.cevap))); }); return ciz(); }
+    const eski = new Map(S.Q.map((q) => [q.harf + '|' + q.soru, q])), K = S.Q.filter((q) => q.soran);
+    S.Q = ayir($('metin').value).map((q) => { const o = eski.get(q.harf + '|' + q.soru); if (o) return o; const id = S.bkHarita?.get(q.harf + '|' + q.soru); if (id) q.banka_id = id; return krediTasi(kisalt(q), K.filter((y) => y.harf === q.harf && cvN(y.cevap) === cvN(q.cevap))); })
       .sort((a, b) => ABC.indexOf(a.harf) - ABC.indexOf(b.harf));
     ciz();
   }, 250);
@@ -1166,11 +1169,11 @@ function kapakAyar() {
 const kpObje = () => { const O = OZO || ozKur(); return { ...kapakAyar(), tema: S.tema, letters: O.letters, nz: O.zor ? O.zor.size : 0, ...(kartF() ? { halka: false } : {}) }; };
 let kpImza = '';
 function kapakKontrol() {
-  kpAlanlar(); const o = kpObje(), im = JSON.stringify(o); if (im === kpImza) return; kpImza = im;
+  kpAlanlar(); const o = kpObje(), A = aktif(), im = JSON.stringify(o) + '|' + hesapAl() + '|' + JSON.stringify(A.map((q) => [q.harf, q.soran || '', !!q.zor])); if (im === kpImza) return; kpImza = im;
   const c = $('kapak'), x = c.getContext('2d'); x.setTransform(0.5, 0, 0, 0.5, 0, 0); OZ.kapakCiz(x, o);
   const kirp = (id, h) => { const k = $(id), kx = k.getContext('2d'); kx.drawImage(c, 0, (960 - h / 2) / 2 * 1, 540, h / 2, 0, 0, k.width, k.height); };
   kirp('kp-45', 1350); kirp('kp-11', 1080);
-  const A = aktif(); $('ac-oniz').value = BK.aciklamaYap({ format: kartF() ? S.format : '', tema: S.tema, hesap: hesapAl(), n: A.length, nZor: A.filter((q) => q.zor).length, bolum: o.bolum, kanca: o.kanca, soranlar: A.filter((q) => q.soran).map((q) => ({ harf: q.harf, soran: q.soran })) });
+  $('ac-oniz').value = BK.aciklamaYap({ format: kartF() ? S.format : '', tema: S.tema, hesap: hesapAl(), n: A.length, nZor: A.filter((q) => q.zor).length, bolum: o.bolum, kanca: o.kanca, soranlar: A.filter((q) => q.soran).map((q) => (kartF() ? { soran: q.soran } : { harf: q.harf, soran: q.soran })) });
 }
 ['kp-baslik', 'kp-kanca', 'kp-bolum'].forEach((id) => $(id).addEventListener('input', () => { S.kp.elle[S.tema + id.slice(3)] = $(id).value; }));
 $('kp-apl').onchange = (e) => { S.kp.apl[S.tema] = e.target.value; };
@@ -1236,7 +1239,7 @@ function oneriCiz() {
 const oneriSilindi = (k) => { S.oneriler = (S.oneriler || []).filter((y) => y.kod !== k.kod); oneriCiz(); gelenSay(); bankaTazele(); };
 window.Detay.silBagla($('on-liste'), api, oneriSilindi); window.Detay.silBagla($('bk-liste'), api, oneriSilindi);
 function oneriListeyeEkle(x) {
-  const o = kisalt({ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt || '', banka_id: x.banka_id || undefined, oneri: x.kod, tamam: false, ...(x.gonderen && x.gonderen !== 'anonim' ? { soran: x.gonderen } : {}) });
+  const o = kisalt({ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt || '', banka_id: x.banka_id || undefined, oneri: x.kod, tamam: false, ...(BK.gonderenNorm(x.gonderen) && BK.gonderenNorm(x.gonderen) !== 'anonim' ? { soran: BK.gonderenNorm(x.gonderen) } : {}) });
   const i = S.Q.findIndex((q) => q.harf === o.harf); if (i >= 0) S.Q[i] = o; else S.Q.push(o);
   S.Q.sort((a, c) => ABC.indexOf(a.harf) - ABC.indexOf(c.harf)); metinYaz(); ciz(); oneriCiz();
   $('bk-mesaj').innerHTML = `✓ Önerilen soru listeye eklendi (${esc(o.harf)})${o.soran ? ' · videoda “Soran: ' + esc(o.soran) + '”' : ''}.`;
