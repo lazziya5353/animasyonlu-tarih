@@ -1,0 +1,601 @@
+{
+ "baslik": "Her Harfe Bir Spor Sorusu 5",
+ "hook": "HER HARFE BİR SPOR SORUSU",
+ "slug": "her-harfe-spor-5",
+ "tema": "spor",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir spor sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Rıza Çalımbay'ın lakabı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ATOM KARINCA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. Beşiktaş 1903'te hangi adla kuruldu?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BEREKET."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. Beşiktaş'tan Everton'a giden milli golcü kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CENK TOSUN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ç harfi. Beşiktaş'ın efsane taraftar grubu hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÇARŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "D harfi. Beşiktaş'ın stadı hangi mevkide?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "DOLMABAHÇE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. 2009 çifte kupada Beşiktaş'ın Alman orta sahası kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ERNST."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. Metin, Ali ve. Üçüncü isim kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "FEYYAZ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Beşiktaş'a üst üste 3 şampiyonluk yaşatan İngiliz hoca kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "GORDON MİLNE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. \"Baba\" lakaplı Beşiktaş efsanesi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HAKKI YETEN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. İnönü Stadı adını hangi cumhurbaşkanından alır?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İSMET İNÖNÜ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "K harfi. Beşiktaş'ın simgesi olan lakap nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "KARA KARTAL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. 100. yılda şampiyonluk getiren Rumen hoca kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "LUCESCU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. 2016'da 26 golle gol kralı olan Alman forvet kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MARİO GOMEZ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. Beşiktaş altyapısından yetişip yıllarca forma giyen orta saha kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "NECİP UYSAL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. 2017 şampiyonluğunun orta saha maestrosu kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OĞUZHAN ÖZYAKUP."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "P harfi. 100. yıl kadrosunun Fransız golcüsü kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "PASCAL NOUMA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. \"Atom Karınca\" lakaplı efsane kaptan kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "RIZA ÇALIMBAY."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Beşiktaş'ı 16 yıl yöneten efsane başkan kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SÜLEYMAN SEBA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ş harfi. Eski stada adını veren efsane isim kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ŞEREF BEY."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. Beşiktaş stadının bugünkü adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TÜPRAŞ STADYUMU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "V harfi. Yeni stadın 2016'daki ilk adı neydi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "VODAFONE PARK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. 1992'de namağlup şampiyon olan Beşiktaş'a ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "YENİLMEZ ARMADA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon spor'u takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Yorumlara yaz"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir spor sorusu! Hazır mısın?\nA harfi. Rıza Çalımbay'ın lakabı nedir?\nATOM KARINCA.\nB harfi. Beşiktaş 1903'te hangi adla kuruldu?\nBEREKET.\nC harfi. Beşiktaş'tan Everton'a giden milli golcü kim?\nCENK TOSUN.\nÇ harfi. Beşiktaş'ın efsane taraftar grubu hangisi?\nÇARŞI.\nD harfi. Beşiktaş'ın stadı hangi mevkide?\nDOLMABAHÇE.\nE harfi. 2009 çifte kupada Beşiktaş'ın Alman orta sahası kim?\nERNST.\nF harfi. Metin, Ali ve. Üçüncü isim kim?\nFEYYAZ.\nG harfi. Beşiktaş'a üst üste 3 şampiyonluk yaşatan İngiliz hoca kim?\nGORDON MİLNE.\nH harfi. \"Baba\" lakaplı Beşiktaş efsanesi kim?\nHAKKI YETEN.\nİ harfi. İnönü Stadı adını hangi cumhurbaşkanından alır?\nİSMET İNÖNÜ.\nK harfi. Beşiktaş'ın simgesi olan lakap nedir?\nKARA KARTAL.\nL harfi. 100. yılda şampiyonluk getiren Rumen hoca kim?\nLUCESCU.\nM harfi. 2016'da 26 golle gol kralı olan Alman forvet kim?\nMARİO GOMEZ.\nN harfi. Beşiktaş altyapısından yetişip yıllarca forma giyen orta saha kim?\nNECİP UYSAL.\nO harfi. 2017 şampiyonluğunun orta saha maestrosu kim?\nOĞUZHAN ÖZYAKUP.\nP harfi. 100. yıl kadrosunun Fransız golcüsü kim?\nPASCAL NOUMA.\nR harfi. \"Atom Karınca\" lakaplı efsane kaptan kim?\nRIZA ÇALIMBAY.\nS harfi. Beşiktaş'ı 16 yıl yöneten efsane başkan kim?\nSÜLEYMAN SEBA.\nŞ harfi. Eski stada adını veren efsane isim kim?\nŞEREF BEY.\nT harfi. Beşiktaş stadının bugünkü adı nedir?\nTÜPRAŞ STADYUMU.\nV harfi. Yeni stadın 2016'daki ilk adı neydi?\nVODAFONE PARK.\nY harfi. 1992'de namağlup şampiyon olan Beşiktaş'a ne denir?\nYENİLMEZ ARMADA.\nKaçını bildin? Yorumlara yaz, animasyon spor'u takip et.",
+ "alt_bilgi": {
+  "A": "Efsane kaptan",
+  "B": "Bereket Jimnastik Kulübü",
+  "C": "Tosun Paşa",
+  "Ç": "1982",
+  "D": "Boğaz kıyısı",
+  "E": "Fabian Ernst",
+  "F": "Feyyaz Uçar",
+  "G": "1990-1992",
+  "H": "Baba Hakkı",
+  "İ": "2. cumhurbaşkanı",
+  "K": "Kara Kartallar",
+  "L": "Mircea Lucescu",
+  "M": "26 gol",
+  "N": "Altyapı ürünü",
+  "O": "Ozzie",
+  "P": "Fransız golcü",
+  "R": "Atom Karınca",
+  "S": "1984-2000",
+  "Ş": "Şeref Stadı",
+  "T": "Dolmabahçe",
+  "V": "Nisan 2016",
+  "Y": "Gordon Milne dönemi"
+ },
+ "aciklama": "22 SORU · KAÇINI BİLECEKSİN?\n\nHer harfe bir spor sorusu! ⚽\n22 soru. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "ses_secimi": "ahmet",
+ "cevap_oku": true,
+ "karartma": 0.5,
+ "arka_plan": "ozel",
+ "efektler": {
+  "parilti": true,
+  "harf_pop": true,
+  "parcacik": true,
+  "baslik_giris": true
+ },
+ "cevap_anim": "parlama",
+ "kapak": {
+  "baslik": "HER HARFE BİR SPOR SORUSU -BEŞİKTAŞ",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "",
+  "renk": "#ffffff",
+  "halka": true,
+  "baslik_olcek": 1.15,
+  "yazi_olcek": {
+   "ust": 1.25,
+   "bolum": 1.6,
+   "kucuk": 1.35
+  },
+  "arka_plan": "ozel"
+ },
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+13%",
+ "tempo": 1.1,
+ "ses_hiz": 98
+}
