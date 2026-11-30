@@ -156,6 +156,7 @@ export function center(ctx, G, k, n, q, ans, hint, aAlpha, aScale, qAnim = null,
       else yaz(ctx, l, CX, y, 'M7', sz, '#fff', 'mt');
       y += Math.floor(sz * 1.3);
     }
+    QSON = y;
   }
   if (ans && aAlpha > 0) {
     const top = q ? Math.max(y + 20, 1050) : 1000; let yy = 10, sz = 84;
@@ -225,6 +226,25 @@ function baslik(ctx, T, G, alpha = 1, dy = 0) {
 
 // soruyu öneren (harf_quiz.py soran_ciz ile aynı: y 1752, Montserrat-700 30, krem)
 export function soranCiz(ctx, sor) { const t = `Soran: ${sor}`; let s = 30; while (olc(ctx, t, 'M7', s) > 760 && s > 20) s -= 2; yaz(ctx, t, CX, 1752, 'M7', s, 'rgb(225,210,190)'); }
+// 🙋 soran halkanın içinde, cevabın altında (harf_quiz.py cevap_alt + soran_halka ile aynı kurallar)
+function cevapAlt(ctx, qY, ans, hint) {
+  const top = Math.max(qY + 20, 1050); let yy = 10, sz = 84;
+  for (sz = 84; sz > 25; sz -= 2) if (olc(ctx, ans, 'C', sz) <= safeW(top + yy, top + yy + sz)) break;
+  yy += Math.floor(sz * 1.18);
+  if (hint) { const ht = `•  ${hint}  •`; yy += 18; let hs = 34, hl = [ht];
+    for (hs = 34; hs > 21; hs -= 2) { hl = olc(ctx, ht, 'M9', hs) <= safeW(top + yy, top + yy + hs) ? [ht] : wrap(ctx, hint, 'M9', hs, safeW(top + yy, top + yy + Math.floor(hs * 2.4)));
+      if (hl.length <= 2 && hl.every((l, i) => olc(ctx, l, 'M9', hs) <= safeW(top + yy + i * Math.floor(hs * 1.25), top + yy + (i + 1) * Math.floor(hs * 1.25)))) break; }
+    yy += hl.length * Math.floor(hs * 1.25); }
+  return top + yy;
+}
+export function soranHalka(ctx, sor, alt, minY = 0) {
+  let t = String(sor).trim(); if (!t.startsWith('@')) t = '@' + t;
+  const y0 = Math.max(Math.round(alt) + 14, minY), dib = CY + SAFE_R - 26; let s = 34, ok = false;
+  for (s = 34; s > 19; s -= 2) { if (y0 + s * 1.15 > dib) continue; const mw = safeW(y0, y0 + Math.floor(s * 1.15)) - 16; if (s * 1.45 + olc(ctx, t, 'M7', s) <= mw) { ok = true; break; } }
+  if (!ok) { s = 20; if (y0 + s * 1.15 > dib) return; const mw = safeW(y0, y0 + Math.floor(s * 1.15)) - 16; while (t.length > 2 && s * 1.45 + olc(ctx, t + '…', 'M7', s) > mw) t = t.slice(0, -1); t += '…'; }
+  yaz(ctx, '🙋 ' + t, CX, y0 + Math.floor(s * 1.15) / 2, 'M7', s, 'rgb(225,210,190)', 'mm');
+}
+let QSON = 875;
 // ───────── tek kare: o = {tema, apl, ef:{parilti,harf_pop,parcacik,baslik_giris}, Q:[{harf,soru,cevap,alt}], ev:[[qs,qe,as,ae,gone]], letters, outro, wm} ─────────
 export function kare(ctx, o, t) {
   if (o.format) return kareKart(ctx, o, t);
@@ -245,7 +265,7 @@ export function kare(ctx, o, t) {
     ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (t - qs) / 0.25, (gone - t) / 0.25)); const q = o.Q[cur];
     const qan = o.soruAnim && o.soruAnim !== 'yok' ? [o.soruAnim, soruIlerleme(o.soruAnim, t, qs, qe)] : null;
     if (ansv) { const [k, sc, rot, gl] = cevapAnim(o.cevapAnim, t - as_); center(ctx, G, cur + 1, n, q.soru, up(q.cevap), up(q.alt), k, sc, qan, rot, gl); } else center(ctx, G, cur + 1, n, q.soru, '', '', 0, 1, qan);
-    if (q.soran) soranCiz(ctx, q.soran);
+    if (q.soran) soranHalka(ctx, q.soran, cevapAlt(ctx, QSON, up(q.cevap), up(q.alt)), o.geriSayim ? 1285 : 0);
     if (Z.has(cur) && qs <= t && t < qs + 1.2) zorFlas(ctx, G, Math.min(1, (t - qs) / 0.15, (qs + 1.2 - t) / 0.3));
     ctx.restore();
   }

@@ -179,6 +179,8 @@
   .igk .art { color: var(--ok); font-size: 11.5px; font-weight: 700; } .igk .eks { color: var(--err); font-size: 11.5px; font-weight: 700; } .igk .tam { grid-column: 1 / -1; }
   @media (min-width: 1400px) { .igk { position: fixed; left: 12px; top: 12px; width: 210px; margin: 0; z-index: 30; } .igk .ic { grid-template-columns: 1fr; } .sar { margin-left: max(240px, calc(50vw - 380px - 170px)); } }
   body.fmt-kart #banka-kart, body.fmt-kart .yalniz-harf { display: none !important; }
+.hiz-sat{display:flex;align-items:center;gap:10px;min-height:44px}.hiz-sat input{flex:1;min-width:0;height:40px}.hiz-sat b{min-width:48px;text-align:right}
+.hiz-sure{font-size:13px;margin-top:2px}.hiz-sure.kotu{color:#e2574c;font-weight:700}
 </style>
 <link rel="stylesheet" href="tema.css?v=2"><script src="detay.js?v=5"></script><script src="tema.js?v=2"></script>
 </head>
@@ -296,11 +298,15 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
         </ul>
       </details>
     </div>
-    <div class="etiket" style="margin-top:10px">Cevapları da seslendir</div>
+    <div class="etiket" style="margin-top:10px">🔊 Cevaplar da sesli okunsun</div>
+    <div class="mut" style="font-size:12px;margin-bottom:4px">Kapalıyken cevap ekranda sessiz görünür, video kısalır. Açarsan ses cevabı da söyler.</div>
     <div class="sec" id="cevapoku">
-      <button data-v="evet" class="on">Evet<small>cevap açılınca okunur</small></button>
-      <button data-v="hayir">Hayır<small>cevap sessiz görünür, video kısalır</small></button>
+      <button data-v="hayir" class="on">Kapalı<small>cevap sessiz görünür (önerilen)</small></button>
+      <button data-v="evet">Açık<small>cevap açılınca okunur</small></button>
     </div>
+    <div class="etiket" style="margin-top:10px">🎚 Ses hızı</div>
+    <div class="hiz-sat"><input type="range" id="ses-hiz" min="85" max="120" step="5" value="100" aria-label="Ses hızı"><b id="ses-hiz-y">%100</b></div>
+    <div id="hiz-sure" class="hiz-sure"></div>
   </div>
 
   <div class="kart">
@@ -409,7 +415,7 @@ const up = (s) => String(s || '').toLocaleUpperCase('tr-TR');
 const ABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 const MAX = 177;
 
-const S = { format: 'harf', tema: BK.temaN(new URLSearchParams(location.search).get('tema')), ses: 'ahmet', cevapoku: 'evet', Q: [], eski: null, yayinda: [], izle: null };
+const S = { format: 'harf', tema: BK.temaN(new URLSearchParams(location.search).get('tema')), ses: 'ahmet', cevapoku: localStorage.getItem('hs_cevapoku') === 'evet' ? 'evet' : 'hayir', hiz: Math.min(120, Math.max(85, Math.round((Number(localStorage.getItem('hs_ses_hiz')) || 100) / 5) * 5)), Q: [], eski: null, yayinda: [], izle: null };
 
 // ───────── 1. yapıştırılan metni sorulara ayır ─────────
 function ayir(metin) { if (kartF()) return ayirKart(metin); return ayir0(metin).map((q) => { try { const t = BK.soruToparla(q, { kisalt: false }).oneri; return { ...q, soru: t.soru || q.soru, alt: t.alt ?? q.alt }; } catch { return q; } }); }
@@ -480,16 +486,17 @@ const bkHaric = (x) => { const k = x.id + '|' + (S.eski ? S.eski.length : -1); i
 
 // ───────── 3. süre tahmini (Ahmet: 6b/6c ölçümü 0,0627 sn/karakter @+15%, tempo 1,1) ─────────
 const SN_KAR = 0.0627 / 1.1; // Emel (tr-TR-EmelNeural, aynı +15% / tempo 1,1): Ahmet'e yakın hız, aynı oran
+const snKar = () => SN_KAR / ((S.hiz || 100) / 100); // 🎚 ses hızı: %100 = eski tahmin
 const kar = (s) => String(s || '').replace(/\d+/g, (d) => 'x'.repeat(d.length * 3)).length;
 const cevapOku = () => S.cevapoku !== 'hayir';
-function soruSure(q) { if (kartF()) { const [a, b] = kartSatir(q); return (kar(a) + (cevapOku() ? kar(b) : 0)) * SN_KAR; } return (kar(`${q.harf} harfi. ${q.soru}`) + (cevapOku() ? kar(q.cevap + '.') : 0)) * SN_KAR; }
+function soruSure(q) { if (kartF()) { const [a, b] = kartSatir(q); return (kar(a) + (cevapOku() ? kar(b) : 0)) * snKar(); } return (kar(`${q.harf} harfi. ${q.soru}`) + (cevapOku() ? kar(q.cevap + '.') : 0)) * snKar(); }
 // Kendi sesim: okunacak satırlar (giriş, her soru "X harfi. soru" [+ cevap yalnız Evet'te], kapanış) = harici_ses.py bol beklentisi
 function okunacakSatirlar(L, co) { if (kartF()) return [GIRIS(), ...L.flatMap((q) => co ? kartSatir(q) : [kartSatir(q)[0]]), KAPANIS()]; return [GIRIS(), ...L.flatMap((q) => co ? [`${q.harf} harfi. ${q.soru}`, `${q.cevap}.`] : [`${q.harf} harfi. ${q.soru}`]), KAPANIS()]; }
 const GIRIS = () => kartF() ? KF[S.format].giris : BK.giris(S.tema);
 const KAPANIS = () => BK.kapanis(S.tema);
 function toplamSure(L, sikis) { // sikis: renderer'ın otomatik sıkıştırması (ses en çok ~x1.2 hızlanır, bekleme 0,3)
   const k = sikis ? 1.2 : 1, h = sikis ? 0.3 : 0.5;
-  const kon = (kar(GIRIS()) + kar(KAPANIS())) * SN_KAR + L.reduce((a, q) => a + soruSure(q), 0);
+  const kon = (kar(GIRIS()) + kar(KAPANIS())) * snKar() + L.reduce((a, q) => a + soruSure(q), 0);
   // Hayır: cevap sesi yok, cevap ekranda sabit ~1,6 sn (harf_quiz.py: sessiz parça + 0,3 bekleme + 0,25 kararma)
   return kon / k + 0.2 + L.length * (3 + (cevapOku() ? h + 0.25 : kartF() ? 2.5 : 1.2)) + 1.0;
 }
@@ -556,7 +563,7 @@ function durumCiz() {
 function sureCiz() {
   durumCiz();
   const A = aktif(), el = $('sure'), btn = $('olustur'), engel = [];
-  if (!A.length) { el.className = 'sure'; el.textContent = 'Soru yok'; btn.disabled = true; $('engel').textContent = ''; return; }
+  if (!A.length) { $('hiz-sure').textContent = ''; el.className = 'sure'; el.textContent = 'Soru yok'; btn.disabled = true; $('engel').textContent = ''; return; }
   const n = toplamSure(A, false), s = toplamSure(A, true);
   let fazla = 0; if (s > MAX - 1) { const B = [...A].sort((a, b) => soruSure(b) - soruSure(a)); let L = [...A]; while (L.length && toplamSure(L, true) > MAX - 1) { L = L.filter((x) => x !== B[fazla]); fazla++; } }
   el.className = 'sure ' + (fazla ? 'kotu' : 'iyi');
@@ -564,6 +571,8 @@ function sureCiz() {
     (fazla ? `<div style="margin-top:6px">⛔ <b>${fazla} soru fazla</b>.${S.banka ? `<br><button type="button" class="sigdir-btn" id="bk-sigdir">⚡ Uzun soruları aynı harfin kısa sorusuyla değiştir</button><br>Yine sığmazsa ` : ' '}çıkarmak istediklerinin yanındaki <b>çıkar</b> kutusunu işaretle.</div>` : '') +
     (S.sigMesaj ? `<div style="margin-top:6px;font-weight:600">${S.sigMesaj}</div>` : '') +
     `<div class="bar"><i style="width:${Math.min(100, (fazla ? n : Math.min(n, s)) / MAX * 100)}%"></i></div>`;
+  { const hs = $('hiz-sure'), tah = n > MAX && !fazla ? s : n, mmss = `${Math.floor(Math.round(tah) / 60)}:${String(Math.round(tah) % 60).padStart(2, '0')}`;
+    hs.className = 'hiz-sure ' + (fazla ? 'kotu' : 'mut'); hs.textContent = `Tahmini süre: ${mmss}` + (fazla ? ` ⛔ ${MAX} sn sınırını aşıyor; hızı artır ya da soru çıkar` : ''); }
   if (fazla) engel.push(`${fazla} soru fazla`);
   if (A.length < (kartF() ? 2 : 4)) engel.push(kartF() ? 'en az 2 soru' : 'en az 4 soru');
   const h = A.filter((q) => q.hata); if (h.length) engel.push('kırmızı satırları düzelt: ' + h.map((q) => q.harf).join(', '));
@@ -692,7 +701,10 @@ $('apl').addEventListener('click', async (e) => {
 });
 function temaUygula() { try { hesapYukle(); sesYukle(); } catch {} const O = S.ozel[S.tema]; if (O) ozelResim(O.url).then((im) => { OZ.ozelAyarla(im, S.karartma); kpImza = ''; }); else OZ.ozelAyarla(null); aplCiz(); kpSecenekler(); $('bk-sayfa').value = S.tema; bkCiz(); document.body.classList.toggle('spor', S.tema === 'spor'); document.body.classList.toggle('astro', S.tema === 'astro'); [...$('sayfa').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.tema)); ciz(); gecmisCiz(); if (S.sonHazir) sonGeriYukle(); }
 secimKur('sayfa', 'tema', temaUygula);
-secimKur('cevapoku', 'cevapoku', ciz);
+secimKur('cevapoku', 'cevapoku', () => { localStorage.setItem('hs_cevapoku', S.cevapoku); ciz(); });
+[...$('cevapoku').children].forEach((x) => x.classList.toggle('on', x.dataset.v === S.cevapoku));
+$('ses-hiz').value = S.hiz; $('ses-hiz-y').textContent = '%' + S.hiz;
+$('ses-hiz').addEventListener('input', (e) => { S.hiz = +e.target.value; $('ses-hiz-y').textContent = '%' + S.hiz; localStorage.setItem('hs_ses_hiz', String(S.hiz)); ciz(); });
 secimKur('format', 'format', () => { document.body.classList.toggle('fmt-kart', kartF()); S.Q = ayir($('metin').value); OZK = null; kpImza = ''; ciz(); });
 secimKur('ses', 'ses', () => { localStorage.setItem('hs_ses_' + S.tema, S.ses); $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); if (S.ses === 'kendi') $('kendi-kutu').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); sureCiz(); });
 $('dosya').addEventListener('change', sureCiz);
@@ -727,7 +739,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, hesap: hesapAl(), ses: S.ses, cevap_oku: cevapOku(), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
+    const j = await api('studyo_olustur', { tema: S.tema, hesap: hesapAl(), ses: S.ses, cevap_oku: cevapOku(), ...(S.hiz !== 100 ? { ses_hiz: S.hiz } : {}), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a', 'aac', 'mp4', 'mov', 'webm'].includes(ext)) throw new Error('Dosya mp3, m4a, wav, aac ya da video (mp4 / mov / webm) olmalı');
@@ -1138,18 +1150,18 @@ function ozKur() { // TÜM sorular; süreler = süre tahmini (toplamSure ile ayn
   const im = S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.harf, q.soru, q.cevap, q.alt, !!q.zor, q.soran || ''])) + '|' + S.apl[S.tema] + '|' + JSON.stringify(efSec()) + '|' + $('soru-anim').value + $('cevap-anim').value;
   if (OZK && OZK.im === im) return OZK;
   const sik = toplamSure(A, false) > MAX, k = sik ? 1.2 : 1, h = sik ? 0.3 : 0.5;
-  const ev = []; let t = kar(GIRIS()) * SN_KAR / k + 0.2;
-  for (const q of A) { const qe = t + kar(`${q.harf} harfi. ${q.soru}`) * SN_KAR / k, as_ = qe + 3, ae = as_ + (co ? kar(q.cevap + '.') * SN_KAR / k : 0.65), gone = ae + (co ? h + 0.25 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
-  return (OZK = { im, tema: S.tema, apl: S.apl[S.tema], ef: efSec(), Q: A, ev, letters: A.map((q) => q.harf), zor: new Set(A.map((q, i) => (q.zor ? i : -1)).filter((i) => i >= 0)), soruAnim: $('soru-anim').value, cevapAnim: $('cevap-anim').value, outro: t, son: t + kar(KAPANIS()) * SN_KAR / k + 1.0, ornek: !A0.length });
+  const ev = []; let t = kar(GIRIS()) * snKar() / k + 0.2;
+  for (const q of A) { const qe = t + kar(`${q.harf} harfi. ${q.soru}`) * snKar() / k, as_ = qe + 3, ae = as_ + (co ? kar(q.cevap + '.') * snKar() / k : 0.65), gone = ae + (co ? h + 0.25 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
+  return (OZK = { im, tema: S.tema, apl: S.apl[S.tema], ef: efSec(), Q: A, ev, letters: A.map((q) => q.harf), zor: new Set(A.map((q, i) => (q.zor ? i : -1)).filter((i) => i >= 0)), soruAnim: $('soru-anim').value, cevapAnim: $('cevap-anim').value, outro: t, son: t + kar(KAPANIS()) * snKar() / k + 1.0, ornek: !A0.length });
 }
 let OZK = null;
 function ozKurKart() { // yeni formatlar: kart_quiz.py zamanlaması (sessiz cevap 2,5 sn)
   const A0 = aktif().filter((q) => q.soru && q.cevap), A = A0.length ? A0 : [{ soru: 'Örnek ifade / söz', cevap: S.format === 'dogru_yanlis' ? 'DOĞRU' : 'Örnek Kişi', yanlis: '', alt: 'Kısa açıklama' }], co = cevapOku();
   const im = S.format + '|' + S.tema + '|' + co + '|' + JSON.stringify(A.map((q) => [q.soru, q.cevap, q.yanlis, q.alt, q.soran || '', q.ipucu || ''])) + '|' + S.apl[S.tema] + '|' + $('ipucu').value;
   if (OZK && OZK.im === im) return OZK;
-  const sik = toplamSure(A, false) > MAX, k = sik ? 1.2 : 1, h = sik ? 0.3 : 0.5, ev = []; let t = kar(GIRIS()) * SN_KAR / k + 0.2;
-  for (const q of A) { const [a, b] = kartSatir(q), qe = t + kar(a) * SN_KAR / k, as_ = qe + 3, ae = as_ + (co ? kar(b) * SN_KAR / k : 1.95), gone = ae + (co ? h + 0.25 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
-  return (OZK = { im, format: S.format, tema: S.tema, apl: S.apl[S.tema], Q: A, ev, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : 'kapali', letters: A.map((q, i) => String(i + 1)), outro: t, son: t + kar(KAPANIS()) * SN_KAR / k + 1.0, ornek: !A0.length });
+  const sik = toplamSure(A, false) > MAX, k = sik ? 1.2 : 1, h = sik ? 0.3 : 0.5, ev = []; let t = kar(GIRIS()) * snKar() / k + 0.2;
+  for (const q of A) { const [a, b] = kartSatir(q), qe = t + kar(a) * snKar() / k, as_ = qe + 3, ae = as_ + (co ? kar(b) * snKar() / k : 1.95), gone = ae + (co ? h + 0.25 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
+  return (OZK = { im, format: S.format, tema: S.tema, apl: S.apl[S.tema], Q: A, ev, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : 'kapali', letters: A.map((q, i) => String(i + 1)), outro: t, son: t + kar(KAPANIS()) * snKar() / k + 1.0, ornek: !A0.length });
 }
 let OZO = null;
 function ozDongu(now) {
@@ -1240,7 +1252,7 @@ $('taslaklar').addEventListener('click', async (e) => {
   if (T.tema && T.tema !== S.tema) { S.tema = T.tema; temaUygula(); }
   const bs = (id, v) => [...$(id).children].forEach((x) => x.classList.toggle('on', x.dataset.v === v));
   if (T.ses) { S.ses = T.ses; bs('ses', T.ses); $('kendi-kutu').classList.toggle('gizli', S.ses !== 'kendi'); }
-  S.cevapoku = T.cevap_oku === false ? 'hayir' : 'evet'; bs('cevapoku', S.cevapoku);
+  S.cevapoku = T.cevap_oku === true ? 'evet' : T.cevap_oku === false ? 'hayir' : S.cevapoku; bs('cevapoku', S.cevapoku);
   document.querySelectorAll('[data-ef]').forEach((x) => { x.checked = !!(T.efektler || {})[x.dataset.ef]; });
   $('soru-anim').value = T.soru_anim || 'yok'; $('cevap-anim').value = T.cevap_anim || 'yok'; OZK = null;
   S.Q = T.sorular.map((q) => ({ harf: q.harf, soru: q.soru, cevap: q.cevap, alt: q.alt || '', banka_id: q.banka_id, zor: !!q.zor, tamam: true })); metinYaz(); ciz();

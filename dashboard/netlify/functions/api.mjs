@@ -193,6 +193,13 @@ let sorulanOnbellek = null;
 const KART_FMT = { dogru_yanlis: { on: "dogru-yanlis", giris: "Doğru mu yanlış mı? Bakalım kaçını bileceksin!", soru: "Doğru mu, yanlış mı?" }, soz_kimin: { on: "soz-kimin", giris: "Bu söz kimin? Bakalım kaçını bileceksin!", soru: "Sence bu söz kimin?" } };
 const okunus = (x) => String(x || "").replace(/(\d+),(\d+)/g, "$1 virgül $2").replace(/(\d)\s*[-–]\s*(\d)/g, "$1 ile $2").replace(/(\d)\s*m'(\w+)/g, "$1 metre$2").replace(/\s*\(([^)]*)\)/g, ", $1").replace(/\s+/g, " ").trim();
 const IPC = ["kapali", "bas", "bas_orta", "ilk_kelime", "rastgele"];
+// 🎚 Ses hızı (panel %85–120, adım 5): Edge'de rate (ses_hizi), Gemini/kendi seste renderer atempo (ses_carpan, perde değişmez). %100 = script.json değişmez
+function hizUygula(sc, v) {
+  const h = Math.round(Number(v)); if (!Number.isFinite(h) || h === 100 || h < 85 || h > 120 || h % 5) return;
+  if (sc.ses_motoru === "edge") { const b = parseInt(sc.ses_hizi || "+0%", 10) || 0, r = Math.round((1 + b / 100) * (h / 100) * 100 - 100); sc.ses_hizi = (r >= 0 ? "+" : "") + r + "%"; }
+  else sc.ses_carpan = h / 100;
+  sc.ses_hiz = h;
+}
 async function kartOlustur(b) {
   const fmt = b.format, F = KART_FMT[fmt], tema = BK.temaN(b.tema), ses = ["ahmet", "emel", "gemini", "kendi"].includes(b.ses) ? b.ses : "ahmet", t = (x, m) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, m);
   const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => fmt === "dogru_yanlis"
@@ -220,6 +227,7 @@ async function kartOlustur(b) {
   const K = b.kapak && typeof b.kapak === "object" ? b.kapak : {};
   sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum: t(K.bolum, 20), renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: false, ...(APL[tema].includes(K.arka_plan) || (K.arka_plan === "ozel" && OZ) ? { arka_plan: K.arka_plan } : {}) };
   sc.aciklama = BK.aciklamaYap({ format: fmt, tema, n: Q.length, bolum: sc.kapak.bolum, kanca: sc.kapak.kanca, soranlar: Q.map((q) => q.soran).filter(Boolean) });
+  hizUygula(sc, b.ses_hiz);
   await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${fmt})`);
   await baslikYaz(slug, sc.baslik).catch(() => {});
   if (ses === "kendi") return { ok: true, slug, ses_bekliyor: true, satir: co ? 2 * Q.length + 2 : Q.length + 2 }; // Kendi sesim: ses yüklenince quiz_ses_yukle başlatır
@@ -762,6 +770,7 @@ export default async (req) => {
         if (ses === "emel") Object.assign(sc, { ses_modu: "satir", ses_motoru: "edge", ses: EDGE.emel, edge_voice: EDGE.emel, ses_hizi: "+15%", tempo: 1.1 });
         if (ses === "kendi") Object.assign(sc, { ses_modu: "kendi", tempo: 1.0 });
         if (ses === "gemini" && !sc.cevap_oku) Object.assign(sc, { ses_modu: "satir", ses_motoru: "gemini" }); // cevapsız ses satır satır olmalı (tek istek cevapları da okur)
+        hizUygula(sc, b.ses_hiz);
         await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${ses})`);
         await baslikYaz(slug, sc.baslik).catch(() => {});
         if (ses === "kendi") return json({ ok: true, slug, ses_bekliyor: true, satir: sc.sahneler.length });

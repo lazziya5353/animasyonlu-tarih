@@ -274,6 +274,47 @@ def soran_ciz(im, sor):
     while d.textlength(t, font=f) > 760 and f.size > 20: f = F("Montserrat-700", f.size - 2)
     d.text((CX, 1752), t, font=f, fill=(225, 210, 190), anchor="ms")
 
+SORAN_IKON = None
+def cevap_alt(q_y, ans, hint):
+    """center() cevap blogunun (cevap + alt bilgi) alt kenari, cizmeden olculur (soru yazisi q_y'de bitiyor).
+    center() ile AYNI yerlesim kurallari; cevap henuz gorunmezken de konum sabit kalsin diye kullanilir."""
+    d = ImageDraw.Draw(Image.new("RGBA", (8, 8))); top = max(q_y + 20, 1060 - 10); yy = 10
+    for sz in range(84, 25, -2):
+        f = F("Cinzel-700", sz)
+        if d.textlength(ans, font=f) <= safe_w(top + yy, top + yy + sz): break
+    yy += int(f.size*1.18)
+    if hint:
+        ht = f"•  {hint}  •"; yy += 18
+        for sz in range(34, 21, -2):
+            hf = F("Montserrat-900", sz); hl = [ht] if d.textlength(ht, font=hf) <= safe_w(top + yy, top + yy + sz) else wrap(d, hint, hf, safe_w(top + yy, top + yy + int(sz*2.4)))
+            if len(hl) <= 2 and all(d.textlength(l, font=hf) <= safe_w(top + yy + i*int(sz*1.25), top + yy + (i+1)*int(sz*1.25)) for i, l in enumerate(hl)): break
+        yy += len(hl)*int(hf.size*1.25)
+    return top + yy
+
+def soran_halka(im, sor, alt, min_y=0):
+    """Halkanin ICINDE, cevap yazisinin hemen ALTINDA '🙋 @ad' (soru ekrandayken + cevapta). Halkanin kirisine sigana kadar
+    kuculur (34 -> 20 px), yine sigmazsa '…' ile kisalir; yer yoksa (cevap blogu halkanin dibine kadar iniyorsa) hic cizilmez."""
+    global SORAN_IKON
+    if SORAN_IKON is None: SORAN_IKON = Image.open(R + "emoji_soran.png").convert("RGBA")
+    t = str(sor).strip(); t = t if t.startswith("@") else "@" + t
+    d = ImageDraw.Draw(im); y0 = max(int(alt) + 14, min_y); dib = CY + SAFE_R - 26
+    for s in range(34, 19, -2):
+        if y0 + s*1.15 > dib: continue
+        f = F("Montserrat-700", s); iw = int(s*1.15); mw = safe_w(y0, y0 + int(s*1.15)) - 16
+        if iw + s*0.3 + d.textlength(t, font=f) <= mw: break
+    else:
+        s = 20; f = F("Montserrat-700", s); iw = int(s*1.15)
+        if y0 + s*1.15 > dib: return None
+        mw = safe_w(y0, y0 + int(s*1.15)) - 16
+        while len(t) > 2 and iw + s*0.3 + d.textlength(t + "…", font=f) > mw: t = t[:-1]
+        t += "…"
+    tw = d.textlength(t, font=f); x0 = CX - (iw + s*0.3 + tw)/2
+    ik = SORAN_IKON.resize((iw, int(iw*SORAN_IKON.height/SORAN_IKON.width)), Image.LANCZOS)
+    im.paste(ik, (int(x0), y0 + (int(s*1.15) - ik.height)//2), ik)
+    d.text((x0 + iw + s*0.3, y0 + int(s*1.15)//2), t, font=f, fill=(225, 210, 190), anchor="lm")
+    return (int(x0), y0, int(x0 + iw + s*0.3 + tw) + 1, y0 + int(s*1.15))
+
+QSON = [875]   # son center() cagrisinda soru yazisinin bittigi y (soran_halka konumu icin)
 def center(im, k, n, q, ans, hint, a_alpha, a_scale, q_anim=None, rot=0.0, glow=0.0):
     """q_anim = (mod, p): soru yazisi animasyonu (daktilo/kelime/kayma, p 0..1; yerlesim TAM metne gore, kayma yok).
     rot: cevap donusu (derece, saat yonu +; pivot (CX, top+60)); glow: cevap parlamasi (0..1). Hepsi 0 = eski gorunum."""
@@ -302,6 +343,7 @@ def center(im, k, n, q, ans, hint, a_alpha, a_scale, q_anim=None, rot=0.0, glow=
             elif mod == "kayma": da.text((CX, y + dy), l, font=f, fill=(255, 255, 255, int(255*min(1, qp/0.6))), anchor="mt")
             else: d.text((CX, y), l, font=f, fill=WHITE, anchor="mt")
             b = d.textbbox((CX, y), l, font=f, anchor="mt"); KUTU.append(b); y += int(f.size*1.3)
+    QSON[0] = y
     if ans and a_alpha > 0:
         lay = Image.new("RGBA", (W, 620), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
         top = max(y + 20, 1060 - 10) if len(q or "") else 1000
@@ -430,6 +472,7 @@ def main():
         bek = 2*n + 2 if CO else n + 2
         if len(SEG) != bek: sys.exit(f"HATA: segmentler.json {len(SEG)} satır içeriyor, {bek} olmalı (giriş + {n} soru{'/cevap' if CO else ''} + kapanış)")
         a.tempo = float(SJ.get("tempo") or 1.12)
+    if SJ.get("ses_carpan"): a.tempo = a.tempo*min(1.2, max(0.85, float(SJ["ses_carpan"])))   # panel "Ses hızı" (Gemini/kendi ses): atempo, perde degismez
     a.pause = float(SJ.get("dusunme") or a.pause); a.hold = float(SJ.get("bekleme") or a.hold)
     # --- sesi sessizliklerle 2n+2 parcaya bol
     SR = 48000
@@ -549,6 +592,7 @@ def main():
     # hirsizliga karsi filigran: orta alanda yavasca gezinen yari saydam (~30% beyaz) "@animasyon.tarih"
     WMf = F("Montserrat-900", 44); wb = WMf.getbbox(TEMA["hesap"])
     WM = Image.new("RGBA", (wb[2]+8, wb[3]+8), (0, 0, 0, 0)); ImageDraw.Draw(WM).text((4, 4), TEMA["hesap"], font=WMf, fill=(255, 255, 255, 43))
+    SORAN_ALT = {}
     kutular = {}   # kart -> cevap tam gorunurken metin kutulari + filigran kutusu
     for fi in range(int(dur*FPS)):
         t = fi / FPS
@@ -595,7 +639,10 @@ def main():
                 fd.text((CX, yb + 2), "ZOR SORU", font=ff, fill=(255, 240, 215, int(255*fa)), anchor="mm")
                 im = im.convert("RGBA"); im.alpha_composite(fl); im = im.convert("RGB")
             sor = SJ["sahneler"][1+2*cur].get("soran")
-            if sor: soran_ciz(im, sor)  # soruyu oneren: altta kucuk satir (filigran/alt bilgiyle cakismaz; onizleme.mjs soranCiz ayni)
+            if sor:  # soruyu oneren: halkanin icinde, cevabin altinda "🙋 @ad" (onizleme.mjs soranHalka ayni); soru yoksa hic cizilmez
+                sk = (cur, QSON[0])
+                if sk not in SORAN_ALT: SORAN_ALT[sk] = cevap_alt(QSON[0], Q[cur][2], up(HINT.get(Q[cur][0], "")))
+                soran_halka(im, sor, SORAN_ALT[sk], 1285 if SJ.get("geri_sayim", False) else 0)
             al = min(1, (t - qs)/0.25, max(0, (gone - t)/0.25))
             if al < 1: im = Image.blend(bg, im, al)
         acik = ev[0][0] <= t < outro and t >= ev[cur][2]

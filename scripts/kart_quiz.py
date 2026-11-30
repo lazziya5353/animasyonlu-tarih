@@ -138,7 +138,9 @@ def ana(fmt_beklenen=None):
     SEG = json.load(open(SEGY))["segmentler"]; CO = SJ.get("cevap_oku", True) is not False
     bek = 2*n + 2 if CO else n + 2
     if len(SEG) != bek: sys.exit(f"HATA: segmentler.json {len(SEG)} satır, {bek} olmalı")
-    tempo = float(SJ.get("tempo") or 1.12); pause = float(SJ.get("dusunme") or 3); hold = float(SJ.get("bekleme") or 0.5)
+    tempo = float(SJ.get("tempo") or 1.12)
+    if SJ.get("ses_carpan"): tempo = tempo*min(1.2, max(0.85, float(SJ["ses_carpan"])))   # panel "Ses hızı" (Gemini/kendi ses)
+    pause = float(SJ.get("dusunme") or 3); hold = float(SJ.get("bekleme") or 0.5)
     SR = 48000
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", a.wav, "-af", f"atempo={tempo}", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     au = np.frombuffer(raw, np.float32); segs = []
