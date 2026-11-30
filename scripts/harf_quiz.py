@@ -292,27 +292,38 @@ def cevap_alt(q_y, ans, hint):
     return top + yy
 
 def soran_halka(im, sor, alt, min_y=0):
-    """Halkanin ICINDE, cevap yazisinin hemen ALTINDA '🙋 @ad' (soru ekrandayken + cevapta). Halkanin kirisine sigana kadar
-    kuculur (34 -> 20 px), yine sigmazsa '…' ile kisalir; yer yoksa (cevap blogu halkanin dibine kadar iniyorsa) hic cizilmez."""
+    """Halkanin ICINDE, cevap yazisinin hemen ALTINDA '🙋 Soran: @ad' (soru ekrandayken + cevapta). Tek satir >=26 px sigarsa
+    tek satir (34 -> 26); sigmazsa iki satir: ustte kucuk '🙋 Soran:', altta '@ad' (34 -> 20 px, yine sigmazsa '…').
+    Yer yoksa (cevap blogu halkanin dibine kadar iniyorsa) hic cizilmez. Konum sabit (alt onceden hesaplanir)."""
     global SORAN_IKON
     if SORAN_IKON is None: SORAN_IKON = Image.open(R + "emoji_soran.png").convert("RGBA")
     t = str(sor).strip(); t = t if t.startswith("@") else "@" + t
-    d = ImageDraw.Draw(im); y0 = max(int(alt) + 14, min_y); dib = CY + SAFE_R - 26
-    for s in range(34, 19, -2):
+    d = ImageDraw.Draw(im); y0 = max(int(alt) + 14, min_y); dib = CY + SAFE_R - 26; RENK = (225, 210, 190)
+    def ikonlu(y, s, metin):  # ikon + metin, ortali; kutu dondurur
+        f = F("Montserrat-700", s); iw = int(s*1.15); tw = d.textlength(metin, font=f); x0 = CX - (iw + s*0.3 + tw)/2
+        ik = SORAN_IKON.resize((iw, int(iw*SORAN_IKON.height/SORAN_IKON.width)), Image.LANCZOS)
+        im.paste(ik, (int(x0), y + (int(s*1.15) - ik.height)//2), ik)
+        d.text((x0 + iw + s*0.3, y + int(s*1.15)//2), metin, font=f, fill=RENK, anchor="lm")
+        return (int(x0), y, int(x0 + iw + s*0.3 + tw) + 1, y + int(s*1.15))
+    tek = "Soran: " + t
+    for s in range(34, 25, -2):  # tek satir
         if y0 + s*1.15 > dib: continue
-        f = F("Montserrat-700", s); iw = int(s*1.15); mw = safe_w(y0, y0 + int(s*1.15)) - 16
-        if iw + s*0.3 + d.textlength(t, font=f) <= mw: break
-    else:
-        s = 20; f = F("Montserrat-700", s); iw = int(s*1.15)
-        if y0 + s*1.15 > dib: return None
         mw = safe_w(y0, y0 + int(s*1.15)) - 16
-        while len(t) > 2 and iw + s*0.3 + d.textlength(t + "…", font=f) > mw: t = t[:-1]
+        if int(s*1.15) + s*0.3 + d.textlength(tek, font=F("Montserrat-700", s)) <= mw: return ikonlu(y0, s, tek)
+    for s in range(34, 19, -2):  # iki satir: ust 'Soran:' (kucuk), alt '@ad'
+        s1 = max(20, int(round(s*0.75))); h1 = int(s1*1.15); y1 = y0 + h1
+        if y1 + s*1.15 > dib: continue
+        mw = safe_w(y1, y1 + int(s*1.15)) - 16
+        if d.textlength(t, font=F("Montserrat-700", s)) <= mw: break
+    else:
+        s = 20; s1 = 20; h1 = int(s1*1.15); y1 = y0 + h1
+        if y1 + s*1.15 > dib: return None
+        f = F("Montserrat-700", s); mw = safe_w(y1, y1 + int(s*1.15)) - 16
+        while len(t) > 2 and d.textlength(t + "…", font=f) > mw: t = t[:-1]
         t += "…"
-    tw = d.textlength(t, font=f); x0 = CX - (iw + s*0.3 + tw)/2
-    ik = SORAN_IKON.resize((iw, int(iw*SORAN_IKON.height/SORAN_IKON.width)), Image.LANCZOS)
-    im.paste(ik, (int(x0), y0 + (int(s*1.15) - ik.height)//2), ik)
-    d.text((x0 + iw + s*0.3, y0 + int(s*1.15)//2), t, font=f, fill=(225, 210, 190), anchor="lm")
-    return (int(x0), y0, int(x0 + iw + s*0.3 + tw) + 1, y0 + int(s*1.15))
+    k1 = ikonlu(y0, s1, "Soran:")
+    f = F("Montserrat-700", s); d.text((CX, y1 + int(s*1.15)//2), t, font=f, fill=RENK, anchor="mm"); tw = d.textlength(t, font=f)
+    return (min(k1[0], int(CX - tw/2)), y0, max(k1[2], int(CX + tw/2) + 1), y1 + int(s*1.15))
 
 QSON = [875]   # son center() cagrisinda soru yazisinin bittigi y (soran_halka konumu icin)
 def center(im, k, n, q, ans, hint, a_alpha, a_scale, q_anim=None, rot=0.0, glow=0.0):
@@ -639,7 +650,7 @@ def main():
                 fd.text((CX, yb + 2), "ZOR SORU", font=ff, fill=(255, 240, 215, int(255*fa)), anchor="mm")
                 im = im.convert("RGBA"); im.alpha_composite(fl); im = im.convert("RGB")
             sor = SJ["sahneler"][1+2*cur].get("soran")
-            if sor:  # soruyu oneren: halkanin icinde, cevabin altinda "🙋 @ad" (onizleme.mjs soranHalka ayni); soru yoksa hic cizilmez
+            if sor:  # soruyu oneren: halkanin icinde, cevabin altinda "🙋 Soran: @ad" (onizleme.mjs soranHalka ayni); soru yoksa hic cizilmez
                 sk = (cur, QSON[0])
                 if sk not in SORAN_ALT: SORAN_ALT[sk] = cevap_alt(QSON[0], Q[cur][2], up(HINT.get(Q[cur][0], "")))
                 soran_halka(im, sor, SORAN_ALT[sk], 1285 if SJ.get("geri_sayim", False) else 0)

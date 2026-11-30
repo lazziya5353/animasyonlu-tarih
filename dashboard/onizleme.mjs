@@ -239,10 +239,16 @@ function cevapAlt(ctx, qY, ans, hint) {
 }
 export function soranHalka(ctx, sor, alt, minY = 0) {
   let t = String(sor).trim(); if (!t.startsWith('@')) t = '@' + t;
-  const y0 = Math.max(Math.round(alt) + 14, minY), dib = CY + SAFE_R - 26; let s = 34, ok = false;
-  for (s = 34; s > 19; s -= 2) { if (y0 + s * 1.15 > dib) continue; const mw = safeW(y0, y0 + Math.floor(s * 1.15)) - 16; if (s * 1.45 + olc(ctx, t, 'M7', s) <= mw) { ok = true; break; } }
-  if (!ok) { s = 20; if (y0 + s * 1.15 > dib) return; const mw = safeW(y0, y0 + Math.floor(s * 1.15)) - 16; while (t.length > 2 && s * 1.45 + olc(ctx, t + '…', 'M7', s) > mw) t = t.slice(0, -1); t += '…'; }
-  yaz(ctx, '🙋 ' + t, CX, y0 + Math.floor(s * 1.15) / 2, 'M7', s, 'rgb(225,210,190)', 'mm');
+  const y0 = Math.max(Math.round(alt) + 14, minY), dib = CY + SAFE_R - 26, R = 'rgb(225,210,190)', tek = 'Soran: ' + t;
+  for (let s = 34; s > 25; s -= 2) { if (y0 + s * 1.15 > dib) continue; const mw = safeW(y0, y0 + Math.floor(s * 1.15)) - 16;
+    if (s * 1.45 + olc(ctx, tek, 'M7', s) <= mw) { yaz(ctx, '🙋 ' + tek, CX, y0 + Math.floor(s * 1.15) / 2, 'M7', s, R, 'mm'); return; } }
+  let s = 34, s1 = 26, y1 = 0, ok = false;
+  for (s = 34; s > 19; s -= 2) { s1 = Math.max(20, Math.round(s * 0.75)); y1 = y0 + Math.floor(s1 * 1.15); if (y1 + s * 1.15 > dib) continue;
+    if (olc(ctx, t, 'M7', s) <= safeW(y1, y1 + Math.floor(s * 1.15)) - 16) { ok = true; break; } }
+  if (!ok) { s = 20; s1 = 20; y1 = y0 + Math.floor(s1 * 1.15); if (y1 + s * 1.15 > dib) return; const mw = safeW(y1, y1 + Math.floor(s * 1.15)) - 16;
+    while (t.length > 2 && olc(ctx, t + '…', 'M7', s) > mw) t = t.slice(0, -1); t += '…'; }
+  yaz(ctx, '🙋 Soran:', CX, y0 + Math.floor(s1 * 1.15) / 2, 'M7', s1, R, 'mm');
+  yaz(ctx, t, CX, y1 + Math.floor(s * 1.15) / 2, 'M7', s, R, 'mm');
 }
 let QSON = 875;
 // ───────── tek kare: o = {tema, apl, ef:{parilti,harf_pop,parcacik,baslik_giris}, Q:[{harf,soru,cevap,alt}], ev:[[qs,qe,as,ae,gone]], letters, outro, wm} ─────────
