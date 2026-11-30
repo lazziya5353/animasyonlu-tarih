@@ -382,8 +382,8 @@ async function openProject(slug, gecmisten) {
     ${sc.sahneler.map((s, i) => `<div class="flex" style="align-items:center"><span class="mut">${i + 1}</span><button data-copy="${esc(s.prompt_tam)}">${esc(s.big || "Sahne")} promptunu kopyala</button></div>`).join("")}</details>`;
   const hasVoice = P.dosyalar.includes("ses.wav");
   h += `<h2>Ses</h2><div class="card">${hasVoice ? `<audio id="aud" controls style="width:100%"></audio>` : `<span class="mut">Ses yok.</span>`}<div class="flex"><label class="btn">Ses yükle (.wav)<input type="file" accept="audio/wav" id="up-ses" hidden></label></div></div>`;
-  h += `<h2>Video</h2><div class="card">${P.video ? `<video id="vid" controls playsinline></video><div class="mut" style="margin-top:8px">${(P.video.boyut / 1e6).toFixed(1)} MB · ${ago(P.video.zaman)}</div>` : `<span class="mut">Henüz video yok.</span>`}
-    <div class="flex"><button id="filtre" title="Kahverengi ton, kararan kenarlar ve kumlanma">${P.project?.sade ? "Film filtresi: kapalı" : "Film filtresi: açık"}</button><button class="gold" id="render">${P.video ? "Videoyu yeniden üret" : "Videoyu üret"}</button>${P.video ? `<button id="dl">İndir</button>` : ""}</div></div>`;
+  h += `<h2>Video</h2><div class="card">${P.video ? `<video id="vid" controls playsinline preload="metadata"></video><div class="mut" style="margin-top:8px">${(P.video.boyut / 1e6).toFixed(1)} MB · ${ago(P.video.zaman)}</div>` : `<span class="mut">Henüz video yok.</span>`}
+    <div class="flex"><button id="filtre" title="Kahverengi ton, kararan kenarlar ve kumlanma">${P.project?.sade ? "Film filtresi: kapalı" : "Film filtresi: açık"}</button><button class="gold" id="render">${P.video ? "Videoyu yeniden üret" : "Videoyu üret"}</button>${P.video ? `<button id="dl">⬇️ İndir</button>` : ""}</div></div>`;
   if (sc) h += paylasimKart(P, sc);
   h += `<h2>Sil</h2><div class="card sil"><div class="mut" style="font-size:12.5px;margin-bottom:8px">Silinen geri gelmez. Instagram'da paylaşılmış gönderiye dokunmaz, onu Instagram'dan silmen gerekir.</div>
     <div class="flex">${P.video ? `<button class="silb" data-sil="video">🗑 Sadece videoyu sil</button>` : ""}<button class="silb kirmizi" data-sil="hepsi">🗑 Projeyi tamamen sil</button></div></div>`;
@@ -438,12 +438,10 @@ async function openProject(slug, gecmisten) {
   if ($("#rekontrol")) $("#rekontrol").onclick = () => guvenli(() => api("run", { agent: "kontrol", inputs: { slug, asama: "hepsi" } }), "Kontrolcüler çalışıyor (~2 dk)");
   d.querySelectorAll("[data-kk]").forEach(async (b) => { const u = await fileUrl(`projects/${slug}/kontrol/kareler.jpg`); if (u) { b.src = u; b.onclick = () => window.open(u); } });
   if (P.video) {
-    const u = DEMO ? "../demo.mp4" : (await api("video_url", { id: P.video.id })).url; $("#vid").src = u;
-    // imzalı adres birkaç dakikada eskir: indirirken her seferinde yenisini al
-    $("#dl").onclick = async () => {
-      try { const r = DEMO ? { url: u } : await api("video_url", { id: P.video.id }); if (!r.url) throw 0; location.href = r.url; }
-      catch { toast("Video adresi alınamadı, sayfayı yenileyip tekrar dene"); }
-    };
+    // iPhone Safari için /api/video akışı (video/mp4 + Range); indirme aynı uçtan güzel dosya adıyla
+    const u = DEMO ? "../demo.mp4" : `/api/video?id=${encodeURIComponent(P.video.id)}`; $("#vid").src = u;
+    const ad = "Tarih_" + (String(slug).replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 60) || "Video") + ".mp4";
+    $("#dl").onclick = () => { const l = document.createElement("a"); l.href = DEMO ? u : `${u}&indir=${encodeURIComponent(ad)}`; l.download = ad; document.body.append(l); l.click(); l.remove(); };
   }
   if (sc) baglaPaylasim(slug, P, sc);
 }

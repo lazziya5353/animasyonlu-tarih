@@ -24,7 +24,7 @@ function quizSekmeHtml(tema) {
 }
 const qcss = `.qt-kart{display:flex;gap:10px;padding:8px 0;border-top:1px solid #fff1}.qt-kart img,.qt-yok{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;flex:none;background:#0004;display:grid;place-items:center}
 .qt-govde{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.qt-govde b{font-size:14px;overflow-wrap:anywhere}.qt-roz{align-self:flex-start;color:#000;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px}
-.qt-bar{height:5px;background:#fff2;border-radius:3px;overflow:hidden}.qt-bar i{display:block;height:100%;background:var(--gold)}.qt-btn{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.qt-btn .btn{text-decoration:none;font-size:13px;padding:6px 10px}
+.qt-bar{height:5px;background:#fff2;border-radius:3px;overflow:hidden}.qt-bar i{display:block;height:100%;background:var(--gold)}.qt-btn{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.qt-btn .btn{text-decoration:none;font-size:13px;padding:6px 10px;min-height:40px;display:inline-flex;align-items:center}.qt-btn button{min-height:40px}
 .qt-kart{cursor:pointer}.qt-modal{position:fixed;inset:0;background:#000d;z-index:999;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}.qt-modal>div{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto}
 .qt-modal video{max-height:70vh;width:100%;border-radius:10px;background:#000}.qt-ust{display:flex;justify-content:space-between;align-items:center;gap:8px}.qt-ust b{overflow-wrap:anywhere}
 .qt-kutu{background:#0006;border:1px solid #fff2;border-radius:12px;padding:10px}.qt-kutu h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -232,7 +232,7 @@ async function qTum() {
       const d = qTumDurum(q), r = q.run || {}; calisan ||= d === "sira" || d === "uret";
       const [ad, renk] = ROZ[d], ust = d === "uret" && r.adim ? `${ad} · ${esc(r.adim)}` : ad;
       const ilerleme = d === "uret" && r.adim_top ? `<div class="qt-bar"><i style="width:${Math.round((100 * (r.adim_no || 0)) / r.adim_top)}%"></i></div><small class="mut">Adım ${r.adim_no || 0} / ${r.adim_top}</small>` : "";
-      const alt = d === "hazir" ? `<div class="qt-btn"><button class="ghost" data-qtizle="${esc(q.mp4)}">▶ İzle</button><a class="ghost btn" href="${esc(q.mp4)}" download>⬇ İndir (video)</a>${q.kapak ? `<a class="ghost btn" href="${esc(q.kapak)}" download>⬇ Kapak</a>` : ""}</div>`
+      const alt = d === "hazir" ? `<div class="qt-btn"><button class="ghost" data-qtizle="${esc(q.mp4)}">▶ İzle</button><a class="ghost btn" href="${esc(qVid(q.mp4, qDosya(q)))}" download="${esc(qDosya(q))}">⬇️ İndir</a>${q.kapak ? `<a class="ghost btn" href="${esc(q.kapak)}" download>⬇ Kapak</a>` : ""}</div>`
         : d === "hata" ? `<div class="qs-err">${esc(r.hata_adim ? r.hata_adim + ": " : "")}${(r.hata || []).map(esc).join(" · ") || "bilinmeyen hata"}</div><div class="qt-btn">${r.url ? `<a class="ghost btn" href="${esc(r.url)}" target="_blank" rel="noopener">GitHub'da aç</a>` : ""}<button class="ghost" data-qttekrar="${esc(q.slug)}">↻ Tekrar dene</button></div>` : "";
       return `<div class="qt-kart" data-qtslug="${esc(q.slug)}">${q.kapak ? `<img loading="lazy" src="${esc(q.kapak)}" alt="">` : `<div class="qt-yok">🧩</div>`}<div class="qt-govde"><b>${esc(q.baslik)}</b>
         <small class="mut">${esc(q.format_ad)}${q.soru ? ` · ${q.soru} soru` : ""} · ${qGecen(r.updated || q.zaman)}</small>
@@ -263,13 +263,17 @@ function qVarsayilan(q) { // kural tabanlı, ücretsiz: slug numarasına göre �
   return { aciklama: `${G[no % G.length]}\n\n${birim}. ${O[no % O.length]}\n${S[no % S.length]}\n\nBir sonraki quiz ne olsun? 👇`, hashtagler: spor ? "#spor #sporquiz #soru #keşfetteyiz #sorucevap #keşfet" : "#soru #keşfetteyiz #tarih #sorucevap #keşfet", sabit_yorum: QSABIT };
 }
 async function qKopyala(t) { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); } toast("Kopyalandı ✓"); }
+// iPhone Safari GitHub release adresini (octet-stream) oynatmaz: /api/video akışı (video/mp4 + Range) kullanılır
+const qVid = (u, ad) => { const m = /\/releases\/download\/([A-Za-z0-9._-]+)\/video\.mp4$/.exec(u || ""); return m ? `/api/video?tag=${encodeURIComponent(m[1])}${ad ? "&indir=" + encodeURIComponent(ad) : ""}` : u; };
+const qAsc = (x) => String(x || "").replace(/ğ/g, "g").replace(/Ğ/g, "G").replace(/ü/g, "u").replace(/Ü/g, "U").replace(/ş/g, "s").replace(/Ş/g, "S").replace(/ı/g, "i").replace(/İ/g, "I").replace(/ö/g, "o").replace(/Ö/g, "O").replace(/ç/g, "c").replace(/Ç/g, "C").normalize("NFD").replace(/[^A-Za-z0-9_]/g, "");
+const qDosya = (q) => { const on = qAsc(({ spor: "Spor", astro: "Astroloji" })[q.tema] || "Tarih") + (({ dogru_yanlis: "_DogruYanlis", soz_kimin: "_SozKimin" })[q.format] || ""), b = String(q.bolum || "").match(/\d+/)?.[0], n = String(q.slug || "").match(/(\d+)\D*$/)?.[1]; return (b ? `${on}_${b}_Bolum` : n ? `${on}_Video_${n}` : on) + ".mp4"; };
 function qDetay(q) {
   const v = qVarsayilan(q), D = { aciklama: q.aciklama || v.aciklama, hashtagler: q.hashtagler || v.hashtagler, sabit_yorum: q.sabit_yorum || v.sabit_yorum };
   const kutu = (k, b, sat) => `<div class="qt-kutu"><h4>${b}<button class="ghost" data-qkop="${k}">📋 Kopyala</button></h4><pre data-qgos="${k}"></pre><textarea data-qdz="${k}" rows="${sat}" hidden></textarea></div>`;
   const m = document.createElement("div"); m.className = "qt-modal";
   m.innerHTML = `<div><div class="qt-ust"><b>${esc(q.baslik)}</b><button class="ghost" data-kapat>✕ Kapat</button></div>
-    ${q.mp4 ? `<video src="${esc(q.mp4)}" controls autoplay playsinline ${q.kapak ? `poster="${esc(q.kapak)}"` : ""}></video>` : `<div class="mut">Video henüz hazır değil</div>`}
-    <div class="qt-kapak">${q.kapak ? `<img src="${esc(q.kapak)}" alt="Kapak">` : ""}<div class="qt-btn">${q.mp4 ? `<a class="ghost btn" href="${esc(q.mp4)}" download>⬇ Video</a>` : ""}${q.kapak ? `<a class="ghost btn" href="${esc(q.kapak)}" download>⬇ Kapak</a>` : ""}</div></div>
+    ${q.mp4 ? `<video src="${esc(qVid(q.mp4))}" controls autoplay playsinline preload="metadata" ${q.kapak ? `poster="${esc(q.kapak)}"` : ""}></video>` : `<div class="mut">Video henüz hazır değil</div>`}
+    <div class="qt-kapak">${q.kapak ? `<img src="${esc(q.kapak)}" alt="Kapak">` : ""}<div class="qt-btn">${q.mp4 ? `<a class="ghost btn" href="${esc(qVid(q.mp4, qDosya(q)))}" download="${esc(qDosya(q))}">⬇️ İndir</a>` : ""}${q.kapak ? `<a class="ghost btn" href="${esc(q.kapak)}" download>⬇ Kapak</a>` : ""}</div></div>
     ${!q.aciklama ? `<small class="mut">Hazır şablon öneri gösteriliyor — düzenleyip kaydedebilirsin.</small>` : ""}
     ${kutu("aciklama", "Açıklama", 9)}${kutu("hashtagler", "Hashtagler", 3)}${kutu("sabit_yorum", "Sabit yorum önerisi", 2)}
     <div class="qs-err" data-qderr></div>
@@ -300,7 +304,7 @@ async function qIsler(kok) {
       else { bekleyen ||= r.durum === "calisiyor" || r.durum === "bekliyor"; sd.innerHTML = `${{ calisiyor: "üretiliyor…", bekliyor: "sırada…", hata: "❌ hata", bitti: "yükleniyor…" }[r.durum] || r.durum}${r.url ? ` · <a href="${esc(r.url)}" target="_blank" rel="noopener">kayıt</a>` : ""}`; }
     } catch {}
   }
-  d.querySelectorAll("[data-qv]").forEach((b) => (b.onclick = async () => { const r = await api("video_url", { id: b.dataset.qv }); window.open(r.url, "_blank"); }));
+  d.querySelectorAll("[data-qv]").forEach((b) => (b.onclick = async () => { window.open(`/api/video?id=${encodeURIComponent(b.dataset.qv)}`, "_blank"); }));
   clearTimeout(qZaman); if (bekleyen) qZaman = setTimeout(() => document.querySelectorAll("[data-qs]").forEach(qIsler), 45000);
 }
 

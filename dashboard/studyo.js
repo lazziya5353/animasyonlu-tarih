@@ -311,7 +311,7 @@ async function kur(ilk) {
     if ((P.gorseller || []).includes(ad)) fileUrl(`projects/${SLUG}/${s.image}`).then((u) => { if (u) { d.style.backgroundImage = `url("${u}")`; document.querySelectorAll(`.c-gorsel[data-sahne="${i + 1}"]`).forEach((c) => (c.innerHTML = `<img src="${u}">`)); if (i === cur && !P.video) $("#still").src = u; } });
   }
   hepsiniCiz(); dalga(); sahneSec(0); anaGuncelle(0); asamaBaslangic();
-  if (P.video && !DEMO) { const r = await api("video_url", { id: P.video.id }); $("#v").src = r.url; $("#v").classList.remove("hide"); $("#still").classList.add("hide"); }
+  if (P.video && !DEMO) { $("#v").src = `/api/video?id=${encodeURIComponent(P.video.id)}`; $("#v").classList.remove("hide"); $("#still").classList.add("hide"); }
   else { $("#v").classList.add("hide"); if ((P.dosyalar || []).includes("ses.wav")) fileUrl(`projects/${SLUG}/ses.wav`).then((u) => { if (u) sesEl = new Audio(u); }); }
   if (ilk && !DEMO) {
     const r = await api("olaylar", { slug: SLUG, den: 0 }).catch(() => ({ olaylar: [] }));

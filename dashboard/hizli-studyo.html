@@ -89,7 +89,7 @@
   #kendi-kutu .yukle-b input { display: block; margin: 8px auto 0; }
   #kendi-kutu .ses-yardim summary { font-size: 15px; font-weight: 700; cursor: pointer; padding: 8px 0; }
   .ds-video { width: 100%; max-height: 520px; border-radius: 12px; background: #000; display: block; margin-bottom: 8px; }
-  .ds-satir { display: flex; gap: 8px; } .ds-satir .indir { flex: 1; } .indir.ikincil { background: var(--v2); color: var(--yazi); }
+  .ds-satir { display: flex; flex-wrap: wrap; gap: 8px; } .ds-satir .indir { min-height: 44px; min-width: 0; } .ds-satir .indir { flex: 1; } .indir.ikincil { background: var(--v2); color: var(--yazi); }
   .ds-kutu { margin-top: 10px; padding: 10px; border: 1px solid var(--cizgi); border-radius: 12px; background: #ffffff06; }
   .ds-kp { display: grid; grid-template-columns: 1fr 1fr 120px; gap: 6px; margin: 6px 0; } .ds-kp label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--mut); min-width: 0; } .ds-kp input { width: 100%; box-sizing: border-box; margin: 0; }
   @media (max-width: 520px) { .ds-kp { grid-template-columns: 1fr; } }
@@ -865,7 +865,7 @@ function sonucGoster(d) {
   const uy = (d.uyarilar || []).map((x) => { const h = BK.uyariHarf(x), z = h && Z[h]; return `<li>${esc(x)}${z ? ` <button type="button" class="kucuk" data-dinle="${z.soru}" title="${h} harfi · ${sn(z.soru)}${z.tahmini ? ' (tahmini)' : ''}">▶ dinle</button>` : ''}</li>`; }).join('');
   const yorumBaslik = d.soranlar?.some((o) => o.soran && o.soran !== 'anonim') ? '📌 Yoruma sabitlenecek mesaj <small class="mut">(soru önerenlere teşekkür)</small>' : '📌 Yoruma sabitlenecek mesaj <small class="mut">(bu videoda soru öneren yok: genel etkileşim)</small>';
   $('sonuc').innerHTML = `
-    <video id="ds-video" class="ds-video" src="${esc(d.mp4)}" controls playsinline preload="metadata"></video>
+    <video id="ds-video" class="ds-video" src="/api/video?tag=${encodeURIComponent('video-' + d.slug)}" ${d.kapak ? `poster="${esc(d.kapak)}"` : ''} controls playsinline preload="metadata"></video>
     <div class="ds-satir"><a class="indir" id="ds-vid-indir" href="${esc(d.mp4)}" target="_blank" rel="noopener">⬇️ Videoyu indir</a>
       ${d.kapak ? `<a class="indir ikincil" id="ds-kp-indir" href="${esc(d.kapak)}" target="_blank" rel="noopener">🖼️ Kapağı indir</a>` : ''}</div>
     <button type="button" class="btn2" id="ds-zip">⬇️ Hepsini indir (zip: video, kapak, açıklama, yorum)</button><div class="mut" id="ds-zip-m"></div>
