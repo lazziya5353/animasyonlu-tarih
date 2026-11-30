@@ -1,0 +1,236 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir spor sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.46
+  },
+  {
+   "satir": "A harfi. Rıza Çalımbay'ın lakabı nedir?",
+   "bas": 2.71,
+   "bit": 5.25
+  },
+  {
+   "satir": "ATOM KARINCA.",
+   "bas": 5.5,
+   "bit": 6.38
+  },
+  {
+   "satir": "B harfi. Beşiktaş bin dokuz yüz üçte hangi adla kuruldu?",
+   "bas": 6.63,
+   "bit": 9.95
+  },
+  {
+   "satir": "BEREKET.",
+   "bas": 10.2,
+   "bit": 10.81
+  },
+  {
+   "satir": "C harfi. Beşiktaş'tan Everton'a giden milli golcü kim?",
+   "bas": 11.06,
+   "bit": 14.43
+  },
+  {
+   "satir": "CENK TOSUN.",
+   "bas": 14.68,
+   "bit": 15.42
+  },
+  {
+   "satir": "Ç harfi. Beşiktaş'ın efsane taraftar grubu hangisi?",
+   "bas": 15.67,
+   "bit": 19.0
+  },
+  {
+   "satir": "ÇARŞI.",
+   "bas": 19.25,
+   "bit": 19.83
+  },
+  {
+   "satir": "D harfi. Beşiktaş'ın stadı hangi mevkide?",
+   "bas": 20.08,
+   "bit": 22.86
+  },
+  {
+   "satir": "DOLMABAHÇE.",
+   "bas": 23.11,
+   "bit": 23.89
+  },
+  {
+   "satir": "E harfi. iki bin dokuz çifte kupada Beşiktaş'ın Alman orta sahası kim?",
+   "bas": 24.14,
+   "bit": 27.92
+  },
+  {
+   "satir": "ERNST.",
+   "bas": 28.17,
+   "bit": 28.67
+  },
+  {
+   "satir": "F harfi. Metin, Ali ve. Üçüncü isim kim?",
+   "bas": 28.92,
+   "bit": 31.95
+  },
+  {
+   "satir": "FEYYAZ.",
+   "bas": 32.2,
+   "bit": 32.75
+  },
+  {
+   "satir": "G harfi. Beşiktaş'a üst üste üç şampiyonluk yaşatan İngiliz hoca kim?",
+   "bas": 33.0,
+   "bit": 37.13
+  },
+  {
+   "satir": "GORDON MİLNE.",
+   "bas": 37.38,
+   "bit": 38.21
+  },
+  {
+   "satir": "H harfi. \"Baba\" lakaplı Beşiktaş efsanesi kim?",
+   "bas": 38.46,
+   "bit": 41.52
+  },
+  {
+   "satir": "HAKKI YETEN.",
+   "bas": 41.77,
+   "bit": 42.51
+  },
+  {
+   "satir": "İ harfi. İnönü Stadı adını hangi cumhurbaşkanından alır?",
+   "bas": 42.76,
+   "bit": 46.06
+  },
+  {
+   "satir": "İSMET İNÖNÜ.",
+   "bas": 46.31,
+   "bit": 47.11
+  },
+  {
+   "satir": "K harfi. Beşiktaş'ın simgesi olan lakap nedir?",
+   "bas": 47.36,
+   "bit": 50.28
+  },
+  {
+   "satir": "KARA KARTAL.",
+   "bas": 50.53,
+   "bit": 51.28
+  },
+  {
+   "satir": "L harfi. yüzüncü yılda şampiyonluk getiren Rumen hoca kim?",
+   "bas": 51.53,
+   "bit": 54.93
+  },
+  {
+   "satir": "LUCESCU.",
+   "bas": 55.18,
+   "bit": 55.86
+  },
+  {
+   "satir": "M harfi. iki bin on altıda yirmi altı golle gol kralı olan Alman forvet kim?",
+   "bas": 56.11,
+   "bit": 60.29
+  },
+  {
+   "satir": "MARİO GOMEZ.",
+   "bas": 60.54,
+   "bit": 61.48
+  },
+  {
+   "satir": "N harfi. Beşiktaş altyapısından yetişip yıllarca forma giyen orta saha kim?",
+   "bas": 61.73,
+   "bit": 66.16
+  },
+  {
+   "satir": "NECİP UYSAL.",
+   "bas": 66.41,
+   "bit": 67.25
+  },
+  {
+   "satir": "O harfi. iki bin on yedi şampiyonluğunun orta saha maestrosu kim?",
+   "bas": 67.5,
+   "bit": 70.82
+  },
+  {
+   "satir": "OĞUZHAN ÖZYAKUP.",
+   "bas": 71.07,
+   "bit": 72.12
+  },
+  {
+   "satir": "P harfi. yüzüncü yıl kadrosunun Fransız golcüsü kim?",
+   "bas": 72.37,
+   "bit": 75.56
+  },
+  {
+   "satir": "PASCAL NOUMA.",
+   "bas": 75.81,
+   "bit": 76.71
+  },
+  {
+   "satir": "R harfi. \"Atom Karınca\" lakaplı efsane kaptan kim?",
+   "bas": 76.96,
+   "bit": 80.35
+  },
+  {
+   "satir": "RIZA ÇALIMBAY.",
+   "bas": 80.6,
+   "bit": 81.57
+  },
+  {
+   "satir": "S harfi. Beşiktaş'ı on altı yıl yöneten efsane başkan kim?",
+   "bas": 81.82,
+   "bit": 85.46
+  },
+  {
+   "satir": "SÜLEYMAN SEBA.",
+   "bas": 85.71,
+   "bit": 86.72
+  },
+  {
+   "satir": "Ş harfi. Eski stada adını veren efsane isim kim?",
+   "bas": 86.97,
+   "bit": 90.15
+  },
+  {
+   "satir": "ŞEREF BEY.",
+   "bas": 90.4,
+   "bit": 91.13
+  },
+  {
+   "satir": "T harfi. Beşiktaş stadının bugünkü adı nedir?",
+   "bas": 91.38,
+   "bit": 94.26
+  },
+  {
+   "satir": "TÜPRAŞ STADYUMU.",
+   "bas": 94.51,
+   "bit": 95.58
+  },
+  {
+   "satir": "V harfi. Yeni stadın iki bin on altıdaki ilk adı neydi?",
+   "bas": 95.83,
+   "bit": 99.11
+  },
+  {
+   "satir": "VODAFONE PARK.",
+   "bas": 99.36,
+   "bit": 100.18
+  },
+  {
+   "satir": "Y harfi. bin dokuz yüz doksan ikide namağlup şampiyon olan Beşiktaş'a ne denir?",
+   "bas": 100.43,
+   "bit": 104.69
+  },
+  {
+   "satir": "YENİLMEZ ARMADA.",
+   "bas": 104.94,
+   "bit": 106.0
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon spor'u takip et.",
+   "bas": 106.25,
+   "bit": 109.64
+  }
+ ]
+}
