@@ -126,6 +126,10 @@
   .kp-renk { display: flex; gap: 6px; flex-wrap: wrap; }
   .kp-renk button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #0000; cursor: pointer; }
   .kp-renk button.on { border-color: #fff; outline: 2px solid var(--v); }
+  .kp-olcek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+  .kp-olcek button { min-height: 40px; padding: 6px 4px; border-radius: 10px; border: 2px solid var(--cizgi); background: #0000; color: var(--yazi); font-weight: 700; font-size: 13px; cursor: pointer; }
+  .kp-olcek button.on { border-color: var(--v); background: var(--v2); }
+  .kp-olcek-s { display: flex; align-items: center; gap: 10px; min-width: 0; } .kp-olcek-s input { flex: 1; min-width: 0; height: 40px; accent-color: var(--v); margin: 0; } .kp-olcek-s output { min-width: 48px; text-align: right; font-weight: 700; color: var(--v); }
   .kp-form { display: grid; gap: 8px; }
   .kp-form label { font-size: 12px; color: var(--mut); display: grid; gap: 3px; }
   .katla { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #ffffff0c; border: 1px solid var(--cizgi); cursor: pointer; font-size: 13px; color: var(--yazi); user-select: none; }
@@ -340,6 +344,9 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
       <canvas id="kapak" width="540" height="960"></canvas>
       <div class="kp-form">
         <label>Başlık<input type="text" id="kp-baslik" maxlength="60"></label>
+        <div><div style="font-size:12px;color:var(--mut)">Başlık yazı boyutu (büyüyünce sığmazsa satıra bölünür / küçülür · her sayfa için ayrı hatırlanır)</div>
+          <div class="kp-olcek" id="kp-olcek-h"><button type="button" data-o="100">Normal</button><button type="button" data-o="140">Büyük</button><button type="button" data-o="180">Çok büyük</button></div>
+          <div class="kp-olcek-s"><input type="range" id="kp-olcek" min="80" max="200" step="5" value="100" aria-label="Başlık yazı boyutu (%)"><output id="kp-olcek-d" for="kp-olcek">%100</output></div></div>
         <label>Büyük kanca satırı (" · " öncesi küçük beyaz satır olur)<input type="text" id="kp-kanca" maxlength="60"></label>
         <label>Bölüm (otomatik: yayınlanan video sayısı + 1 · istersen değiştir)<input type="text" id="kp-bolum" maxlength="20" placeholder="ör. 7. BÖLÜM"></label>
         <label>Arka plan<select id="kp-apl"></select></label>
@@ -1157,14 +1164,22 @@ const KP_RENK = { tarih: [['#e8c478', 'Altın'], ['#f5e6c8', 'Krem'], ['#e25846'
 S.kp = { elle: {}, renk: {}, apl: {}, halka: true };
 const kpVars = () => ({ baslik: kartF() ? KF[S.format].baslik : `HER HARFE BİR ${{ spor: 'SPOR', astro: 'ASTROLOJİ' }[S.tema] || 'TARİH'} SORUSU`, kanca: `${OZO ? OZO.letters.length : aktif().length || 22} SORU · KAÇINI BİLECEKSİN?`, bolum: S.bolumNo?.[S.tema] ? `${S.bolumNo[S.tema]}. BÖLÜM` : S.sonNo?.[S.tema] ? `${S.sonNo[S.tema] + 1}. BÖLÜM` : '' });
 function kpAlanlar() { const v = kpVars(); for (const k of ['baslik', 'kanca', 'bolum']) { const e = S.kp.elle[S.tema + k], d = e != null ? e : v[k]; if ($('kp-' + k).value !== d && document.activeElement !== $('kp-' + k)) $('kp-' + k).value = d; } }
+// 🔠 Kapak başlık boyutu (%80–200): hazır düğmeler kaydırıcıyı ayarlar; her sayfa için localStorage (quiz_kapak.py baslik_olcek)
+function kpOlcek() { const v = Number($('kp-olcek').value); return Number.isFinite(v) ? Math.min(200, Math.max(80, Math.round(v / 5) * 5)) : 100; }
+function kpOlcekGoster(kaydet) { const v = kpOlcek(); $('kp-olcek-d').textContent = '%' + v; [...$('kp-olcek-h').children].forEach((b) => b.classList.toggle('on', Number(b.dataset.o) === v));
+  if (kaydet) try { localStorage.setItem('hs_kp_olcek_' + S.tema, String(v)); } catch {} }
+function kpOlcekYukle() { let v = 100; try { const x = Number(localStorage.getItem('hs_kp_olcek_' + S.tema)); if (x >= 80 && x <= 200) v = x; } catch {} $('kp-olcek').value = v; kpOlcekGoster(false); }
+$('kp-olcek').addEventListener('input', () => kpOlcekGoster(true));
+$('kp-olcek-h').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; $('kp-olcek').value = b.dataset.o; kpOlcekGoster(true); };
 function kpSecenekler() {
+  kpOlcekYukle();
   $('kp-apl').innerHTML = `<option value="">Videodakiyle aynı</option>` + APL[S.tema].map(([v, ad]) => `<option value="${v}" ${S.kp.apl[S.tema] === v ? 'selected' : ''}>${ad}</option>`).join('') + (S.ozel[S.tema] ? `<option value="ozel" ${S.kp.apl[S.tema] === 'ozel' ? 'selected' : ''}>Kendi resmim</option>` : '');
   const r = S.kp.renk[S.tema] || KP_RENK[S.tema][0][0];
   $('kp-renk').innerHTML = KP_RENK[S.tema].map(([h, ad]) => `<button type="button" title="${ad}" data-renk="${h}" style="background:${h}" class="${h === r ? 'on' : ''}"></button>`).join('');
 }
 function kapakAyar() {
   return { baslik: $('kp-baslik').value.trim(), kanca: $('kp-kanca').value.trim(), bolum: $('kp-bolum').value.trim() /* boşsa bölüm yazmaz */, renk: S.kp.renk[S.tema] || KP_RENK[S.tema][0][0],
-    halka: $('kp-halka').checked, arka_plan: S.kp.apl[S.tema] || S.apl[S.tema] };
+    halka: $('kp-halka').checked, arka_plan: S.kp.apl[S.tema] || S.apl[S.tema], baslik_olcek: kpOlcek() / 100 };
 }
 const kpObje = () => { const O = OZO || ozKur(); return { ...kapakAyar(), tema: S.tema, letters: O.letters, nz: O.zor ? O.zor.size : 0, ...(kartF() ? { halka: false } : {}) }; };
 let kpImza = '';

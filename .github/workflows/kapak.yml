@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       slug: { description: "Proje klasörü (örn. her-harfe-tarih-10)", required: true }
+      baslik_olcek: { description: "Kapak başlık boyutu çarpanı 0.8–2.0 (boş = script.json kapak.baslik_olcek, o da yoksa 1.0)", required: false, default: "" }
 permissions:
   contents: write
 concurrency: { group: "kapak-${{ inputs.slug }}", cancel-in-progress: true }
@@ -15,6 +16,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       SLUG: ${{ inputs.slug }}
+      OLCEK: ${{ inputs.baslik_olcek }}
     steps:
       - name: Proje adını kontrol et
         run: echo "$SLUG" | grep -Eq '^[a-z0-9-]+$' || (echo 'Geçersiz proje adı'; exit 1)
@@ -26,7 +28,8 @@ jobs:
         run: |
           P=projects/$SLUG; mkdir -p $P/out
           test -f "$P/script.json" || { echo "HATA: $P/script.json yok"; exit 1; }
-          python scripts/quiz_kapak.py $P/script.json $P/out/kapak.jpg
+          O=""; echo "$OLCEK" | grep -Eq '^[0-9]+(\.[0-9]+)?$' && O="--baslik-olcek $OLCEK"
+          python scripts/quiz_kapak.py $P/script.json $P/out/kapak.jpg $O
           python -c "import json,sys;s=json.load(open(sys.argv[1]));open(sys.argv[2],'w').write(s.get('aciklama','')+'\n\n'+s.get('hashtagler',''))" $P/script.json $P/out/aciklama.txt
       - name: Release'te değiştir
         run: |

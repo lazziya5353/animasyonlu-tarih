@@ -7,6 +7,7 @@ on:
       slug: { description: "Proje klasörü (örn. her-harfe-tarih-3)", required: true }
       ses: { description: "Sesi yeniden üret (1 = evet; ses.wav yoksa her zaman üretilir)", required: false, default: "" }
       bolum: { description: "Kapakta 'N. BÖLÜM' satırı (boş = yok)", required: false, default: "" }
+      baslik_olcek: { description: "Kapak başlık boyutu çarpanı 0.8–2.0 (boş = script.json kapak.baslik_olcek, o da yoksa 1.0)", required: false, default: "" }
 permissions:
   contents: write
 concurrency: { group: repo-yazma, cancel-in-progress: false }
@@ -19,6 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PANEL_URL: ${{ vars.PANEL_URL }}
       SLUG: ${{ inputs.slug }}
+      OLCEK: ${{ inputs.baslik_olcek }}
     steps:
       - name: Proje adını kontrol et
         run: echo "$SLUG" | grep -Eq '^[a-z0-9-]+$' || (echo 'Geçersiz proje adı'; exit 1)
@@ -83,7 +85,8 @@ jobs:
           case "$FMT" in dogru_yanlis) R=dy_quiz.py;; soz_kimin) R=soz_quiz.py;; *) R=harf_quiz.py;; esac
           python scripts/$R $P/script.json $P/ses.wav $P/out/video.mp4
           B=""; echo "$BOLUM" | grep -Eq '^[0-9]+$' && B="--bolum $BOLUM"
-          python scripts/quiz_kapak.py $P/script.json $P/out/kapak.jpg $B
+          O=""; echo "$OLCEK" | grep -Eq '^[0-9]+(\.[0-9]+)?$' && O="--baslik-olcek $OLCEK"
+          python scripts/quiz_kapak.py $P/script.json $P/out/kapak.jpg $B $O
       - name: Otomatik kontroller
         run: |
           # kontroller kosuyu DURDURMAZ (Hizli Studyo kurali): uyarilar harf harf kontrol.json'a yazilir, panel gosterir; tek sert sinir 177 sn

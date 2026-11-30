@@ -329,15 +329,29 @@ export function bol2(t) { const w = t.split(/\s+/).filter(Boolean); if (w.length
   for (let i = 1; i < w.length; i++) { const m = Math.max(w.slice(0, i).join(' ').length, w.slice(i).join(' ').length); if (m < bm) { bm = m; bk = i; } } return [w.slice(0, bk).join(' '), w.slice(bk).join(' ')]; }
 const sigdir = (ctx, t, tip, s, mw, min = 36) => { while (s > min && olc(ctx, t, tip, s) > mw) s -= 2; return s; };
 export const hex2rgb = (h, v) => /^#?[0-9a-f]{6}$/i.test(h || '') ? [0, 2, 4].map((i) => parseInt(h.replace('#', '').slice(i, i + 2), 16)) : v;
-// k = {tema, arka_plan, baslik, kanca, bolum, renk, halka, letters, nz}
+// kapak başlık boyutu çarpanı (quiz_kapak.py olcek_al / baslik_ciz ile AYNI): %80–200; 1 = eski çizim birebir
+export const olcekAl = (v, vars = 1) => { const x = Number(v); return v === '' || v == null || !Number.isFinite(x) ? vars : Math.min(2, Math.max(0.8, x)); };
+function baslikCiz(ctx, l1, l2, k, renk, sp = 9) {
+  const gen1 = (s) => { ctx.font = FONT.M9(s); return [...l1].reduce((a, ch) => a + ctx.measureText(ch).width, 0) + sp * (l1.length - 1); };
+  let s1 = Math.round(44 * k / 2) * 2; if (l1) while (s1 > 16 && gen1(s1) > 900) s1 -= 2;
+  let s2 = Math.round(92 * k / 2) * 2;
+  const L = l2.split(/\s+/).filter(Boolean).length >= 2 && olc(ctx, l2, 'C', s2) > 960 ? bol2(l2) : [l2];
+  const yer = (s2) => { const y1 = l1 ? 191 + s1 : 235, y = y1 + 105 + 0.75 * (s2 - 92); return [y1, L.map((_, i) => y + i * 1.05 * s2)]; };
+  while (s2 > 20 && (Math.max(...L.map((t) => olc(ctx, t, 'C', s2))) > 960 || yer(s2)[1][L.length - 1] > 560)) s2 -= 2;
+  const [y1, ys] = yer(s2);
+  if (l1) aralikli(ctx, l1, y1, 'M9', s1, '#fff', sp);
+  L.forEach((t, i) => yaz(ctx, t, CX, Math.round(ys[i]), 'C', s2, renk));
+}
+// k = {tema, arka_plan, baslik, kanca, bolum, renk, halka, letters, nz, baslik_olcek}
 export function kapakCiz(ctx, k) {
   const T = TEMALAR[k.tema], G = hex2rgb(k.renk, T.vurgu), n = k.letters.length;
   zeminCiz(ctx, k.tema, k.arka_plan, 0); yaz(ctx, T.hesap, CX, 1820, 'M7', 34, '#fff');
   if (k.halka !== false) ring(ctx, G, k.letters, new Set(k.letters.keys()), null);
   isikCiz(ctx, CX, 1060, 330, 120, T.kapak_isik, 110 / 255);
   const bas = up(k.baslik || `HER HARFE BİR ${T.baslik}`).split(/\s+/).filter(Boolean), l1 = bas.length >= 3 ? bas.slice(0, -2).join(' ') : '', l2 = bas.length >= 3 ? bas.slice(-2).join(' ') : bas.join(' ');
-  if (l1) aralikli(ctx, l1, 235, 'M9', sigdir(ctx, l1, 'M9', 44, 900), '#fff', 9);
-  yaz(ctx, l2, CX, 340, 'C', sigdir(ctx, l2, 'C', 92, 1000), rgb(G));
+  const bk = olcekAl(k.baslik_olcek);
+  if (bk !== 1) baslikCiz(ctx, l1, l2, bk, rgb(G));
+  else { if (l1) aralikli(ctx, l1, 235, 'M9', sigdir(ctx, l1, 'M9', 44, 900), '#fff', 9); yaz(ctx, l2, CX, 340, 'C', sigdir(ctx, l2, 'C', 92, 1000), rgb(G)); }
   const bl = up(k.bolum || '').trim(); if (bl) yaz(ctx, bl, CX, 880, 'M9', 28, rgb(KREM));
   const kan = up((k.kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)), p = kan.split(' · '), kucuk = p.length > 1 ? p[0] : '', buyuk = p.length > 1 ? p.slice(1).join(' · ') : kan;
   if (kucuk) yaz(ctx, kucuk, CX, 945, 'M9', sigdir(ctx, kucuk, 'M9', 40, 640), '#fff');

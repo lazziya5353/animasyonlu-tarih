@@ -745,6 +745,7 @@ export default async (req) => {
           const K = b.kapak, t = (x, m) => String(x || "").replace(/\s+/g, " ").trim().slice(0, m);
           const bolum = t(K.bolum, 20); // kullanıcı ne yazdıysa o; BOŞ bırakılırsa kapakta ve açıklamada bölüm yazmaz
           sc.kapak = { baslik: t(K.baslik, 60), kanca: t(K.kanca, 60), bolum, renk: /^#[0-9a-f]{6}$/i.test(K.renk || "") ? K.renk : "", halka: K.halka !== false };
+          const bo = Number(K.baslik_olcek); if (Number.isFinite(bo) && bo !== 1) sc.kapak.baslik_olcek = Math.min(2, Math.max(0.8, Math.round(bo * 20) / 20)); // başlık boyutu (%80–200), 1 = yazılmaz (eski çizim)
           if (APL[tema].includes(K.arka_plan) || (K.arka_plan === "ozel" && OZ)) sc.kapak.arka_plan = K.arka_plan;
         }
         { // açıklama otomatik (kural 54): bölüm kapakla AYNI, kapak kancası, soru/ZOR sayısı, soru önerenler, iletişim linki
@@ -759,7 +760,7 @@ export default async (req) => {
         await writeFile(`projects/${slug}/script.json`, b64(sc), `Hızlı Stüdyo: ${slug} (${Q.length} soru, ${ses})`);
         await baslikYaz(slug, sc.baslik).catch(() => {});
         if (ses === "kendi") return json({ ok: true, slug, ses_bekliyor: true, satir: sc.sahneler.length });
-        await dispatch("quiz", { slug }); qListeOnbellek.v = null;
+        await dispatch("quiz", { slug, ...(sc.kapak?.baslik_olcek ? { baslik_olcek: String(sc.kapak.baslik_olcek) } : {}) }); qListeOnbellek.v = null;
         return json({ ok: true, slug });
       }
       case "studyo_kapak_kaydet": case "studyo_kapak_olustur": { // Durum: kapak ayarı (bölüm/kanca/başlık) → script.json kapak + aciklama; _olustur ayrıca kapak.yml (video yeniden çizilmez)
@@ -771,11 +772,12 @@ export default async (req) => {
           for (const [k, m] of [["baslik", 60], ["kanca", 60], ["bolum", 20]]) if (typeof b.kapak[k] === "string") K[k] = t(b.kapak[k], m);
           if (/^#[0-9a-f]{6}$/i.test(b.kapak.renk || "")) K.renk = b.kapak.renk;
           if (typeof b.kapak.halka === "boolean") K.halka = b.kapak.halka;
+          if (b.kapak.baslik_olcek != null) { const bo = Number(b.kapak.baslik_olcek); if (Number.isFinite(bo)) { if (bo === 1) delete K.baslik_olcek; else K.baslik_olcek = Math.min(2, Math.max(0.8, Math.round(bo * 20) / 20)); } }
           sc.kapak = K;
         }
         const yeni = BK.projeAciklama(sc), degisti = yeni !== sc.aciklama || b.kapak;
         if (degisti) { sc.aciklama = yeni; await scriptYaz(b.slug, sc, `Hızlı Stüdyo: ${b.slug} kapak/açıklama güncellendi`); }
-        if (b.action === "studyo_kapak_olustur") await dispatch("kapak", { slug: b.slug });
+        if (b.action === "studyo_kapak_olustur") await dispatch("kapak", { slug: b.slug, ...(sc.kapak?.baslik_olcek ? { baslik_olcek: String(sc.kapak.baslik_olcek) } : {}) });
         return json({ ok: true, aciklama: sc.aciklama, kapak_ayar: sc.kapak || null, kuyrukta: b.action === "studyo_kapak_olustur" });
       }
       case "studyo_dosya": { // "⬇️ Hepsini indir": release dosyası tarayıcıya CORS'suz gelmediği için akışla aktarılır (yalnız video.mp4 / kapak.jpg / aciklama.txt)
