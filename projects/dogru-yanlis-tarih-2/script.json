@@ -1,0 +1,398 @@
+{
+ "format": "dogru_yanlis",
+ "baslik": "Doğru mu Yanlış mı? Tarih 2",
+ "slug": "dogru-yanlis-tarih-2",
+ "tema": "tarih",
+ "sahneler": [
+  {
+   "lines": [
+    "Doğru mu yanlış mı? Bakalım kaçını bileceksin!"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İstanbul'daki Sultanahmet Camii'ni Mimar Sinan inşa etti. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Sultanahmet Camii'ni 17. yüzyıl başında başmimar Sedefkâr Mehmed Ağa yaptı"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yeni Türk alfabesi Cumhuriyet'in ilan edildiği 1923'te kabul edilmiştir. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Yeni Türk harfleri 1 Kasım 1928 tarihli kanunla kabul edilmiştir"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Osmanlı'da kahve Fatih Sultan Mehmed döneminde İstanbul'da içilmeye başlandı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Kahve İstanbul'a 16. yüzyıl ortalarında, Kanuni Sultan Süleyman döneminde ulaştı"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Osmanlı Devleti'nin İstanbul'dan hemen önceki başkenti Bursa'ydı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! 1453'te İstanbul başkent olmadan önce devletin başkenti Edirne'ydi"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Rumeli Hisarı, 1452 yılında yaklaşık dört beş ayda tamamlandı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Mart 1452 sonlarında başlanan hisar, Temmuz-Ağustos 1452'de tamamlandı"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Roma arenalarında gladyatör dövüşleri her zaman ölümle biterdi. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Dövüşler beraberlikle bitebilir veya yenilen gladyatör bağışlanarak hayatta kalabilirdi"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Büyük Selçuklu Devleti'ni 13. yüzyılda Moğol istilası yıkmıştır. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Büyük Selçuklu Devleti, son sultanı Sencer'in 1157'deki ölümüyle sona ermiştir"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Göbeklitepe, Mısır Piramitleri ile aynı dönemde inşa edilmiştir. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Göbeklitepe MÖ 9600 ile 8200 arasına, yaklaşık 11.500 yıl öncesine tarihlenir"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kanuni Sultan Süleyman 1529 yılındaki kuşatmada Viyana'yı fethetti. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! 1529 Viyana Kuşatması başarısız oldu, Osmanlı ordusu ekim ayında çekildi"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Özgürlük Heykeli 1886'da tamamlandığında bugünkü gibi yeşil renkteydi. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Bakırdan yapıldığı için başlangıçta kahverengiydi; zamanla oksitlenerek yeşile döndü"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Napolyon Bonaparte, dönemine göre oldukça kısa boylu bir komutandı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! 1821'de yaklaşık 1 virgül 68 metre boyundaydı; dönemin Fransız erkek ortalamasının üzerindeydi"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Oxford Üniversitesi'nde eğitim, Aztek İmparatorluğu'nun başkenti kurulmadan önce başladı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Oxford'da eğitim en az 1096'da başladı; Tenochtitlan ise 1325 civarında kuruldu"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "sorular": [
+  {
+   "ifade": "İstanbul'daki Sultanahmet Camii'ni Mimar Sinan inşa etti.",
+   "dogru": false,
+   "aciklama": "Sultanahmet Camii'ni 17. yüzyıl başında başmimar Sedefkâr Mehmed Ağa yaptı"
+  },
+  {
+   "ifade": "Yeni Türk alfabesi Cumhuriyet'in ilan edildiği 1923'te kabul edilmiştir.",
+   "dogru": false,
+   "aciklama": "Yeni Türk harfleri 1 Kasım 1928 tarihli kanunla kabul edilmiştir"
+  },
+  {
+   "ifade": "Osmanlı'da kahve Fatih Sultan Mehmed döneminde İstanbul'da içilmeye başlandı.",
+   "dogru": false,
+   "aciklama": "Kahve İstanbul'a 16. yüzyıl ortalarında, Kanuni Sultan Süleyman döneminde ulaştı"
+  },
+  {
+   "ifade": "Osmanlı Devleti'nin İstanbul'dan hemen önceki başkenti Bursa'ydı.",
+   "dogru": false,
+   "aciklama": "1453'te İstanbul başkent olmadan önce devletin başkenti Edirne'ydi"
+  },
+  {
+   "ifade": "Rumeli Hisarı, 1452 yılında yaklaşık dört beş ayda tamamlandı.",
+   "dogru": true,
+   "aciklama": "Mart 1452 sonlarında başlanan hisar, Temmuz-Ağustos 1452'de tamamlandı"
+  },
+  {
+   "ifade": "Roma arenalarında gladyatör dövüşleri her zaman ölümle biterdi.",
+   "dogru": false,
+   "aciklama": "Dövüşler beraberlikle bitebilir veya yenilen gladyatör bağışlanarak hayatta kalabilirdi"
+  },
+  {
+   "ifade": "Büyük Selçuklu Devleti'ni 13. yüzyılda Moğol istilası yıkmıştır.",
+   "dogru": false,
+   "aciklama": "Büyük Selçuklu Devleti, son sultanı Sencer'in 1157'deki ölümüyle sona ermiştir"
+  },
+  {
+   "ifade": "Göbeklitepe, Mısır Piramitleri ile aynı dönemde inşa edilmiştir.",
+   "dogru": false,
+   "aciklama": "Göbeklitepe MÖ 9600-8200 arasına, yaklaşık 11.500 yıl öncesine tarihlenir"
+  },
+  {
+   "ifade": "Kanuni Sultan Süleyman 1529 yılındaki kuşatmada Viyana'yı fethetti.",
+   "dogru": false,
+   "aciklama": "1529 Viyana Kuşatması başarısız oldu, Osmanlı ordusu ekim ayında çekildi"
+  },
+  {
+   "ifade": "Özgürlük Heykeli 1886'da tamamlandığında bugünkü gibi yeşil renkteydi.",
+   "dogru": false,
+   "aciklama": "Bakırdan yapıldığı için başlangıçta kahverengiydi; zamanla oksitlenerek yeşile döndü"
+  },
+  {
+   "ifade": "Napolyon Bonaparte, dönemine göre oldukça kısa boylu bir komutandı.",
+   "dogru": false,
+   "aciklama": "1821'de yaklaşık 1,68 metre boyundaydı; dönemin Fransız erkek ortalamasının üzerindeydi"
+  },
+  {
+   "ifade": "Oxford Üniversitesi'nde eğitim, Aztek İmparatorluğu'nun başkenti kurulmadan önce başladı.",
+   "dogru": true,
+   "aciklama": "Oxford'da eğitim en az 1096'da başladı; Tenochtitlan ise 1325 civarında kuruldu"
+  }
+ ],
+ "otomatik": true,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "dusunme_sabit": true,
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_secimi": "ahmet",
+ "cevap_oku": true,
+ "seslendirme_metni": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!\nİstanbul'daki Sultanahmet Camii'ni Mimar Sinan inşa etti. Doğru mu, yanlış mı?\nYanlış! Sultanahmet Camii'ni 17. yüzyıl başında başmimar Sedefkâr Mehmed Ağa yaptı\nYeni Türk alfabesi Cumhuriyet'in ilan edildiği 1923'te kabul edilmiştir. Doğru mu, yanlış mı?\nYanlış! Yeni Türk harfleri 1 Kasım 1928 tarihli kanunla kabul edilmiştir\nOsmanlı'da kahve Fatih Sultan Mehmed döneminde İstanbul'da içilmeye başlandı. Doğru mu, yanlış mı?\nYanlış! Kahve İstanbul'a 16. yüzyıl ortalarında, Kanuni Sultan Süleyman döneminde ulaştı\nOsmanlı Devleti'nin İstanbul'dan hemen önceki başkenti Bursa'ydı. Doğru mu, yanlış mı?\nYanlış! 1453'te İstanbul başkent olmadan önce devletin başkenti Edirne'ydi\nRumeli Hisarı, 1452 yılında yaklaşık dört beş ayda tamamlandı. Doğru mu, yanlış mı?\nDoğru! Mart 1452 sonlarında başlanan hisar, Temmuz-Ağustos 1452'de tamamlandı\nRoma arenalarında gladyatör dövüşleri her zaman ölümle biterdi. Doğru mu, yanlış mı?\nYanlış! Dövüşler beraberlikle bitebilir veya yenilen gladyatör bağışlanarak hayatta kalabilirdi\nBüyük Selçuklu Devleti'ni 13. yüzyılda Moğol istilası yıkmıştır. Doğru mu, yanlış mı?\nYanlış! Büyük Selçuklu Devleti, son sultanı Sencer'in 1157'deki ölümüyle sona ermiştir\nGöbeklitepe, Mısır Piramitleri ile aynı dönemde inşa edilmiştir. Doğru mu, yanlış mı?\nYanlış! Göbeklitepe MÖ 9600 ile 8200 arasına, yaklaşık 11.500 yıl öncesine tarihlenir\nKanuni Sultan Süleyman 1529 yılındaki kuşatmada Viyana'yı fethetti. Doğru mu, yanlış mı?\nYanlış! 1529 Viyana Kuşatması başarısız oldu, Osmanlı ordusu ekim ayında çekildi\nÖzgürlük Heykeli 1886'da tamamlandığında bugünkü gibi yeşil renkteydi. Doğru mu, yanlış mı?\nYanlış! Bakırdan yapıldığı için başlangıçta kahverengiydi; zamanla oksitlenerek yeşile döndü\nNapolyon Bonaparte, dönemine göre oldukça kısa boylu bir komutandı. Doğru mu, yanlış mı?\nYanlış! 1821'de yaklaşık 1 virgül 68 metre boyundaydı; dönemin Fransız erkek ortalamasının üzerindeydi\nOxford Üniversitesi'nde eğitim, Aztek İmparatorluğu'nun başkenti kurulmadan önce başladı. Doğru mu, yanlış mı?\nDoğru! Oxford'da eğitim en az 1096'da başladı; Tenochtitlan ise 1325 civarında kuruldu\nKaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+ "aciklama": "1. BÖLÜM · 12 SORU · KAÇINI BİLECEKSİN?\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nDoğru mu yanlış mı? ✅❌\nHer ifadeyi oku, 3 saniyede karar ver!\n12 soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": "",
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "edge_voice": "tr-TR-AhmetNeural",
+ "ses_hizi": "+3%",
+ "tempo": 1.1,
+ "banka_ids": [
+  "t0812",
+  "t0813",
+  "t0816",
+  "t0828",
+  "t0832",
+  "t0834",
+  "t0869",
+  "t0870",
+  "t0885",
+  "t0882",
+  "t0810",
+  "t0811"
+ ],
+ "arka_plan": "osmanli",
+ "kapak": {
+  "baslik": "DOĞRU MU YANLIŞ MI?",
+  "kanca": "12 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "1. BÖLÜM",
+  "renk": "#e8c478",
+  "halka": false,
+  "arka_plan": "osmanli"
+ },
+ "ses_hiz": 90
+}
