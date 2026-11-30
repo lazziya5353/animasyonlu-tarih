@@ -96,7 +96,7 @@ export const kar = (s) => String(s || '').replace(/\d+/g, (d) => 'x'.repeat(d.le
 // sayfalar: tarih (varsayılan), spor, astro (🔮 Astroloji: ayrı banka, slug, bölüm sayımı, kapak, açıklama)
 export const temaN = (t) => (t === 'spor' || t === 'astro' ? t : 'tarih');
 export const giris = (tema) => (tema === 'spor' ? 'Her harfe bir spor sorusu! Hazır mısın?' : tema === 'astro' ? 'Her harfe bir astroloji sorusu! Hazır mısın?' : 'Her harfe bir tarih sorusu! Hazır mısın?');
-export const kapanis = (tema) => (tema === 'astro' ? 'Kaçını bildin? Yorumlara yaz, sayfamızı takip et.' : `Kaçını bildin? Yorumlara yaz, animasyon ${tema === 'spor' ? "spor'u" : "tarih'i"} takip et.`);
+export const kapanis = (tema) => (tema === 'astro' ? 'Kaçını bildin? Arkadaşına gönder, sayfamızı takip et.' : `Kaçını bildin? Arkadaşına gönder, animasyon ${tema === 'spor' ? "spor'u" : "tarih'i"} takip et.`);
 export const soruSure = (q, co = true) => (kar(`${q.harf} harfi. ${q.soru}`) + (co ? kar((q.cevap ?? q.kisa) + '.') : 0)) * SN_KAR;
 export function toplamSure(L, { sikis = false, co = true, tema = 'tarih' } = {}) {
   const k = sikis ? 1.2 : 1, h = sikis ? 0.3 : 0.5;
@@ -247,17 +247,18 @@ export function soranGoster(x) { const g = gonderenNorm(x?.gonderen); if (!g || 
 export const FORMAT_ACIK = { dogru_yanlis: ['Doğru mu yanlış mı? ✅❌', 'Her ifadeyi oku, 3 saniyede karar ver!'], soz_kimin: ['Bu söz kimin? 💬', 'Ünlü sözlerin gerçek sahipleri; bazıları sandığın kişi değil!'] };
 export const HESAP_VARS = { tarih: '@animasyon.tarih', spor: '@animasyon.spor', astro: '@astroloji' };
 const hesapSatir = (tema, hesap) => (hesap && hesap !== (HESAP_VARS[tema] || HESAP_VARS.tarih) ? [`📲 Takip et: ${hesap}`] : []);
+export const ARKADAS = '👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!';
 export function aciklamaYap({ hesap = '', tema = 'tarih', n, nZor = 0, bolum = '', kanca = '', soranlar = [], link = ILETISIM_URL, format = '' } = {}) {
   if (FORMAT_ACIK[format]) { // yeni formatlar: kendi başlığı, harf yok
     const k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim(), G = (soranlar || []).map((o) => gonderenNorm(typeof o === 'string' ? o : o?.soran)).filter((g) => g && g !== 'anonim');
-    return [[up(bolum).trim(), k].filter(Boolean).join(' · '), '', FORMAT_ACIK[format][0], FORMAT_ACIK[format][1], `${n} soru. Bakalım kaçını bileceksin? 🤔`, 'Puanını yorumlara yaz 👇', '',
+    return [[up(bolum).trim(), k].filter(Boolean).join(' · '), '', ARKADAS, '', FORMAT_ACIK[format][0], FORMAT_ACIK[format][1], `${n} soru. Bakalım kaçını bileceksin? 🤔`, 'Puanını yorumlara yaz 👇', '',
       ...(G.length ? ['🙌 Soru önerenler:', ...G.map((g) => `🙋 Soru: ${g}`), ''] : []), `💡 Soru öner / iletişim: ${link}`, ...hesapSatir(tema, hesap)].join('\n');
   }
   const spor = tema === 'spor', k = up(String(kanca || '{n} SORU · KAÇINI BİLECEKSİN?').replace('{n}', n)).trim();
   // soranlar: ["@a"] veya [{harf:"G", soran:"@a"}] — harf varsa "🙋 G harfi sorusu: @a" yazilir (soru başına bir satır; cevap asla yazılmaz)
   const S = [], H = [];
   for (const it of soranlar || []) { const o = typeof it === 'string' ? { soran: it } : (it || {}); const g = gonderenNorm(o.soran); if (!g || g === 'anonim') continue; if (o.harf) H.push(`🙋 ${up(o.harf)} harfi sorusu: ${g}`); else if (!S.includes(g)) S.push(g); }
-  const L = [[up(bolum).trim(), k].filter(Boolean).join(' · '), '',
+  const L = [[up(bolum).trim(), k].filter(Boolean).join(' · '), '', ARKADAS, '',
     spor ? 'Her harfe bir spor sorusu! ⚽' : tema === 'astro' ? 'Her harfe bir astroloji sorusu! 🔮' : 'Her harfe bir tarih sorusu! 🏛️',
     `${n} soru${nZor ? `, ${nZor} ZOR soru 🔥` : ''}. Bakalım kaçını bileceksin? 🤔`,
     'Videoyu durdurmak yok, puanını yorumlara yaz 👇', ''];

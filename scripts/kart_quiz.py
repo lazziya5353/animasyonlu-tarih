@@ -182,7 +182,7 @@ def ana(fmt_beklenen=None):
             key = "o" if t >= outro else "i"
             if key not in onb:
                 im = B.copy(); d = ImageDraw.Draw(im)
-                if key == "o": ct(d, 1010, "KAÇINI", F("Cinzel-700", 104), H.GOLD); ct(d, 1130, "BİLDİN?", F("Cinzel-700", 104), H.GOLD); ct(d, 1215, "YORUMLARA YAZ", F("Montserrat-900", 38), WHITE)
+                if key == "o": ct(d, 1010, "KAÇINI", F("Cinzel-700", 104), H.GOLD); ct(d, 1130, "BİLDİN?", F("Cinzel-700", 104), H.GOLD); ct(d, 1215, "ARKADAŞINA GÖNDER", F("Montserrat-900", 38), WHITE)
                 else: ct(d, 1010, f"{n} SORU", F("Cinzel-700", 104), H.GOLD); ct(d, 1100, "KAÇINI BİLECEKSİN?", F("Montserrat-900", 40), WHITE)
                 onb[key] = im
             al = min(1, (t - outro)/0.3) if key == "o" else min(1, t/0.4)

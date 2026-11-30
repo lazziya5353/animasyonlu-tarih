@@ -620,7 +620,7 @@ def main():
         d = ImageDraw.Draw(im)
         if t >= outro:
             ring(d, letters, set(range(n)), None, zor=ZOR)
-            center(im, None, n, "", "ZORLARIN KAÇINI BİLDİN?" if ZOR else "KAÇINI BİLDİN?", f"{len(ZOR)} ZOR SORU · YORUMLARA YAZ" if ZOR else "YORUMLARA YAZ", min(1, (t-outro)/0.3), 1)
+            center(im, None, n, "", "ZORLARIN KAÇINI BİLDİN?" if ZOR else "KAÇINI BİLDİN?", f"{len(ZOR)} ZOR SORU · ARKADAŞINA GÖNDER" if ZOR else "ARKADAŞINA GÖNDER", min(1, (t-outro)/0.3), 1)
         elif t < ev[0][0]:
             ring(d, letters, set(), None, zor=ZOR)
             center(im, None, n, "", f"{n} HARF", f"{n} SORU", min(1, t/0.4), 1)

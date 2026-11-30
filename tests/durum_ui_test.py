@@ -9,7 +9,7 @@ if not MP4.exists(): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi
 EKRAN = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/onizleme/durum-yeni.png"
 srv = subprocess.Popen([sys.executable, "-m", "http.server", "8766", "-d", str(KOK / "dashboard")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1); cagri = []
-AC = lambda b: f"{b} · 22 SORU · KAÇINI BİLECEKSİN?\n\nHer harfe bir tarih sorusu! 🏛️\n22 soru, 4 ZOR soru 🔥. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n🙌 Soru önerenler:\n🙋 G harfi sorusu: @ali\n(Sen de iletişim linkinden soru öner)\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim"
+AC = lambda b: f"{b} · 22 SORU · KAÇINI BİLECEKSİN?\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nHer harfe bir tarih sorusu! 🏛️\n22 soru, 4 ZOR soru 🔥. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n🙌 Soru önerenler:\n🙋 G harfi sorusu: @ali\n(Sen de iletişim linkinden soru öner)\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim"
 DURUM = {"slug": "her-harfe-tarih-10", "asama": "bitti", "sure": 176.1, "ses_motoru": "Edge TTS tr-TR-AhmetNeural", "mp4": "http://localhost:8766/__v.mp4", "kapak": "http://localhost:8766/icon-192.png",
   "uyarilar": ["Ç sesi cevaba benzemiyor, dinle", "E sesi cevaba benzemiyor, dinle", "V sesi cevaba benzemiyor, dinle"], "aciklama": AC("8. BÖLÜM"), "hashtagler": "#tarih #quiz",
   "kapak_ayar": {"baslik": "HER HARFE BİR TARİH SORUSU", "kanca": "22 SORU · KAÇINI BİLECEKSİN?", "bolum": "8. BÖLÜM"}, "soranlar": [{"harf": "G", "soran": "@ali"}],

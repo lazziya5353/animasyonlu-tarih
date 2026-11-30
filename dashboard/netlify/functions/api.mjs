@@ -165,7 +165,7 @@ async function quizEskiScript(fmt, slug, tema, Q, baslik, n, girisOzel) {
   const TAD = { spor: "Spor", astro: "Astroloji" }[tema] || "Tarih";
   return { baslik: t(baslik) || `Her Harfe Bir ${TAD} Sorusu ${n}`, hook: up(`HER HARFE BİR ${TAD} SORUSU`), slug, tema, map_region: "anadolu", sahneler: sah, otomatik: true,
     geri_sayim: false, dusunme: 3, bekleme: 0.5, zor_ek: 0, dusunme_sabit: true, finale: "", maps: [], cards: [],
-    eras: [{ name: "QUIZ", from: 0, to: 45 }], outro: { title: "KAÇINI BİLDİN?", line: "Yorumlara yaz" }, konu: "Harf quiz", tarih: "", durum: "onaylandi", kaynak: "panel", sade: true, ses_stil: stil34,
+    eras: [{ name: "QUIZ", from: 0, to: 45 }], outro: { title: "KAÇINI BİLDİN?", line: "Arkadaşına gönder" }, konu: "Harf quiz", tarih: "", durum: "onaylandi", kaynak: "panel", sade: true, ses_stil: stil34,
     seslendirme_metni: sah.map((x) => x.lines[0]).join("\n"), alt_bilgi: Object.fromEntries(S.map((q) => [q.harf, t(q.alt_bilgi)])), aciklama: "", hashtagler: [], kaynaklar: [], kontrol_notlari: [] };
 }
 
