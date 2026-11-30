@@ -1,0 +1,236 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir tarih sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.59
+  },
+  {
+   "satir": "A harfi. Göktürk Kağanlığı'nı kuran yönetici hanedan soyunun adı ne?",
+   "bas": 2.84,
+   "bit": 6.64
+  },
+  {
+   "satir": "AŞİNA.",
+   "bas": 6.89,
+   "bit": 7.57
+  },
+  {
+   "satir": "B harfi. Eski Türklerde boyların birleşmesiyle oluşan millete ne denir?",
+   "bas": 7.82,
+   "bit": 12.09
+  },
+  {
+   "satir": "BUDUN.",
+   "bas": 12.34,
+   "bit": 12.79
+  },
+  {
+   "satir": "C harfi. yedi yüz on birde Tarık bin Ziyad'ın geçtiği ve adını alan boğaz hangisi?",
+   "bas": 13.04,
+   "bit": 17.84
+  },
+  {
+   "satir": "CEBELİTARIK.",
+   "bas": 18.09,
+   "bit": 18.81
+  },
+  {
+   "satir": "Ç harfi. Kuvayı Seyyare'yi kurup düzenli orduya karşı çıkan kişi kim?",
+   "bas": 19.06,
+   "bit": 23.27
+  },
+  {
+   "satir": "ÇERKEZ ETHEM.",
+   "bas": 23.52,
+   "bit": 24.39
+  },
+  {
+   "satir": "D harfi. bin dokuz yüz elli sekizde Fransa'da Beşinci Cumhuriyet'i kuran general kim?",
+   "bas": 24.64,
+   "bit": 29.26
+  },
+  {
+   "satir": "DE GAULLE.",
+   "bas": 29.51,
+   "bit": 30.08
+  },
+  {
+   "satir": "E harfi. Babür Devleti'ni Hindistan'da altın çağına ulaştıran hükümdar kim?",
+   "bas": 30.33,
+   "bit": 34.72
+  },
+  {
+   "satir": "EKBER ŞAH.",
+   "bas": 34.97,
+   "bit": 35.77
+  },
+  {
+   "satir": "G harfi. Nizamiye Medresesi'nde ders veren ve İhya eserini yazan büyük alimdir.",
+   "bas": 36.02,
+   "bit": 40.97
+  },
+  {
+   "satir": "GAZALİ.",
+   "bas": 41.22,
+   "bit": 41.81
+  },
+  {
+   "satir": "H harfi. iki bin onda büyük bir depremle yıkılan Karayip ülkesi hangisi?",
+   "bas": 42.06,
+   "bit": 46.11
+  },
+  {
+   "satir": "HAITI.",
+   "bas": 46.36,
+   "bit": 46.88
+  },
+  {
+   "satir": "İ harfi. Kitabü'l-Menazır ile modern optiğin temelini atan bilgin kim?",
+   "bas": 47.13,
+   "bit": 50.96
+  },
+  {
+   "satir": "İBNİ HEYSEM.",
+   "bas": 51.21,
+   "bit": 52.12
+  },
+  {
+   "satir": "K harfi. Endülüs Emevilerinin kütüphaneleriyle ünlü başkenti hangisi?",
+   "bas": 52.37,
+   "bit": 56.64
+  },
+  {
+   "satir": "KURTUBA.",
+   "bas": 56.89,
+   "bit": 57.47
+  },
+  {
+   "satir": "L harfi. dört yüz elli ikide Attila ile görüşüp Roma'yı yağmadan kurtaran papa kim?",
+   "bas": 57.72,
+   "bit": 62.4
+  },
+  {
+   "satir": "LEO.",
+   "bas": 62.65,
+   "bit": 63.1
+  },
+  {
+   "satir": "M harfi. Uygurların kitap süslemede geliştirdiği küçük resimlere ne denir?",
+   "bas": 63.35,
+   "bit": 67.65
+  },
+  {
+   "satir": "MİNYATÜR.",
+   "bas": 67.9,
+   "bit": 68.54
+  },
+  {
+   "satir": "N harfi. Haçlılara karşı birlik kuran, Selahaddin'i yetiştiren hükümdar kim?",
+   "bas": 68.79,
+   "bit": 73.31
+  },
+  {
+   "satir": "NUREDDİN ZENGİ.",
+   "bas": 73.56,
+   "bit": 74.54
+  },
+  {
+   "satir": "O harfi. bin dokuz yüz altmışta petrol ihraç eden ülkelerin kurduğu örgüt hangisi?",
+   "bas": 74.79,
+   "bit": 79.38
+  },
+  {
+   "satir": "OPEC.",
+   "bas": 79.63,
+   "bit": 80.05
+  },
+  {
+   "satir": "P harfi. bin sekiz yüz elli altıda Kırım Savaşı'nı bitiren antlaşma hangisi?",
+   "bas": 80.3,
+   "bit": 84.64
+  },
+  {
+   "satir": "PARİS ANTLAŞMASI.",
+   "bas": 84.89,
+   "bit": 86.18
+  },
+  {
+   "satir": "R harfi. İslam ilim geleneğinde tek konuyu işleyen kısa esere ne denir?",
+   "bas": 86.43,
+   "bit": 90.64
+  },
+  {
+   "satir": "RİSALE.",
+   "bas": 90.89,
+   "bit": 91.57
+  },
+  {
+   "satir": "S harfi. Halife Mutasım'ın Türk askerleri için kurdurduğu şehir hangisi?",
+   "bas": 91.82,
+   "bit": 96.29
+  },
+  {
+   "satir": "SAMERRA.",
+   "bas": 96.54,
+   "bit": 97.26
+  },
+  {
+   "satir": "T harfi. Eski Türk inancında kötülerin gideceği cehenneme ne denir?",
+   "bas": 97.51,
+   "bit": 101.41
+  },
+  {
+   "satir": "TAMU.",
+   "bas": 101.66,
+   "bit": 102.04
+  },
+  {
+   "satir": "U harfi. Akkoyunluları en parlak dönemine ulaştıran hükümdar kim?",
+   "bas": 102.29,
+   "bit": 106.11
+  },
+  {
+   "satir": "UZUN HASAN.",
+   "bas": 106.36,
+   "bit": 107.14
+  },
+  {
+   "satir": "Ü harfi. İkinci Murad'ın Edirne'de yaptırdığı ünlü cami hangisi?",
+   "bas": 107.39,
+   "bit": 111.18
+  },
+  {
+   "satir": "ÜÇ ŞEREFELİ.",
+   "bas": 111.43,
+   "bit": 112.2
+  },
+  {
+   "satir": "Y harfi. Uygurların Türk tarihinde kalıcı hale getirdiği yaşam biçimi ne?",
+   "bas": 112.45,
+   "bit": 116.86
+  },
+  {
+   "satir": "YERLEŞİK HAYAT.",
+   "bas": 117.11,
+   "bit": 118.11
+  },
+  {
+   "satir": "Z harfi. iki bin on sekizde TSK'nın Afrin'de başlattığı harekâtın adı ne?",
+   "bas": 118.36,
+   "bit": 122.81
+  },
+  {
+   "satir": "ZEYTİN DALI.",
+   "bas": 123.06,
+   "bit": 123.89
+  },
+  {
+   "satir": "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+   "bas": 124.14,
+   "bit": 127.64
+  }
+ ]
+}
