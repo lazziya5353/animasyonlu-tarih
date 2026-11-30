@@ -13,59 +13,114 @@
    "bit": 5.94
   },
   {
-   "satir": "Vikingler savaşta boynuzlu miğfer takardı. Doğru mu, yanlış mı?",
+   "satir": "Yanlış! Yaklaşık bir virgül altmış dokuz metreydi; döneminin ortalama boyundaydı.",
    "bas": 6.19,
-   "bit": 10.06
+   "bit": 10.69
+  },
+  {
+   "satir": "Vikingler savaşta boynuzlu miğfer takardı. Doğru mu, yanlış mı?",
+   "bas": 10.94,
+   "bit": 14.81
+  },
+  {
+   "satir": "Yanlış! Boynuzlu miğfer, on dokuzuncu yüzyıl opera kostümlerinden çıktı.",
+   "bas": 15.06,
+   "bit": 19.28
   },
   {
    "satir": "Çin Seddi uzaydan çıplak gözle görülür. Doğru mu, yanlış mı?",
-   "bas": 10.31,
-   "bit": 13.88
+   "bas": 19.53,
+   "bit": 23.1
+  },
+  {
+   "satir": "Yanlış! Astronotlar yörüngeden bile çıplak gözle seçemiyor.",
+   "bas": 23.35,
+   "bit": 26.86
   },
   {
    "satir": "Kleopatra, Makedon kökenli bir hanedandan geliyordu. Doğru mu, yanlış mı?",
-   "bas": 14.13,
-   "bit": 18.52
+   "bas": 27.11,
+   "bit": 31.5
+  },
+  {
+   "satir": "Doğru! Ptolemaios hanedanı, Büyük İskender'in Makedon generalinden gelir.",
+   "bas": 31.75,
+   "bit": 35.89
   },
   {
    "satir": "Orta Çağ'da insanlar dünyanın düz olduğuna inanırdı. Doğru mu, yanlış mı?",
-   "bas": 18.77,
-   "bit": 22.87
+   "bas": 36.14,
+   "bit": 40.24
+  },
+  {
+   "satir": "Yanlış! Orta Çağ âlimleri dünyanın yuvarlak olduğunu biliyordu.",
+   "bas": 40.49,
+   "bit": 43.84
   },
   {
    "satir": "Einstein okulda matematikten kalmıştı. Doğru mu, yanlış mı?",
-   "bas": 23.12,
-   "bit": 26.73
+   "bas": 44.09,
+   "bit": 47.7
+  },
+  {
+   "satir": "Yanlış! On beş yaşından önce kalkülüsü öğrenmişti.",
+   "bas": 47.95,
+   "bit": 50.93
   },
   {
    "satir": "Marie Antoinette \"Ekmek yoksa pasta yesinler\" dedi. Doğru mu, yanlış mı?",
-   "bas": 26.98,
-   "bit": 31.37
+   "bas": 51.18,
+   "bit": 55.57
+  },
+  {
+   "satir": "Yanlış! Bu sözü söylediğine dair hiçbir kanıt yok.",
+   "bas": 55.82,
+   "bit": 58.67
   },
   {
    "satir": "Oxford Üniversitesi, Aztek başkentinden daha eskidir. Doğru mu, yanlış mı?",
-   "bas": 31.62,
-   "bit": 36.3
+   "bas": 58.92,
+   "bit": 63.6
+  },
+  {
+   "satir": "Doğru! Oxford'da eğitim bin doksan altıda, Tenochtitlan bin üç yüz yirmi beşte başladı.",
+   "bas": 63.85,
+   "bit": 68.59
   },
   {
    "satir": "Truva Atı'nın hikâyesi İlyada'da anlatılır. Doğru mu, yanlış mı?",
-   "bas": 36.55,
-   "bit": 40.21
+   "bas": 68.84,
+   "bit": 72.5
+  },
+  {
+   "satir": "Yanlış! İlyada attan önce biter; at, Odysseia'da geçer.",
+   "bas": 72.75,
+   "bit": 76.26
   },
   {
    "satir": "Mozart'ın Türk Marşı, gerçek bir mehter marşıdır. Doğru mu, yanlış mı?",
-   "bas": 40.46,
-   "bit": 44.87
+   "bas": 76.51,
+   "bit": 80.92
+  },
+  {
+   "satir": "Yanlış! Mozart'ın kendi bestesidir, mehterden esinlenmiştir.",
+   "bas": 81.17,
+   "bit": 84.94
   },
   {
    "satir": "Kleopatra, Ay'a inişe piramitlerden daha yakın yaşadı. Doğru mu, yanlış mı?",
-   "bas": 45.12,
-   "bit": 49.53
+   "bas": 85.19,
+   "bit": 89.6
+  },
+  {
+   "satir": "Doğru! Büyük Piramit'ten yaklaşık iki bin beş yüz yıl sonra doğdu.",
+   "bas": 89.85,
+   "bit": 93.34
   },
   {
    "satir": "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
-   "bas": 49.78,
-   "bit": 53.37
+   "bas": 93.59,
+   "bit": 97.18
   }
  ]
 }
