@@ -1,0 +1,624 @@
+{
+ "baslik": "Her Harfe Bir Tarih Sorusu 11",
+ "hook": "HER HARFE BİR TARİH SORUSU",
+ "slug": "her-harfe-tarih-11",
+ "tema": "tarih",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir tarih sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Göktürk Kağanlığı'nı kuran yönetici hanedan soyunun adı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "AŞİNA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. Eski Türklerde boyların birleşmesiyle oluşan millete ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BUDUN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. 711'de Tarık bin Ziyad'ın geçtiği ve adını alan boğaz hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CEBELİTARIK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ç harfi. Kuvayı Seyyare'yi kurup düzenli orduya karşı çıkan kişi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÇERKEZ ETHEM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "D harfi. 1958'de Fransa'da Beşinci Cumhuriyet'i kuran general kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "DE GAULLE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. Babür Devleti'ni Hindistan'da altın çağına ulaştıran hükümdar kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "EKBER ŞAH."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Nizamiye Medresesi'nde ders veren ve İhya eserini yazan büyük alimdir."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "GAZALİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. 2010'da büyük bir depremle yıkılan Karayip ülkesi hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HAITI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. Kitabü'l-Menazır ile modern optiğin temelini atan bilgin kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İBNİ HEYSEM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "K harfi. Endülüs Emevilerinin kütüphaneleriyle ünlü başkenti hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "KURTUBA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. 452'de Attila ile görüşüp Roma'yı yağmadan kurtaran papa kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "LEO."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. Uygurların kitap süslemede geliştirdiği küçük resimlere ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MİNYATÜR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. Haçlılara karşı birlik kuran, Selahaddin'i yetiştiren hükümdar kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "NUREDDİN ZENGİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. 1960'ta petrol ihraç eden ülkelerin kurduğu örgüt hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OPEC."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "P harfi. 1856'da Kırım Savaşı'nı bitiren antlaşma hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "PARİS ANTLAŞMASI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. İslam ilim geleneğinde tek konuyu işleyen kısa esere ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "RİSALE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Halife Mutasım'ın Türk askerleri için kurdurduğu şehir hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SAMERRA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. Eski Türk inancında kötülerin gideceği cehenneme ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TAMU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. Akkoyunluları en parlak dönemine ulaştıran hükümdar kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "UZUN HASAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ü harfi. II. Murad'ın Edirne'de yaptırdığı ünlü cami hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÜÇ ŞEREFELİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. Uygurların Türk tarihinde kalıcı hale getirdiği yaşam biçimi ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "YERLEŞİK HAYAT."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Z harfi. 2018'de TSK'nın Afrin'de başlattığı harekâtın adı ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ZEYTİN DALI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Yorumlara yaz, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Yorumlara yaz"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir tarih sorusu! Hazır mısın?\nA harfi. Göktürk Kağanlığı'nı kuran yönetici hanedan soyunun adı ne?\nAŞİNA.\nB harfi. Eski Türklerde boyların birleşmesiyle oluşan millete ne denir?\nBUDUN.\nC harfi. 711'de Tarık bin Ziyad'ın geçtiği ve adını alan boğaz hangisi?\nCEBELİTARIK.\nÇ harfi. Kuvayı Seyyare'yi kurup düzenli orduya karşı çıkan kişi kim?\nÇERKEZ ETHEM.\nD harfi. 1958'de Fransa'da Beşinci Cumhuriyet'i kuran general kim?\nDE GAULLE.\nE harfi. Babür Devleti'ni Hindistan'da altın çağına ulaştıran hükümdar kim?\nEKBER ŞAH.\nG harfi. Nizamiye Medresesi'nde ders veren ve İhya eserini yazan büyük alimdir.\nGAZALİ.\nH harfi. 2010'da büyük bir depremle yıkılan Karayip ülkesi hangisi?\nHAITI.\nİ harfi. Kitabü'l-Menazır ile modern optiğin temelini atan bilgin kim?\nİBNİ HEYSEM.\nK harfi. Endülüs Emevilerinin kütüphaneleriyle ünlü başkenti hangisi?\nKURTUBA.\nL harfi. 452'de Attila ile görüşüp Roma'yı yağmadan kurtaran papa kim?\nLEO.\nM harfi. Uygurların kitap süslemede geliştirdiği küçük resimlere ne denir?\nMİNYATÜR.\nN harfi. Haçlılara karşı birlik kuran, Selahaddin'i yetiştiren hükümdar kim?\nNUREDDİN ZENGİ.\nO harfi. 1960'ta petrol ihraç eden ülkelerin kurduğu örgüt hangisi?\nOPEC.\nP harfi. 1856'da Kırım Savaşı'nı bitiren antlaşma hangisi?\nPARİS ANTLAŞMASI.\nR harfi. İslam ilim geleneğinde tek konuyu işleyen kısa esere ne denir?\nRİSALE.\nS harfi. Halife Mutasım'ın Türk askerleri için kurdurduğu şehir hangisi?\nSAMERRA.\nT harfi. Eski Türk inancında kötülerin gideceği cehenneme ne denir?\nTAMU.\nU harfi. Akkoyunluları en parlak dönemine ulaştıran hükümdar kim?\nUZUN HASAN.\nÜ harfi. II. Murad'ın Edirne'de yaptırdığı ünlü cami hangisi?\nÜÇ ŞEREFELİ.\nY harfi. Uygurların Türk tarihinde kalıcı hale getirdiği yaşam biçimi ne?\nYERLEŞİK HAYAT.\nZ harfi. 2018'de TSK'nın Afrin'de başlattığı harekâtın adı ne?\nZEYTİN DALI.\nKaçını bildin? Yorumlara yaz, animasyon tarih'i takip et.",
+ "alt_bilgi": {
+  "A": "552 · Göktürk Dönemi",
+  "B": "Eski Türk Toplumu",
+  "C": "711 · Endülüs Fethi",
+  "Ç": "1920-1921 dönemi",
+  "D": "1958 yılı",
+  "E": "1556-1605 · Babürler",
+  "G": "1058-1111 · Bağdat",
+  "H": "2010 · Büyük deprem",
+  "İ": "965-1040 · Mısır",
+  "K": "10. Yüzyıl · Endülüs",
+  "L": "452 · Avrupa Hun",
+  "M": "8-9. Yüzyıl · Uygurlar",
+  "N": "1146-1174 · Suriye",
+  "O": "14 Eylül 1960",
+  "P": "1856 · Abdülmecid",
+  "R": "İslam Kültürü",
+  "S": "836 · Irak",
+  "T": "Eski Türk İnançları",
+  "U": "1453-1478 · Akkoyunlular",
+  "Ü": "1437-1447 · Edirne",
+  "Y": "8. Yüzyıl · Uygurlar",
+  "Z": "2018 · Türkiye"
+ },
+ "aciklama": "9. BÖLÜM · 22 SORU · KAÇINI BİLECEKSİN?\n\nHer harfe bir tarih sorusu! 🏛️\n22 soru. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "banka_ids": [
+  "t0017",
+  "t0053",
+  "t0102",
+  "t0124",
+  "t0154",
+  "t0182",
+  "t0259",
+  "t0263",
+  "t0329",
+  "t0373",
+  "t0381",
+  "t0413",
+  "t0462",
+  "t0488",
+  "t0527",
+  "t0576",
+  "t0608",
+  "t0650",
+  "t0697",
+  "t0718",
+  "t0768",
+  "t0786"
+ ],
+ "ses_secimi": "ahmet",
+ "cevap_oku": true,
+ "efektler": {
+  "parilti": true,
+  "harf_pop": true,
+  "parcacik": true,
+  "baslik_giris": true
+ },
+ "kapak": {
+  "baslik": "HER HARFE BİR TARİH SORUSU",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "9. BÖLÜM",
+  "renk": "#e8c478",
+  "halka": true,
+  "baslik_olcek": 1.2,
+  "yazi_olcek": {
+   "ust": 1.15,
+   "bolum": 2,
+   "kucuk": 1.7,
+   "zor": 1.35,
+   "hesap": 1.15
+  },
+  "arka_plan": "harita"
+ },
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+8%",
+ "tempo": 1.1,
+ "ses_hiz": 94
+}
