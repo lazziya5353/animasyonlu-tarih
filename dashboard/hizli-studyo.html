@@ -1177,11 +1177,8 @@ $('bk-liste').addEventListener('click', async (e) => {
   const id = e.target.closest('[data-id]')?.dataset.id, x = S.banka.sorular.find((y) => y.id === id); if (!x) return;
   if (is === 'kullan' && kartF()) { if (S.Q.some((q) => q.banka_id === x.id)) return; S.Q.push({ harf: '', soru: x.soru, cevap: x.cevap, ...(x.yanlis ? { yanlis: x.yanlis } : {}), alt: x.alt || '', banka_id: x.id, tamam: false, ...(x.gonderen && x.gonderen !== 'anonim' ? { soran: x.gonderen } : {}) }); $('metin').value = S.Q.map(kartMetinSatir).join('\n'); ciz(); bkListe(); return; }
   if (is === 'kullan') { const i = S.Q.findIndex((q) => q.harf === x.harf), eq = S.Q[i];
-    if (eq && (eq.soran || eq.oneri) && eq.banka_id !== x.id && !e.target.closest('.bk-onay')) { // 💡 öneri koruması: sessizce değiştirme
-      const row = e.target.closest('.bk-oge'); $('bk-liste').querySelectorAll('.bk-onay').forEach((d) => d.remove());
-      const d = document.createElement('div'); d.className = 'bk-onay'; d.setAttribute('role', 'alert');
-      d.innerHTML = `<span>‘${esc(x.harf)}’ harfinde ${eq.soran ? '@' + esc(String(eq.soran).replace(/^@/, '')) + "'nin" : 'bir takipçinin'} önerdiği soru var. Değiştirilsin mi?</span><button class="kucuk" data-bk="kullan">Evet</button><button class="kucuk" data-bk="hayir">Hayır</button>`;
-      row.appendChild(d); d.querySelector('button').focus(); return; }
+    if (eq && eq.banka_id !== x.id && !e.target.closest('.bk-onay')) { // dolu harf: sessizce değiştirme, satır içinde sor
+      doluSor(e.target.closest('.bk-oge'), $('bk-liste'), x.harf, eq, '<button class="kucuk" data-bk="kullan">Evet</button><button class="kucuk" data-bk="hayir">Hayır</button>'); return; }
     const o = bkSatir(x); if (i >= 0) S.Q[i] = o; else S.Q.push(o); S.Q.sort((a, b) => BK.ABC.indexOf(a.harf) - BK.ABC.indexOf(b.harf)); metinYaz(); ciz(); bkListe(); return; }
   e.target.disabled = true;
   try { await api('banka_isaretle', { ids: [id], durum: is }); if (is === 'supheli') x.supheli = true; else if (is === 'supheli_degil') x.supheli = false; else { x.durum = is; x.kullanildigi_quiz = null; } bkCiz(); }
@@ -1494,6 +1491,14 @@ function oneriCiz() {
 }
 const oneriSilindi = (k) => { S.oneriler = (S.oneriler || []).filter((y) => y.kod !== k.kod); oneriCiz(); gelenSay(); bankaTazele(); };
 window.Detay.silBagla($('on-liste'), api, oneriSilindi); window.Detay.silBagla($('bk-liste'), api, oneriSilindi);
+// ⚠️ dolu harf onayı (Bankadan ➕ Kullan / 💡 Önerilen ➕ Listeye ekle) — öneriyse @kullanıcı ifadesi
+function doluSor(row, kap, harf, eq, btn) {
+  kap.querySelectorAll('.bk-onay').forEach((d) => d.remove());
+  const d = document.createElement('div'); d.className = 'bk-onay'; d.setAttribute('role', 'alert');
+  const m = eq.soran || eq.oneri ? `‘${esc(harf)}’ harfinde ${eq.soran ? '@' + esc(String(eq.soran).replace(/^@/, '')) + "'nin" : 'bir takipçinin'} önerdiği soru var: “${esc(eq.soru)} → ${esc(eq.cevap)}”. Değiştirilsin mi?`
+    : `‘${esc(harf)}’ harfi dolu: “${esc(eq.soru)} → ${esc(String(eq.cevap || '').toLocaleUpperCase('tr-TR'))}”. Bununla değiştirilsin mi?`;
+  d.innerHTML = `<span>${m}</span>${btn}`; row.appendChild(d); d.querySelector('button').focus();
+}
 function oneriListeyeEkle(x) {
   const o = kisalt({ harf: x.harf, soru: x.soru, cevap: x.cevap, alt: x.alt || '', banka_id: x.banka_id || undefined, oneri: x.kod, tamam: false, ...(BK.gonderenNorm(x.gonderen) && BK.gonderenNorm(x.gonderen) !== 'anonim' ? { soran: BK.gonderenNorm(x.gonderen) } : {}) });
   const i = S.Q.findIndex((q) => q.harf === o.harf); if (i >= 0) S.Q[i] = o; else S.Q.push(o);
@@ -1501,9 +1506,12 @@ function oneriListeyeEkle(x) {
   $('bk-mesaj').innerHTML = `✓ Önerilen soru listeye eklendi (${esc(o.harf)})${o.soran ? ' · videoda “Soran: ' + esc(o.soran) + '”' : ''}.`;
 }
 $('on-liste').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-on-ekle]'); if (b) return oneriListeyeEkle(S.oneriler[+b.dataset.onEkle]);
+  if (e.target.closest('[data-on-hayir]')) return e.target.closest('.bk-onay')?.remove();
+  const b = e.target.closest('[data-on-ekle]'); if (b) { const x = S.oneriler[+b.dataset.onEkle], eq = x && S.Q.find((q) => q.harf === x.harf);
+    if (eq && eq.oneri !== x.kod && !b.closest('.bk-onay')) return doluSor(b.closest('.on-oge'), $('on-liste'), x.harf, eq, `<button type="button" data-on-ekle="${b.dataset.onEkle}">Evet</button><button type="button" data-on-hayir>Hayır</button>`);
+    return oneriListeyeEkle(x); }
   const g = e.target.closest('[data-on-geri]'); if (g) { const x = S.oneriler[+g.dataset.onGeri]; g.disabled = true; return api('oneri_yeniye_al', { kod: x.kod, slug: x.kullanim?.slug || '' }).then(() => { x.kullanim = null; oneriCiz(); }).catch((er) => { g.disabled = false; alert('Geri alınamadı: ' + er.message); }); }
-  if (e.target.closest('summary')) return;
+  if (e.target.closest('summary, .bk-onay')) return;
   const k = e.target.closest('[data-on]'); if (!k || e.target.closest('a')) return; const x = S.oneriler[+k.dataset.on];
   oneriDetay(x);
 });
