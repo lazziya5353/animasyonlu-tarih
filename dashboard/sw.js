@@ -1,6 +1,6 @@
 // panel sürümü: 2026-12-01v (iPhone video oynatma: /api/video akışı, ⬇️ İndir); önce: 2026-11-30t1 (sayfa dekorları: Osmanlı çini+portolan / saha / Samanyolu, ilerleme çubuğu, 🎉 kutlama); önce: 2026-11-29z3 (🔮 Astroloji sayfası, Kendi sesim tüm formatlarda, 🎙 Ses nasıl yapılır?); önce: 2026-11-29y (Hızlı Stüdyo Format seçici: Doğru mu Yanlış mı?, Bu Söz Kimin?); önce: 2026-11-29n (öneri detayı: soru düzeni, onayla/reddet/sil, ayrıntılı tekrar uyarıları); önce: 2026-11-29j (bölüm = yayınlanan video sayısı+1, IG özet kartı, takipçi soruları, katlanır son quizler); önce: 2026-11-29h (📬 detay penceresi, sayaç rozetleri 60 sn, katlanır önerilen sorular, 🎨 panel temaları; önce: iletişim sayfası + Gelenler)
 // HTML/JS/CSS her zaman AĞDAN istenir (cache: "no-store" → telefonda/PWA'da eski sayfa kalmaz); ağ yoksa son kopya gösterilir.
-const CACHE = "panel-2026-12-01x";
+const CACHE = "panel-2026-12-01y";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

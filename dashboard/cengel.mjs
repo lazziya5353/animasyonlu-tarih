@@ -150,6 +150,7 @@ export function kareCiz(x, o) {
     let L = sat(cur.ipucu); while (L.length > 3 && b > 36) { b -= 4; x.font = `700 ${b}px ${F2}`; L = sat(cur.ipucu); }
     L.forEach((l, i) => x.fillText(l, VW / 2, 1420 + i * b * 1.2));
     if (o.sure != null) { x.strokeStyle = '#5a5046'; x.lineWidth = 10; x.beginPath(); x.arc(VW / 2, 1665, 64, 0, 7); x.stroke(); x.strokeStyle = '#c83c32'; x.beginPath(); x.arc(VW / 2, 1665, 64, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * o.sure); x.stroke(); }
+    if (o.kal != null && o.kal > 0) { const c = Math.ceil(o.kal), fz = 1 - (c - o.kal); x.fillStyle = V; x.font = `700 ${Math.floor(84 + 18 * Math.max(0, fz - 0.8) / 0.2)}px ${F1}`; x.textBaseline = 'middle'; x.fillText(String(Math.max(1, c)), VW / 2, 1669); x.textBaseline = 'alphabetic'; } // 3-2-1 geri sayım (cengel_quiz.py sayac ile aynı)
   } else if (o.cur < 0) { x.fillStyle = V; x.font = `700 96px ${F1}`; x.fillText(`${o.sira.length} SORU`, VW / 2, 1440); x.fillStyle = '#fff'; x.font = `900 42px ${F9}`; x.fillText('KAÇINI ÇÖZEBİLECEKSİN?', VW / 2, 1520); }
   else { x.fillStyle = V; x.font = `700 100px ${F1}`; x.fillText('KAÇINI', VW / 2, 1430); x.fillText('BİLDİN?', VW / 2, 1545); x.fillStyle = '#fff'; x.font = `900 40px ${F9}`; x.fillText('ARKADAŞINA GÖNDER', VW / 2, 1625); }
   x.fillStyle = '#fff'; x.font = `700 34px ${F2}`; x.fillText(o.hesap || '', VW / 2, 1820);
@@ -162,5 +163,5 @@ export function durum(sira, ev, outro, t) {
   if (t >= outro) return { cur: n, dolu: new Set(sira.flatMap(hucreler)), sure: null };
   let cur = 0; ev.forEach((e, i) => { if (t >= e[0]) cur = i; }); const [, qe, as_, , gone] = ev[cur], hc = hucreler(sira[cur]);
   const m = t < as_ ? 0 : Math.min(hc.length, 1 + Math.floor((t - as_) / DOLUM * hc.length));
-  return { cur, dolu: new Set([...sira.slice(0, cur).flatMap(hucreler), ...hc.slice(0, m)]), vurgu: t < gone - 0.25, sure: t < as_ ? (t < qe ? 0 : (t - qe) / (as_ - qe)) : null };
+  return { cur, dolu: new Set([...sira.slice(0, cur).flatMap(hucreler), ...hc.slice(0, m)]), vurgu: t < gone - 0.25, sure: t < as_ ? (t < qe ? 0 : (t - qe) / (as_ - qe)) : null, kal: t >= qe && t < as_ ? as_ - t : null };
 }

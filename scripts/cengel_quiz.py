@@ -64,10 +64,13 @@ def ipucu_ciz(im, q):
     f, ls = KQ.satirlar(d, q["ipucu"], "Montserrat-700", 64, 940, 3, 36)
     for i, l in enumerate(ls): d.text((CX, 1420 + i*f.size*1.2), l, font=f, fill=WHITE, anchor="ms")
 
-def sayac(im, p):
+def sayac(im, p, kal=None):
     d = ImageDraw.Draw(im); r = 64; y = 1665
     d.ellipse((CX - r, y - r, CX + r, y + r), outline=(90, 80, 70), width=10)
     if p > 0: d.arc((CX - r, y - r, CX + r, y + r), -90, -90 + 360*min(1, p), fill=(200, 60, 50), width=10)
+    if kal is not None and kal > 0:  # buyuk geri sayim rakami 3-2-1 (harf_quiz geri_sayim ile ayni: Cinzel, tema rengi, her saniye basinda kisa pop), halkanin icinde
+        rk = str(max(1, math.ceil(kal))); fz = 1 - (math.ceil(kal) - kal)
+        d.text((CX, y + 4), rk, font=F("Cinzel-700", int(84 + 18*max(0, fz - 0.8)/0.2)), fill=H.GOLD, anchor="mm")
 
 def ana():
     import argparse
@@ -150,7 +153,7 @@ def ana():
             if q.get("soran"): H.soran_ciz(im0, q["soran"])
             onb[ck] = im0
         im = onb[ck]
-        if t < as_: im = im.copy(); sayac(im, 0 if t < qe else (t - qe)/(as_ - qe))
+        if t < as_: im = im.copy(); sayac(im, 0 if t < qe else (t - qe)/(as_ - qe), as_ - t if t >= qe else None)
         return im
 
     def wm(im, t):

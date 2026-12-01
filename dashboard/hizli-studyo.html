@@ -1333,7 +1333,7 @@ function ozKurCengel() {
   for (const q of A) { const [a, b] = kartSatir(q), qe = t + kar(a) * snKar() / k, as_ = qe + 3, ae = as_ + (co ? kar(b) * snKar() / k : 1.95), gone = ae + (co ? h + 0.25 : 0.55); ev.push([t, qe, as_, ae, gone]); t = gone; }
   return (OZK = { im, format: 'cengel', tema: S.tema, apl: S.apl[S.tema], Q: A.map((q) => ({ ...q, harf: String(q.cg.no) })), cg: D, ev, letters: A.map((q) => String(q.cg.no)), outro: t, son: t + kar(KAPANIS()) * snKar() / k + 1.0, ornek: !D0.sira.length });
 }
-function cgKare(x, O, t) { const d = CG.durum(O.cg.sira, O.ev, O.outro, t); CG.kareCiz(x, { tema: O.tema, Y: O.cg.Y, sira: O.cg.sira, cur: d.cur, dolu: d.dolu, vurgu: d.vurgu, sure: d.sure, hesap: hesapAl() }); }
+function cgKare(x, O, t) { const d = CG.durum(O.cg.sira, O.ev, O.outro, t); CG.kareCiz(x, { tema: O.tema, Y: O.cg.Y, sira: O.cg.sira, cur: d.cur, dolu: d.dolu, vurgu: d.vurgu, sure: d.sure, kal: d.kal, hesap: hesapAl() }); }
 let OZO = null;
 function ozDongu(now) {
   const dt = Math.min(0.1, (now - OD.son) / 1000); OD.son = now; OZO = ozKur();
