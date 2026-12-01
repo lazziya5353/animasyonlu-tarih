@@ -1,0 +1,628 @@
+{
+ "baslik": "Her Harfe Bir Tarih Sorusu 16",
+ "hook": "HER HARFE BİR TARİH SORUSU",
+ "slug": "her-harfe-tarih-16",
+ "tema": "tarih",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir tarih sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Çanakkale Savaşı'nda Mustafa Kemal'in zafer kazandığı ünlü cephe hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ANAFARTALAR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. Kurtuluş Savaşı'nda Yunan ordusuna karşı savaşılan cephe?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BATI CEPHESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. İslam'da hak yolunda gösterilen her türlü çaba ve mücadeledir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CİHAD."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ç harfi. Fatih'in Topkapı bahçesinde yaptırdığı çinili köşk?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÇİNİLİ KÖŞK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "D harfi. Kâzım Karabekir'in ordusunun savaştığı cephe hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "DOĞU CEPHESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. Çöl kaplanı olarak bilinen paşa"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "soran": "@sametcnr07"
+  },
+  {
+   "lines": [
+    "FAHREDDİN PAŞA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Fatih Sultan Mehmet'in ilk eşinin adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "soran": "@sibelsibel200529"
+  },
+  {
+   "lines": [
+    "GÜLBAHAR HATUN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. İzmir'in işgalinde 15 Mayıs 1919'da ilk kurşunu atan gazeteci?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HASAN TAHSİN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. Eski Türklerde kağana bağlı boy yöneticilerine verilen unvan ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "İLTEBER."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "K harfi. 2024'te ilk uçuşunu yapan Türkiye'nin milli muharip uçağı hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "KAAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. 1718'de başlayıp Patrona Halil İsyanı'yla biten dönem hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "LALE DEVRİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. Dünyanın çevresini dolaşan ilk insan olan Portekizli kaptan kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "soran": "@serdarblrms"
+  },
+  {
+   "lines": [
+    "MACELLAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. 18 Mart 1915 öncesi Çanakkale'ye mayın döşeyen ünlü gemi hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "NUSRET."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. Eski Türk toplumunda hastalıkları tedavi eden hekimlere verilen ad ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "OTACI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ö harfi. 15 Temmuz 2016 gecesi direnişin simgesi olan astsubay kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÖMER HALİSDEMİR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "P harfi. At binmeyi kolaylaştırmak için eski Türklerin yaydığı giysi ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "PANTOLON."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Osmanlı'da padişahtan sonra en yetkili devlet adamı kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SADRAZAM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ş harfi. 1514 Çaldıran'da Yavuz'un yendiği Safevi Devleti'nin kurucusu kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ŞAH İSMAİL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. İlk adı Türk Tayyare Cemiyeti olan 1925 kurumu hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TÜRK HAVA KURUMU."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. 1912'de Osmanlı'nın Trablusgarp'ı kaybettiği antlaşma hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "UŞİ ANTLAŞMASI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. 1 Ocak 2005'te altı sıfır atılarak tedavüle giren para birimi ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "YENİ TÜRK LİRASI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Z harfi. Eski Türk savaşçılarının giydiği metal koruyucu ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ZIRH."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Arkadaşına gönder"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir tarih sorusu! Hazır mısın?\nA harfi. Çanakkale Savaşı'nda Mustafa Kemal'in zafer kazandığı ünlü cephe hangisi?\nANAFARTALAR.\nB harfi. Kurtuluş Savaşı'nda Yunan ordusuna karşı savaşılan cephe?\nBATI CEPHESİ.\nC harfi. İslam'da hak yolunda gösterilen her türlü çaba ve mücadeledir?\nCİHAD.\nÇ harfi. Fatih'in Topkapı bahçesinde yaptırdığı çinili köşk?\nÇİNİLİ KÖŞK.\nD harfi. Kâzım Karabekir'in ordusunun savaştığı cephe hangisi?\nDOĞU CEPHESİ.\nF harfi. Çöl kaplanı olarak bilinen paşa\nFAHREDDİN PAŞA.\nG harfi. Fatih Sultan Mehmet'in ilk eşinin adı nedir?\nGÜLBAHAR HATUN.\nH harfi. İzmir'in işgalinde 15 Mayıs 1919'da ilk kurşunu atan gazeteci?\nHASAN TAHSİN.\nİ harfi. Eski Türklerde kağana bağlı boy yöneticilerine verilen unvan ne?\nİLTEBER.\nK harfi. 2024'te ilk uçuşunu yapan Türkiye'nin milli muharip uçağı hangisi?\nKAAN.\nL harfi. 1718'de başlayıp Patrona Halil İsyanı'yla biten dönem hangisi?\nLALE DEVRİ.\nM harfi. Dünyanın çevresini dolaşan ilk insan olan Portekizli kaptan kimdir?\nMACELLAN.\nN harfi. 18 Mart 1915 öncesi Çanakkale'ye mayın döşeyen ünlü gemi hangisi?\nNUSRET.\nO harfi. Eski Türk toplumunda hastalıkları tedavi eden hekimlere verilen ad ne?\nOTACI.\nÖ harfi. 15 Temmuz 2016 gecesi direnişin simgesi olan astsubay kim?\nÖMER HALİSDEMİR.\nP harfi. At binmeyi kolaylaştırmak için eski Türklerin yaydığı giysi ne?\nPANTOLON.\nS harfi. Osmanlı'da padişahtan sonra en yetkili devlet adamı kim?\nSADRAZAM.\nŞ harfi. 1514 Çaldıran'da Yavuz'un yendiği Safevi Devleti'nin kurucusu kim?\nŞAH İSMAİL.\nT harfi. İlk adı Türk Tayyare Cemiyeti olan 1925 kurumu hangisi?\nTÜRK HAVA KURUMU.\nU harfi. 1912'de Osmanlı'nın Trablusgarp'ı kaybettiği antlaşma hangisi?\nUŞİ ANTLAŞMASI.\nY harfi. 1 Ocak 2005'te altı sıfır atılarak tedavüle giren para birimi ne?\nYENİ TÜRK LİRASI.\nZ harfi. Eski Türk savaşçılarının giydiği metal koruyucu ne?\nZIRH.\nKaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+ "alt_bilgi": {
+  "A": "Ağustos 1915 dönemi",
+  "B": "1920-1922 · Batı Cephesi",
+  "C": "İslam Kavramları",
+  "Ç": "1472 · İstanbul",
+  "D": "1920 yılı",
+  "F": "",
+  "G": "TDV İslâm Ansiklopedis",
+  "H": "15 Mayıs 1919 · İzmir",
+  "İ": "Göktürk-Hazar Teşkilatı",
+  "K": "2024 · Türk havacılığı",
+  "L": "1718-1730 · III. Ahmed",
+  "M": "İspanya adına 1519'da beş gemiyle yola çıktı",
+  "N": "8 Mart 1915 · mayın gemisi",
+  "O": "Eski Türk Kültürü",
+  "Ö": "2016 · 15 Temmuz",
+  "P": "Eski Türk Kültürü",
+  "S": "Osmanlı Merkez Yönetimi",
+  "Ş": "23 Ağustos 1514",
+  "T": "16 Şubat 1925 · Ankara",
+  "U": "18 Ekim 1912",
+  "Y": "1 Ocak 2005 · YTL",
+  "Z": "Eski Türk Ordusu"
+ },
+ "aciklama": "10. BÖLÜM · 22 SORU · KAÇINI BİLECEKSİN?\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nHer harfe bir tarih sorusu! 🏛️\n22 soru, 2 ZOR soru 🔥. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n🙌 Soru önerenler:\n🙋 F harfi sorusu: @sametcnr07\n🙋 G harfi sorusu: @sibelsibel200529\n🙋 M harfi sorusu: @serdarblrms\n(Sen de iletişim linkinden soru öner)\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "banka_ids": [
+  "t0026",
+  "t0930",
+  "t0106",
+  "t1041",
+  "t0157",
+  "t0908",
+  "t0805",
+  "t0993",
+  "t0308",
+  "t0334",
+  "t0384",
+  "t0806",
+  "t0910",
+  "t0477",
+  "t0497",
+  "t0522",
+  "t0592",
+  "t0625",
+  "t0944",
+  "t0698",
+  "t0758",
+  "t0792"
+ ],
+ "ses_secimi": "kendi",
+ "cevap_oku": true,
+ "efektler": {
+  "parilti": true,
+  "harf_pop": true,
+  "parcacik": true,
+  "baslik_giris": true
+ },
+ "kapak": {
+  "baslik": "HER HARFE BİR TARİH SORUSU",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "10. BÖLÜM",
+  "renk": "#e8c478",
+  "halka": true,
+  "baslik_olcek": 1.3,
+  "yazi_olcek": {
+   "ust": 1.4,
+   "bolum": 2,
+   "kucuk": 1.8,
+   "kanca": 1.2,
+   "zor": 1.35,
+   "hesap": 1.15
+  },
+  "arka_plan": "harita"
+ },
+ "ses_modu": "kendi",
+ "tempo": 1,
+ "ses_carpan": 0.96,
+ "ses_hiz": 96
+}
