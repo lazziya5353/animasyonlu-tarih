@@ -1,0 +1,449 @@
+{
+ "format": "cengel",
+ "baslik": "Çengel Bulmaca Astroloji 1",
+ "slug": "cengel-astro-1",
+ "tema": "astro",
+ "sahneler": [
+  {
+   "lines": [
+    "Çengel bulmaca! Bakalım kaçını çözebileceksin?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Bir, soldan sağa: Denge ve adalet arayan hava burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Terazi."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İki, aşağı: Meraklı, konuşkan ve hareketli hava burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İkizler."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Üç, aşağı: Hayal gücü ve empatisi güçlü su burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Balık."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Dört, soldan sağa: Detaycı, düzenli ve titiz toprak burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Başak."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Dört, aşağı: Sabır, güven ve konforu seven toprak burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Boğa."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Beş, aşağı: Özgün, yenilikçi ve bağımsız hava burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kova."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Altı, soldan sağa: Disiplinli, planlı ve hedef odaklı toprak burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Oğlak."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yedi, aşağı: Özgürlüğü ve keşfetmeyi seven ateş burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yay."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Sekiz, soldan sağa: Sahneyi ve dikkatleri seven ateş burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Aslan."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Dokuz, soldan sağa: Derin duygulu, güçlü sezgili su burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Akrep."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "On, aşağı: Zodyağın ilk burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Koç."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "On bir, soldan sağa: Aileye ve yuvaya düşkün su burcu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yengeç."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Arkadaşına gönder, sayfamızı takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "sorular": [
+  {
+   "no": 1,
+   "dir": "h",
+   "r": 0,
+   "c": 4,
+   "w": "TERAZİ",
+   "ipucu": "Denge ve adalet arayan hava burcu",
+   "cevap": "TERAZİ"
+  },
+  {
+   "no": 2,
+   "dir": "v",
+   "r": 0,
+   "c": 9,
+   "w": "İKİZLER",
+   "ipucu": "Meraklı, konuşkan ve hareketli hava burcu",
+   "cevap": "İKİZLER"
+  },
+  {
+   "no": 3,
+   "dir": "v",
+   "r": 0,
+   "c": 11,
+   "w": "BALIK",
+   "ipucu": "Hayal gücü ve empatisi güçlü su burcu",
+   "cevap": "BALIK"
+  },
+  {
+   "no": 4,
+   "dir": "h",
+   "r": 3,
+   "c": 3,
+   "w": "BAŞAK",
+   "ipucu": "Detaycı, düzenli ve titiz toprak burcu",
+   "cevap": "BAŞAK"
+  },
+  {
+   "no": 4,
+   "dir": "v",
+   "r": 3,
+   "c": 3,
+   "w": "BOĞA",
+   "ipucu": "Sabır, güven ve konforu seven toprak burcu",
+   "cevap": "BOĞA"
+  },
+  {
+   "no": 5,
+   "dir": "v",
+   "r": 3,
+   "c": 7,
+   "w": "KOVA",
+   "ipucu": "Özgün, yenilikçi ve bağımsız hava burcu",
+   "cevap": "KOVA"
+  },
+  {
+   "no": 6,
+   "dir": "h",
+   "r": 4,
+   "c": 7,
+   "w": "OĞLAK",
+   "ipucu": "Disiplinli, planlı ve hedef odaklı toprak burcu",
+   "cevap": "OĞLAK"
+  },
+  {
+   "no": 7,
+   "dir": "v",
+   "r": 5,
+   "c": 0,
+   "w": "YAY",
+   "ipucu": "Özgürlüğü ve keşfetmeyi seven ateş burcu",
+   "cevap": "YAY"
+  },
+  {
+   "no": 8,
+   "dir": "h",
+   "r": 6,
+   "c": 0,
+   "w": "ASLAN",
+   "ipucu": "Sahneyi ve dikkatleri seven ateş burcu",
+   "cevap": "ASLAN"
+  },
+  {
+   "no": 9,
+   "dir": "h",
+   "r": 6,
+   "c": 7,
+   "w": "AKREP",
+   "ipucu": "Derin duygulu, güçlü sezgili su burcu",
+   "cevap": "AKREP"
+  },
+  {
+   "no": 10,
+   "dir": "v",
+   "r": 6,
+   "c": 8,
+   "w": "KOÇ",
+   "ipucu": "Zodyağın ilk burcu",
+   "cevap": "KOÇ"
+  },
+  {
+   "no": 11,
+   "dir": "h",
+   "r": 8,
+   "c": 3,
+   "w": "YENGEÇ",
+   "ipucu": "Aileye ve yuvaya düşkün su burcu",
+   "cevap": "YENGEÇ"
+  }
+ ],
+ "cengel": {
+  "w": 12,
+  "h": 9,
+  "tohum": 7,
+  "hucre": [
+   "||||T|E|R|A|Z|İ||B",
+   "|||||||||K||A",
+   "|||||||||İ||L",
+   "|||B|A|Ş|A|K||Z||I",
+   "|||O||||O|Ğ|L|A|K",
+   "Y|||Ğ||||V||E||",
+   "A|S|L|A|N|||A|K|R|E|P",
+   "Y||||||||O|||",
+   "|||Y|E|N|G|E|Ç|||"
+  ]
+ },
+ "otomatik": true,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "dusunme_sabit": true,
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_secimi": "emel",
+ "cevap_oku": true,
+ "seslendirme_metni": "Çengel bulmaca! Bakalım kaçını çözebileceksin?\nBir, soldan sağa: Denge ve adalet arayan hava burcu.\nTerazi.\nİki, aşağı: Meraklı, konuşkan ve hareketli hava burcu.\nİkizler.\nÜç, aşağı: Hayal gücü ve empatisi güçlü su burcu.\nBalık.\nDört, soldan sağa: Detaycı, düzenli ve titiz toprak burcu.\nBaşak.\nDört, aşağı: Sabır, güven ve konforu seven toprak burcu.\nBoğa.\nBeş, aşağı: Özgün, yenilikçi ve bağımsız hava burcu.\nKova.\nAltı, soldan sağa: Disiplinli, planlı ve hedef odaklı toprak burcu.\nOğlak.\nYedi, aşağı: Özgürlüğü ve keşfetmeyi seven ateş burcu.\nYay.\nSekiz, soldan sağa: Sahneyi ve dikkatleri seven ateş burcu.\nAslan.\nDokuz, soldan sağa: Derin duygulu, güçlü sezgili su burcu.\nAkrep.\nOn, aşağı: Zodyağın ilk burcu.\nKoç.\nOn bir, soldan sağa: Aileye ve yuvaya düşkün su burcu.\nYengeç.\nKaçını bildin? Arkadaşına gönder, sayfamızı takip et.",
+ "aciklama": "12 SORU · KAÇINI BİLECEKSİN?\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nÇengel bulmaca! 🧩 Kaydet, sonra tekrar çöz 📌\nİpucunu dinle, 3 saniyede cevabı bul; harfler kutulara dolsun ✍️\n12 soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": "",
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-EmelNeural",
+ "edge_voice": "tr-TR-EmelNeural",
+ "ses_hizi": "+3%",
+ "tempo": 1.1,
+ "hesap": "@astrolog.esraevci",
+ "arka_plan": "yildizli",
+ "kapak": {
+  "baslik": "ÇENGEL BULMACA",
+  "kanca": "12 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "",
+  "renk": "#ecc878",
+  "halka": false,
+  "arka_plan": "yildizli"
+ },
+ "ses_hiz": 90
+}
