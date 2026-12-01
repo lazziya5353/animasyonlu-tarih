@@ -160,6 +160,11 @@
   .on-oge { border: 1px solid var(--cizgi); border-radius: 10px; padding: 9px; margin-bottom: 8px; font-size: 13.5px; }
   .on-oge .h { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--v2); border: 1px solid var(--v); color: var(--v); align-items: center; justify-content: center; font-weight: 800; margin-right: 6px; }
   .on-oge .c { color: var(--v); font-weight: 700; }
+  .on-grp { margin-bottom: 8px; } .on-grp > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 6px; font-weight: 800; color: var(--yazi); list-style-position: inside; }
+  .on-grp > summary i { font-style: normal; font-size: 12px; background: var(--v2); border: 1px solid var(--v); border-radius: 10px; padding: 0 7px; }
+  .on-ls { display: inline-block; font-size: 11px; color: var(--mut); border: 1px solid var(--cizgi); border-radius: 8px; padding: 0 5px; white-space: nowrap; }
+  .on-kul { color: var(--mut); font-size: 12px; margin: 0 0 6px; overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .on-oge button { min-height: 40px; } }
   .on-oge .m { color: var(--mut); font-size: 12px; margin: 4px 0 6px; }
   .on-oge button { background: var(--v2); color: var(--yazi); border: 1px solid var(--v); border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
   .on-kapat { background: none; border: 1px solid var(--cizgi); color: var(--yazi); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
@@ -801,7 +806,7 @@ $('olustur').addEventListener('click', async () => {
   const A = aktif();
   try {
     durumGoster('', 'sirada', 'Gönderiliyor…');
-    const j = await api('studyo_olustur', { tema: S.tema, hesap: hesapAl(), ses: S.ses, ...(S.ses === 'gemini' ? { gemini_anahtar: S.gkey } : {}), cevap_oku: cevapOku(), ...(S.hiz !== 100 ? { ses_hiz: S.hiz } : {}), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, tohum: cengelF() ? S.cgTohum : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined })) });
+    const j = await api('studyo_olustur', { tema: S.tema, hesap: hesapAl(), ses: S.ses, ...(S.ses === 'gemini' ? { gemini_anahtar: S.gkey } : {}), cevap_oku: cevapOku(), ...(S.hiz !== 100 ? { ses_hiz: S.hiz } : {}), arka_plan: S.apl[S.tema], efektler: efSec(), soru_anim: $('soru-anim').value, cevap_anim: $('cevap-anim').value, kapak: kapakAyar(), ...(ozelGerek() ? { ozel_arka: { jpg: S.ozel[S.tema].jpg, karartma: S.karartma, kaydet: !S.ozel[S.tema].kut, ad: S.ozel[S.tema].ad, cerceve: !!S.ozel[S.tema].cerceve } } : {}), format: kartF() ? S.format : undefined, tohum: cengelF() ? S.cgTohum : undefined, ipucu: S.format === 'soz_kimin' ? $('ipucu').value : undefined, sorular: A.map((q) => ({ ipucu: S.format === 'soz_kimin' ? q.ipucu || undefined : undefined, harf: q.harf, soru: q.soru, cevap: q.cevap, yanlis: q.yanlis || undefined, alt: q.alt, banka_id: q.banka_id || undefined, zor: !!q.zor, soran: q.soran || undefined, oneri: q.oneri || undefined })) });
     if (j.ses_bekliyor) {
       const f = $('dosya').files[0], ext = (f.name.split('.').pop() || '').toLowerCase().replace('mpeg', 'mp3');
       if (!['mp3', 'wav', 'm4a', 'aac', 'mp4', 'mov', 'webm'].includes(ext)) throw new Error('Dosya mp3, m4a, wav, aac ya da video (mp4 / mov / webm) olmalı');
@@ -1449,9 +1454,13 @@ async function bankaTazele() { try { if (typeof bankaYukle === 'function') await
 function oneriCiz() {
   const L = S.oneriler || [], yeni = L.filter((x) => x.durum === 'inceleniyor' && !x.goruldu).length;
   $('on-say').textContent = yeni || L.length; $('on-say').hidden = !L.length; $('on-yeni').textContent = yeni; $('on-yeni').hidden = !yeni;
-  $('on-liste').innerHTML = L.length ? L.map((x, i) => `<div class="on-oge ${x.durum === 'inceleniyor' && !x.goruldu ? 'yeni' : ''}" data-on="${i}" data-sil-satir title="Ayrıntılar için dokun"><div>${x.durum === 'inceleniyor' && !x.goruldu ? '<span class="nk" title="Yeni"></span>' : ''}<span class="h">${esc(x.harf)}</span>${esc(x.soru)}</div><div class="c">→ ${esc(x.cevap)}</div>
-    <div class="m">${x.alt ? esc(x.alt) + ' · ' : ''}${x.gonderen && x.gonderen !== 'anonim' ? 'Soran: ' + esc(x.gonderen) : 'anonim'} · ${x.durum === 'bankaya_eklendi' ? '✓ bankada' : '⏳ bekliyor'}${tekRozet(x)}</div>
-    <button type="button" data-on-ekle="${i}">${S.Q.some((q) => q.oneri === x.kod) ? '✓ Listede' : '➕ Listeye ekle'}</button> ${window.Detay.silBtn(x.kod, x.banka_id)}</div>`).join('') : '<div class="mut">Şimdilik öneri yok.</div>';
+  const kart = (x, i) => { const ls = S.Q.some((q) => q.oneri === x.kod), k = x.kullanim; return `<div class="on-oge ${!k && x.durum === 'inceleniyor' && !x.goruldu ? 'yeni' : ''}" data-on="${i}" data-sil-satir title="Ayrıntılar için dokun"><div>${!k && x.durum === 'inceleniyor' && !x.goruldu ? '<span class="nk" title="Yeni"></span>' : ''}<span class="h">${esc(x.harf)}</span>${esc(x.soru)}${!k && ls ? ' <span class="on-ls">📝 listede</span>' : ''}</div><div class="c">→ ${esc(x.cevap)}</div>
+    <div class="m">${x.alt ? esc(x.alt) + ' · ' : ''}${x.gonderen && x.gonderen !== 'anonim' ? 'Soran: ' + esc(x.gonderen) : 'anonim'} · ${x.durum === 'bankaya_eklendi' ? '✓ bankada' : '⏳ bekliyor'}${k ? '' : tekRozet(x)}</div>
+    ${k ? `<div class="on-kul">🎬 ${k.bolum ? esc(k.bolum) + '. bölüm' : esc(k.slug || 'video')}${k.zaman ? ' · ' + esc(new Date(k.zaman).toLocaleDateString('tr-TR')) : ''}</div><button type="button" data-on-geri="${i}">↩ Yeniye al</button>` : `<button type="button" data-on-ekle="${i}">${ls ? '✓ Listede' : '➕ Listeye ekle'}</button> ${window.Detay.silBtn(x.kod, x.banka_id)}`}</div>`; };
+  const Y = L.map((x, i) => [x, i]).filter(([x]) => !x.kullanim), K = L.map((x, i) => [x, i]).filter(([x]) => x.kullanim);
+  $('on-liste').innerHTML = L.length ? `<details class="on-grp" open><summary>🆕 Yeni öneriler <i>${Y.length}</i></summary>${Y.length ? Y.map(([x, i]) => kart(x, i)).join('') : '<div class="mut">Yeni öneri yok.</div>'}</details>`
+    + (K.length ? `<details class="on-grp" id="on-kul-grp"${localStorage.getItem('hs_oneri_kul') === '1' ? ' open' : ''}><summary>✅ Kullanılanlar <i>${K.length}</i></summary>${K.map(([x, i]) => kart(x, i)).join('')}</details>` : '') : '<div class="mut">Şimdilik öneri yok.</div>';
+  const kg = $('on-kul-grp'); if (kg) kg.ontoggle = () => localStorage.setItem('hs_oneri_kul', kg.open ? '1' : '0');
   if (S.banka) bkCiz();
 }
 const oneriSilindi = (k) => { S.oneriler = (S.oneriler || []).filter((y) => y.kod !== k.kod); oneriCiz(); gelenSay(); bankaTazele(); };
@@ -1464,6 +1473,8 @@ function oneriListeyeEkle(x) {
 }
 $('on-liste').addEventListener('click', (e) => {
   const b = e.target.closest('[data-on-ekle]'); if (b) return oneriListeyeEkle(S.oneriler[+b.dataset.onEkle]);
+  const g = e.target.closest('[data-on-geri]'); if (g) { const x = S.oneriler[+g.dataset.onGeri]; g.disabled = true; return api('oneri_yeniye_al', { kod: x.kod, slug: x.kullanim?.slug || '' }).then(() => { x.kullanim = null; oneriCiz(); }).catch((er) => { g.disabled = false; alert('Geri alınamadı: ' + er.message); }); }
+  if (e.target.closest('summary')) return;
   const k = e.target.closest('[data-on]'); if (!k || e.target.closest('a')) return; const x = S.oneriler[+k.dataset.on];
   oneriDetay(x);
 });

@@ -222,6 +222,7 @@ async function kartOlustur(b) {
   { const h = hesapN(b.hesap, tema); if (tema === "astro" || h !== HESAP_VARS[tema]) sc.hesap = h; } // varsayılan tarih/spor: script.json değişmez
   if (fmt === "soz_kimin" && IPC.includes(b.ipucu)) sc.ipucu = b.ipucu;
   { const bIds = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => String(q.banka_id || "")).filter((x) => /^[a-z]{1,3}\d{1,6}$/.test(x)); if (bIds.length) sc.banka_ids = bIds; } // video bitince bankada "kullanildi"
+  { const oK = [...new Set((Array.isArray(b.sorular) ? b.sorular : []).slice(0, 29).map((q) => String(q.oneri || "").toUpperCase()).filter((x) => /^[A-Z0-9]{6}$/.test(x)))]; if (oK.length) sc.oneri_kodlar = oK; } // video bitince öneri "kullanıldı"
   const APL = { tarih: ["harita", "parsomen", "osmanli", "tas"], spor: ["varsayilan", "stadyum", "cim", "tribun", "gradyan"], astro: ["burc", "yildizli"] };
   if (APL[tema].indexOf(b.arka_plan) > 0) sc.arka_plan = b.arka_plan;
   const OZ = b.arka_plan === "ozel" || b.kapak?.arka_plan === "ozel" ? ozelJpg(b.ozel_arka?.jpg) : null;
@@ -542,6 +543,15 @@ async function ilListe() {
   const v = (await Promise.all(blobs.map((x) => st.get(x.key, { type: "json" }).catch(() => null)))).filter(Boolean);
   ilOnb = { t: Date.now(), v }; return v;
 }
+const oneriBitti = new Set();
+async function oneriKullanildi(slug, sc) { // videosu biten projedeki öneriler: kayıtta kullanim = { slug, zaman } (idempotent; elle "yeniye al" yapılanı tekrar işaretlemez)
+  const kod = new Set(sc?.oneri_kodlar || []), bid = new Set(sc?.banka_ids || []); if (!kod.size && !bid.size) return;
+  const st = ilStore(); let n = 0;
+  for (const x of await ilListe()) { if (x.tur !== "soru" || x.kullanim || x.yeniye_alindi === slug || !(kod.has(x.kod) || (x.banka_id && bid.has(x.banka_id)))) continue;
+    const y = await st.get("k/" + x.kod, { type: "json" }).catch(() => null); if (!y || y.kullanim) continue;
+    y.kullanim = { slug, zaman: new Date().toISOString() }; await st.setJSON("k/" + x.kod, y); n++; }
+  if (n) ilOnb = null;
+}
 let ilBankaOnb = null;
 async function ilTekrarVeri() { // öneri tekrar kontrolü için banka + yedek + yayınlanmış quiz soruları (10 dk önbellek)
   if (ilBankaOnb && Date.now() - ilBankaOnb.t < 10 * 60e3) return ilBankaOnb.v;
@@ -678,9 +688,20 @@ export default async (req) => {
       }
       case "oneri_liste": { // Hızlı Stüdyo çekmecesi: bekleyen + bankaya eklenen öneriler (telefon/ip yok) + tüm tekrar eşleşmeleri
         const H = await ilListe(), L = H.filter((x) => x.tur === "soru" && ["inceleniyor", "bankaya_eklendi"].includes(x.durum));
-        const V = await ilTekrarVeri().catch(() => ({})), rels = V.rels || [];
-        return json({ liste: L.map((x) => ({ tur: "soru", kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: (() => { try { return BK.soruToparla(x, { kisalt: false }).oneri.alt; } catch { return x.alt; } })(), gonderen: x.gonderen || "anonim", soran: BK.soranGoster(x), riza: x.riza || null, riza_override: !!x.riza_override, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman, goruldu: x.goruldu || null, not: x.not || "", tekrar: x.tekrar || "", tekrar_eslesen: x.tekrar_eslesen || null, gecmis: x.gecmis || [],
+        const V = await ilTekrarVeri().catch(() => ({})), rels = V.rels || [], BS = V.banka?.sorular || [], bKod = new Map(BS.filter((q) => q.oneri_kod).map((q) => [q.oneri_kod, q])), bId = new Map(BS.map((q) => [q.id, q]));
+        const bolumOf = (slug) => { const m = /^her-harfe-(tarih|spor|astro)-/.exec(slug || ""); if (!m) return null;
+          const R = rels.filter((r) => r.tag_name?.startsWith(`video-her-harfe-${m[1]}-`) && !r.draft).sort((a, c) => String(a.published_at).localeCompare(String(c.published_at)));
+          const i = R.findIndex((r) => r.tag_name === `video-${slug}`); return i < 0 ? null : i + 1; };
+        const kulOf = (x) => { if (x.kullanim) return { slug: x.kullanim.slug, zaman: x.kullanim.zaman, bolum: bolumOf(x.kullanim.slug) }; // geriye dönük: bankada "kullanildi" ise
+          const q = bKod.get(x.kod) || (x.banka_id ? bId.get(x.banka_id) : null); if (q?.durum !== "kullanildi" || (x.yeniye_alindi && x.yeniye_alindi === (q.kullanildigi_quiz || "elle"))) return null;
+          return { slug: q.kullanildigi_quiz || null, zaman: rels.find((r) => r.tag_name === `video-${q.kullanildigi_quiz}`)?.published_at || null, bolum: bolumOf(q.kullanildigi_quiz) }; };
+        return json({ liste: L.map((x) => ({ kullanim: kulOf(x), tur: "soru", kod: x.kod, harf: x.harf, soru: x.soru, cevap: x.cevap, alt: (() => { try { return BK.soruToparla(x, { kisalt: false }).oneri.alt; } catch { return x.alt; } })(), gonderen: x.gonderen || "anonim", soran: BK.soranGoster(x), riza: x.riza || null, riza_override: !!x.riza_override, durum: x.durum, banka_id: x.banka_id || null, zaman: x.zaman, goruldu: x.goruldu || null, not: x.not || "", tekrar: x.tekrar || "", tekrar_eslesen: x.tekrar_eslesen || null, gecmis: x.gecmis || [],
           eslesmeler: x.durum === "inceleniyor" ? ilEslesme(x, V, H, rels) : [] })) });
+      }
+      case "oneri_yeniye_al": { // kullanılan öneriyi "Yeni"ye geri al (kayıttaki kullanim silinir; aynı video tekrar işaretlemez)
+        const st = ilStore(), kod = String(b.kod || "").toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(kod)) return json({ hata: "Geçersiz kod" }, 400);
+        const x = await st.get("k/" + kod, { type: "json" }).catch(() => null); if (!x || x.tur !== "soru") return json({ hata: "Kayıt yok" }, 404);
+        x.yeniye_alindi = String(b.slug || x.kullanim?.slug || "elle").slice(0, 80); delete x.kullanim; await st.setJSON("k/" + kod, x); ilOnb = null; return json({ ok: true });
       }
       case "iletisim_detay": { // detay penceresi: tam kayıt (ip yok) + tüm tekrar eşleşmeleri
         const x = (await ilListe()).find((y) => y.kod === String(b.kod || "").toUpperCase()); if (!x) return json({ hata: "Kayıt yok" }, 404);
@@ -897,6 +918,7 @@ export default async (req) => {
             await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc?.banka_ids || [], Qs); return d.length ? d : false; }, `Soru bankası: ${b.slug} soruları kullanıldı`).then(() => bankaBitti.add(b.slug)).catch(() => {});
             if (sc?.banka_ids?.length) await bankaYaz((B) => { const d = BK.kullanildiIsaretle(B, b.slug, tema, sc.banka_ids, []); return d.length ? d : false; }, `Yedek banka: ${b.slug} soruları kullanıldı`, BANKA_YEDEK).catch(() => {});
           }
+          if (!oneriBitti.has(b.slug)) await oneriKullanildi(b.slug, sc).then(() => oneriBitti.add(b.slug)).catch(() => {}); // takipçi önerileri → "kullanıldı" (slug + tarih)
           // açıklama HER ZAMAN güncel kapak ayarı (bölüm/kanca) + bu projenin soranlarından üretilir (kayıtlı eski metin değil)
           const tema = BK.temaN(sc?.tema);
           const bolumV = sc?.kapak || sc?.bolum_no ? "" : await ghJson(`/repos/${REPO}/releases?per_page=100`).then((R) => { const i = R.filter((r) => r.tag_name?.startsWith(`video-her-harfe-${tema}-`) && !r.draft && (r.assets || []).some((x) => x.name === "video.mp4")).sort((x, y) => String(x.published_at).localeCompare(String(y.published_at))).findIndex((r) => r.tag_name === `video-${b.slug}`); return i < 0 ? "" : `${i + 1}. BÖLÜM`; }).catch(() => "");
