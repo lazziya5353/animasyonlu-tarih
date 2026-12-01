@@ -1,0 +1,304 @@
+{
+ "format": "dogru_yanlis",
+ "baslik": "Doğru mu Yanlış mı? Astroloji 1",
+ "slug": "dogru-yanlis-astro-1",
+ "tema": "astro",
+ "sahneler": [
+  {
+   "lines": [
+    "Doğru mu yanlış mı? Bakalım kaçını bileceksin!"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Koçlar sabırsızdır. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Koç beklemeyi değil, hemen harekete geçmeyi sever."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Oğlaklar duygusuzdur. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Oğlak duygularını göstermek yerine kontrol etmeyi seçer."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Akrepler kolay kolay güvenmez. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Akrep güvenmeden kendini tamamen açmaz."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kovalar soğuktur. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Kova duygularını göstermese de güçlü bağlar kurar."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Başaklar mükemmeliyetçidir. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Başak ayrıntılara odaklanır, kusurları hemen fark eder."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Boğalar kolay risk alır. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Boğa önce kendini güvende hissetmek ister."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Balıklar hayalperesttir. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Balık güçlü hayal dünyası ve sezgileriyle hareket eder."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yengeçler anaçtır. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Yengeç sevdiklerini korumayı ve kollamayı sever."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Oğlaklar kolay kolay yardım ister. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Oğlak sorunlarını kendi çözmeye çalışır."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Arkadaşına gönder, sayfamızı takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "sorular": [
+  {
+   "ifade": "Koçlar sabırsızdır.",
+   "dogru": true,
+   "aciklama": "Koç beklemeyi değil, hemen harekete geçmeyi sever."
+  },
+  {
+   "ifade": "Oğlaklar duygusuzdur.",
+   "dogru": false,
+   "aciklama": "Oğlak duygularını göstermek yerine kontrol etmeyi seçer."
+  },
+  {
+   "ifade": "Akrepler kolay kolay güvenmez.",
+   "dogru": true,
+   "aciklama": "Akrep güvenmeden kendini tamamen açmaz."
+  },
+  {
+   "ifade": "Kovalar soğuktur.",
+   "dogru": false,
+   "aciklama": "Kova duygularını göstermese de güçlü bağlar kurar."
+  },
+  {
+   "ifade": "Başaklar mükemmeliyetçidir.",
+   "dogru": true,
+   "aciklama": "Başak ayrıntılara odaklanır, kusurları hemen fark eder."
+  },
+  {
+   "ifade": "Boğalar kolay risk alır.",
+   "dogru": false,
+   "aciklama": "Boğa önce kendini güvende hissetmek ister."
+  },
+  {
+   "ifade": "Balıklar hayalperesttir.",
+   "dogru": true,
+   "aciklama": "Balık güçlü hayal dünyası ve sezgileriyle hareket eder."
+  },
+  {
+   "ifade": "Yengeçler anaçtır.",
+   "dogru": true,
+   "aciklama": "Yengeç sevdiklerini korumayı ve kollamayı sever."
+  },
+  {
+   "ifade": "Oğlaklar kolay kolay yardım ister.",
+   "dogru": false,
+   "aciklama": "Oğlak sorunlarını kendi çözmeye çalışır."
+  }
+ ],
+ "otomatik": true,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "dusunme_sabit": true,
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_secimi": "emel",
+ "cevap_oku": true,
+ "seslendirme_metni": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!\nKoçlar sabırsızdır. Doğru mu, yanlış mı?\nDoğru! Koç beklemeyi değil, hemen harekete geçmeyi sever.\nOğlaklar duygusuzdur. Doğru mu, yanlış mı?\nYanlış! Oğlak duygularını göstermek yerine kontrol etmeyi seçer.\nAkrepler kolay kolay güvenmez. Doğru mu, yanlış mı?\nDoğru! Akrep güvenmeden kendini tamamen açmaz.\nKovalar soğuktur. Doğru mu, yanlış mı?\nYanlış! Kova duygularını göstermese de güçlü bağlar kurar.\nBaşaklar mükemmeliyetçidir. Doğru mu, yanlış mı?\nDoğru! Başak ayrıntılara odaklanır, kusurları hemen fark eder.\nBoğalar kolay risk alır. Doğru mu, yanlış mı?\nYanlış! Boğa önce kendini güvende hissetmek ister.\nBalıklar hayalperesttir. Doğru mu, yanlış mı?\nDoğru! Balık güçlü hayal dünyası ve sezgileriyle hareket eder.\nYengeçler anaçtır. Doğru mu, yanlış mı?\nDoğru! Yengeç sevdiklerini korumayı ve kollamayı sever.\nOğlaklar kolay kolay yardım ister. Doğru mu, yanlış mı?\nYanlış! Oğlak sorunlarını kendi çözmeye çalışır.\nKaçını bildin? Arkadaşına gönder, sayfamızı takip et.",
+ "aciklama": "9 SORU · KAÇINI BİLECEKSİN?\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nDoğru mu yanlış mı? ✅❌\nHer ifadeyi oku, 3 saniyede karar ver!\n9 soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": "",
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-EmelNeural",
+ "edge_voice": "tr-TR-EmelNeural",
+ "ses_hizi": "+3%",
+ "tempo": 1.1,
+ "hesap": "@astrolog.esraevci",
+ "arka_plan": "yildizli",
+ "kapak": {
+  "baslik": "DOĞRU MU YANLIŞ MI?",
+  "kanca": "9 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "",
+  "renk": "#ecc878",
+  "halka": false,
+  "arka_plan": "yildizli"
+ },
+ "ses_hiz": 90
+}
