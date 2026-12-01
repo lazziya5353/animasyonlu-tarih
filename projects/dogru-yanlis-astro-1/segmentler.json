@@ -1,0 +1,106 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-EmelNeural",
+ "segmentler": [
+  {
+   "satir": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!",
+   "bas": 0.0,
+   "bit": 2.8
+  },
+  {
+   "satir": "Koçlar sabırsızdır. Doğru mu, yanlış mı?",
+   "bas": 3.05,
+   "bit": 5.88
+  },
+  {
+   "satir": "Doğru! Koç beklemeyi değil, hemen harekete geçmeyi sever.",
+   "bas": 6.13,
+   "bit": 9.63
+  },
+  {
+   "satir": "Oğlaklar duygusuzdur. Doğru mu, yanlış mı?",
+   "bas": 9.88,
+   "bit": 12.7
+  },
+  {
+   "satir": "Yanlış! Oğlak duygularını göstermek yerine kontrol etmeyi seçer.",
+   "bas": 12.95,
+   "bit": 16.82
+  },
+  {
+   "satir": "Akrepler kolay kolay güvenmez. Doğru mu, yanlış mı?",
+   "bas": 17.07,
+   "bit": 20.51
+  },
+  {
+   "satir": "Doğru! Akrep güvenmeden kendini tamamen açmaz.",
+   "bas": 20.76,
+   "bit": 23.87
+  },
+  {
+   "satir": "Kovalar soğuktur. Doğru mu, yanlış mı?",
+   "bas": 24.12,
+   "bit": 26.72
+  },
+  {
+   "satir": "Yanlış! Kova duygularını göstermese de güçlü bağlar kurar.",
+   "bas": 26.97,
+   "bit": 30.53
+  },
+  {
+   "satir": "Başaklar mükemmeliyetçidir. Doğru mu, yanlış mı?",
+   "bas": 30.78,
+   "bit": 33.89
+  },
+  {
+   "satir": "Doğru! Başak ayrıntılara odaklanır, kusurları hemen fark eder.",
+   "bas": 34.14,
+   "bit": 38.0
+  },
+  {
+   "satir": "Boğalar kolay risk alır. Doğru mu, yanlış mı?",
+   "bas": 38.25,
+   "bit": 41.22
+  },
+  {
+   "satir": "Yanlış! Boğa önce kendini güvende hissetmek ister.",
+   "bas": 41.47,
+   "bit": 44.62
+  },
+  {
+   "satir": "Balıklar hayalperesttir. Doğru mu, yanlış mı?",
+   "bas": 44.87,
+   "bit": 47.92
+  },
+  {
+   "satir": "Doğru! Balık güçlü hayal dünyası ve sezgileriyle hareket eder.",
+   "bas": 48.17,
+   "bit": 52.03
+  },
+  {
+   "satir": "Yengeçler anaçtır. Doğru mu, yanlış mı?",
+   "bas": 52.28,
+   "bit": 55.13
+  },
+  {
+   "satir": "Doğru! Yengeç sevdiklerini korumayı ve kollamayı sever.",
+   "bas": 55.38,
+   "bit": 58.68
+  },
+  {
+   "satir": "Oğlaklar kolay kolay yardım ister. Doğru mu, yanlış mı?",
+   "bas": 58.93,
+   "bit": 62.62
+  },
+  {
+   "satir": "Yanlış! Oğlak sorunlarını kendi çözmeye çalışır.",
+   "bas": 62.87,
+   "bit": 65.76
+  },
+  {
+   "satir": "Kaçını bildin? Arkadaşına gönder, sayfamızı takip et.",
+   "bas": 66.01,
+   "bit": 69.4
+  }
+ ]
+}
