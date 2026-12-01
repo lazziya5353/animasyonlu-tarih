@@ -3,7 +3,8 @@
 export const ABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 export const up = (s) => String(s ?? '').toLocaleUpperCase('tr-TR');
 export const norm = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ğışçöü ]/g, ' ').replace(/\s+/g, ' ').trim();
-const kok = (s) => norm(s).split(' ').filter((x) => x.length > 2).map((x) => x.slice(0, 5));
+const KOK = new Map(); // önbellek: büyük toplu eklemede aynı metin tekrar tekrar köklenmesin
+const kok = (s) => { const k = String(s || ''); let v = KOK.get(k); if (!v) { v = norm(k).split(' ').filter((x) => x.length > 2).map((x) => x.slice(0, 5)); if (KOK.size > 20000) KOK.clear(); KOK.set(k, v); } return v; };
 export function benzer(a, b) { const A = new Set(kok(a)), B = new Set(kok(b)); if (!A.size || !B.size) return 0; let k = 0; A.forEach((x) => B.has(x) && k++); return k / Math.min(A.size, B.size); }
 const temiz = (s, n = 300) => String(s ?? '').replace(/[|\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const ZOR = { kolay: 'Kolay', orta: 'Orta', zor: 'Zor' };
@@ -421,24 +422,25 @@ function tekSatir(x) {
 }
 export function metinAyir(metin) {
   const sat = String(metin ?? '').replace(/\r/g, '').split('\n');
-  const sorular = [], anlasilmayan = []; let bekl = null, son = null;
+  const sorular = [], anlasilmayan = [], ARA = new Map(); let bekl = null, son = null;
+  const uzat = (q, n) => { const a = ARA.get(q); if (a) a[1] = n; };
   const bitir = () => { if (bekl) { if (bekl.q.cevap) { sorular.push(bekl.q); son = bekl.q; } else anlasilmayan.push({ no: bekl.no, satir: bekl.ham }); bekl = null; } };
   sat.forEach((ham, i) => {
     if (/^\s*#/.test(ham)) return;
     const x = satirTemizle(ham); if (!x) return;
     const al = x.match(ALT_RE);
-    if (al) { const hedef = bekl?.q.cevap ? bekl.q : !bekl ? son : null; if (hedef) { hedef.alt = [hedef.alt, x.slice(al[0].length).trim()].filter(Boolean).join(' · '); return; } }
+    if (al) { const hedef = bekl?.q.cevap ? bekl.q : !bekl ? son : null; if (hedef) { hedef.alt = [hedef.alt, x.slice(al[0].length).trim()].filter(Boolean).join(' · '); uzat(hedef, i + 1); return; } }
     const cm = x.match(CEV_RE);
-    if (bekl && !bekl.q.cevap && (cm || !/\?/.test(x))) { const ca = cevapAlt(cm ? x.slice(cm[0].length) : x); if (ca.cevap) { bekl.q.cevap = ca.cevap; bekl.q.alt = [bekl.q.alt, ca.alt].filter(Boolean).join(' · '); if (!bekl.q.harf) bekl.q.harf = ilkHarf(ca.cevap); return; } }
-    if (cm && !bekl && son && !son.cevap) { son.cevap = cevapAlt(x.slice(cm[0].length)).cevap; return; }
+    if (bekl && !bekl.q.cevap && (cm || !/\?/.test(x))) { const ca = cevapAlt(cm ? x.slice(cm[0].length) : x); if (ca.cevap) { bekl.q.cevap = ca.cevap; bekl.q.alt = [bekl.q.alt, ca.alt].filter(Boolean).join(' · '); if (!bekl.q.harf) bekl.q.harf = ilkHarf(ca.cevap); uzat(bekl.q, i + 1); return; } }
+    if (cm && !bekl && son && !son.cevap) { son.cevap = cevapAlt(x.slice(cm[0].length)).cevap; uzat(son, i + 1); return; }
     bitir();
     const r = tekSatir(x);
     if (!r || !r.soru) { anlasilmayan.push({ no: i + 1, satir: ham.trim() }); son = null; return; }
-    bekl = { q: r, no: i + 1, ham: ham.trim() };
+    bekl = { q: r, no: i + 1, ham: ham.trim() }; ARA.set(r, [i + 1, i + 1]);
     if (r.cevap) bitir();
   });
   bitir();
-  return { sorular, anlasilmayan };
+  return { sorular, anlasilmayan, satirlar: sorular.map((q) => ARA.get(q) || [0, 0]) }; // satirlar: her sorunun [ilk, son] satır no'su
 }
 export function kartAyir(metin, format) {
   const sorular = [], anlasilmayan = [];
@@ -459,8 +461,8 @@ export function topluAyir(metin, format = 'harf') {
   const tut = (ham) => ham.replace(/\t+/g, '\t').replace(/^\s*\d{1,4}\s*\t/, '').replace(/\t\s*$/, ''); // Excel: "No" sütunu, boş hücreler
   if (f === 'harf') {
     const temizS = sat.map((x) => (BASLIK_RE.test(x) ? '' : tut(x)));
-    const { sorular, anlasilmayan } = metinAyir(temizS.join('\n'));
-    for (const q of sorular) out.push({ satir: [q.harf, q.soru, q.cevap].join(' | '), q: { ...q, harf: up(q.harf) }, hata: !q.harf || ilkHarf(q.cevap) !== up(q.harf) ? 'harf cevapla uyuşmuyor' : '' });
+    const { sorular, anlasilmayan, satirlar } = metinAyir(temizS.join('\n'));
+    sorular.forEach((q, k) => out.push({ no: satirlar[k][0], son: satirlar[k][1], satir: [q.harf, q.soru, q.cevap].join(' | '), q: { ...q, harf: up(q.harf) }, hata: !q.harf || ilkHarf(q.cevap) !== up(q.harf) ? 'harf cevapla uyuşmuyor' : '' }));
     for (const a of anlasilmayan) out.push({ no: a.no, satir: a.satir, hata: 'anlaşılamadı' });
     return out;
   }
@@ -471,6 +473,57 @@ export function topluAyir(metin, format = 'harf') {
     out.push({ no: i + 1, satir: ham.trim(), ...(q ? { q } : {}), hata });
   });
   return out;
+}
+// 📥 Toplu ekle kopya denetimi: bankanın KULLANILMAMIŞ soruları (aynı sayfa+format), listenin kendi içi ve (bilgi) kullanılmış sorular.
+// Aday arama: cevap + kök kelime indeksi (500 satır × binlerce banka sorusu hızlı kalsın). sonuc[i]: null | { tur: 'banka'|'liste'|'kullanilmis', id?, soru, cevap, ilk? }
+const kopyaMi = (o, x) => { const t = tekrarTuru(o, x); return t === 'birebir' || t === 'soru' || (t === 'cevap' && benzer(o.soru, x.soru) >= 0.4); };
+function kopyaIndeks() {
+  const L = [], tok = new Map(), cev = new Map(), koy = (M, k, v) => { let a = M.get(k); if (!a) M.set(k, (a = [])); a.push(v); };
+  return {
+    ekle(x) { const k = L.push(x) - 1; for (const t of new Set(kok(x.soru))) koy(tok, t, k); const c = norm(x.cevap); if (c) koy(cev, c, k); },
+    bul(o) {
+      const s = new Set(cev.get(norm(o.cevap)) || []);
+      for (const t of new Set(kok(o.soru))) { const a = tok.get(t) || []; if (a.length <= 400) a.forEach((k) => s.add(k)); } // çok yaygın kök tek başına aday üretmez
+      for (const k of [...s].sort((a, b) => a - b)) if (kopyaMi(o, L[k])) return L[k];
+      return null;
+    },
+  };
+}
+export function topluKopya(T, banka, sayfa = 'tarih', format = 'harf') {
+  const f = fmtN(format), sy = temaN(sayfa), yeni = kopyaIndeks(), kul = kopyaIndeks(), liste = kopyaIndeks();
+  const oge = (x, ek) => ({ sayfa: sy, format: f, soru: String(x.soru || ''), cevap: String(x.cevap || ''), ...ek });
+  for (const x of banka?.sorular || []) { if (temaN(x.sayfa) !== sy || fmtN(x.format) !== f || !x.soru) continue; (x.durum === 'kullanildi' ? kul : yeni).ekle(oge(x, { id: x.id })); }
+  const oz = { banka: 0, liste: 0, kullanilmis: 0 };
+  const sonuc = (T || []).map((t, i) => {
+    if (!t.q || t.hata || !t.q.soru) return null;
+    const o = oge(t.q, { i }); let m;
+    if ((m = yeni.bul(o))) { oz.banka++; return { tur: 'banka', id: m.id, soru: m.soru, cevap: m.cevap }; }
+    if ((m = liste.bul(o))) { oz.liste++; return { tur: 'liste', ilk: m.i, soru: m.soru, cevap: m.cevap }; }
+    liste.ekle(o);
+    if ((m = kul.bul(o))) { oz.kullanilmis++; return { tur: 'kullanilmis', id: m.id, soru: m.soru, cevap: m.cevap }; }
+    return null;
+  });
+  return { sonuc, oz, n: oz.banka + oz.liste };
+}
+// T öğesinin metindeki satır numaraları (1 tabanlı)
+export const topluSatirlar = (t) => { const a = t?.no || 0, b = t?.son || a; const o = []; for (let k = a; k && k <= b; k++) o.push(k); return o; };
+// verilen T öğelerini metinden sil (satır bazında)
+export function topluSatirSil(metin, ogeler) {
+  const sil = new Set(ogeler.flatMap(topluSatirlar));
+  return String(metin ?? '').replace(/^﻿/, '').replace(/\r/g, '').split('\n').filter((_, k) => !sil.has(k + 1)).join('\n');
+}
+// ✂️ uzun soru sınırı (karakter): Her Harfe 70 (≤10 kelime); kart formatlarında ifade/söz biraz daha uzun olabilir
+export const UZUN_SINIR = { harf: 70, cengel: 70, dogru_yanlis: 90, soz_kimin: 100 };
+export const uzunMu = (q, format = 'harf') => String(q?.soru || '').length > UZUN_SINIR[fmtN(format)];
+// kısaltılmış soruyu metne yaz: satırda eski soru aynen geçiyorsa yalnız onu değiştir, yoksa satır(lar)ı kanonik tek satırla değiştir
+export function topluSoruDegistir(metin, t, yeni, format = 'harf') {
+  const sat = String(metin ?? '').replace(/^﻿/, '').replace(/\r/g, '').split('\n'), R = topluSatirlar(t), q = t.q, temz = (x) => String(x ?? '').replace(/\|/g, '/').trim();
+  if (!R.length || !q) return metin;
+  const ilk = sat[R[0] - 1] ?? '';
+  if (R.length === 1 && q.soru && ilk.includes(q.soru)) { sat[R[0] - 1] = ilk.replace(q.soru, () => yeni); return sat.join('\n'); }
+  const f = fmtN(format), p = f === 'harf' ? [q.harf, yeni, q.cevap, q.alt] : f === 'soz_kimin' && q.yanlis ? [yeni, q.cevap, q.yanlis, q.alt] : [yeni, q.cevap, q.alt];
+  const min = f === 'harf' ? 3 : 2; sat.splice(R[0] - 1, R.length, p.map(temz).filter((x, i) => i < min || x).join(' | '));
+  return sat.join('\n');
 }
 // 🪄 Düzelt: metni kanonik "H | Soru | CEVAP | Alt" biçimine çevir, alfabe sırası, aynı harften ilkini tut
 export function metinDuzelt(metin, format = 'harf') {

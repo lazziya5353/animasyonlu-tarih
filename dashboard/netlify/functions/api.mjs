@@ -127,22 +127,23 @@ async function gemini(text, { arama = false, ms = 9000, sema = null, sicaklik = 
   if (arama) body.tools = [{ google_search: {} }];
   if (sema && !arama) body.generationConfig.responseSchema = sema;
   if (sicaklik != null) body.generationConfig.temperature = sicaklik;
-  const son = Date.now() + ms; let hata = "";
+  const son = Date.now() + ms; let hata = "", ilkHata = "", kota = "";
   for (const m of METIN_MODELLER) {
     const kalan = son - Date.now(); if (kalan < 1500) break;
     const b = { ...body, generationConfig: { ...body.generationConfig } };
     if (!/2\.5/.test(m)) delete b.generationConfig.thinkingConfig; else if (!arama) b.generationConfig.thinkingConfig = { thinkingBudget: 0 };
     let r;
     try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(kalan), headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(b) }); }
-    catch (e) { throw new Error(`${m}: ${e.name === "TimeoutError" ? "zaman aşımı" : e.message}`); }
-    if (!r.ok) { let d = ""; try { d = (await r.json()).error?.message || ""; } catch {} hata = `Gemini ${r.status} (${m})${d ? ": " + d.slice(0, 160) : ""}`; if ([400, 404, 403].includes(r.status) || r.status >= 500 || r.status === 429) continue; throw new Error(hata); }
+    catch (e) { if (e.name === "TimeoutError") throw new Error(`${m}: zaman aşımı`); hata = `${m}: ${e.message}`; ilkHata ||= hata; continue; }
+    if (!r.ok) { let d = ""; try { d = (await r.json()).error?.message || ""; } catch {} hata = `Gemini ${r.status} (${m})${d ? ": " + d.slice(0, 160) : ""}`; ilkHata ||= hata; if (r.status === 429) kota ||= hata; if ([400, 404, 403].includes(r.status) || r.status >= 500 || r.status === 429) continue; throw new Error(hata); }
     const j = await r.json();
     const t = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").replace(/^```(json)?|```$/gm, "");
     const a = t.indexOf("{"), z = t.lastIndexOf("}");
     if (a < 0 || z < a) { hata = `${m}: boş/JSON olmayan cevap${j.candidates?.[0]?.finishReason ? " (" + j.candidates[0].finishReason + ")" : ""}`; continue; }
     try { return JSON.parse(t.slice(a, z + 1)); } catch { hata = `${m}: JSON çözülemedi`; continue; }
   }
-  throw new Error(hata || "zaman aşımı");
+  // asıl nedeni göster: kota (429) > ilk modelin hatası (son yedek modelin "404 model yok" hatası asıl sorunu gizlemesin)
+  throw new Error(kota || ilkHata || hata || "zaman aşımı");
 }
 async function quizSiradaki(fmt) { // projects/<format>-<n>: ilk boş n
   const r = await gh(`/repos/${REPO}/contents/projects`); const ad = r.ok ? (await r.json()).map((x) => x.name) : [];
@@ -1002,6 +1003,27 @@ ${JSON.stringify(Q)}`;
         const sema = { type: "OBJECT", properties: { sonuclar: { type: "ARRAY", items: { type: "OBJECT", properties: { i: { type: "INTEGER" }, sorunlar: { type: "ARRAY", items: { type: "STRING" } }, oneri: { type: "OBJECT", nullable: true, properties: { soru: { type: "STRING" }, cevap: { type: "STRING" }, alt: { type: "STRING" } } }, guven: { type: "NUMBER" } }, required: ["i", "sorunlar"] } } }, required: ["sonuclar"] };
         try { const r = await gemini(istem, { ms: 9000, sema, sicaklik: 0.2 }); return json({ ok: true, sonuclar: Array.isArray(r.sonuclar) ? r.sonuclar : [] }); }
         catch (e) {
+          const m = e.message || "";
+          if (m === "anahtar yok") return json({ hata: "Gemini anahtarı tanımlı değil (🔑 Gemini anahtarı)" }, 502);
+          if (/429|RESOURCE_EXHAUSTED|quota/i.test(m)) return json({ hata: "Gemini kotası doldu, biraz sonra (ya da yarın) tekrar dene", kota: true }, 429);
+          if (/zaman aşımı|timeout/i.test(m)) return json({ hata: "Gemini zamanında yanıt vermedi", zaman: true }, 504);
+          return json({ hata: `Gemini yanıt vermedi (${m.slice(0, 200)})` }, 502);
+        }
+      }
+      case "toplu_kisalt": { // 📥 Toplu ekle ✂️ Uzunları kısalt: istemci 12'lik parçalar halinde sırayla çağırır
+        const fmt = BK.fmtN(b.format), lim = BK.UZUN_SINIR[fmt];
+        const Q = (Array.isArray(b.sorular) ? b.sorular : []).slice(0, 15).map((x, k) => ({ i: Number.isInteger(x?.i) ? x.i : k, harf: String(x?.harf || "").slice(0, 2), soru: String(x?.soru || "").slice(0, 400), cevap: String(x?.cevap || "").slice(0, 120) }));
+        if (!Q.length) return json({ hata: "Soru yok" }, 400);
+        const tur = fmt === "harf" ? `"Her harfe bir soru" quizi: cevap verilen harfle başlar; soru cevabı ya da cevabın ilk harfini ELE VERMEMELİ` : fmt === "dogru_yanlis" ? "Doğru mu yanlış mı quizi: ifadenin DOĞRU/YANLIŞ değeri AYNEN korunmalı" : fmt === "soz_kimin" ? "Bu söz kimin quizi: alan bir alıntıdır; kelimeleri değiştirme, yalnız baştan/sondan ya da araya '…' koyarak kısalt" : "Çengel bulmaca ipucu";
+        const istem = `Sen titiz bir Türkçe quiz editörüsün. ${tur}. Aşağıdaki her öğenin "soru" alanını en çok ${lim} karakter${fmt === "harf" ? " ve en çok 10 kelime" : ""} olacak şekilde KISALT. Anlamı, cevabı ve bilgileri DEĞİŞTİRME, yeni bilgi EKLEME; tek doğru cevabı olsun, doğal ve akıcı Türkçe olsun. Kısaltamıyorsan soruyu aynen geri yaz. "i" alanını aynen geri yaz.
+${JSON.stringify(Q)}`;
+        const sema = { type: "OBJECT", properties: { sonuclar: { type: "ARRAY", items: { type: "OBJECT", properties: { i: { type: "INTEGER" }, soru: { type: "STRING" } }, required: ["i", "soru"] } } }, required: ["sonuclar"] };
+        try {
+          const r = await gemini(istem, { ms: 9000, sema, sicaklik: 0.2 }), gor = new Set();
+          const out = (Array.isArray(r.sonuclar) ? r.sonuclar : []).map((x) => ({ i: Number(x?.i), soru: String(x?.soru || "").replace(/\s+/g, " ").trim().slice(0, 300) }))
+            .filter((x) => Q.some((q) => q.i === x.i) && x.soru && !gor.has(x.i) && gor.add(x.i));
+          return json({ ok: true, sonuclar: out });
+        } catch (e) {
           const m = e.message || "";
           if (m === "anahtar yok") return json({ hata: "Gemini anahtarı tanımlı değil (🔑 Gemini anahtarı)" }, 502);
           if (/429|RESOURCE_EXHAUSTED|quota/i.test(m)) return json({ hata: "Gemini kotası doldu, biraz sonra (ya da yarın) tekrar dene", kota: true }, 429);

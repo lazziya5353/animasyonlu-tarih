@@ -198,6 +198,10 @@
   body.fmt-kart #banka-kart .bk-filtre { grid-template-columns: 1fr; } body.fmt-kart .bk-oge { grid-template-columns: 1fr; }
   .bk-toplu textarea { width: 100%; min-height: 120px; box-sizing: border-box; font-size: 14px; }
   .bk-toplu .tb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; } .bk-toplu .tb > * { min-height: 40px; } .bk-toplu input[type=file] { max-width: 100%; }
+  .bk-toplu .ar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; font-size: 13px; } .bk-toplu .ar > button, .bk-toplu .ar > label { min-height: 40px; } .bk-toplu .ar label { display: inline-flex; align-items: center; gap: 6px; }
+  .bk-on .kp { font-size: 12px; color: var(--mut); } .bk-on .uz { color: #f0a050; }
+  .bk-kis { margin-top: 6px; } .bk-kis .kr { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--cizgi); font-size: 13px; overflow-wrap: anywhere; } .bk-kis .kr > div { min-width: 0; } .bk-kis .kr button { min-height: 40px; min-width: 40px; } .bk-kis del { opacity: .75; } .bk-kis ins { text-decoration: none; color: var(--ok, #6fcf7f); }
+  @media (max-width: 560px) { .bk-kis .kr { grid-template-columns: 1fr; } }
   .bk-on { max-height: 260px; overflow: auto; margin-top: 6px; font-size: 12.5px; } .bk-on div { padding: 3px 0; border-bottom: 1px dashed var(--cizgi); overflow-wrap: anywhere; } .bk-on .ok { color: var(--ok, #6fcf7f); } .bk-on .no { color: #ff8a80; } .bk-on .var { color: var(--mut); } .bk-on .bz { color: #f0c955; }
   .bk-oge button.kucuk, #banka-kart button.kucuk { min-height: 40px; }
   .bk-ara { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
@@ -257,6 +261,8 @@
       <textarea id="bk-toplu-metin" placeholder="Buraya yapıştır…" spellcheck="false" aria-label="toplu ekle metni"></textarea>
       <div class="tb"><input type="file" id="bk-toplu-dosya" accept=".txt,.csv,.tsv,text/plain" aria-label=".txt dosyası"><button id="bk-toplu-onizle" class="kucuk">🔎 Önizle</button><button id="bk-toplu-ekle" class="kucuk gizli">➕ Bankaya ekle</button></div>
       <div id="bk-toplu-ozet" class="mut" style="margin-top:6px"></div>
+      <div id="bk-toplu-arac" class="ar"></div>
+      <div id="bk-kisalt" class="bk-kis gizli"></div>
       <div id="bk-toplu-liste" class="bk-on"></div>
     </div>
     <div class="katla yalniz-harf" data-katla="bk-yukle-kutu" data-acik="0">📄 Excel / CSV yükle (bankaya yeni soru ekle)</div>
@@ -1189,25 +1195,84 @@ $('bk-liste').addEventListener('click', async (e) => {
 function bkTopluOnizle() {
   const T = BK.topluAyir($('bk-toplu-metin').value, S.format), iyi = T.filter((t) => t.q && !t.hata);
   S.bkToplu = null; $('bk-toplu-ekle').classList.add('gizli');
-  if (!T.length) { $('bk-toplu-ozet').textContent = 'Metin boş.'; $('bk-toplu-liste').innerHTML = ''; return; }
+  if (!T.length) { $('bk-toplu-ozet').textContent = 'Metin boş.'; $('bk-toplu-liste').innerHTML = ''; $('bk-toplu-arac').innerHTML = ''; return; }
   if (!S.banka) { $('bk-toplu-ozet').textContent = '⛔ Banka yüklenemedi, önce ↻ Tekrar dene.'; return; }
-  const R = iyi.map((t) => ({ ...t.q, donem: '', zorluk: '' })), oz = BK.bankayaEkle(S.banka, R, S.tema, [], { format: S.format }).ozet;
-  let k = 0; const sat = T.map((t) => { if (!t.q || t.hata) return `<div class="no">✗ ${t.no ? t.no + '. ' : ''}${esc(t.satir)} — ${esc(t.hata || 'anlaşılamadı')}</div>`;
-    const r = oz.sonuc[k++] || {}; return r.d === 'var' ? `<div class="var">= ${esc(t.satir)} — zaten var (${esc(r.id)})</div>` : r.d === 'bos' ? `<div class="no">✗ ${esc(t.satir)} — boş alan</div>` : `<div class="${r.benzer ? 'bz' : 'ok'}">✓ ${esc(t.q.soru)} → ${esc(t.q.cevap)}${r.benzer ? ` — ⚠️ benzeri var (${esc(r.benzer)})` : ''}</div>`; });
+  // önizleme: yalnız aynı sayfa+format soruları karşılaştırılır (sonuç aynı, 500 satırda hızlı)
+  const ayni = { ...S.banka, sorular: (S.banka.sorular || []).filter((x) => BK.temaN(x.sayfa) === BK.temaN(S.tema) && BK.fmtN(x.format) === BK.fmtN(S.format)) };
+  const R = iyi.map((t) => ({ ...t.q, donem: '', zorluk: '' })), oz = BK.bankayaEkle(ayni, R, S.tema, [], { format: S.format }).ozet;
+  const KP = BK.topluKopya(T, S.banka, S.tema, S.format), uz = T.filter((t) => t.q && !t.hata && BK.uzunMu(t.q, S.format)).length;
+  const kpY = (i) => { const c = KP.sonuc[i]; if (!c) return ''; const ne = c.tur === 'liste' ? `listede tekrar (${T[c.ilk]?.no ? T[c.ilk].no + '. satır' : 'önceki satır'})` : c.tur === 'banka' ? `bankada kullanılmamış (${esc(c.id)})` : `daha önce kullanılmış (${esc(c.id)})`;
+    return `<div class="kp">${c.tur === 'kullanilmis' ? 'ℹ' : '⚠'} kopya: ${ne} — ${esc(c.soru)} → ${esc(c.cevap)}</div>`; };
+  const uzY = (t) => BK.uzunMu(t.q, S.format) ? ` <span class="uz">✂️ uzun (${t.q.soru.length}/${BK.UZUN_SINIR[BK.fmtN(S.format)]})</span>` : '';
+  let k = 0; const sat = T.map((t, i) => { if (!t.q || t.hata) return `<div class="no">✗ ${t.no ? t.no + '. ' : ''}${esc(t.satir)} — ${esc(t.hata || 'anlaşılamadı')}</div>`;
+    const r = oz.sonuc[k++] || {}, kp = kpY(i), bzK = r.benzer || (KP.sonuc[i] && KP.sonuc[i].tur !== 'kullanilmis'); return r.d === 'var' ? `<div class="var">= ${esc(t.satir)} — zaten var (${esc(r.id)})${kp}</div>` : r.d === 'bos' ? `<div class="no">✗ ${esc(t.satir)} — boş alan</div>` : `<div class="${bzK ? 'bz' : 'ok'}">${KP.sonuc[i] && KP.sonuc[i].tur !== 'kullanilmis' ? '⚠' : '✓'} ${esc(t.q.soru)} → ${esc(t.q.cevap)}${r.benzer ? ` — ⚠️ benzeri var (${esc(r.benzer)})` : ''}${uzY(t)}${kp}</div>`; });
+  S.bkTopluT = { T, KP, format: S.format, sayfa: S.tema };
+  const kulSec = !!S.bkKulSil, nC = KP.n + (kulSec ? KP.oz.kullanilmis : 0);
+  $('bk-toplu-arac').innerHTML = (KP.n || KP.oz.kullanilmis ? `<span>⚠ <b>${KP.n}</b> kopya bulundu (bankada kullanılmamış: ${KP.oz.banka} · listede tekrar: ${KP.oz.liste})${KP.oz.kullanilmis ? ` <span class="mut">· daha önce kullanılmış: ${KP.oz.kullanilmis}</span>` : ''}</span>` : '')
+    + (nC ? `<button type="button" class="kucuk" data-tk="kopya">🧹 Kopyaları çıkar (${nC})</button>` : '')
+    + (KP.oz.kullanilmis ? `<label class="mut"><input type="checkbox" data-tk="kul"${kulSec ? ' checked' : ''}> kullanılmışları da çıkar</label>` : '')
+    + (uz ? `<button type="button" class="kucuk" data-tk="kisalt"${S.bkKis?.calisiyor ? ' disabled' : ''}>✂️ Uzunları kısalt (${uz})</button>` : '');
   const hatali = T.length - iyi.length + oz.bos;
   $('bk-toplu-ozet').innerHTML = `<b>${oz.eklenen}</b> eklenecek · <b>${hatali}</b> hatalı · <b>${oz.atlanan}</b> zaten var` + (oz.tekrar ? ` · ${oz.tekrar} benzer (sarı işaretlenir)` : '') + ` <span class="mut">(${esc(({ spor: 'Spor', astro: 'Astroloji' }[S.tema] || 'Tarih') + ' · ' + (BKF_AD[S.format] || 'Her Harfe'))})</span>`;
   $('bk-toplu-liste').innerHTML = sat.join('');
   if (oz.eklenen) { S.bkToplu = { R, format: S.format, sayfa: S.tema }; $('bk-toplu-ekle').classList.remove('gizli'); }
 }
 $('bk-toplu-onizle').addEventListener('click', bkTopluOnizle);
-$('bk-toplu-metin').addEventListener('input', () => { S.bkToplu = null; $('bk-toplu-ekle').classList.add('gizli'); });
+let bkTopluZ = 0; // yazarken/yapıştırınca kısa bekleme sonrası otomatik önizle (büyük metinde her tuşta değil)
+$('bk-toplu-metin').addEventListener('input', () => { S.bkToplu = null; $('bk-toplu-ekle').classList.add('gizli'); clearTimeout(bkTopluZ); bkTopluZ = setTimeout(() => { if ($('bk-toplu-metin').value.trim()) bkTopluOnizle(); }, 600); });
+const bkMetinYaz = (m) => { clearTimeout(bkTopluZ); $('bk-toplu-metin').value = m; bkTopluOnizle(); };
+$('bk-toplu-arac').addEventListener('change', (e) => { if (e.target.dataset.tk === 'kul') { S.bkKulSil = e.target.checked; bkTopluOnizle(); } });
+$('bk-toplu-arac').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tk]'); if (!b) return; const X = S.bkTopluT;
+  if (!X || X.format !== S.format || X.sayfa !== S.tema) return bkTopluOnizle();
+  if (b.dataset.tk === 'kopya') { // liste içi tekrarda ilk satır kalır (ilk satır işaretlenmez)
+    const sil = X.T.filter((_, i) => { const c = X.KP.sonuc[i]; return c && (c.tur !== 'kullanilmis' || S.bkKulSil); }); if (!sil.length) return;
+    bkMetinYaz(BK.topluSatirSil($('bk-toplu-metin').value, sil)); $('bk-toplu-ozet').insertAdjacentHTML('afterbegin', `<span>🧹 ${sil.length} kopya çıkarıldı. </span>`);
+  }
+  if (b.dataset.tk === 'kisalt') bkKisalt(X);
+});
+// ✂️ Uzunları kısalt: yalnız uzun satırlar Gemini'ye (12'lik parçalar); eski ↔ yeni, satır satır kabul / koru
+function bkKisCiz() {
+  const P = $('bk-kisalt'), K = S.bkKis; if (!K) { P.classList.add('gizli'); P.innerHTML = ''; return; } P.classList.remove('gizli');
+  const bekl = K.liste.filter((x) => !x.karar).length;
+  P.innerHTML = `<div class="ar"><b>✂️ ${K.n} uzun soru · ${K.liste.length} öneri</b>${K.durum ? `<span class="mut">${esc(K.durum)}</span>` : ''}${bekl > 1 ? '<button type="button" class="kucuk" data-ks="hepsi">✓ Hepsini kabul et</button>' : ''}<button type="button" class="kucuk" data-ks="kapat" aria-label="kapat">✕</button></div>
+  <div class="mut" style="font-size:12px;margin:4px 0">⚠️ Gemini hata yapabilir; anlamın ve cevabın değişmediğini kontrol et.</div>` + K.liste.map((x, k) => `<div class="kr"><div><span class="mut">Eski (${x.eski.length}):</span> ${farkH(x.eski, x.yeni, -1)}</div><div><span class="mut">Yeni (${x.yeni.length}):</span> ${farkH(x.eski, x.yeni, 1)} <b class="mut">→ ${esc(x.cevap)}</b></div><div>${x.karar ? `<span class="mut">${x.karar === 'kabul' ? '✓ Kabul' : x.karar === 'yok' ? '⚠ Satır bulunamadı' : '✗ Korundu'}</span>` : `<button type="button" class="kucuk" data-ks="kabul" data-k="${k}" title="Kabul et">✓</button> <button type="button" class="kucuk" data-ks="ret" data-k="${k}" title="Eskisini koru">✗</button>`}</div></div>`).join('');
+}
+function bkKisUygula(L) { // metni yeniden ayrıştırıp eski soruyu bul (satır numaraları her kabulde değişebilir)
+  let m = $('bk-toplu-metin').value;
+  for (const x of L) { const t = BK.topluAyir(m, S.bkKis.format).find((y) => y.q && y.q.soru === x.eski && y.q.cevap === x.cevap); if (!t) { x.karar = 'yok'; continue; } m = BK.topluSoruDegistir(m, t, x.yeni, S.bkKis.format); x.karar = 'kabul'; }
+  bkMetinYaz(m);
+}
+$('bk-kisalt').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ks]'); if (!b || !S.bkKis) return; const is = b.dataset.ks, x = S.bkKis.liste[+b.dataset.k];
+  if (is === 'kapat') S.bkKis = null; else if (S.bkKis.format !== S.format) { S.bkKis.durum = 'Format değişti, yeniden kısalt.'; }
+  else if (is === 'ret' && x) x.karar = 'ret'; else if (is === 'kabul' && x) bkKisUygula([x]); else if (is === 'hepsi') bkKisUygula(S.bkKis.liste.filter((y) => !y.karar));
+  bkKisCiz();
+});
+async function bkKisalt(X) {
+  if (S.bkKis?.calisiyor) return;
+  const U = X.T.filter((t) => t.q && !t.hata && BK.uzunMu(t.q, X.format)); if (!U.length) return;
+  const lim = BK.UZUN_SINIR[BK.fmtN(X.format)], G = U.map((t, i) => ({ i, harf: t.q.harf || '', soru: t.q.soru, cevap: t.q.cevap }));
+  S.bkKis = { n: U.length, liste: [], durum: '', format: X.format, calisiyor: true }; bkTopluOnizle();
+  const sorgu = async (P) => { try { return (await api('toplu_kisalt', { format: X.format, sayfa: X.sayfa, sorular: P })).sonuclar || []; } catch (e) { if (/zamanında|504/.test(e.message) && P.length > 3) { const y = Math.ceil(P.length / 2); return [...await sorgu(P.slice(0, y)), ...await sorgu(P.slice(y))]; } throw e; } };
+  const K = S.bkKis;
+  try {
+    const parca = BK.inceleParcala(G);
+    for (let k = 0; k < parca.length; k++) {
+      if (S.bkKis !== K) return; K.durum = `⏳ ${k + 1}/${parca.length}. parça kısaltılıyor…`; bkKisCiz();
+      for (const r of await sorgu(parca[k])) { const g = G[r.i]; if (!g || !r.soru || r.soru === g.soru || r.soru.length >= g.soru.length) continue; K.liste.push({ eski: g.soru, yeni: r.soru, cevap: g.cevap, uzun: r.soru.length > lim }); }
+    }
+    K.durum = K.liste.length ? (K.liste.some((x) => x.uzun) ? `Bazıları hâlâ ${lim} karakterden uzun.` : '') : 'Gemini daha kısa bir öneri döndürmedi.';
+  } catch (e) { K.durum = `⚠️ ${e.message}${K.liste.length ? ' (bulunanlar aşağıda)' : ''}`; }
+  K.calisiyor = false; if (S.bkKis === K) { bkKisCiz(); if (S.bkTopluT) bkTopluOnizle(); }
+}
 $('bk-toplu-dosya').addEventListener('change', async () => { const f = $('bk-toplu-dosya').files[0]; if (!f) return; $('bk-toplu-metin').value = (await f.text()).replace(/^\ufeff/, ''); bkTopluOnizle(); });
 $('bk-toplu-ekle').addEventListener('click', async () => {
   const T = S.bkToplu; if (!T) return; if (T.format !== S.format || T.sayfa !== S.tema) return bkTopluOnizle();
   const b = $('bk-toplu-ekle'); b.disabled = true; $('bk-toplu-ozet').textContent = 'Bankaya yazılıyor…';
   try { const j = await api('banka_ekle', { sayfa: T.sayfa, format: T.format, satirlar: T.R }); if (j.hata) throw new Error(j.hata);
     $('bk-toplu-ozet').textContent = `✓ ${j.ozet?.eklenen || 0} soru eklendi` + (j.ozet?.atlanan ? `, ${j.ozet.atlanan} zaten vardı` : '') + (j.ozet?.tekrar ? `, ${j.ozet.tekrar} benzer işaretlendi` : '') + '.';
-    S.bkToplu = null; b.classList.add('gizli'); $('bk-toplu-metin').value = ''; $('bk-toplu-dosya').value = ''; $('bk-toplu-liste').innerHTML = ''; await bankaYukle(); }
+    S.bkToplu = null; b.classList.add('gizli'); $('bk-toplu-metin').value = ''; $('bk-toplu-dosya').value = ''; $('bk-toplu-liste').innerHTML = ''; $('bk-toplu-arac').innerHTML = ''; S.bkKis = null; bkKisCiz(); await bankaYukle(); }
   catch (e) { $('bk-toplu-ozet').textContent = '❌ ' + e.message; }
   b.disabled = false;
 });
