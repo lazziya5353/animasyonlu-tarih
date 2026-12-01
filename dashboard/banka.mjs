@@ -84,6 +84,7 @@ export function bankayaEkle(banka, satirlar, sayfa, eski = [], { onEk, birebirAt
     if (yakin) { o.tekrar = yakin.id; o.notlar = [o.notlar, `aynı cevap/benzer soru: ${yakin.id}`].filter(Boolean).join('; '); ozet.tekrar++; }
     const s = kart ? null : sorulmusMu(o, eski); if (s) { o.durum = 'kullanildi'; o.kullanildigi_quiz = s.kaynak || 'önceki quiz'; ozet.kullanildi++; }
     if (o.supheli) ozet.supheli++;
+    if (!kart) { const e = etiketUret(o); if (e.length) o.etiketler = e; }
     B.sorular.push(o); ozet.eklenen++; ozet.sonuc.push({ d: 'eklendi', id: o.id, ...(yakin ? { benzer: yakin.id } : {}) });
   }
   B.guncelleme = new Date().toISOString().slice(0, 10);
@@ -522,4 +523,35 @@ export function kelimeFark(a, b) {
   while (i < m && j < n) { if (A[i] === B[j]) { o.push({ t: A[i], d: 0 }); i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) o.push({ t: A[i++], d: -1 }); else o.push({ t: B[j++], d: 1 }); }
   while (i < m) o.push({ t: A[i++], d: -1 }); while (j < n) o.push({ t: B[j++], d: 1 });
   return o;
+}
+
+// ───────── 🔎 arama + 🏷 etiketler ─────────
+// Türkçe duyarsız: tr-TR küçük harf, ı/i ş/s ğ/g ü/u ö/o ç/c ve â/î/û aynı sayılır
+export const araNorm = (s) => String(s ?? '').toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+export const araMetin = (x) => araNorm([x?.soru, x?.cevap, x?.kisa, x?.alt, x?.donem, ...(Array.isArray(x?.etiketler) ? x.etiketler : [])].join(' '));
+// çok kelime = VE; her kelime metinde (kelime içinde de) geçmeli
+export function araEslesir(x, q) { const K = araNorm(q).split(' ').filter(Boolean); if (!K.length) return true; const m = ' ' + araMetin(x) + ' '; return K.every((k) => m.includes(k)); }
+const ETK = [
+  ['atatürk', /ataturk|mustafa kemal|kurtulus savasi|canakkale|tbmm|buyuk millet meclisi|cumhuriyet i?n? ?ilan|cumhuriyetin ilan|turkiye cumhuriyeti nin kurul|ataturk inkilap|inkilap|lozan|sakarya|\binonu\b|dumlupinar|samsun|erzurum kongre|sivas kongre|balikesir kongre|alasehir kongre|amasya genelge|misak i milli|mudanya|nutuk|anitkabir|buyuk taarruz|amasya genelgesi|havza|kuva yi milliye|sevr|heyet i temsiliye|harf devrimi|harf inkilab|latin alfabe|tevhid i tedrisat|medeni kanun|sapka kanunu|olculer kanunu|kabotaj|soyadi|saltanatin kaldir|hilafetin kaldir|halifeligin kaldir|baskomutanlik kanunu|baskomutan meydan/],
+  ['kurtuluş savaşı', /kurtulus savasi|kuva yi milliye|\binonu\b|sakarya|dumlupinar|buyuk taarruz|mudanya|\bsevr\b|bati cephesi|dogu cephesi|guney cephesi|tekalif/],
+  ['savaş', /savas|muharebe|kusatma|zafer|cephe|harbi|harekat|baskin|taarruz|fethet|fetih|fethi|bozgun|meydan/],
+  ['antlaşma', /antlasma|anlasma|ateskes|sozlesme|baris/],
+  ['inkılap', /inkilap|devrim|kanunu|reform|millet mektep|tevhid i tedrisat|medeni kanun|takvim|olculer/],
+  ['eser', /cami|saray|kopru|kulliye|medrese|hamam|turbe|kervansaray|hisar|cesme|kemer|carsi|bedesten|kumbet|kulesi|demiryolu|gari/],
+  ['mimari', /cami|kubbe|minare|mimar|kopru|kulliye|saray|medrese|kemer/],
+  ['mimar sinan', /mimar sinan|\bsinan\b/],
+  ['osmanlı', /osmanli|padisah|sadrazam|yeniceri|divan i humayun|kanuni|fatih|yavuz|yildirim|abdulhamid|abdulmecid|abdulaziz|lale devri|tanzimat|mesrutiyet/],
+  ['selçuklu', /selcuklu|alparslan|tugrul|malazgirt|kilic arslan|alaeddin|kosedag|miryokefalon/],
+  ['fatih', /fatih|ii mehmed|istanbul un fethi/], ['kanuni', /kanuni|i suleyman|sultan suleyman/], ['yavuz', /yavuz|i selim\b/],
+  ['osman bey', /osman bey|osman gazi/], ['orhan bey', /orhan bey|orhan gazi/], ['yıldırım bayezid', /yildirim|i bayezid/], ['abdülhamid', /abdulhamid/], ['abdülmecid', /abdulmecid/], ['abdülaziz', /abdulaziz/],
+  ['islam', /islam|hz |peygamber|halife|emevi|abbasi|hicret|kuran|sahabe|mekke|medine/],
+  ['uzay', /uzay|astronot|nasa|ay a |roket|uydu/], ['bilim', /nobel|bilim|icat|kesif/],
+];
+const DONEM_ETK = { 'Eski Türk': 'eski türk', 'İslam Tarihi': 'islam', 'Yakın Tarih': 'yakın tarih', "2000'ler": "2000'ler", 'Atatürk Dönemi': 'atatürk', 'Atatürk – Eserler ve Yenilikler': 'atatürk', 'Osmanlı Savaşları': 'osmanlı', 'Osmanlı Eserleri': 'osmanlı' };
+export function etiketUret(x, ek = []) {
+  const m = ' ' + araNorm([x?.soru, x?.cevap, x?.alt].join(' ')) + ' ', E = new Set();
+  for (const [t, re] of ETK) if (re.test(m)) E.add(t);
+  if (DONEM_ETK[x?.donem]) E.add(DONEM_ETK[x.donem]);
+  for (const t of [...(x?.etiketler || []), ...ek]) if (t) E.add(String(t).toLocaleLowerCase('tr-TR').trim());
+  return [...E];
 }
