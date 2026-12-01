@@ -1,0 +1,18 @@
+{
+ "sure": 176.1,
+ "uyarilar": [
+  "F: alt bilgi görünmüyor"
+ ],
+ "ham": [
+  "F: alt bilgi satiri gorunmuyor"
+ ],
+ "ses": "Gemini Charon (tek istek) · 🔑 Anahtar: Benim",
+ "gemini": {
+  "anahtar": "1",
+  "istek": 1,
+  "kota": false,
+  "edge": false,
+  "anahtar_yok": false,
+  "gun": "2026-12-01"
+ }
+}
