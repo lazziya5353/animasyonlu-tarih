@@ -1,0 +1,136 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-EmelNeural",
+ "segmentler": [
+  {
+   "satir": "Çengel bulmaca! Bakalım kaçını çözebileceksin?",
+   "bas": 0.0,
+   "bit": 2.93
+  },
+  {
+   "satir": "Bir, soldan sağa: Denge ve adalet arayan hava burcu.",
+   "bas": 3.18,
+   "bit": 6.63
+  },
+  {
+   "satir": "Terazi.",
+   "bas": 6.88,
+   "bit": 7.51
+  },
+  {
+   "satir": "İki, aşağı: Meraklı, konuşkan ve hareketli hava burcu.",
+   "bas": 7.76,
+   "bit": 11.25
+  },
+  {
+   "satir": "İkizler.",
+   "bas": 11.5,
+   "bit": 12.18
+  },
+  {
+   "satir": "Üç, aşağı: Hayal gücü ve empatisi güçlü su burcu.",
+   "bas": 12.43,
+   "bit": 15.65
+  },
+  {
+   "satir": "Balık.",
+   "bas": 15.9,
+   "bit": 16.27
+  },
+  {
+   "satir": "Dört, soldan sağa: Detaycı, düzenli ve titiz toprak burcu.",
+   "bas": 16.52,
+   "bit": 20.21
+  },
+  {
+   "satir": "Başak.",
+   "bas": 20.46,
+   "bit": 20.99
+  },
+  {
+   "satir": "Dört, aşağı: Sabır, güven ve konforu seven toprak burcu.",
+   "bas": 21.24,
+   "bit": 24.96
+  },
+  {
+   "satir": "Boğa.",
+   "bas": 25.21,
+   "bit": 25.7
+  },
+  {
+   "satir": "Beş, aşağı: Özgün, yenilikçi ve bağımsız hava burcu.",
+   "bas": 25.95,
+   "bit": 29.53
+  },
+  {
+   "satir": "Kova.",
+   "bas": 29.78,
+   "bit": 30.21
+  },
+  {
+   "satir": "Altı, soldan sağa: Disiplinli, planlı ve hedef odaklı toprak burcu.",
+   "bas": 30.46,
+   "bit": 34.53
+  },
+  {
+   "satir": "Oğlak.",
+   "bas": 34.78,
+   "bit": 35.21
+  },
+  {
+   "satir": "Yedi, aşağı: Özgürlüğü ve keşfetmeyi seven ateş burcu.",
+   "bas": 35.46,
+   "bit": 39.03
+  },
+  {
+   "satir": "Yay.",
+   "bas": 39.28,
+   "bit": 39.7
+  },
+  {
+   "satir": "Sekiz, soldan sağa: Sahneyi ve dikkatleri seven ateş burcu.",
+   "bas": 39.95,
+   "bit": 43.61
+  },
+  {
+   "satir": "Aslan.",
+   "bas": 43.86,
+   "bit": 44.48
+  },
+  {
+   "satir": "Dokuz, soldan sağa: Derin duygulu, güçlü sezgili su burcu.",
+   "bas": 44.73,
+   "bit": 48.34
+  },
+  {
+   "satir": "Akrep.",
+   "bas": 48.59,
+   "bit": 49.06
+  },
+  {
+   "satir": "On, aşağı: Zodyağın ilk burcu.",
+   "bas": 49.31,
+   "bit": 51.6
+  },
+  {
+   "satir": "Koç.",
+   "bas": 51.85,
+   "bit": 52.28
+  },
+  {
+   "satir": "On bir, soldan sağa: Aileye ve yuvaya düşkün su burcu.",
+   "bas": 52.53,
+   "bit": 56.0
+  },
+  {
+   "satir": "Yengeç.",
+   "bas": 56.25,
+   "bit": 56.92
+  },
+  {
+   "satir": "Kaçını bildin? Arkadaşına gönder, sayfamızı takip et.",
+   "bas": 57.17,
+   "bit": 60.56
+  }
+ ]
+}
