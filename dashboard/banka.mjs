@@ -29,7 +29,7 @@ export function ogeYap(r, sayfa) {
 }
 
 // iki soru aynı mı? (aynı sayfa + aynı harf + aynı cevap ve benzer soru → birebir tekrar; yalnızca aynı cevap → yakın tekrar)
-export const fmtN = (f) => (f === 'dogru_yanlis' || f === 'soz_kimin' ? f : 'harf');
+export const fmtN = (f) => (f === 'dogru_yanlis' || f === 'soz_kimin' || f === 'cengel' ? f : 'harf');
 export function tekrarTuru(a, b) {
   if (a.sayfa !== b.sayfa) return null;
   const fa = fmtN(a.format); if (fa !== fmtN(b.format)) return null; // formatlar birbirini etkilemez
@@ -244,7 +244,7 @@ export const ILETISIM_URL = 'https://animasyonlu-tarih.netlify.app/iletisim';
 export const RIZA_METIN = "Kullanıcı adımın/ismimin videoda ve açıklamada 'Soran' olarak gösterilmesine izin veriyorum.";
 // Soran yalnız rıza (veya yönetici elle onayı) varsa gösterilir; rızasız eski kayıt = anonim
 export function soranGoster(x) { const g = gonderenNorm(x?.gonderen); if (!g || g === 'anonim') return 'anonim'; return (x.riza?.verildi === true || x.riza_override === true) ? g : 'anonim'; }
-export const FORMAT_ACIK = { dogru_yanlis: ['Doğru mu yanlış mı? ✅❌', 'Her ifadeyi oku, 3 saniyede karar ver!'], soz_kimin: ['Bu söz kimin? 💬', 'Ünlü sözlerin gerçek sahipleri; bazıları sandığın kişi değil!'] };
+export const FORMAT_ACIK = { dogru_yanlis: ['Doğru mu yanlış mı? ✅❌', 'Her ifadeyi oku, 3 saniyede karar ver!'], soz_kimin: ['Bu söz kimin? 💬', 'Ünlü sözlerin gerçek sahipleri; bazıları sandığın kişi değil!'], cengel: ['Çengel bulmaca! 🧩 Kaydet, sonra tekrar çöz 📌', 'İpucunu dinle, 3 saniyede cevabı bul; harfler kutulara dolsun ✍️'] };
 export const HESAP_VARS = { tarih: '@animasyon.tarih', spor: '@animasyon.spor', astro: '@astroloji' };
 const hesapSatir = (tema, hesap) => (hesap && hesap !== (HESAP_VARS[tema] || HESAP_VARS.tarih) ? [`📲 Takip et: ${hesap}`] : []);
 export const ARKADAS = '👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!';

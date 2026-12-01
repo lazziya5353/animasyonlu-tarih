@@ -49,7 +49,7 @@ def bol(slug):
     co = S.get("cevap_oku", True) is not False   # Hayir: yalniz giris + sorular + kapanis kaydedilir (1 + N + 1)
     tip = ("sorusu", "cevabı") if co else ("sorusu",)
     L = [L0[0]] + [L0[1+2*i+j] for i in range(N) for j in range(len(tip))] + [L0[-1]]; E = len(L)
-    kartf = S.get("format") in ("dogru_yanlis", "soz_kimin")   # kart formatlari: ayni 1 + N(x2) + 1 satir duzeni, etiket "3. soru"
+    kartf = S.get("format") in ("dogru_yanlis", "soz_kimin", "cengel")   # kart formatlari: ayni 1 + N(x2) + 1 satir duzeni, etiket "3. soru"
     etiket = ["giriş"] + [(f"{i+1}. soru" + ("" if t == "sorusu" else " cevabı")) if kartf else f"{L0[1+2*i].split(' harfi.')[0]} {t}" for i in range(N) for t in tip] + ["kapanış"]
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(d, "ses.wav"), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32); k = 160; fr = np.sqrt((a[:len(a)//k*k].reshape(-1, k)**2).mean(1))

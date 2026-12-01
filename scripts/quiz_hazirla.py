@@ -15,7 +15,8 @@ ACIKLAMA = {
 }
 
 ACIKLAMA_F = {"dogru_yanlis": "Doğru mu yanlış mı? ✅❌\n\n{n} soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇",
-              "soz_kimin": "Bu söz kimin? 💬\n\n{n} soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇"}
+              "soz_kimin": "Bu söz kimin? 💬\n\n{n} soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇",
+              "cengel": "Çengel bulmaca! 🧩\n\n{n} soru. Bakalım kaçını çözebileceksin? 🤔\n📌 Kaydet, sonra tekrar çöz\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\nPuanını yorumlara yaz 👇"}
 
 def main(slug):
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "projects", slug, "script.json")

@@ -96,7 +96,7 @@ jobs:
           test -s "$P/ses.wav" || { echo "HATA: $P/ses.wav yok"; exit 1; }
           FMT=$(python -c "import json,sys;print(json.load(open(sys.argv[1])).get('format',''))" $P/script.json)
           # format dagitimi: dogru_yanlis -> dy_quiz.py, soz_kimin -> soz_quiz.py, digerleri (Her Harfe) -> harf_quiz.py (degismedi)
-          case "$FMT" in dogru_yanlis) R=dy_quiz.py;; soz_kimin) R=soz_quiz.py;; *) R=harf_quiz.py;; esac
+          case "$FMT" in dogru_yanlis) R=dy_quiz.py;; soz_kimin) R=soz_quiz.py;; cengel) R=cengel_quiz.py;; *) R=harf_quiz.py;; esac
           python scripts/$R $P/script.json $P/ses.wav $P/out/video.mp4
           B=""; echo "$BOLUM" | grep -Eq '^[0-9]+$' && B="--bolum $BOLUM"
           O=""; echo "$OLCEK" | grep -Eq '^[0-9]+(\.[0-9]+)?$' && O="--baslik-olcek $OLCEK"

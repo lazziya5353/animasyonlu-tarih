@@ -60,7 +60,7 @@ def yerlesim(v):
 
 def main(v, script, bekci_ac=False):
     T = json.load(open(v + ".times.json")); S = json.load(open(script)); hata = []
-    if S.get("format") in ("dogru_yanlis", "soz_kimin"):  # kart formatlari: harf kontrolleri yok; yalniz sure/kayma (uyari)
+    if S.get("format") in ("dogru_yanlis", "soz_kimin", "cengel"):  # kart formatlari: harf kontrolleri yok; yalniz sure/kayma (uyari)
         pr = lambda k: float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", k, "-show_entries", "stream=duration", "-of", "csv=p=0", v], capture_output=True, text=True).stdout.strip())
         va, aa = pr("v:0"), pr("a:0"); U = []
         if abs(va - aa) > 0.1: U.append(f"Ses ile görüntü süresi farklı (video {va:.2f} / ses {aa:.2f})")

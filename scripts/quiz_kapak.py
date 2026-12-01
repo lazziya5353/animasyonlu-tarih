@@ -153,7 +153,9 @@ if __name__ == "__main__":
     ap.add_argument("--baslik-olcek", default="", help="kapak baslik boyutu carpani 0.8-2.0 (bos = script.json kapak.baslik_olcek, o da yoksa 1.0)")
     ap.add_argument("--yazi-olcek", default="", help='diger yazilar JSON: {"ust":1.2,"bolum":1.5,"kucuk":1,"kanca":1,"zor":1,"hesap":1,"alt":1} (bos = script.json kapak.yazi_olcek)')
     a = ap.parse_args(); o = olcek_al(a.baslik_olcek, None) if a.baslik_olcek else None; y = a.yazi_olcek or None
-    if json.load(open(a.script)).get("format") in ("dogru_yanlis", "soz_kimin"):
+    if json.load(open(a.script)).get("format") == "cengel":
+        from cengel_quiz import kapak as c_kapak; c_kapak(a.script, a.out, o, y)
+    elif json.load(open(a.script)).get("format") in ("dogru_yanlis", "soz_kimin"):
         from kart_quiz import kapak as k_kapak; k_kapak(a.script, a.out, o, y)
     elif a.format == "harf-bul" or json.load(open(a.script)).get("format") == "harf-bul":
         from harf_bul import kapak as hb_kapak; hb_kapak(a.script, a.out, a.bolum, olcekler(json.load(open(a.script)).get("kapak"), y, o))
