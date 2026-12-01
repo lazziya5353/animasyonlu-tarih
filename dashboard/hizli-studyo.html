@@ -111,6 +111,11 @@
   .btn2 { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--v); background: var(--v2); color: var(--yazi); font-weight: 800; font-size: 15px; cursor: pointer; }
   .bk-oge { border-bottom: 1px solid var(--cizgi); padding: 6px 0; font-size: 13px; display: grid; grid-template-columns: 26px 1fr auto; gap: 6px; align-items: center; }
   .bk-oge .n { color: #f0c955; font-size: 12px; }
+  #bk-sayac { position: sticky; top: 0; z-index: 5; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; padding: 8px 10px; margin: 6px 0; font-size: 14px; font-weight: 700; box-shadow: 0 4px 10px #0004; overflow-wrap: anywhere; }
+  #bk-sayac:empty { display: none; } #bk-sayac.esit { color: #2fa35f; border-color: #2fa35f; } #bk-sayac.fazla { color: #e0524a; border-color: #e0524a; }
+  .bk-oge.listede { background: color-mix(in srgb, var(--v) 8%, transparent); }
+  .bk-onay { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #f0c955; border-radius: 10px; color: var(--yazi); overflow-wrap: anywhere; }
+  .bk-onay span { flex: 1 1 200px; } .bk-onay button { min-height: 40px; min-width: 64px; }
   .rozet { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #ffffff14; color: var(--mut); }
   .bk-dol { display: grid; grid-template-columns: minmax(150px, 1fr) 1.4fr; gap: 8px; align-items: end; margin-top: 4px; }
   .bk-sayi-kutu { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 800; color: var(--v); }
@@ -245,7 +250,7 @@
     </div>
     <div id="bk-mesaj" class="mut" style="margin-top:6px"></div>
     <div class="katla" data-katla="bk-liste-kutu" data-acik="0">📚 Bankadaki sorular (filtreye göre)</div>
-    <div id="bk-liste-kutu"><div class="bk-ara"><input type="text" id="bk-ara" placeholder="🔎 Ara: soru, cevap, dönem, etiket (ör. atatürk savaş)" autocomplete="off" aria-label="Bankada ara"><button class="kucuk gizli" id="bk-ara-sil" type="button">✕</button><span class="mut" id="bk-ara-say"></span></div><div id="bk-liste"></div></div>
+    <div id="bk-liste-kutu"><div id="bk-sayac" aria-live="polite"></div><div class="bk-ara"><input type="text" id="bk-ara" placeholder="🔎 Ara: soru, cevap, dönem, etiket (ör. atatürk savaş)" autocomplete="off" aria-label="Bankada ara"><button class="kucuk gizli" id="bk-ara-sil" type="button">✕</button><span class="mut" id="bk-ara-say"></span></div><div id="bk-liste"></div></div>
     <div class="katla" data-katla="bk-toplu-kutu" data-acik="0">📥 Toplu ekle (metin yapıştır / .txt)</div>
     <div id="bk-toplu-kutu" class="bk-toplu">
       <div class="mut" style="margin:6px 0">Seçili format + sayfa bankasına eklenir. Her satıra bir soru: <b id="bk-toplu-bicim"></b>. Excel/Notepad'den kopyalanan sekmeler, "1." numaraları, boş satırlar ve "BÖLÜM 1" başlıkları sorun değil.</div>
@@ -571,6 +576,7 @@ function metinDegisti() {
   }, 250);
 }
 function ciz() {
+  bkSayacCiz();
   if (kartF()) { cizKart(); const OS = okunacakSatirlar(aktif(), cevapOku()); $('okunacak').value = OS.join('\n'); $('satir-say').textContent = `${OS.length} satır olmalı.`; return; }
   const L = $('liste'); const harfSay = {}; S.Q.forEach((q) => !q.cik && (harfSay[q.harf] = (harfSay[q.harf] || 0) + 1));
   L.innerHTML = S.Q.map((q, i) => {
@@ -1053,7 +1059,7 @@ function bkHataGoster() {
   $('bk-mesaj').innerHTML = `<div class="bk-hata">⛔ Soru bankası yüklenemedi: <b>${esc(S.bankaHata || 'bilinmeyen hata')}</b>. Soru sayısını seçebilirsin; banka yüklenince <b>Bankadan doldur</b> çalışır. <button class="kucuk" id="bk-tekrar">↻ Tekrar dene</button></div>`;
 }
 document.addEventListener('click', (e) => { if (e.target.id === 'bk-tekrar') bankaYukle(); });
-$('bk-sayi').addEventListener('change', () => { // seçici bankadan bağımsız: her zaman açık; banka hazırsa ve liste boş/bankadan geldiyse hemen doldurur
+$('bk-sayi').addEventListener('change', () => { bkSayacCiz(); // seçici bankadan bağımsız: her zaman açık; banka hazırsa ve liste boş/bankadan geldiyse hemen doldurur
   if (!S.banka) { bkHataGoster(); return; }
   if (!S.Q.length || S.Q.every((q) => q.banka_id)) { S.bkSessiz = true; bkDoldur(); S.bkSessiz = false; }
   else $('bk-mesaj').innerHTML = `Soru sayısı: <b>${esc($('bk-sayi').selectedOptions[0].textContent)}</b> — listeyi bu sayıyla değiştirmek için <b>📥 Bankadan doldur</b>'a bas.`;
@@ -1081,6 +1087,21 @@ function bkCiz() {
   $('bk-donem').innerHTML = '<option value="">Karışık (hepsi, takipçi soruları dahil)</option>' + `<option value="${BK.TAKIPCI}" ${sec === BK.TAKIPCI ? 'selected' : ''}>👥 Takipçi soruları (${[nT ? nT + ' onaylı' : nT === 0 && !nB ? '0' : '', nB ? nB + ' bekleyen' : ''].filter(Boolean).join(', ')})</option>` + D.map((d) => `<option ${d === sec ? 'selected' : ''}>${esc(d)}</option>`).join('');
   bkListe();
 }
+// 🔢 Seçilen sayaç: listedeki aktif soru / hedef (Soru sayısı; Otomatik → 2:57'ye sığan en fazla)
+let bkOtoOnbellek = { k: '', n: 0 };
+function bkHedef() {
+  const v = $('bk-sayi').value; if (v !== 'oto') return +v; if (!S.banka || kartF()) return 0;
+  const o = bkOpt(), k = S.banka.sorular.length + '|' + JSON.stringify(o); if (bkOtoOnbellek.k === k) return bkOtoOnbellek.n;
+  let t = 1; const rnd = () => ((t = (t * 16807) % 2147483647) / 2147483647); // sabit tohum: sayı her çizimde oynamasın
+  let n = 0; try { n = BK.doldurSayi(S.banka, { ...o, sayi: 'oto', rnd }).secim.length; } catch {}
+  bkOtoOnbellek = { k, n }; return n;
+}
+function bkSayacCiz() {
+  const el = $('bk-sayac'); if (!el) return; if (!S.banka) { el.textContent = ''; return; }
+  const n = aktif().length, h = bkHedef();
+  el.className = !h ? '' : n === h ? 'esit' : n > h ? 'fazla' : '';
+  el.textContent = h ? `Seçilen: ${n} / ${h}${$('bk-sayi').value === 'oto' ? ' (otomatik)' : ''}${n > h ? ` · ${n - h} fazla` : n === h ? ' ✓' : ''}` : `Seçilen: ${n}`;
+}
 function bkListe() {
   if (!S.banka) return;
   const du = $('bk-durum').value, dn = $('bk-donem').value, z = $('bk-zorluk').value;
@@ -1088,9 +1109,10 @@ function bkListe() {
   const T = S.banka.sorular.filter((x) => x.sayfa === S.tema && bkFmt(x)), q = bkAra();
   const L = T.filter((x) => bkDurumUy(x, du) && (!q || BK.araEslesir(x, q))
     && (!dn || (dn === BK.TAKIPCI ? BK.takipciMi(x) : x.donem === dn)) && (!z || (z === 'kolay-orta' ? x.zorluk !== 'Zor' : x.zorluk === z)) && (!S.bkHarf || x.harf === S.bkHarf));
+  const kul = new Set(aktif().map((q) => q.banka_id).filter(Boolean)); bkSayacCiz();
   const P = dn === BK.TAKIPCI && S.tema === 'tarih' ? (S.oneriler || []).filter((x) => x.durum === 'inceleniyor' && (!S.bkHarf || x.harf === S.bkHarf)) : [];
   const bek = P.length ? `<div class="bk-bek"><div class="mut" style="margin:8px 0 4px"><b>⏳ Onay bekleyen öneriler (${P.length})</b> — henüz bankada değil; <b>✅ Onayla</b> deyince yukarıdaki listeye girer.</div>${P.map((x) => `<div class="bk-oge bekleyen" data-on-kod="${esc(x.kod)}" data-sil-satir><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.cevap)}</b> <span class="rozet">${x.gonderen && x.gonderen !== 'anonim' ? esc(x.gonderen) : 'anonim'}</span>${tekRozet(x)}</div><div><button class="kucuk" data-bk-onay="${esc(x.kod)}">✅ Onayla</button> <button class="kucuk" data-bk-detay="${esc(x.kod)}">🔎 Detay</button> ${window.Detay.silBtn(x.kod, x.banka_id)}</div></div>`).join('')}</div>` : '';
-  $('bk-liste').innerHTML = (dn === BK.TAKIPCI && !L.length ? `<div class="mut" style="margin:6px 0">Bankada onaylı takipçi sorusu yok${P.length ? '' : ' (bekleyen öneri de yok)'}.</div>` : '') + bek + (dn === BK.TAKIPCI && !L.length ? '' : bkBaslik(L, T) + `${S.bkHarf ? ` · harf ${esc(S.bkHarf)} <button class="kucuk" data-bk="harfsil">tüm harfler</button>` : ''}</div>` + L.slice(0, S.bkLim).map((x) => `<div class="bk-oge" data-id="${esc(x.id)}"><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.kisa)}</b> <span class="rozet">${esc(x.zorluk)}</span> <span class="rozet">${esc(x.donem)}</span>${x.kullanildigi_quiz ? ` <span class="rozet">${esc(quizAdi(x.kullanildigi_quiz))}</span>` : ''}${bkEtk(x)}${x.notlar ? `<div class="n">⚠️ ${esc(x.notlar)}</div>` : ''}</div><div>${x.durum !== 'kullanildi' && !x.supheli ? '<button class="kucuk" data-bk="kullan">➕ Kullan</button> ' : ''}<button class="kucuk" data-bk="${x.supheli ? 'supheli_degil' : 'supheli'}">${x.supheli ? '✓ Şüpheli değil' : '⚠️ Şüpheli'}</button>${x.durum === 'kullanildi' ? ' <button class="kucuk" data-bk="kullanilmamis">↩︎ Kullanılmamış yap</button>' : ''}${BK.takipciMi(x) ? ' <button class="kucuk" data-bk="detay">🔎 Detay / 🗑</button>' : ''}</div></div>`).join('') + bkDaha(L));
+  $('bk-liste').innerHTML = (dn === BK.TAKIPCI && !L.length ? `<div class="mut" style="margin:6px 0">Bankada onaylı takipçi sorusu yok${P.length ? '' : ' (bekleyen öneri de yok)'}.</div>` : '') + bek + (dn === BK.TAKIPCI && !L.length ? '' : bkBaslik(L, T) + `${S.bkHarf ? ` · harf ${esc(S.bkHarf)} <button class="kucuk" data-bk="harfsil">tüm harfler</button>` : ''}</div>` + L.slice(0, S.bkLim).map((x) => `<div class="bk-oge${kul.has(x.id) ? ' listede' : ''}" data-id="${esc(x.id)}"><b>${esc(x.harf)}</b><div>${esc(x.soru)} <b>→ ${esc(x.kisa)}</b> <span class="rozet">${esc(x.zorluk)}</span> <span class="rozet">${esc(x.donem)}</span>${x.kullanildigi_quiz ? ` <span class="rozet">${esc(quizAdi(x.kullanildigi_quiz))}</span>` : ''}${bkEtk(x)}${x.notlar ? `<div class="n">⚠️ ${esc(x.notlar)}</div>` : ''}</div><div>${x.durum !== 'kullanildi' && !x.supheli ? (kul.has(x.id) ? '<button class="kucuk" disabled>✓ listede</button> ' : '<button class="kucuk" data-bk="kullan">➕ Kullan</button> ') : ''}<button class="kucuk" data-bk="${x.supheli ? 'supheli_degil' : 'supheli'}">${x.supheli ? '✓ Şüpheli değil' : '⚠️ Şüpheli'}</button>${x.durum === 'kullanildi' ? ' <button class="kucuk" data-bk="kullanilmamis">↩︎ Kullanılmamış yap</button>' : ''}${BK.takipciMi(x) ? ' <button class="kucuk" data-bk="detay">🔎 Detay / 🗑</button>' : ''}</div></div>`).join('') + bkDaha(L));
 }
 function bkListeKart(du) { // Doğru/Yanlış · Bu Söz Kimin: harfsiz liste
   const T = S.banka.sorular.filter((x) => x.sayfa === S.tema && bkFmt(x)), q = bkAra();
@@ -1147,13 +1169,20 @@ $('bk-liste').addEventListener('click', async (e) => {
   if (dk) { const x = S.oneriler.find((y) => y.kod === dk); return x && oneriDetay(x); }
   if (ok) { const x = S.oneriler.find((y) => y.kod === ok); return x && oneriDetay(x, true); } // 🪄 önce önizleme
   const is = e.target.dataset.bk; if (!is) return;
+  if (is === 'hayir') { e.target.closest('.bk-onay')?.remove(); return; }
   if (is === 'detay') { const id = e.target.closest('[data-id]')?.dataset.id, q = S.banka.sorular.find((y) => y.id === id); if (!q) return;
     const o = q.oneri_kod && (S.oneriler || []).find((y) => y.kod === q.oneri_kod);
     return o ? oneriDetay(o) : window.Detay.ac({ tur: 'soru', kod: q.oneri_kod || '', harf: q.harf, soru: q.soru, cevap: q.kisa || q.cevap, alt: q.alt, gonderen: q.gonderen, durum: 'bankaya_eklendi', banka_id: q.id, zaman: null, gecmis: [], eslesmeler: [] }, { api, sonra: () => bankaTazele() }); }
   if (is === 'harfsil') { S.bkHarf = null; return bkCiz(); }
   const id = e.target.closest('[data-id]')?.dataset.id, x = S.banka.sorular.find((y) => y.id === id); if (!x) return;
   if (is === 'kullan' && kartF()) { if (S.Q.some((q) => q.banka_id === x.id)) return; S.Q.push({ harf: '', soru: x.soru, cevap: x.cevap, ...(x.yanlis ? { yanlis: x.yanlis } : {}), alt: x.alt || '', banka_id: x.id, tamam: false, ...(x.gonderen && x.gonderen !== 'anonim' ? { soran: x.gonderen } : {}) }); $('metin').value = S.Q.map(kartMetinSatir).join('\n'); ciz(); bkListe(); return; }
-  if (is === 'kullan') { const i = S.Q.findIndex((q) => q.harf === x.harf); const o = bkSatir(x); if (i >= 0) S.Q[i] = o; else S.Q.push(o); S.Q.sort((a, b) => BK.ABC.indexOf(a.harf) - BK.ABC.indexOf(b.harf)); metinYaz(); ciz(); return; }
+  if (is === 'kullan') { const i = S.Q.findIndex((q) => q.harf === x.harf), eq = S.Q[i];
+    if (eq && (eq.soran || eq.oneri) && eq.banka_id !== x.id && !e.target.closest('.bk-onay')) { // 💡 öneri koruması: sessizce değiştirme
+      const row = e.target.closest('.bk-oge'); $('bk-liste').querySelectorAll('.bk-onay').forEach((d) => d.remove());
+      const d = document.createElement('div'); d.className = 'bk-onay'; d.setAttribute('role', 'alert');
+      d.innerHTML = `<span>‘${esc(x.harf)}’ harfinde ${eq.soran ? '@' + esc(String(eq.soran).replace(/^@/, '')) + "'nin" : 'bir takipçinin'} önerdiği soru var. Değiştirilsin mi?</span><button class="kucuk" data-bk="kullan">Evet</button><button class="kucuk" data-bk="hayir">Hayır</button>`;
+      row.appendChild(d); d.querySelector('button').focus(); return; }
+    const o = bkSatir(x); if (i >= 0) S.Q[i] = o; else S.Q.push(o); S.Q.sort((a, b) => BK.ABC.indexOf(a.harf) - BK.ABC.indexOf(b.harf)); metinYaz(); ciz(); bkListe(); return; }
   e.target.disabled = true;
   try { await api('banka_isaretle', { ids: [id], durum: is }); if (is === 'supheli') x.supheli = true; else if (is === 'supheli_degil') x.supheli = false; else { x.durum = is; x.kullanildigi_quiz = null; } bkCiz(); }
   catch (er) { alert('Kaydedilemedi: ' + er.message); e.target.disabled = false; }
