@@ -1,0 +1,16 @@
+{
+ "sure": 176.5,
+ "uyarilar": [
+  "Gemini sesi üretilemedi; video Ahmet sesiyle yapıldı"
+ ],
+ "ham": [],
+ "ses": "Edge TTS tr-TR-AhmetNeural",
+ "gemini": {
+  "anahtar": "1",
+  "istek": 21,
+  "kota": true,
+  "edge": true,
+  "anahtar_yok": false,
+  "gun": "2026-12-02"
+ }
+}
