@@ -1,0 +1,461 @@
+{
+ "format": "dogru_yanlis",
+ "baslik": "Doğru mu Yanlış mı? Tarih 4",
+ "slug": "dogru-yanlis-tarih-4",
+ "tema": "tarih",
+ "sahneler": [
+  {
+   "lines": [
+    "Doğru mu yanlış mı? Bakalım kaçını bileceksin!"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TBMM 23 Nisan 1920'de Ankara'da açıldı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Millî egemenliğin temeli atıldı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Osmanlı Devleti'nin ilk başkenti Edirne'dir. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! İlk başkent Bursa'dır; Edirne 1363'te başkent oldu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Hicret 622 yılında Mekke'den Medine'ye yapıldı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Hicri takvimin başlangıcı sayılır."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Parayı tarihte ilk kez Sümerler icat etti. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Parayı Lidyalılar icat etti; Sümerler çivi yazısını buldu."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Türkiye 1952 yılında NATO'ya üye oldu. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! 18 Şubat 1952'de Yunanistan ile birlikte katıldı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Mimar Sinan'ın ustalık eseri Selimiye Camii'dir. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! 1575'te Edirne'de tamamlandı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Lozan Barış Antlaşması 1924 yılında imzalandı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! 24 Temmuz 1923'te İsviçre'de imzalandı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kur'an-ı Kerim ilk kez Hz. Ömer döneminde kitap hâline getirildi. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Hz. Ebu Bekir döneminde kitap hâline getirildi."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İstanbul'un fethinde Osmanlı padişahı 21 yaşındaydı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Fatih Sultan Mehmet 1432 doğumludur."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Berlin Duvarı 1995 yılında yıkıldı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! 9 Kasım 1989'da yıkıldı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "1839'da Tanzimat Fermanı 2. Mahmut döneminde ilan edildi. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! Sultan Abdülmecit döneminde ilan edildi."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "1928'deki Harf İnkılabı ile Latin alfabesine geçildi. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! 1 Kasım 1928'de TBMM'de kabul edildi."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "751'deki Talas Savaşı, Türk-İslam tarihinin dönüm noktalarındandır. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Türklerin İslamiyet'i kabul sürecini hızlandırdı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Türkiye Cumhuriyeti'nin ilk başbakanı Celal Bayar'dır. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Yanlış! İlk başbakan İsmet İnönü'dür."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İstanbul'daki ilk Boğaz köprüsü 1973'te açıldı. Doğru mu, yanlış mı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Doğru! Cumhuriyet'in 50. yılı kutlamalarında, 30 Ekim 1973'te açıldı."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "sorular": [
+  {
+   "ifade": "TBMM 23 Nisan 1920'de Ankara'da açıldı.",
+   "dogru": true,
+   "aciklama": "Millî egemenliğin temeli atıldı."
+  },
+  {
+   "ifade": "Osmanlı Devleti'nin ilk başkenti Edirne'dir.",
+   "dogru": false,
+   "aciklama": "İlk başkent Bursa'dır; Edirne 1363'te başkent oldu."
+  },
+  {
+   "ifade": "Hicret 622 yılında Mekke'den Medine'ye yapıldı.",
+   "dogru": true,
+   "aciklama": "Hicri takvimin başlangıcı sayılır."
+  },
+  {
+   "ifade": "Parayı tarihte ilk kez Sümerler icat etti.",
+   "dogru": false,
+   "aciklama": "Parayı Lidyalılar icat etti; Sümerler çivi yazısını buldu."
+  },
+  {
+   "ifade": "Türkiye 1952 yılında NATO'ya üye oldu.",
+   "dogru": true,
+   "aciklama": "18 Şubat 1952'de Yunanistan ile birlikte katıldı."
+  },
+  {
+   "ifade": "Mimar Sinan'ın ustalık eseri Selimiye Camii'dir.",
+   "dogru": true,
+   "aciklama": "1575'te Edirne'de tamamlandı."
+  },
+  {
+   "ifade": "Lozan Barış Antlaşması 1924 yılında imzalandı.",
+   "dogru": false,
+   "aciklama": "24 Temmuz 1923'te İsviçre'de imzalandı."
+  },
+  {
+   "ifade": "Kur'an-ı Kerim ilk kez Hz. Ömer döneminde kitap hâline getirildi.",
+   "dogru": false,
+   "aciklama": "Hz. Ebu Bekir döneminde kitap hâline getirildi."
+  },
+  {
+   "ifade": "İstanbul'un fethinde Osmanlı padişahı 21 yaşındaydı.",
+   "dogru": true,
+   "aciklama": "Fatih Sultan Mehmet 1432 doğumludur."
+  },
+  {
+   "ifade": "Berlin Duvarı 1995 yılında yıkıldı.",
+   "dogru": false,
+   "aciklama": "9 Kasım 1989'da yıkıldı."
+  },
+  {
+   "ifade": "1839'da Tanzimat Fermanı 2. Mahmut döneminde ilan edildi.",
+   "dogru": false,
+   "aciklama": "Sultan Abdülmecit döneminde ilan edildi."
+  },
+  {
+   "ifade": "1928'deki Harf İnkılabı ile Latin alfabesine geçildi.",
+   "dogru": true,
+   "aciklama": "1 Kasım 1928'de TBMM'de kabul edildi."
+  },
+  {
+   "ifade": "751'deki Talas Savaşı, Türk-İslam tarihinin dönüm noktalarındandır.",
+   "dogru": true,
+   "aciklama": "Türklerin İslamiyet'i kabul sürecini hızlandırdı."
+  },
+  {
+   "ifade": "Türkiye Cumhuriyeti'nin ilk başbakanı Celal Bayar'dır.",
+   "dogru": false,
+   "aciklama": "İlk başbakan İsmet İnönü'dür."
+  },
+  {
+   "ifade": "İstanbul'daki ilk Boğaz köprüsü 1973'te açıldı.",
+   "dogru": true,
+   "aciklama": "Cumhuriyet'in 50. yılı kutlamalarında, 30 Ekim 1973'te açıldı."
+  }
+ ],
+ "otomatik": true,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "dusunme_sabit": true,
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_secimi": "gemini",
+ "cevap_oku": true,
+ "seslendirme_metni": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!\nTBMM 23 Nisan 1920'de Ankara'da açıldı. Doğru mu, yanlış mı?\nDoğru! Millî egemenliğin temeli atıldı.\nOsmanlı Devleti'nin ilk başkenti Edirne'dir. Doğru mu, yanlış mı?\nYanlış! İlk başkent Bursa'dır; Edirne 1363'te başkent oldu.\nHicret 622 yılında Mekke'den Medine'ye yapıldı. Doğru mu, yanlış mı?\nDoğru! Hicri takvimin başlangıcı sayılır.\nParayı tarihte ilk kez Sümerler icat etti. Doğru mu, yanlış mı?\nYanlış! Parayı Lidyalılar icat etti; Sümerler çivi yazısını buldu.\nTürkiye 1952 yılında NATO'ya üye oldu. Doğru mu, yanlış mı?\nDoğru! 18 Şubat 1952'de Yunanistan ile birlikte katıldı.\nMimar Sinan'ın ustalık eseri Selimiye Camii'dir. Doğru mu, yanlış mı?\nDoğru! 1575'te Edirne'de tamamlandı.\nLozan Barış Antlaşması 1924 yılında imzalandı. Doğru mu, yanlış mı?\nYanlış! 24 Temmuz 1923'te İsviçre'de imzalandı.\nKur'an-ı Kerim ilk kez Hz. Ömer döneminde kitap hâline getirildi. Doğru mu, yanlış mı?\nYanlış! Hz. Ebu Bekir döneminde kitap hâline getirildi.\nİstanbul'un fethinde Osmanlı padişahı 21 yaşındaydı. Doğru mu, yanlış mı?\nDoğru! Fatih Sultan Mehmet 1432 doğumludur.\nBerlin Duvarı 1995 yılında yıkıldı. Doğru mu, yanlış mı?\nYanlış! 9 Kasım 1989'da yıkıldı.\n1839'da Tanzimat Fermanı 2. Mahmut döneminde ilan edildi. Doğru mu, yanlış mı?\nYanlış! Sultan Abdülmecit döneminde ilan edildi.\n1928'deki Harf İnkılabı ile Latin alfabesine geçildi. Doğru mu, yanlış mı?\nDoğru! 1 Kasım 1928'de TBMM'de kabul edildi.\n751'deki Talas Savaşı, Türk-İslam tarihinin dönüm noktalarındandır. Doğru mu, yanlış mı?\nDoğru! Türklerin İslamiyet'i kabul sürecini hızlandırdı.\nTürkiye Cumhuriyeti'nin ilk başbakanı Celal Bayar'dır. Doğru mu, yanlış mı?\nYanlış! İlk başbakan İsmet İnönü'dür.\nİstanbul'daki ilk Boğaz köprüsü 1973'te açıldı. Doğru mu, yanlış mı?\nDoğru! Cumhuriyet'in 50. yılı kutlamalarında, 30 Ekim 1973'te açıldı.\nKaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+ "aciklama": "15 SORU · KAÇINI BİLECEKSİN?\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nDoğru mu yanlış mı? ✅❌\nHer ifadeyi oku, 3 saniyede karar ver!\n15 soru. Bakalım kaçını bileceksin? 🤔\nPuanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": "",
+ "ses_modu": "satir",
+ "ses_motoru": "gemini",
+ "kapak": {
+  "baslik": "DOĞRU MU YANLIŞ MI?",
+  "kanca": "15 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "",
+  "renk": "#e8c478",
+  "halka": false,
+  "arka_plan": "harita"
+ },
+ "ses_carpan": 0.9,
+ "ses_hiz": 90
+}
