@@ -1,0 +1,236 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Her harfe bir tarih sorusu! Hazır mısın?",
+   "bas": 0.0,
+   "bit": 2.5
+  },
+  {
+   "satir": "A harfi. Yıldırım Bayezid'in Boğaz'ın Asya yakasına yaptırdığı hisar?",
+   "bas": 2.75,
+   "bit": 6.54
+  },
+  {
+   "satir": "ANADOLU HİSARI.",
+   "bas": 6.79,
+   "bit": 7.75
+  },
+  {
+   "satir": "B harfi. Türk kadını bin dokuz yüz otuzda ilk kez hangi seçimlerde oy kullanma hakkı aldı?",
+   "bas": 8.0,
+   "bit": 12.97
+  },
+  {
+   "satir": "BELEDİYE SEÇİMLERİ.",
+   "bas": 13.22,
+   "bit": 14.3
+  },
+  {
+   "satir": "C harfi. bin dokuz yüz kırk dokuzda savaş mağdurlarını korumak için güncellenen belgeler hangileri?",
+   "bas": 14.55,
+   "bit": 19.78
+  },
+  {
+   "satir": "CENEVRE.",
+   "bas": 20.03,
+   "bit": 20.62
+  },
+  {
+   "satir": "Ç harfi. Osmanlı donanmasının bin yedi yüz yetmişte Ruslarca yakıldığı liman?",
+   "bas": 20.87,
+   "bit": 25.08
+  },
+  {
+   "satir": "ÇEŞME.",
+   "bas": 25.33,
+   "bit": 25.87
+  },
+  {
+   "satir": "E harfi. Cumhuriyet bin dokuz yüz yirmi üçte hangi ayda ilan edildi?",
+   "bas": 26.12,
+   "bit": 29.89
+  },
+  {
+   "satir": "EKİM.",
+   "bas": 30.14,
+   "bit": 30.58
+  },
+  {
+   "satir": "F harfi. bin beş yüz doksanda Safevilerle imzalanıp doğuda en geniş sınırı getiren antlaşma?",
+   "bas": 30.83,
+   "bit": 35.9
+  },
+  {
+   "satir": "FERHAT PAŞA.",
+   "bas": 36.15,
+   "bit": 37.01
+  },
+  {
+   "satir": "G harfi. Plevne savunmasıyla ünlenen Osmanlı komutanı kim?",
+   "bas": 37.26,
+   "bit": 40.9
+  },
+  {
+   "satir": "GAZİ OSMAN PAŞA.",
+   "bas": 41.15,
+   "bit": 42.33
+  },
+  {
+   "satir": "H harfi. Cebirin kurucusu sayılan, algoritmaya adını veren matematikçi kim?",
+   "bas": 42.58,
+   "bit": 46.94
+  },
+  {
+   "satir": "HAREZMİ.",
+   "bas": 47.19,
+   "bit": 47.78
+  },
+  {
+   "satir": "İ harfi. Lozan'da Türk heyetine başkanlık eden paşa kim?",
+   "bas": 48.03,
+   "bit": 51.34
+  },
+  {
+   "satir": "İSMET PAŞA.",
+   "bas": 51.59,
+   "bit": 52.42
+  },
+  {
+   "satir": "L harfi. bin dokuz yüz yirmi beşte Avrupa sınırlarını güvenceye alan antlaşma hangisi?",
+   "bas": 52.67,
+   "bit": 57.32
+  },
+  {
+   "satir": "LOCARNO.",
+   "bas": 57.57,
+   "bit": 58.25
+  },
+  {
+   "satir": "M harfi. altı yüz yirmi ikide hicret edilen, İslam Devleti'nin ilk başkenti olan şehir?",
+   "bas": 58.5,
+   "bit": 63.56
+  },
+  {
+   "satir": "MEDİNE.",
+   "bas": 63.81,
+   "bit": 64.42
+  },
+  {
+   "satir": "N harfi. Atatürk'ün bin dokuz yüz otuz yedide açtığı Sümerbank basma fabrikası hangi ilçede?",
+   "bas": 64.67,
+   "bit": 69.82
+  },
+  {
+   "satir": "NAZİLLİ.",
+   "bas": 70.07,
+   "bit": 70.8
+  },
+  {
+   "satir": "O harfi. Uhud Savaşı'nda stratejik öneme sahip olan ve Ayneyn denen tepedir.",
+   "bas": 71.05,
+   "bit": 75.4
+  },
+  {
+   "satir": "OKÇULAR TEPESİ.",
+   "bas": 75.65,
+   "bit": 76.68
+  },
+  {
+   "satir": "Ö harfi. iki bin yirmi üçte Cumhuriyet Halk Partisi Genel Başkanı seçilen Türk siyasetçi kim?",
+   "bas": 76.93,
+   "bit": 81.92
+  },
+  {
+   "satir": "ÖZGÜR ÖZEL.",
+   "bas": 82.17,
+   "bit": 82.97
+  },
+  {
+   "satir": "R harfi. İslam dünyasında gök cisimlerini incelemek için kurulan yapılar ne?",
+   "bas": 83.22,
+   "bit": 87.65
+  },
+  {
+   "satir": "RASATHANE.",
+   "bas": 87.9,
+   "bit": 88.67
+  },
+  {
+   "satir": "S harfi. bin dokuz yüz on dörtte Avusturya veliahdının öldürüldüğü şehir hangisi?",
+   "bas": 88.92,
+   "bit": 93.5
+  },
+  {
+   "satir": "SARAYBOSNA.",
+   "bas": 93.75,
+   "bit": 94.64
+  },
+  {
+   "satir": "Ş harfi. Fetret Devri sonrası büyük bir isyana önderlik eden bilgin kim?",
+   "bas": 94.89,
+   "bit": 99.14
+  },
+  {
+   "satir": "ŞEYH BEDREDDİN.",
+   "bas": 99.39,
+   "bit": 100.35
+  },
+  {
+   "satir": "T harfi. Eski Türklerde kağanın bile uyduğu yazısız hukuka ne denir?",
+   "bas": 100.6,
+   "bit": 104.44
+  },
+  {
+   "satir": "TÖRE.",
+   "bas": 104.69,
+   "bit": 105.07
+  },
+  {
+   "satir": "U harfi. altı yüz yirmi beşte Hz. Hamza'nın şehit olduğu savaş hangisi?",
+   "bas": 105.32,
+   "bit": 109.51
+  },
+  {
+   "satir": "UHUD SAVAŞI.",
+   "bas": 109.76,
+   "bit": 110.58
+  },
+  {
+   "satir": "V harfi. Osmanlı Devleti'nde resmi devlet tarihçilerine verilen unvan ne?",
+   "bas": 110.83,
+   "bit": 115.09
+  },
+  {
+   "satir": "VAKANÜVİS.",
+   "bas": 115.34,
+   "bit": 116.07
+  },
+  {
+   "satir": "Y harfi. Sade Türkçesiyle tasavvuf şiirinin öncüsü olan büyük şair kim?",
+   "bas": 116.32,
+   "bit": 120.76
+  },
+  {
+   "satir": "YUNUS EMRE.",
+   "bas": 121.01,
+   "bit": 121.78
+  },
+  {
+   "satir": "Z harfi. bin altı yüz doksan yedide Osmanlı ordusunun Avusturya'ya ağır yenildiği savaş hangisi?",
+   "bas": 122.03,
+   "bit": 127.47
+  },
+  {
+   "satir": "ZENTA SAVAŞI.",
+   "bas": 127.72,
+   "bit": 128.68
+  },
+  {
+   "satir": "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+   "bas": 128.93,
+   "bit": 132.6
+  }
+ ]
+}
