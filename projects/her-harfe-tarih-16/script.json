@@ -1,0 +1,623 @@
+{
+ "baslik": "Her Harfe Bir Tarih Sorusu 16",
+ "hook": "HER HARFE BİR TARİH SORUSU",
+ "slug": "her-harfe-tarih-16",
+ "tema": "tarih",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir tarih sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Yıldırım Bayezid'in Boğaz'ın Asya yakasına yaptırdığı hisar?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ANADOLU HİSARI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. Türk kadını 1930'da ilk kez hangi seçimlerde oy kullanma hakkı aldı?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BELEDİYE SEÇİMLERİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. 1949'da savaş mağdurlarını korumak için güncellenen belgeler hangileri?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CENEVRE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ç harfi. Osmanlı donanmasının 1770'te Ruslarca yakıldığı liman?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÇEŞME."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. Cumhuriyet 1923'te hangi ayda ilan edildi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "EKİM."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. 1590'da Safevilerle imzalanıp doğuda en geniş sınırı getiren antlaşma?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "FERHAT PAŞA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Plevne savunmasıyla ünlenen Osmanlı komutanı kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "GAZİ OSMAN PAŞA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. Cebirin kurucusu sayılan, algoritmaya adını veren matematikçi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HAREZMİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. Lozan'da Türk heyetine başkanlık eden paşa kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İSMET PAŞA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "L harfi. 1925'te Avrupa sınırlarını güvenceye alan antlaşma hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "LOCARNO."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. 622'de hicret edilen, İslam Devleti'nin ilk başkenti olan şehir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MEDİNE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. Atatürk'ün 1937'de açtığı Sümerbank basma fabrikası hangi ilçede?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "NAZİLLİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. Uhud Savaşı'nda stratejik öneme sahip olan ve Ayneyn denen tepedir."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "OKÇULAR TEPESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ö harfi. 2023'te Cumhuriyet Halk Partisi Genel Başkanı seçilen Türk siyasetçi kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ÖZGÜR ÖZEL."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. İslam dünyasında gök cisimlerini incelemek için kurulan yapılar ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "RASATHANE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. 1914'te Avusturya veliahdının öldürüldüğü şehir hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SARAYBOSNA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ş harfi. Fetret Devri sonrası büyük bir isyana önderlik eden bilgin kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ŞEYH BEDREDDİN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. Eski Türklerde kağanın bile uyduğu yazısız hukuka ne denir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TÖRE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. 625'te Hz. Hamza'nın şehit olduğu savaş hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "UHUD SAVAŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "V harfi. Osmanlı Devleti'nde resmi devlet tarihçilerine verilen unvan ne?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "VAKANÜVİS."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. Sade Türkçesiyle tasavvuf şiirinin öncüsü olan büyük şair kim?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "YUNUS EMRE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Z harfi. 1697'de Osmanlı ordusunun Avusturya'ya ağır yenildiği savaş hangisi?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "ZENTA SAVAŞI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Arkadaşına gönder"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir tarih sorusu! Hazır mısın?\nA harfi. Yıldırım Bayezid'in Boğaz'ın Asya yakasına yaptırdığı hisar?\nANADOLU HİSARI.\nB harfi. Türk kadını 1930'da ilk kez hangi seçimlerde oy kullanma hakkı aldı?\nBELEDİYE SEÇİMLERİ.\nC harfi. 1949'da savaş mağdurlarını korumak için güncellenen belgeler hangileri?\nCENEVRE.\nÇ harfi. Osmanlı donanmasının 1770'te Ruslarca yakıldığı liman?\nÇEŞME.\nE harfi. Cumhuriyet 1923'te hangi ayda ilan edildi?\nEKİM.\nF harfi. 1590'da Safevilerle imzalanıp doğuda en geniş sınırı getiren antlaşma?\nFERHAT PAŞA.\nG harfi. Plevne savunmasıyla ünlenen Osmanlı komutanı kim?\nGAZİ OSMAN PAŞA.\nH harfi. Cebirin kurucusu sayılan, algoritmaya adını veren matematikçi kim?\nHAREZMİ.\nİ harfi. Lozan'da Türk heyetine başkanlık eden paşa kim?\nİSMET PAŞA.\nL harfi. 1925'te Avrupa sınırlarını güvenceye alan antlaşma hangisi?\nLOCARNO.\nM harfi. 622'de hicret edilen, İslam Devleti'nin ilk başkenti olan şehir?\nMEDİNE.\nN harfi. Atatürk'ün 1937'de açtığı Sümerbank basma fabrikası hangi ilçede?\nNAZİLLİ.\nO harfi. Uhud Savaşı'nda stratejik öneme sahip olan ve Ayneyn denen tepedir.\nOKÇULAR TEPESİ.\nÖ harfi. 2023'te Cumhuriyet Halk Partisi Genel Başkanı seçilen Türk siyasetçi kim?\nÖZGÜR ÖZEL.\nR harfi. İslam dünyasında gök cisimlerini incelemek için kurulan yapılar ne?\nRASATHANE.\nS harfi. 1914'te Avusturya veliahdının öldürüldüğü şehir hangisi?\nSARAYBOSNA.\nŞ harfi. Fetret Devri sonrası büyük bir isyana önderlik eden bilgin kim?\nŞEYH BEDREDDİN.\nT harfi. Eski Türklerde kağanın bile uyduğu yazısız hukuka ne denir?\nTÖRE.\nU harfi. 625'te Hz. Hamza'nın şehit olduğu savaş hangisi?\nUHUD SAVAŞI.\nV harfi. Osmanlı Devleti'nde resmi devlet tarihçilerine verilen unvan ne?\nVAKANÜVİS.\nY harfi. Sade Türkçesiyle tasavvuf şiirinin öncüsü olan büyük şair kim?\nYUNUS EMRE.\nZ harfi. 1697'de Osmanlı ordusunun Avusturya'ya ağır yenildiği savaş hangisi?\nZENTA SAVAŞI.\nKaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+ "alt_bilgi": {
+  "A": "14. yüzyıl sonu · Güzelce Hisar",
+  "B": "1930 · Belediye Kanunu",
+  "C": "CENEVRE SÖZLEŞMELERİ · 12 Ağustos 1949",
+  "Ç": "1770 · Çeşme Baskını",
+  "E": "29 Ekim 1923 · Ankara",
+  "F": "1590 · III. Murad",
+  "G": "1877 · Plevne",
+  "H": "780–850 · Bağdat",
+  "İ": "1922-1923 · Lozan Konferansı",
+  "L": "Ekim 1925 dönemi",
+  "M": "622 · İlk Başkent",
+  "N": "1937 · Aydın",
+  "O": "625 · Medine",
+  "Ö": "2023 · Türk siyaseti",
+  "R": "İslam Bilimi",
+  "S": "28 Haziran 1914",
+  "Ş": "1416–1420 · İsyan",
+  "T": "Eski Türk Hukuku",
+  "U": "625 · Medine",
+  "V": "Osmanlı Tarih Yazıcılığı",
+  "Y": "13-14. Yüzyıl · Anadolu",
+  "Z": "1697 · II. Mustafa"
+ },
+ "aciklama": "11. BÖLÜM · 22 SORU · KAÇINI BİLECEKSİN?\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nHer harfe bir tarih sorusu! 🏛️\n22 soru, 4 ZOR soru 🔥. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "banka_ids": [
+  "t0975",
+  "t0939",
+  "t0097",
+  "t0957",
+  "t0927",
+  "t0212",
+  "t0958",
+  "t0289",
+  "t0926",
+  "t0391",
+  "t0428",
+  "t0949",
+  "t0493",
+  "t0498",
+  "t0571",
+  "t0600",
+  "t0629",
+  "t0655",
+  "t0704",
+  "t0738",
+  "t0776",
+  "t0797"
+ ],
+ "ses_secimi": "ahmet",
+ "cevap_oku": true,
+ "kapak": {
+  "baslik": "HER HARFE BİR TARİH SORUSU",
+  "kanca": "22 SORU · KAÇINI BİLECEKSİN?",
+  "bolum": "11. BÖLÜM",
+  "renk": "#ffffff",
+  "halka": true,
+  "baslik_olcek": 1.75,
+  "yazi_olcek": {
+   "ust": 2,
+   "bolum": 2,
+   "kucuk": 2,
+   "kanca": 1.6,
+   "zor": 1.35,
+   "hesap": 1.15
+  },
+  "arka_plan": "harita"
+ },
+ "ses_modu": "satir",
+ "ses_motoru": "edge",
+ "ses": "tr-TR-AhmetNeural",
+ "ses_hizi": "+12%",
+ "tempo": 1.1,
+ "ses_hiz": 97
+}
