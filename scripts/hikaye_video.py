@@ -7,7 +7,7 @@ Cumle {"seslendirme","altyazi","klipler":["1b","7"]} de olabilir: altyazi goster
 sozcuklerden eslenir, "bin beş yüz on üç" -> "1513"); altyazi yoksa sayi sozcukleri otomatik rakama cevrilir.
 Birden cok klip: cumle suresi kliplere bolunur; klip kisa kalirsa (maks 0.7x yavaslatma) geri oynatilarak uzatilir.
 """
-import argparse, difflib, json, os, re, subprocess, sys
+import argparse, math, difflib, json, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -79,7 +79,7 @@ def parcalar(K):
     return out
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("proje"); ap.add_argument("--klipler"); ap.add_argument("--muzik"); ap.add_argument("--cikti")
+    ap = argparse.ArgumentParser(); ap.add_argument("proje"); ap.add_argument("--klipler"); ap.add_argument("--muzik"); ap.add_argument("--cikti"); ap.add_argument("--no-wm", action="store_true", help="gezen filigrani kapat")
     A = ap.parse_args(); P = A.proje
     M = json.load(open(os.path.join(P, "metin.json"), encoding="utf-8")); KJ = json.load(open(os.path.join(P, "kelimeler.json"), encoding="utf-8"))
     kl = A.klipler or os.path.join(P, "klipler"); muz = A.muzik or os.path.join(P, M.get("muzik", "muzik.m4a"))
@@ -144,7 +144,10 @@ def main():
                 k = min(1.0, 0.85 + (t - s) * 1.5)  # hafif "pop"
                 c2 = c if k >= 1 else c.resize((int(c.width * k), int(c.height * k)), Image.BILINEAR)
                 im.alpha_composite(c2, ((W - c2.width) // 2, CY - c2.height // 2)); break
-        im.alpha_composite(wm, (W - wm.width - 30, H - wm.height - 150))
+        if not A.no_wm:  # gezen filigran (quiz'lerdeki gibi): ust bantta yavasca suzulur; altyazi (~%70) ve orta/yuzler bos kalir
+            wx = int((W - wm.width) / 2 + ((W - wm.width) / 2 - 40) * math.sin(t * 0.21))
+            wy = int(H * 0.15 - wm.height / 2 + H * 0.07 * math.sin(t * 0.13 + 1.1))
+            im.alpha_composite(wm, (wx, wy))
         enc.stdin.write(im.convert("RGB").tobytes())
     enc.stdin.close(); enc.wait(); dec.stdout.close(); dec.kill(); dec.wait()  # taban uzunsa decoder bloklanmasin
     # kapak

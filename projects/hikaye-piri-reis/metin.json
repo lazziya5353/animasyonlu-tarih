@@ -36,7 +36,8 @@
     },
     {
       "klipler": [
-        "9"
+        "8@3z",
+        "3@4z"
       ],
       "seslendirme": "Bin beş yüz yirmi birde ise Kitab-ı Bahriye'yi yazdı: kıyıları ve limanları anlatan bir denizcilik rehberi. Bin beş yüz yirmi altıda genişletip Kanuni'ye sundu.",
       "altyazi": "1521'de ise Kitab-ı Bahriye'yi yazdı: kıyıları ve limanları anlatan bir denizcilik rehberi. 1526'da genişletip Kanuni'ye sundu."
@@ -57,13 +58,12 @@
     },
     {
       "klipler": [
-        "6",
-        "9"
+        "6"
       ],
       "seslendirme": "Bugün sadece üçte biri elimizde ve Topkapı Sarayı'nda korunuyor. Bir sonraki bölümde Kitab-ı Bahriye'yi anlatalım mı? Yorumlara yaz."
     }
   ],
   "tempo": 1.05,
   "aciklama": "Kolomb'dan 21 yıl sonra bir Türk denizci Amerika'yı haritaya çizdi. Peki nasıl? 🗺️\n\n📍 1513, Gelibolu: Piri Reis, kendi kenar notlarına göre 20'ye yakın kaynak haritadan yararlandı; Batlamyus haritaları, Arap ve Portekiz haritaları ve Kolomb'un bugün kayıp olan bir haritası.\n🖋️ Haritayı ceylan derisi üzerine renkli mürekkeplerle çizdi. Pusula gülleri ve rota çizgileri, denizcilere yön göstermek içindi.\n🌍 Üzerinde Avrupa ve Afrika kıyıları, Güney Amerika sahilleri, gemi ve hayvan çizimleri ve açıklayıcı notlar var.\n📖 1521'de denizcilik rehberi Kitab-ı Bahriye'yi yazdı; 1526'da genişletip Kanuni Sultan Süleyman'a sundu.\n🏛️ Harita 1517'de Yavuz Sultan Selim'e sunuldu, yaklaşık 400 yıl unutuldu ve 1929'da Topkapı Sarayı müzeye dönüştürülürken yeniden bulundu. Bugün yalnızca yaklaşık üçte biri elimizde.\n\nBir sonraki bölümde Kitab-ı Bahriye'yi anlatalım mı? Yorumlara yaz! 👇\n\n#pirireis #pirireisharitası #kitabıbahriye #osmanlı #tarih #topkapısarayı #kolomb #amerika #harita #denizcilik #portolan #türktarihi #animasyontarih #bilgi #eğitim #keşfet #reels",
-  "not_klip9": "9.mp4 (gercekci, yeniden uretilecek) cumle 5 (Kitab-ı Bahriye, index 4) ve cumle 8 (kapanis/CTA, index 7) icinde. Yedek: index 4 -> [\"8@3z\",\"3@4z\"], index 7 -> [\"6\"]. Yeni 9.mp4 gelince sadece hikaye_video.py yeniden calistir."
+  "not_klip9": "9.mp4 (gercekci) kullanilmiyor; index 4 -> [\"8@3z\",\"3@4z\"], index 7 -> [\"6\"] uygulandi. Yeni 9.mp4 gelince eski haline (index 4 -> [\"9\"], index 7 -> [\"6\",\"9\"]) dondurulebilir."
 }
