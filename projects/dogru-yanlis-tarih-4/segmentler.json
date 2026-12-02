@@ -1,0 +1,166 @@
+{
+ "kaynak": "edge-satir",
+ "ses": "tr-TR-AhmetNeural",
+ "segmentler": [
+  {
+   "satir": "Doğru mu yanlış mı? Bakalım kaçını bileceksin!",
+   "bas": 0.0,
+   "bit": 2.7
+  },
+  {
+   "satir": "TBMM yirmi üç Nisan bin dokuz yüz yirmide Ankara'da açıldı. Doğru mu, yanlış mı?",
+   "bas": 2.95,
+   "bit": 8.38
+  },
+  {
+   "satir": "Doğru! Millî egemenliğin temeli atıldı.",
+   "bas": 8.63,
+   "bit": 11.01
+  },
+  {
+   "satir": "Osmanlı Devleti'nin ilk başkenti Edirne'dir. Doğru mu, yanlış mı?",
+   "bas": 11.26,
+   "bit": 15.11
+  },
+  {
+   "satir": "Yanlış! İlk başkent Bursa'dır; Edirne bin üç yüz altmış üçte başkent oldu.",
+   "bas": 15.36,
+   "bit": 19.74
+  },
+  {
+   "satir": "Hicret altı yüz yirmi iki yılında Mekke'den Medine'ye yapıldı. Doğru mu, yanlış mı?",
+   "bas": 19.99,
+   "bit": 24.25
+  },
+  {
+   "satir": "Doğru! Hicri takvimin başlangıcı sayılır.",
+   "bas": 24.5,
+   "bit": 26.95
+  },
+  {
+   "satir": "Parayı tarihte ilk kez Sümerler icat etti. Doğru mu, yanlış mı?",
+   "bas": 27.2,
+   "bit": 31.01
+  },
+  {
+   "satir": "Yanlış! Parayı Lidyalılar icat etti; Sümerler çivi yazısını buldu.",
+   "bas": 31.26,
+   "bit": 35.14
+  },
+  {
+   "satir": "Türkiye bin dokuz yüz elli iki yılında NATO'ya üye oldu. Doğru mu, yanlış mı?",
+   "bas": 35.39,
+   "bit": 39.38
+  },
+  {
+   "satir": "Doğru! on sekiz Şubat bin dokuz yüz elli ikide Yunanistan ile birlikte katıldı.",
+   "bas": 39.63,
+   "bit": 43.64
+  },
+  {
+   "satir": "Mimar Sinan'ın ustalık eseri Selimiye Camii'dir. Doğru mu, yanlış mı?",
+   "bas": 43.89,
+   "bit": 47.91
+  },
+  {
+   "satir": "Doğru! bin beş yüz yetmiş beşte Edirne'de tamamlandı.",
+   "bas": 48.16,
+   "bit": 51.05
+  },
+  {
+   "satir": "Lozan Barış Antlaşması bin dokuz yüz yirmi dört yılında imzalandı. Doğru mu, yanlış mı?",
+   "bas": 51.3,
+   "bit": 56.18
+  },
+  {
+   "satir": "Yanlış! yirmi dört Temmuz bin dokuz yüz yirmi üçte İsviçre'de imzalandı.",
+   "bas": 56.43,
+   "bit": 60.32
+  },
+  {
+   "satir": "Kur'an-ı Kerim ilk kez Hz. Ömer döneminde kitap hâline getirildi. Doğru mu, yanlış mı?",
+   "bas": 60.57,
+   "bit": 65.46
+  },
+  {
+   "satir": "Yanlış! Hz. Ebu Bekir döneminde kitap hâline getirildi.",
+   "bas": 65.71,
+   "bit": 69.04
+  },
+  {
+   "satir": "İstanbul'un fethinde Osmanlı padişahı yirmi bir yaşındaydı. Doğru mu, yanlış mı?",
+   "bas": 69.29,
+   "bit": 73.76
+  },
+  {
+   "satir": "Doğru! Fatih Sultan Mehmet bin dört yüz otuz iki doğumludur.",
+   "bas": 74.01,
+   "bit": 77.27
+  },
+  {
+   "satir": "Berlin Duvarı bin dokuz yüz doksan beş yılında yıkıldı. Doğru mu, yanlış mı?",
+   "bas": 77.52,
+   "bit": 81.66
+  },
+  {
+   "satir": "Yanlış! dokuz Kasım bin dokuz yüz seksen dokuzda yıkıldı.",
+   "bas": 81.91,
+   "bit": 85.03
+  },
+  {
+   "satir": "bin sekiz yüz otuz dokuzda Tanzimat Fermanı iki. Mahmut döneminde ilan edildi. Doğru mu, yanlış mı?",
+   "bas": 85.28,
+   "bit": 90.94
+  },
+  {
+   "satir": "Yanlış! Sultan Abdülmecit döneminde ilan edildi.",
+   "bas": 91.19,
+   "bit": 94.02
+  },
+  {
+   "satir": "bin dokuz yüz yirmi sekizdeki Harf İnkılabı ile Latin alfabesine geçildi. Doğru mu, yanlış mı?",
+   "bas": 94.27,
+   "bit": 99.18
+  },
+  {
+   "satir": "Doğru! bir Kasım bin dokuz yüz yirmi sekizde TBMM'de kabul edildi.",
+   "bas": 99.43,
+   "bit": 103.23
+  },
+  {
+   "satir": "yedi yüz elli birdeki Talas Savaşı, Türk-İslam tarihinin dönüm noktalarındandır. Doğru mu, yanlış mı?",
+   "bas": 103.48,
+   "bit": 108.94
+  },
+  {
+   "satir": "Doğru! Türklerin İslamiyet'i kabul sürecini hızlandırdı.",
+   "bas": 109.19,
+   "bit": 112.37
+  },
+  {
+   "satir": "Türkiye Cumhuriyeti'nin ilk başbakanı Celal Bayar'dır. Doğru mu, yanlış mı?",
+   "bas": 112.62,
+   "bit": 116.85
+  },
+  {
+   "satir": "Yanlış! İlk başbakan İsmet İnönü'dür.",
+   "bas": 117.1,
+   "bit": 119.4
+  },
+  {
+   "satir": "İstanbul'daki ilk Boğaz köprüsü bin dokuz yüz yetmiş üçte açıldı. Doğru mu, yanlış mı?",
+   "bas": 119.65,
+   "bit": 124.51
+  },
+  {
+   "satir": "Doğru! Cumhuriyet'in ellinci yılı kutlamalarında, otuz Ekim bin dokuz yüz yetmiş üçte açıldı.",
+   "bas": 124.76,
+   "bit": 129.57
+  },
+  {
+   "satir": "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+   "bas": 129.82,
+   "bit": 133.41
+  }
+ ]
+}
