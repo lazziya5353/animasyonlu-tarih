@@ -1,0 +1,595 @@
+{
+ "baslik": "Her Harfe Bir Tarih Sorusu 17",
+ "hook": "HER HARFE BİR TARİH SORUSU",
+ "slug": "her-harfe-tarih-17",
+ "tema": "tarih",
+ "map_region": "anadolu",
+ "sahneler": [
+  {
+   "lines": [
+    "Her harfe bir tarih sorusu! Hazır mısın?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "A harfi. Kurtuluş Savaşı'nın gerekçesini bildiren genelge hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "AMASYA GENELGESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "B harfi. 26 Ağustos 1922'de başlayan kesin zafer harekâtı hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "BÜYÜK TAARRUZ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "C harfi. Atatürk'ün saatine şarapnel isabet eden tepe hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "CONKBAYIRI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "D harfi. Atatürk'ün vefat ettiği saray hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "DOLMABAHÇE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "E harfi. Doğu illeriyle toplanan 1919 kongresi hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ERZURUM KONGRESİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "F harfi. Atatürk'ten sonra mareşal olan tek komutan kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "FEVZİ ÇAKMAK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "G harfi. Atatürk'ün Nutuk sonunda gençlere seslendiği metin hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "GENÇLİĞE HİTABE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "H harfi. 1928'de Latin alfabesine geçilen devrimin adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "HARF İNKILABI."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İ harfi. İlk iktisat kongresinin toplandığı şehir hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "İZMİR."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "K harfi. Zübeyde Hanım'ın kabri hangi ilçededir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "KARŞIYAKA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "M harfi. Atatürk'ün kız kardeşinin adı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "MAKBULE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "N harfi. Atatürk'ün 36 saatte okuduğu eseri hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "NUTUK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "O harfi. Atatürk'ün Ankara'da kurduğu tarım alanı hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ORMAN ÇİFTLİĞİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "P harfi. Atatürk'ün 101 numaralı odasında kaldığı otel hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "PERA PALAS."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "R harfi. Hamidiye Kahramanı lakaplı silah arkadaşı kimdir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "RAUF ORBAY."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "S harfi. Atatürk'ün son günlerini geçirdiği yat hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "SAVARONA."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Ş harfi. Atatürk'ün Selanik'te okuduğu modern ilkokul hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "ŞEMSİ EFENDİ."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "T harfi. Atatürk'ün İtalyanlara karşı savaştığı cephe hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "TRABLUSGARP."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "U harfi. Latife Hanım'ın ailesinin soyadı nedir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "UŞAKİZADE."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "V harfi. Atatürk'ün Şam'da kurduğu gizli cemiyet hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "VATAN HÜRRİYET."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Y harfi. Atatürk'ün ağaç kesilmesin diye kaydırttığı köşk hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "YÜRÜYEN KÖŞK."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Z harfi. Atatürk'ün Sofya'da yazdığı askerî kitap hangisidir?"
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz",
+   "zorluk": "zor"
+  },
+  {
+   "lines": [
+    "ZABİT KUMANDAN."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  },
+  {
+   "lines": [
+    "Kaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et."
+   ],
+   "big": "",
+   "sub": "",
+   "label": "QUIZ",
+   "fx": [],
+   "image": "images/bg.jpg",
+   "prompt": "quiz"
+  }
+ ],
+ "otomatik": true,
+ "geri_sayim": false,
+ "dusunme": 3,
+ "bekleme": 0.5,
+ "zor_ek": 0,
+ "dusunme_sabit": true,
+ "finale": "",
+ "maps": [],
+ "cards": [],
+ "eras": [
+  {
+   "name": "QUIZ",
+   "from": 0,
+   "to": 45
+  }
+ ],
+ "outro": {
+  "title": "KAÇINI BİLDİN?",
+  "line": "Arkadaşına gönder"
+ },
+ "konu": "Harf quiz",
+ "tarih": "",
+ "durum": "onaylandi",
+ "kaynak": "hizli-studyo",
+ "sade": true,
+ "ses_stil": "Bir quiz sunucususun. İlk cümleyi neşeli ve enerjik söyle. Ardından soruları net, enerjik ve akıcı, normal konuşma hızında oku. Her soru ile cevabı arasında kısa bir duraklama bırak, cümle içinde uzun sessizlik bırakma. Metin:\n",
+ "seslendirme_metni": "Her harfe bir tarih sorusu! Hazır mısın?\nA harfi. Kurtuluş Savaşı'nın gerekçesini bildiren genelge hangisidir?\nAMASYA GENELGESİ.\nB harfi. 26 Ağustos 1922'de başlayan kesin zafer harekâtı hangisidir?\nBÜYÜK TAARRUZ.\nC harfi. Atatürk'ün saatine şarapnel isabet eden tepe hangisidir?\nCONKBAYIRI.\nD harfi. Atatürk'ün vefat ettiği saray hangisidir?\nDOLMABAHÇE.\nE harfi. Doğu illeriyle toplanan 1919 kongresi hangisidir?\nERZURUM KONGRESİ.\nF harfi. Atatürk'ten sonra mareşal olan tek komutan kimdir?\nFEVZİ ÇAKMAK.\nG harfi. Atatürk'ün Nutuk sonunda gençlere seslendiği metin hangisidir?\nGENÇLİĞE HİTABE.\nH harfi. 1928'de Latin alfabesine geçilen devrimin adı nedir?\nHARF İNKILABI.\nİ harfi. İlk iktisat kongresinin toplandığı şehir hangisidir?\nİZMİR.\nK harfi. Zübeyde Hanım'ın kabri hangi ilçededir?\nKARŞIYAKA.\nM harfi. Atatürk'ün kız kardeşinin adı nedir?\nMAKBULE.\nN harfi. Atatürk'ün 36 saatte okuduğu eseri hangisidir?\nNUTUK.\nO harfi. Atatürk'ün Ankara'da kurduğu tarım alanı hangisidir?\nORMAN ÇİFTLİĞİ.\nP harfi. Atatürk'ün 101 numaralı odasında kaldığı otel hangisidir?\nPERA PALAS.\nR harfi. Hamidiye Kahramanı lakaplı silah arkadaşı kimdir?\nRAUF ORBAY.\nS harfi. Atatürk'ün son günlerini geçirdiği yat hangisidir?\nSAVARONA.\nŞ harfi. Atatürk'ün Selanik'te okuduğu modern ilkokul hangisidir?\nŞEMSİ EFENDİ.\nT harfi. Atatürk'ün İtalyanlara karşı savaştığı cephe hangisidir?\nTRABLUSGARP.\nU harfi. Latife Hanım'ın ailesinin soyadı nedir?\nUŞAKİZADE.\nV harfi. Atatürk'ün Şam'da kurduğu gizli cemiyet hangisidir?\nVATAN HÜRRİYET.\nY harfi. Atatürk'ün ağaç kesilmesin diye kaydırttığı köşk hangisidir?\nYÜRÜYEN KÖŞK.\nZ harfi. Atatürk'ün Sofya'da yazdığı askerî kitap hangisidir?\nZABİT KUMANDAN.\nKaçını bildin? Arkadaşına gönder, animasyon tarih'i takip et.",
+ "alt_bilgi": {
+  "A": "22 Haziran 1919",
+  "B": "26–30 Ağustos 1922",
+  "C": "10 Ağustos 1915",
+  "D": "10 Kasım 1938",
+  "E": "23 Temmuz 1919",
+  "F": "1876–1950",
+  "G": "20 Ekim 1927",
+  "H": "1 Kasım 1928",
+  "İ": "1923 İktisat Kongresi",
+  "K": "İzmir",
+  "M": "Makbule Atadan",
+  "N": "15–20 Ekim 1927",
+  "O": "1925 Ankara",
+  "P": "Beyoğlu, İstanbul",
+  "R": "1881–1964",
+  "S": "1938",
+  "Ş": "Selanik",
+  "T": "1911–1912",
+  "U": "İzmir",
+  "V": "VATAN VE HÜRRİYET · 1906 Şam",
+  "Y": "1930 Yalova",
+  "Z": "ZABİT VE KUMANDAN · 1914 Sofya"
+ },
+ "aciklama": "ATATÜRK ÖZEL · ATATÜRK 22 SORU\n\n👀 Kaçını bildin? Arkadaşına gönder, bakalım o kaç tane bilecek!\n\nHer harfe bir tarih sorusu! 🏛️\n22 soru, 4 ZOR soru 🔥. Bakalım kaçını bileceksin? 🤔\nVideoyu durdurmak yok, puanını yorumlara yaz 👇\n\n💡 Soru öner / iletişim: https://animasyonlu-tarih.netlify.app/iletisim",
+ "hashtagler": [],
+ "kaynaklar": [],
+ "kontrol_notlari": [],
+ "ses_secimi": "gemini",
+ "cevap_oku": true,
+ "kapak": {
+  "baslik": "HER HARFE BİR TARİH SORUSU",
+  "kanca": "ATATÜRK 22 SORU",
+  "bolum": "ATATÜRK ÖZEL",
+  "renk": "#e8c478",
+  "halka": true,
+  "baslik_olcek": 1.75,
+  "yazi_olcek": {
+   "ust": 2,
+   "bolum": 2,
+   "kucuk": 2,
+   "kanca": 1.6,
+   "zor": 1.35,
+   "hesap": 1.15
+  },
+  "arka_plan": "harita"
+ },
+ "ses_carpan": 0.87,
+ "ses_hiz": 87
+}
