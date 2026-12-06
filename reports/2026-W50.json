@@ -1,0 +1,215 @@
+{
+ "hafta": "2026-W50",
+ "uyari": "7-10 Aralık olayları arama sonuçlarında doğrulandı. 11-13 Aralık için arama yapılamadı. Bu günlerin olayları genel bilgiden geliyor, yayından önce kaynakla teyit edilmeli.",
+ "gunler": [
+  {
+   "tarih": "2026-12-07",
+   "gun": "Pazartesi",
+   "olaylar": [
+    {
+     "yil": 1941,
+     "baslik": "Pearl Harbor Baskını",
+     "ozet": "Japon uçakları Hawaii'deki Pearl Harbor deniz üssünü bombaladı; ABD ertesi gün savaşa girdi.",
+     "yildiz": 5,
+     "neden": "Dünya savaşının dönüm noktası, güçlü harita",
+     "tur": "savas",
+     "kaynak": "https://tr.wikipedia.org/wiki/%C5%9Eablon:Tarihte_bug%C3%BCn/7_Aral%C4%B1k",
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 1921,
+     "baslik": "Kilis'in Kurtuluşu",
+     "ozet": "Kilis, Fransız işgalinden kurtuldu.",
+     "yildiz": 4,
+     "neden": "Milli Mücadele, yerel gurur",
+     "tur": "tarihte-bugun",
+     "kaynak": "https://www.brt.com.tr/7-aralik-tarihte-bugun-3181",
+     "durum": "bekliyor"
+    }
+   ]
+  },
+  {
+   "tarih": "2026-12-08",
+   "gun": "Salı",
+   "olaylar": [
+    {
+     "yil": 1914,
+     "baslik": "Falkland Adaları Deniz Muharebesi",
+     "ozet": "İngiliz donanması ile Alman Donanması Falkland Adaları açıklarında çarpıştı.",
+     "yildiz": 4,
+     "neden": "Deniz haritası animasyonuna çok uygun",
+     "tur": "savas",
+     "kaynak": "https://tr.wikipedia.org/wiki/%C5%9Eablon:Tarihte_bug%C3%BCn/8_Aral%C4%B1k",
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 1991,
+     "baslik": "BDT Anlaşması",
+     "ozet": "Rusya, Ukrayna ve Belarus, Bağımsız Devletler Topluluğu'nun kurulması için anlaşma imzaladı.",
+     "yildiz": 3,
+     "neden": "SSCB'nin sonu, Türk cumhuriyetleri bağlantısı",
+     "tur": "dunya",
+     "kaynak": "https://tr.wikipedia.org/wiki/%C5%9Eablon:Tarihte_bug%C3%BCn/8_Aral%C4%B1k",
+     "durum": "bekliyor"
+    }
+   ]
+  },
+  {
+   "tarih": "2026-12-09",
+   "gun": "Çarşamba",
+   "olaylar": [
+    {
+     "yil": 1917,
+     "baslik": "Kudüs'ün Osmanlı'dan Çıkışı",
+     "ozet": "I. Dünya Savaşı'nda Kudüs, General Allenby komutasındaki İngiliz kuvvetlerince ele geçirildi.",
+     "yildiz": 5,
+     "neden": "Osmanlı hafızası, güçlü duygusal etki",
+     "tur": "savas",
+     "kaynak": "https://tr.wikipedia.org/wiki/%C5%9Eablon:Tarihte_bug%C3%BCn/9_Aral%C4%B1k",
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 1938,
+     "baslik": "Ankara Garı Açıldı",
+     "ozet": "Başkent Ankara'nın yeni tren garı hizmete açıldı.",
+     "yildiz": 3,
+     "neden": "Cumhuriyet mimarisi, nostaljik görsellik",
+     "tur": "tarihte-bugun",
+     "kaynak": "https://www.sanaltarih.com/post/tarihte-bug%C3%BCn-9-aral%C4%B1k",
+     "durum": "bekliyor"
+    }
+   ]
+  },
+  {
+   "tarih": "2026-12-10",
+   "gun": "Perşembe",
+   "olaylar": [
+    {
+     "yil": 1877,
+     "baslik": "Plevne'nin Düşüşü",
+     "ozet": "Rus ordusu 5 aylık kuşatmanın ardından Plevne'yi aldı.",
+     "yildiz": 5,
+     "neden": "Gazi Osman Paşa, destansı direniş",
+     "tur": "savas",
+     "kaynak": "https://www.ekonomim.com/foto-galeri/yasam/tarihte-bugun-10-aralik-s1-galeri-860885",
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 1901,
+     "baslik": "İlk Nobel Ödülleri",
+     "ozet": "Alfred Nobel'in vasiyetiyle kurulan ödüller ilk kez sahiplerine verildi.",
+     "yildiz": 4,
+     "neden": "Merak uyandıran dünya tarihi hikâyesi",
+     "tur": "dunya",
+     "kaynak": "https://tr.wikipedia.org/wiki/%C5%9Eablon:Tarihte_bug%C3%BCn/10_Aral%C4%B1k",
+     "durum": "bekliyor"
+    }
+   ]
+  },
+  {
+   "tarih": "2026-12-11",
+   "gun": "Cuma",
+   "olaylar": [
+    {
+     "yil": 1936,
+     "baslik": "Kral Tahtı Bıraktı",
+     "ozet": "VIII. Edward belgeyi 10 Aralık'ta imzaladı; 11 Aralık'ta radyodan veda konuşması yaptı.",
+     "yildiz": 4,
+     "neden": "Aşk için taht, merak uyandırır",
+     "tur": "dunya",
+     "kaynak": "https://en.wikipedia.org/wiki/Abdication_of_Edward_VIII",
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 1946,
+     "baslik": "UNICEF Kuruldu",
+     "ozet": "BM Genel Kurulu, çocuklara yardım için UNICEF'i kurdu.",
+     "yildiz": 3,
+     "neden": "Çocuklar, güçlü duygusal etki",
+     "tur": "dunya",
+     "kaynak": "https://en.wikipedia.org/wiki/UNICEF",
+     "durum": "bekliyor"
+    }
+   ]
+  },
+  {
+   "tarih": "2026-12-12",
+   "gun": "Cumartesi",
+   "olaylar": [
+    {
+     "yil": 1901,
+     "baslik": "Marconi'nin Atlantik Sinyali",
+     "ozet": "Marconi, Atlantik'in karşısından ilk telsiz sinyalini aldığını bildirdi.",
+     "yildiz": 4,
+     "neden": "İletişimin başlangıcı, görsel anlatıma uygun",
+     "tur": "dunya",
+     "kaynak": "https://en.wikipedia.org/wiki/Guglielmo_Marconi",
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 1911,
+     "baslik": "Hindistan'ın Başkenti Delhi Oluyor",
+     "ozet": "Delhi Durbarı'nda Kral George başkentin Kalküta'dan Delhi'ye taşınacağını duyurdu.",
+     "yildiz": 3,
+     "neden": "Sömürge dönemi, gösterişli tören",
+     "tur": "dunya",
+     "kaynak": "https://en.wikipedia.org/wiki/Delhi_Durbar",
+     "durum": "bekliyor"
+    }
+   ]
+  },
+  {
+   "tarih": "2026-12-13",
+   "gun": "Pazar",
+   "olaylar": [
+    {
+     "yil": 1577,
+     "baslik": "Drake Dünya Turuna Çıkıyor",
+     "ozet": "Francis Drake, Plymouth'tan dünya turu seferine yola çıktı.",
+     "yildiz": 4,
+     "neden": "Keşif çağı, harita rotasına uygun",
+     "tur": "dunya",
+     "kaynak": "https://en.wikipedia.org/wiki/Francis_Drake",
+     "durum": "bekliyor"
+    },
+    {
+     "yil": 1642,
+     "baslik": "Tasman Yeni Zelanda'yı Gördü",
+     "ozet": "Abel Tasman, Yeni Zelanda kıyılarını gören ilk Avrupalı kaşif oldu.",
+     "yildiz": 3,
+     "neden": "Keşif haritası, kısa ve net anlatım",
+     "tur": "dunya",
+     "kaynak": "https://en.wikipedia.org/wiki/Abel_Tasman",
+     "durum": "bekliyor"
+    }
+   ]
+  }
+ ],
+ "savas_onerisi": {
+  "baslik": "Malazgirt Meydan Muharebesi",
+  "yil": 1071,
+  "taraflar": "Büyük Selçuklu Devleti (Alp Arslan) – Bizans İmparatorluğu (IV. Romanos Diogenes)",
+  "sonuc": "Selçuklu zaferi; Romanos esir düştü.",
+  "ozet": "26 Ağustos 1071'de Malazgirt'te Selçuklular Bizans ordusunu yendi; Anadolu'nun kapıları Türklere açıldı.",
+  "neden": "Türk izleyici için dönüm noktası, net harita",
+  "harita_bolgesi": "anadolu"
+ },
+ "onerilen": [
+  {
+   "baslik": "Plevne'nin Düşüşü: Gazi Osman Paşa ve 5 Aylık Direniş",
+   "tarih": "2026-12-10",
+   "tur": "savas"
+  },
+  {
+   "baslik": "Kudüs 1917: Osmanlı'dan Çıkış",
+   "tarih": "2026-12-09",
+   "tur": "savas"
+  },
+  {
+   "baslik": "Pearl Harbor Baskını",
+   "tarih": "2026-12-07",
+   "tur": "savas"
+  }
+ ],
+ "olusturma": "2026-12-06T23:01:20Z"
+}
