@@ -1,6 +1,94 @@
 {
  "arsiv": [
   {
+   "zaman": "2026-12-07T19:05:07Z",
+   "hafta": "30.11 – 07.12.2026",
+   "ozet": "Bu hafta 10 gönderi, toplam 582.512 izlenme (geçen hafta 3.424.188, değişim %-83). Takipçi değişimi: +8516. En iyi format: Quiz.",
+   "oneriler": [
+    "Quiz formatından bu hafta en az 2 video daha paylaş.",
+    "Paylaşımları Salı 22:00 civarına planla.",
+    "En çok izlenen video (Anketimizde Türk Tarihi kazandı! 🏆) tarzında bir devam videosu çek."
+   ],
+   "kaynak": "şablon",
+   "bu_hafta": {
+    "gonderi": 10,
+    "izlenme": 582512,
+    "kaydetme": 3764,
+    "paylasim": 4334,
+    "begeni": 8277
+   },
+   "gecen_hafta": {
+    "gonderi": 13,
+    "izlenme": 3424188,
+    "kaydetme": 23527,
+    "paylasim": 33888,
+    "begeni": 51510
+   },
+   "en_iyi_3": [
+    {
+     "baslik": "Anketimizde Türk Tarihi kazandı! 🏆",
+     "izlenme": 272939,
+     "kaydetme": 2022,
+     "url": "https://www.instagram.com/reel/DghwkWQILh5/",
+     "kapak": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/943162030_1188290370613322_6917410162687628231_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=eQklexCskdgQ7kNvwH-JpJs&_nc_oc=Adoy8VRGF_yztIO5VbbO_t2_BDuVcUmXbAgxO0atN_CfMtzWOM47JnkLpZGoMZt8mHM&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=aGmoZLIJ5a8h0DVrzF3Kuw&_nc_tpa=Q5bMBQJz9Ro0CE-0xBVLMSOSKMBkooVXQvZ69a821kn2e-yfjAYHFl9r4nGgoUFPSCkOaKmBJVKIqRj8Og&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQXRnpKz98tkA6rybmnqd_BtjiZURbGjjWz_49krKJYvhQ&oe=6B1B6255",
+     "format": "Diğer"
+    },
+    {
+     "baslik": "ATATÜRK ÖZEL · ATATÜRK 22 SORU",
+     "izlenme": 121546,
+     "kaydetme": 912,
+     "url": "https://www.instagram.com/reel/DgfVyBToedi/",
+     "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/940802768_1685835433332526_2653876055229890070_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=7TFiQ4Mk0yAQ7kNvwEtlisJ&_nc_oc=Adr95JLmi_2PCnuuYT7d6Mw0U4Jt349E-scRVern_KSt_wOX7eiFmYotXCR97qQHlDQ&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=aGmoZLIJ5a8h0DVrzF3Kuw&_nc_tpa=Q5bMBQKKb71HX2VzdN6qM340EJadAq9RQ32PjjJ-AUbs5pAGu2xQRhU_8OXa8ztNv9hy2RO0p4xr7pSo0Q&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQW3elxCOT7RUP59nk_avicL4m7kidIKp08puEnrBZTroA&oe=6B1B3EB3",
+     "format": "Quiz"
+    },
+    {
+     "baslik": "10. BÖLÜM · 22 SORU · KAÇINI BİLECEKSİN?",
+     "izlenme": 42636,
+     "kaydetme": 252,
+     "url": "https://www.instagram.com/reel/DgaCXuPt-Bw/",
+     "kapak": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/938864319_1722579706146758_2152711206254703004_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=MPH35a7htgAQ7kNvwHnHWcO&_nc_oc=AdpRk2iG8w30mKFQhOTYE135Q8EQbtgCXIHjOJfGUkeSlw2AJAPgiDXru0SonbxFX64&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=aGmoZLIJ5a8h0DVrzF3Kuw&_nc_tpa=Q5bMBQJ9VFdsndKtNE5HtAcedDbW9gDqcqXVgNv5dedcnHgJZsVAdlbLnGN23tDcSnb15o07iXMdZWfrgQ&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQWhsYKMuTTtUANiS8HUnIIxzhGINaoTQxj3kq2p7v5wLg&oe=6B1B4440",
+     "format": "Quiz"
+    }
+   ],
+   "en_iyi_format": "Quiz",
+   "formatlar": [
+    {
+     "ad": "Quiz",
+     "ort_izlenme": 255824,
+     "adet": 14
+    },
+    {
+     "ad": "Harflerden Bul",
+     "ort_izlenme": 34191,
+     "adet": 1
+    },
+    {
+     "ad": "Diğer",
+     "ort_izlenme": 26888,
+     "adet": 19
+    },
+    {
+     "ad": "Padişah serisi",
+     "ort_izlenme": 22238,
+     "adet": 4
+    },
+    {
+     "ad": "Harita/Gezi/Yer",
+     "ort_izlenme": 8612,
+     "adet": 2
+    }
+   ],
+   "takipci": 27098,
+   "takipci_artisi": 8516,
+   "takipci_kaynak": "kendi kayıtlarımız",
+   "en_iyi_saatler": [
+    "22:00",
+    "15:00",
+    "16:00"
+   ],
+   "en_iyi_gun": "Salı"
+  },
+  {
    "zaman": "2026-11-30T19:00:06Z",
    "hafta": "23.11 – 30.11.2026",
    "ozet": "Bu hafta 10 gönderi, toplam 1.700.627 izlenme (geçen hafta 108.588, değişim %1466). Takipçi değişimi: +10689. En iyi format: Quiz.",
@@ -261,52 +349,52 @@
   }
  ],
  "son": {
-  "zaman": "2026-11-30T19:00:06Z",
-  "hafta": "23.11 – 30.11.2026",
-  "ozet": "Bu hafta 10 gönderi, toplam 1.700.627 izlenme (geçen hafta 108.588, değişim %1466). Takipçi değişimi: +10689. En iyi format: Quiz.",
+  "zaman": "2026-12-07T19:05:07Z",
+  "hafta": "30.11 – 07.12.2026",
+  "ozet": "Bu hafta 10 gönderi, toplam 582.512 izlenme (geçen hafta 3.424.188, değişim %-83). Takipçi değişimi: +8516. En iyi format: Quiz.",
   "oneriler": [
    "Quiz formatından bu hafta en az 2 video daha paylaş.",
-   "Paylaşımları Salı 15:00 civarına planla.",
-   "En çok izlenen video (A’dan Z’ye 22 harf, 22 tarih sorusu 🇹🇷) tarzında bir devam videosu çek."
+   "Paylaşımları Salı 22:00 civarına planla.",
+   "En çok izlenen video (Anketimizde Türk Tarihi kazandı! 🏆) tarzında bir devam videosu çek."
   ],
   "kaynak": "şablon",
   "bu_hafta": {
    "gonderi": 10,
-   "izlenme": 1700627,
-   "kaydetme": 14547,
-   "paylasim": 19634,
-   "begeni": 31289
+   "izlenme": 582512,
+   "kaydetme": 3764,
+   "paylasim": 4334,
+   "begeni": 8277
   },
   "gecen_hafta": {
-   "gonderi": 5,
-   "izlenme": 108588,
-   "kaydetme": 893,
-   "paylasim": 1186,
-   "begeni": 3099
+   "gonderi": 13,
+   "izlenme": 3424188,
+   "kaydetme": 23527,
+   "paylasim": 33888,
+   "begeni": 51510
   },
   "en_iyi_3": [
    {
-    "baslik": "A’dan Z’ye 22 harf, 22 tarih sorusu 🇹🇷",
-    "izlenme": 898680,
-    "kaydetme": 8337,
-    "url": "https://www.instagram.com/reel/DgH-s8Std6g/",
-    "kapak": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/921469020_905088019293792_8884459976991895067_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=2cFXrInc0UgQ7kNvwFv6FxI&_nc_oc=AdrkBrmrxQsbwAl78LB3aDbAf0eU60uWoX_Dutyx00O8DiagSCliH2nhAw0eou9oL0g&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQKKmxObgw9yYW2JYMCKZ2NlhB-C_j27B-e9sL_iE5j-kalOXUblfXgnPGnnGd8iN9vjdIvsn5z9fQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQUQY9cfFAmmTt8kovxl_FZASZHbZqB-ER6WHur4Ri5HHw&oe=6B11B610",
+    "baslik": "Anketimizde Türk Tarihi kazandı! 🏆",
+    "izlenme": 272939,
+    "kaydetme": 2022,
+    "url": "https://www.instagram.com/reel/DghwkWQILh5/",
+    "kapak": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/943162030_1188290370613322_6917410162687628231_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=eQklexCskdgQ7kNvwH-JpJs&_nc_oc=Adoy8VRGF_yztIO5VbbO_t2_BDuVcUmXbAgxO0atN_CfMtzWOM47JnkLpZGoMZt8mHM&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=aGmoZLIJ5a8h0DVrzF3Kuw&_nc_tpa=Q5bMBQJz9Ro0CE-0xBVLMSOSKMBkooVXQvZ69a821kn2e-yfjAYHFl9r4nGgoUFPSCkOaKmBJVKIqRj8Og&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQXRnpKz98tkA6rybmnqd_BtjiZURbGjjWz_49krKJYvhQ&oe=6B1B6255",
+    "format": "Diğer"
+   },
+   {
+    "baslik": "ATATÜRK ÖZEL · ATATÜRK 22 SORU",
+    "izlenme": 121546,
+    "kaydetme": 912,
+    "url": "https://www.instagram.com/reel/DgfVyBToedi/",
+    "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/940802768_1685835433332526_2653876055229890070_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=7TFiQ4Mk0yAQ7kNvwEtlisJ&_nc_oc=Adr95JLmi_2PCnuuYT7d6Mw0U4Jt349E-scRVern_KSt_wOX7eiFmYotXCR97qQHlDQ&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=aGmoZLIJ5a8h0DVrzF3Kuw&_nc_tpa=Q5bMBQKKb71HX2VzdN6qM340EJadAq9RQ32PjjJ-AUbs5pAGu2xQRhU_8OXa8ztNv9hy2RO0p4xr7pSo0Q&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQW3elxCOT7RUP59nk_avicL4m7kidIKp08puEnrBZTroA&oe=6B1B3EB3",
     "format": "Quiz"
    },
    {
-    "baslik": "Geçen quiz çok kolay dediniz, bu sefer zorlaştırdık 😏",
-    "izlenme": 297018,
-    "kaydetme": 2817,
-    "url": "https://www.instagram.com/reel/DgKhOCuNdLa/",
-    "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/927278438_1896904021489931_9006708928876616570_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=eKqBi0HjGioQ7kNvwExbHPq&_nc_oc=Ado68YeCtan4s5ALh8i6VQZ1ZJskgBJ_1Zcyik73TtIZ9RH3IEEdFZCDBrke9IIFnNw&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQKzw-T0phwnHWMlR4uBjj3L_n1MRMhijshLiLWdplyQUqE-DLiM2qEDYVdMkpD9Okfiq0YONEhLDQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQVB1XOsmivfsRIJtDzgda-xhqItOwjmhvfQp4kjC1Ig_g&oe=6B11A1FD",
-    "format": "Quiz"
-   },
-   {
-    "baslik": "Her Harfe Bir Tarih Sorusu - Bölüm 3",
-    "izlenme": 271546,
-    "kaydetme": 2156,
-    "url": "https://www.instagram.com/reel/DgNG9zrxwWS/",
-    "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/928812200_1152453580480141_6324247725053980777_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=qlJs6fkIaHQQ7kNvwEB6gM2&_nc_oc=AdpEXk3NxyAQHNMXQVTucTCXqJTPOoXOWBtnpW4SSIf9oNFxTl_q7CUwo8ApN3aHPRs&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=dKOoehBcM4bCiShedpEeTw&_nc_tpa=Q5bMBQLp6AgKreEfrpBHN50L0TdknGrGgm92PS9te63GGE736KxpVtf1jwbE-s3KB-TI4YDAeZEtRSGJBQ&_nc_ct=RQosPBUKFQwAAAA&oh=00_AQW6_xjcMvu_83oPA2tKyw0gksPboRAu39Gb_PlEP3hvhg&oe=6B119A46",
+    "baslik": "10. BÖLÜM · 22 SORU · KAÇINI BİLECEKSİN?",
+    "izlenme": 42636,
+    "kaydetme": 252,
+    "url": "https://www.instagram.com/reel/DgaCXuPt-Bw/",
+    "kapak": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/938864319_1722579706146758_2152711206254703004_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=MPH35a7htgAQ7kNvwHnHWcO&_nc_oc=AdpRk2iG8w30mKFQhOTYE135Q8EQbtgCXIHjOJfGUkeSlw2AJAPgiDXru0SonbxFX64&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=aGmoZLIJ5a8h0DVrzF3Kuw&_nc_tpa=Q5bMBQJ9VFdsndKtNE5HtAcedDbW9gDqcqXVgNv5dedcnHgJZsVAdlbLnGN23tDcSnb15o07iXMdZWfrgQ&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQWhsYKMuTTtUANiS8HUnIIxzhGINaoTQxj3kq2p7v5wLg&oe=6B1B4440",
     "format": "Quiz"
    }
   ],
@@ -314,37 +402,37 @@
   "formatlar": [
    {
     "ad": "Quiz",
-    "ort_izlenme": 237078,
-    "adet": 7
-   },
-   {
-    "ad": "Padişah serisi",
-    "ort_izlenme": 17971,
-    "adet": 3
+    "ort_izlenme": 255824,
+    "adet": 14
    },
    {
     "ad": "Harflerden Bul",
-    "ort_izlenme": 15079,
+    "ort_izlenme": 34191,
     "adet": 1
    },
    {
     "ad": "Diğer",
-    "ort_izlenme": 9203,
-    "adet": 14
+    "ort_izlenme": 26888,
+    "adet": 19
+   },
+   {
+    "ad": "Padişah serisi",
+    "ort_izlenme": 22238,
+    "adet": 4
    },
    {
     "ad": "Harita/Gezi/Yer",
-    "ort_izlenme": 6484,
+    "ort_izlenme": 8612,
     "adet": 2
    }
   ],
-  "takipci": 12674,
-  "takipci_artisi": 10689,
-  "takipci_kaynak": "Instagram günlük verisi",
+  "takipci": 27098,
+  "takipci_artisi": 8516,
+  "takipci_kaynak": "kendi kayıtlarımız",
   "en_iyi_saatler": [
-   "15:00",
    "22:00",
-   "20:00"
+   "15:00",
+   "16:00"
   ],
   "en_iyi_gun": "Salı"
  }
