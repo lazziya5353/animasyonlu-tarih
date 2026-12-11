@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import * as OC from "../dashboard/otocevap.mjs";
 assert.equal(OC.KALIPLAR, undefined, "eski sabit kalıplar kaldırıldı");
-assert.deepEqual(OC.ayarTemizle({ oran: 90, saatlik: 50, gunluk: 999, bekleme_min: 0, bekleme_max: 99, acik: true }), { acik: false, oran: 35, saatlik: 15, gunluk: 120, bekleme_min: 1, bekleme_max: 10 });
+assert.deepEqual(OC.ayarTemizle({ oran: 90, saatlik: 50, gunluk: 999, bekleme_min: 0, bekleme_max: 99, acik: true }), { acik: false, oran: 35, saatlik: 15, gunluk: 120, bekleme_min: 1, bekleme_max: 10, gunluk_dk: 15 });
 const T = (h, m = 0) => Date.parse(`2026-12-11T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00+03:00`);
 assert.ok(OC.sessizMi(T(2)) && OC.sessizMi(T(7)) && !OC.sessizMi(T(8)) && !OC.sessizMi(T(1)));
 const BANKA = ["ALPER GEZERAVCI", "ARTEMIS", "Fatih Sultan Mehmet"];
@@ -77,21 +77,27 @@ const c0 = cagri; assert.equal((await OC.tur(D, ig, { uid: "UID", now: T(12, 16)
 istenen = []; const Dk = OC.bosDurum(); Dk.ayar.oran = 35; OC.oturumBaslat(Dk, { dk: 5, kapsam: 3, now: T(12) });
 await OC.tur(Dk, ig, { uid: "UID", now: T(12), rnd, kuru: true, ai: mock() }); assert.deepEqual(istenen, ["m1/comments", "m2/comments"], "FEED değil, Reels'ler");
 // Gemini hata → tur gönderim yapmaz (gerçek mod, eski kalıba düşmez)
-gonderilen = []; const Dh = OC.bosDurum(); Dh.ayar.oran = 35; OC.oturumBaslat(Dh, { dk: 60, now: T(12) }); t = T(12);
+gonderilen = []; const Dh = OC.bosDurum(); Dh.ayar.oran = 35; Dh.ayar.gunluk_dk = 0; OC.oturumBaslat(Dh, { dk: 60, now: T(12) }); t = T(12);
 for (let i = 0; i < 10; i++) { await OC.tur(Dh, ig, { uid: "UID", now: t, rnd, ai: async () => { throw new Error("Gemini 500"); } }); t += 5 * 6e4; }
 assert.equal(gonderilen.length, 0, "Gemini hatasında gönderim yok"); assert.ok(Dh.gonderimler.every((g) => g.atlandi));
 // saatlik tavan (gerçek mod, mock ig — internet yok)
-const D2 = OC.bosDurum(); D2.ayar = { ...OC.VARSAYILAN, oran: 35, saatlik: 2 }; OC.oturumBaslat(D2, { dk: 60, now: T(12) }); t = T(12); seed = 7;
+const D2 = OC.bosDurum(); D2.ayar = { ...OC.VARSAYILAN, oran: 35, saatlik: 2, gunluk_dk: 0 }; OC.oturumBaslat(D2, { dk: 60, now: T(12) }); t = T(12); seed = 7;
 for (let i = 0; i < 50; i++) { await OC.tur(D2, ig, { uid: "UID", now: t, rnd, ai: mock(), yasakli: BANKA }); t += 60e3; }
 assert.ok(gonderilen.every(([y]) => /^m1c\d+\/replies$/.test(y)), "yalnız yorum cevabı");
 const ts = D2.gonderimler.filter((g) => !g.atlandi).map((x) => x.t); for (const x of ts) assert.ok(ts.filter((y) => y > x - 36e5 && y <= x).length <= 2, "saatlik tavan");
 // hata (429) → 1 saat dur; gece modu
-const D3 = OC.bosDurum(); OC.oturumBaslat(D3, { dk: 60, now: T(12) });
+const D3 = OC.bosDurum(); D3.ayar.gunluk_dk = 0; OC.oturumBaslat(D3, { dk: 60, now: T(12) });
 assert.equal((await OC.tur(D3, { get: async () => { throw new Error("Instagram 429"); } }, { uid: "UID", now: T(12) })).durum, "hata_durduruldu"); assert.equal(D3.durdur_kadar, T(12) + 36e5);
 assert.equal((await OC.tur(D3, ig, { uid: "UID", now: T(12, 30) })).durum, "durduruldu");
-const D4 = OC.bosDurum(); OC.oturumBaslat(D4, { dk: 60, now: T(3) }); assert.equal((await OC.tur(D4, ig, { uid: "UID", now: T(3, 1) })).durum, "sessiz");
+const D4 = OC.bosDurum(); D4.ayar.gunluk_dk = 0; OC.oturumBaslat(D4, { dk: 60, now: T(3) }); assert.equal((await OC.tur(D4, ig, { uid: "UID", now: T(3, 1) })).durum, "sessiz");
 // önizleme: hiç gönderim yok
 gonderilen = []; const on = await OC.onizle({ ...ig, post: async () => { throw new Error("YASAK"); } }, { uid: "UID", ai: mock(), yasakli: BANKA, kapsam: 1 });
 assert.ok(on.length === 10 && on.every((x) => "tur" in x && "gonder" in x)); assert.equal(gonderilen.length, 0);
 assert.ok(on.some((x) => x.kim_hakli), "önizleme itiraz kararını gösterir");
+// günlük toplam oturum tavanı (İstanbul gece yarısı sıfırlanır)
+const G = OC.bosDurum(); assert.equal(OC.oturumBaslat(G, { dk: 60, now: T(10) }).dk, 15, "varsayılan 15 dk tavan");
+assert.equal(OC.oturumBaslat(G, { dk: 5, now: T(11) }), null, "Bugünlük hak doldu");
+const G2 = OC.bosDurum(); OC.oturumBaslat(G2, { dk: 15, now: T(10) }); OC.oturumDurdur(G2, T(10, 5)); assert.equal(Math.round(OC.gunlukKalanDk(G2, T(10, 5))), 10, "erken durdurma iade");
+assert.equal(OC.gunlukKalanDk(G, Date.parse("2026-12-12T00:01:00+03:00")), 15, "gece yarısı sıfır");
+G.ayar.gunluk_dk = 0; assert.ok(OC.oturumBaslat(G, { dk: 60, now: T(11) }).dk === 60, "sınırsız");
 console.log("otocevap testleri tamam", gon.length, "kuru gönderim,", atl.length, "atlandı");

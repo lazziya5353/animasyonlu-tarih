@@ -466,6 +466,7 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
         <label>Örnekleme %<input type="number" id="oc-oran" min="20" max="35" style="width:70px"></label>
         <label>Saatlik tavan<input type="number" id="oc-saatlik" min="1" max="15" style="width:70px"></label>
         <label>Günlük tavan<input type="number" id="oc-gunluk" min="1" max="120" style="width:70px"></label>
+        <label>Günlük toplam oturum<select id="oc-gdk"><option value="15">15 dk</option><option value="30">30 dk</option><option value="60">60 dk</option><option value="0">sınırsız</option></select></label>
         <label>Bekleme dk (min–max)<input type="number" id="oc-bmin" min="1" max="10" style="width:56px"><input type="number" id="oc-bmax" min="1" max="10" style="width:56px"></label>
       </div>
       <button class="btn" id="oc-kaydet" type="button" style="margin-top:8px">Kaydet</button>
@@ -1716,8 +1717,9 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-oc
 let ocYenile = null;
 async function ocYukle() {
   try { const d = await api('oto_cevap_ayar'); const a = d.ayar; ocOturum = d.oturum;
-    $('oc-oran').value = a.oran; $('oc-saatlik').value = a.saatlik; $('oc-gunluk').value = a.gunluk; $('oc-bmin').value = a.bekleme_min; $('oc-bmax').value = a.bekleme_max;
-    $('oc-durum').textContent = (d.oturum ? `ÇALIŞIYOR (${d.oturum.kapsam === 3 ? 'son 3 Reels' : 'en son Reels'})` : 'KAPALI') + (d.durdur_kadar > Date.now() ? ' · 1 saat durduruldu' : '') + (d.son_hata ? ' · son hata: ' + d.son_hata : '') + ` · kuyruk ${d.kuyruk}`;
+    $('oc-oran').value = a.oran; $('oc-saatlik').value = a.saatlik; $('oc-gunluk').value = a.gunluk; $('oc-bmin').value = a.bekleme_min; $('oc-bmax').value = a.bekleme_max; $('oc-gdk').value = a.gunluk_dk;
+    const dolu = d.gunluk_kalan_dk !== null && d.gunluk_kalan_dk < 1; $('oc-baslat').disabled = dolu;
+    $('oc-durum').textContent = (d.oturum ? `ÇALIŞIYOR (${d.oturum.kapsam === 3 ? 'son 3 Reels' : 'en son Reels'})` : 'KAPALI') + (d.durdur_kadar > Date.now() ? ' · 1 saat durduruldu' : '') + (d.son_hata ? ' · son hata: ' + d.son_hata : '') + ` · kuyruk ${d.kuyruk}` + (dolu ? ' · Bugünlük hak doldu' : d.gunluk_kalan_dk !== null ? ` · bugün kalan ${d.gunluk_kalan_dk} dk` : '');
     clearInterval(ocSaat); if (ocOturum) ocSaat = setInterval(ocKalanCiz, 1000); ocKalanCiz();
     clearTimeout(ocYenile); if (ocOturum) ocYenile = setTimeout(ocYukle, 20000); // oturum sürerken ~20 sn'de bir yenile
     $('oc-atlanan-liste').innerHTML = (d.atlananlar || []).map((g) => `<li>${esc(new Date(g.t).toLocaleTimeString('tr-TR'))} · @${esc(g.kullanici)} ${ocSatir(g)}</li>`).join('') || '<li class="mut">Atlanan yok</li>';
@@ -1726,7 +1728,7 @@ async function ocYukle() {
     $('oc-kontrol').innerHTML = K.map((k) => `<li>@${esc(k.kullanici)}: “${esc(k.yorum)}” · iddia: ${esc(k.iddia)} · bulunan: ${esc(k.dogru_bilgi)} · kaynak: ${esc(k.kaynak)}${/^https?:\/\//.test(k.kaynak_url || '') ? ` <a href="${esc(k.kaynak_url)}" target="_blank" rel="noopener">link</a>` : ''} (${esc(k.kim_hakli)}) <button type="button" class="kucuk" data-ocsil="${esc(k.id)}">tamam</button></li>`).join('');
   } catch (e) { $('oc-durum').textContent = 'okunamadı: ' + e.message; } }
 $('oc-kontrol').addEventListener('click', async (e) => { const b = e.target.closest('[data-ocsil]'); if (!b) return; try { await api('oto_cevap_ayar', { kontrol_sil: b.dataset.ocsil }); ocYukle(); } catch (er) { alert(er.message); } });
-$('oc-kaydet').onclick = async () => { try { await api('oto_cevap_ayar', { ayar: { oran: +$('oc-oran').value, saatlik: +$('oc-saatlik').value, gunluk: +$('oc-gunluk').value, bekleme_min: +$('oc-bmin').value, bekleme_max: +$('oc-bmax').value } }); await ocYukle(); } catch (e) { alert('Kaydedilemedi: ' + e.message); } };
+$('oc-kaydet').onclick = async () => { try { await api('oto_cevap_ayar', { ayar: { oran: +$('oc-oran').value, saatlik: +$('oc-saatlik').value, gunluk: +$('oc-gunluk').value, bekleme_min: +$('oc-bmin').value, bekleme_max: +$('oc-bmax').value, gunluk_dk: +$('oc-gdk').value } }); await ocYukle(); } catch (e) { alert('Kaydedilemedi: ' + e.message); } };
 $('oc-baslat').onclick = async () => { try { await api('oto_cevap_ayar', { baslat: +$('oc-sure').value, kapsam: +$('oc-kapsam').value }); await ocYukle(); } catch (e) { alert('Başlatılamadı: ' + e.message); } };
 $('oc-durdur').onclick = async () => { try { await api('oto_cevap_ayar', { durdur: true }); await ocYukle(); } catch (e) { alert('Durdurulamadı: ' + e.message); } };
 $('oc-gtest').onclick = async () => { const o = $('oc-gtest-sonuc'); o.textContent = 'Test ediliyor…'; try { const d = await api('oto_cevap_gemini_test'); o.innerHTML = (d.satirlar || []).map((x) => `<div>${esc(x)}</div>`).join(''); } catch (e) { o.textContent = 'Test hatası: ' + e.message; } };

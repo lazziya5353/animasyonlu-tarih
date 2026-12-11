@@ -674,10 +674,10 @@ export default async (req) => {
         const D = await OCO.durumOku(); let yaz = false;
         if (b.ayar && typeof b.ayar === "object") { D.ayar = OC.ayarTemizle(b.ayar); yaz = true; }
         if (b.durdur) { OC.oturumDurdur(D); yaz = true; }
-        if (b.baslat) { const o = OC.oturumBaslat(D, { dk: b.baslat, kapsam: b.kapsam, id: crypto.randomUUID() }); D.durdur_kadar = 0; await OCO.durumYaz(D); await OCO.bgTetikle(o.id, new URL(req.url).origin); yaz = false; }
+        if (b.baslat) { const o = OC.oturumBaslat(D, { dk: b.baslat, kapsam: b.kapsam, id: crypto.randomUUID() }); if (!o) return json({ hata: "Bugünlük hak doldu" }, 400); D.durdur_kadar = 0; await OCO.durumYaz(D); await OCO.bgTetikle(o.id, new URL(req.url).origin); yaz = false; }
         if (b.kontrol_sil) { D.kontrol = (D.kontrol || []).filter((k) => k.id !== b.kontrol_sil); yaz = true; }
         if (yaz) await OCO.durumYaz(D);
-        return json({ ok: true, ayar: OC.ayarTemizle(D.ayar), oturum: OC.oturumAktif(D) ? D.oturum : null, gonderimler: D.gonderimler.filter((g) => !g.atlandi).slice(-20).reverse(), atlananlar: D.gonderimler.filter((g) => g.atlandi).slice(-30).reverse(), kuyruk: D.kuyruk.length, durdur_kadar: D.durdur_kadar || 0, son_hata: D.son_hata || "", kontrol: (D.kontrol || []).slice(0, 20) });
+        return json({ ok: true, ayar: OC.ayarTemizle(D.ayar), oturum: OC.oturumAktif(D) ? D.oturum : null, gonderimler: D.gonderimler.filter((g) => !g.atlandi).slice(-20).reverse(), atlananlar: D.gonderimler.filter((g) => g.atlandi).slice(-30).reverse(), kuyruk: D.kuyruk.length, durdur_kadar: D.durdur_kadar || 0, son_hata: D.son_hata || "", kontrol: (D.kontrol || []).slice(0, 20), gunluk_kalan_dk: (() => { const k = OC.gunlukKalanDk(D); return k === Infinity ? null : Math.floor(k); })() });
       }
       case "oto_cevap_gemini_test": { // anahtar(lar)ı dener: düz metin + Google Search grounding. Anahtar asla döndürülmez/loglanmaz; yalnız kaynak adı.
         const K = []; try { const enc = await getStore({ name: "ayar", consistency: "strong" }).get("gemini_anahtar"); if (enc) K.push(["panel anahtarı", igCoz(enc)]); } catch {}

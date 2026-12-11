@@ -4,14 +4,27 @@
 import crypto from "node:crypto";
 
 // Sürekli "Açık" modu kaldırıldı: yalnız panelden başlatılan SÜRELİ oturum (5/15/30/60 dk) boyunca çalışır. Varsayılan hiçbir şey çalışmaz.
-export const VARSAYILAN = { acik: false, oran: 25, saatlik: 15, gunluk: 120, bekleme_min: 1, bekleme_max: 4 };
+export const VARSAYILAN = { acik: false, oran: 25, saatlik: 15, gunluk: 120, bekleme_min: 1, bekleme_max: 4, gunluk_dk: 15 };
+export const GUNLUK_DK = [15, 30, 60, 0]; // 0 = sınırsız
 export const SURELER = [5, 15, 30, 60];
 export const oturumAktif = (D, now = Date.now()) => !!(D.oturum && now < D.oturum.bitis);
+// Günlük toplam oturum süresi (İstanbul gününe göre; gece yarısı sıfırlanır)
+export const istGun = (now) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date(now));
+export function gunlukKalanDk(D, now = Date.now()) {
+  const tavan = ayarTemizle(D.ayar).gunluk_dk; if (!tavan) return Infinity;
+  const k = D.oturum_gun?.gun === istGun(now) ? D.oturum_gun.ms : 0; return Math.max(0, tavan - k / 6e4);
+}
 export function oturumBaslat(D, { dk, kapsam = 1, now = Date.now(), id } = {}) {
   dk = SURELER.includes(Number(dk)) ? Number(dk) : 15; kapsam = Number(kapsam) === 3 ? 3 : 1;
+  if (oturumAktif(D, now)) oturumDurdur(D, now);
+  const kalan = gunlukKalanDk(D, now); if (kalan < 1) return null; // Bugünlük hak doldu
+  dk = Math.min(dk, Math.floor(kalan));
+  const gun = istGun(now); if (D.oturum_gun?.gun !== gun) D.oturum_gun = { gun, ms: 0 }; D.oturum_gun.ms += dk * 6e4;
   D.oturum = { id: id || String(now), bas: now, bitis: now + dk * 6e4, dk, kapsam }; D.kuyruk = []; return D.oturum;
 }
-export function oturumDurdur(D) { D.oturum = null; D.kuyruk = []; }
+export function oturumDurdur(D, now = Date.now()) { // erken durdurulursa kullanılmayan süre güne iade edilir
+  if (D.oturum && now < D.oturum.bitis && D.oturum_gun?.gun === istGun(now)) D.oturum_gun.ms = Math.max(0, D.oturum_gun.ms - (D.oturum.bitis - now));
+  D.oturum = null; D.kuyruk = []; }
 // Eski sabit kalıplar KALDIRILDI (rastgele "teşekkürler" "bilemedim" yorumuna gidiyordu). Cevap yalnız Gemini sınıflandırmasıyla üretilir;
 // Gemini hata/boş cevap → gönderim YOK (kalıba düşülmez).
 export const TURLER = ["bilemedim", "tahmin", "ovgu", "soru", "itiraz", "elestiri", "anlamsiz", "diger"];
@@ -104,11 +117,11 @@ const sinir = (v, a, b, d) => { const n = Number(v); return Number.isFinite(n) ?
 export function ayarTemizle(a = {}) {
   const o = { ...VARSAYILAN, ...a };
   const r = { acik: false, oran: sinir(o.oran, 20, 35, 25), saatlik: sinir(o.saatlik, 1, 15, 15), gunluk: sinir(o.gunluk, 1, 120, 120),
-    bekleme_min: sinir(o.bekleme_min, 1, 10, 1), bekleme_max: sinir(o.bekleme_max, 1, 10, 4) };
+    bekleme_min: sinir(o.bekleme_min, 1, 10, 1), bekleme_max: sinir(o.bekleme_max, 1, 10, 4), gunluk_dk: GUNLUK_DK.includes(Number(o.gunluk_dk)) ? Number(o.gunluk_dk) : 15 };
   if (r.bekleme_max < r.bekleme_min) r.bekleme_max = r.bekleme_min;
   return r;
 }
-export const bosDurum = () => ({ ayar: { ...VARSAYILAN }, gorulen: [], kuyruk: [], gonderimler: [], son_gonderim: 0, sonraki_izin: 0, durdur_kadar: 0, son_hata: "", oturum: null, kontrol: [] });
+export const bosDurum = () => ({ ayar: { ...VARSAYILAN }, gorulen: [], kuyruk: [], gonderimler: [], son_gonderim: 0, sonraki_izin: 0, durdur_kadar: 0, son_hata: "", oturum: null, kontrol: [], oturum_gun: null });
 export function istSaat(now) { return Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", hour: "2-digit", hourCycle: "h23" }).format(new Date(now))); }
 export const sessizMi = (now) => { const h = istSaat(now); return h >= 2 && h < 8; };
 
@@ -148,7 +161,7 @@ export async function onizle(ig, { uid, ai, yasakli = [], adet = 10, kapsam = 3 
 // Tek tur. ig = { get(yol, p), post(yol, p) }; ai = Gemini JSON çağrısı; kuru=true ise gönderim yapılmaz (yalnız günlüğe "kuru" yazılır).
 export async function tur(D, ig, { now = Date.now(), rnd = Math.random, kuru = false, uid, ai = null, yasakli = [] } = {}) {
   D.ayar = ayarTemizle(D.ayar); const A = D.ayar;
-  if (!oturumAktif(D, now)) { if (D.oturum) oturumDurdur(D); return { durum: "kapali" }; }
+  if (!oturumAktif(D, now)) { if (D.oturum) oturumDurdur(D, now); return { durum: "kapali" }; }
   if (now < (D.durdur_kadar || 0)) return { durum: "durduruldu" };
   if (sessizMi(now)) return { durum: "sessiz" };
   try {
