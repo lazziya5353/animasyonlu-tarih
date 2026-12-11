@@ -4,7 +4,7 @@
 import crypto from "node:crypto";
 
 // Sürekli "Açık" modu kaldırıldı: yalnız panelden başlatılan SÜRELİ oturum (5/15/30/60 dk) boyunca çalışır. Varsayılan hiçbir şey çalışmaz.
-export const VARSAYILAN = { acik: false, oran: 25, saatlik: 15, gunluk: 120, bekleme_min: 1, bekleme_max: 4, gunluk_dk: 15 };
+export const VARSAYILAN = { acik: false, oran: 25, saatlik: 15, gunluk: 120, bekleme_min: 1, bekleme_max: 4, gunluk_dk: 15, google_dogrula: false };
 export const GUNLUK_DK = [15, 30, 60, 0]; // 0 = sınırsız
 export const SURELER = [5, 15, 30, 60];
 export const oturumAktif = (D, now = Date.now()) => !!(D.oturum && now < D.oturum.bitis);
@@ -69,7 +69,8 @@ guven: sınıflandırmadan ne kadar eminsin (0-1).
 Sadece JSON döndür: {"tur": "...", "cevap": "...", "guven": 0.0, "hassas": false}`;
 }
 // Tek yorumu değerlendir. ai(prompt, {sema}) → JSON. Dönüş: { tur, cevap, guven, gonder, neden }
-export async function degerlendir(y, { ai, yasakli = [] } = {}) {
+// dogrula=false (varsayılan): itiraz Gemini aramasına GİTMEZ, cevap verilmez, doğrudan "Kontrol et"e düşer (ücretsiz katmanda grounding kotası 0).
+export async function degerlendir(y, { ai, yasakli = [], dogrula = false } = {}) {
   const metin = String(y.metin || "").trim();
   if (metin.length < 2) return { tur: "anlamsiz", cevap: "", guven: 1, gonder: false, neden: "çok kısa" };
   if (hassasMi(metin)) return { tur: "diger", cevap: "", guven: 1, gonder: false, neden: "hassas içerik" };
@@ -80,8 +81,10 @@ export async function degerlendir(y, { ai, yasakli = [] } = {}) {
   const r = (neden) => ({ tur, cevap, guven, gonder: !neden, neden: neden || "", ...ek });
   if (j?.hassas === true) return r("hassas içerik");
   if (tur === "itiraz" || (itirazMi(metin) && !["ovgu", "anlamsiz"].includes(tur))) {
-    tur = "itiraz"; let k;
-    try { k = await ai(itirazIstem(y), { arama: true }); } catch (e) { return r("gemini hata: " + String(e.message || e).slice(0, 120)); }
+    tur = "itiraz"; let k; cevap = "";
+    const kontrolEt = (neden) => { ek = { kim_hakli: "belirsiz", iddia: metin.slice(0, 200), dogru_bilgi: "", kaynak: "", kaynak_url: "", kontrol: true }; return r(neden); };
+    if (!dogrula) return kontrolEt("⚠️ itiraz — kontrol et (Google doğrulama kapalı)");
+    try { k = await ai(itirazIstem(y), { arama: true }); } catch (e) { return kontrolEt((e.durum === 429 ? "⚠️ Google doğrulama kotası yok (429)" : "⚠️ doğrulanamadı: " + String(e.message || e).slice(0, 100)) + " — kontrol et"); }
     const hakli = ["biz", "yorumcu", "belirsiz"].includes(k?.kim_hakli) ? k.kim_hakli : "belirsiz";
     ek = { kim_hakli: hakli, iddia: String(k?.iddia || "").slice(0, 200), dogru_bilgi: String(k?.dogru_bilgi || "").slice(0, 300), kaynak: String(k?.kaynak_adi || "").slice(0, 80), kaynak_url: String(k?.kaynak_url || "").slice(0, 300) };
     if (hakli !== "biz") { cevap = ""; ek.kontrol = true; return r(hakli === "yorumcu" ? "⚠️ yorumcu haklı olabilir — kontrol et" : "⚠️ belirsiz — kontrol et"); }
@@ -117,7 +120,7 @@ const sinir = (v, a, b, d) => { const n = Number(v); return Number.isFinite(n) ?
 export function ayarTemizle(a = {}) {
   const o = { ...VARSAYILAN, ...a };
   const r = { acik: false, oran: sinir(o.oran, 20, 35, 25), saatlik: sinir(o.saatlik, 1, 15, 15), gunluk: sinir(o.gunluk, 1, 120, 120),
-    bekleme_min: sinir(o.bekleme_min, 1, 10, 1), bekleme_max: sinir(o.bekleme_max, 1, 10, 4), gunluk_dk: GUNLUK_DK.includes(Number(o.gunluk_dk)) ? Number(o.gunluk_dk) : 15 };
+    bekleme_min: sinir(o.bekleme_min, 1, 10, 1), bekleme_max: sinir(o.bekleme_max, 1, 10, 4), gunluk_dk: GUNLUK_DK.includes(Number(o.gunluk_dk)) ? Number(o.gunluk_dk) : 15, google_dogrula: o.google_dogrula === true };
   if (r.bekleme_max < r.bekleme_min) r.bekleme_max = r.bekleme_min;
   return r;
 }
@@ -148,6 +151,11 @@ export async function modelListesi(key, { fetchFn = fetch, onb = null, now = Dat
   }
   return [...new Set([...(kesif || []), ...METIN_MODELLER])];
 }
+// fetch istisnası → kısa, anahtarsız özet: ad + mesaj + cause (kod/mesaj). Ör. "TimeoutError: ... · cause: ENOTFOUND"
+export function fetchHataOzet(e) {
+  const c = e?.cause; const cs = c ? [c.code, c.name !== "Error" ? c.name : "", c.message].filter(Boolean).join(" ") : "";
+  return hataOzet(`${e?.name || "Error"}: ${e?.message || e}${cs ? " · cause: " + cs : ""}`);
+}
 const hataOzet = (m) => String(m || "").replace(/AIza[\w-]{10,}/g, "***").replace(/\s+/g, " ").slice(0, 140);
 // Tek çağrı, model yedekli: 404 / "not found / not supported" → sıradaki model. Dönüş: { j, model, atlanan:[{model,durum,msj}] }
 export async function geminiIstek(key, body, { modeller = METIN_MODELLER, fetchFn = fetch, ms = 20000 } = {}) {
@@ -158,7 +166,7 @@ export async function geminiIstek(key, body, { modeller = METIN_MODELLER, fetchF
     const b = { ...body, generationConfig: { ...(body.generationConfig || {}) } };
     if (!/2\.5/.test(m)) delete b.generationConfig.thinkingConfig;
     let r; try { r = await fetchFn(`${GURL}/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(kalan), headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(b) }); }
-    catch (e) { const er = new Error(`${m}: bağlanılamadı (${hataOzet(e.message)})`); Object.assign(er, { durum: 0, model: m, atlanan }); throw er; }
+    catch (e) { const d = fetchHataOzet(e); const er = new Error(`${m}: bağlanılamadı (${d})`); Object.assign(er, { durum: 0, model: m, msj: d, atlanan }); throw er; }
     if (r.ok) return { j: await r.json(), model: m, atlanan };
     let msj = ""; try { msj = hataOzet((await r.json()).error?.message); } catch {}
     if (r.status === 404 || (r.status === 400 && /not found|not supported|is not found/i.test(msj))) { atlanan.push({ model: m, durum: r.status, msj }); continue; }
@@ -190,7 +198,7 @@ const igKey = () => crypto.createHash("sha256").update("ig-token-v1|" + (process
 export function igCoz(s) { const [iv, tag, e] = s.split(".").map((x) => Buffer.from(x, "base64")); const d = crypto.createDecipheriv("aes-256-gcm", igKey(), iv); d.setAuthTag(tag); return Buffer.concat([d.update(e), d.final()]).toString("utf8"); }
 
 // Son postların son yorumlarını (gönderim YOK) değerlendirir — panel "Önizle".
-export async function onizle(ig, { uid, ai, yasakli = [], adet = 10, kapsam = 3 } = {}) {
+export async function onizle(ig, { uid, ai, yasakli = [], adet = 10, kapsam = 3, dogrula = false } = {}) {
   const ben = (await ig.get(uid, { fields: "id,username" })).username;
   const medya = ((await ig.get(`${uid}/media`, { fields: "id,comments_count,caption,media_product_type", limit: 10 })).data || [])
     .filter((m) => !m.media_product_type || m.media_product_type === "REELS").slice(0, kapsam).filter((m) => m.comments_count > 0);
@@ -198,7 +206,7 @@ export async function onizle(ig, { uid, ai, yasakli = [], adet = 10, kapsam = 3 
   for (const m of medya) { const c = await ig.get(`${m.id}/comments`, { fields: "id,username,text,timestamp", limit: 50 });
     for (const y of c.data || []) if (y.username && y.username !== ben) ys.push({ id: y.id, kullanici: y.username, metin: y.text || "", t: y.timestamp || "", aciklama: m.caption || "", quiz: quizTuru(m.caption) }); }
   ys.sort((a, b) => String(b.t).localeCompare(String(a.t)));
-  const o = []; for (const y of ys.slice(0, adet)) { const d = await degerlendir(y, { ai, yasakli }); o.push({ kullanici: y.kullanici, yorum: y.metin.slice(0, 200), ...d }); } // gönderim YOK
+  const o = []; for (const y of ys.slice(0, adet)) { const d = await degerlendir(y, { ai, yasakli, dogrula }); o.push({ kullanici: y.kullanici, yorum: y.metin.slice(0, 200), ...d }); } // gönderim YOK
   return o;
 }
 
@@ -230,7 +238,7 @@ export async function tur(D, ig, { now = Date.now(), rnd = Math.random, kuru = f
     if (son.filter((t) => now - t < 864e5).length >= A.gunluk) return { durum: "gunluk_tavan" };
     const it = D.kuyruk.shift();
     if (D.gonderimler.some((g) => g.id === it.id && !g.kuru)) return { durum: "tekrar_atlandi" };
-    const d = await degerlendir(it, { ai, yasakli });
+    const d = await degerlendir(it, { ai, yasakli, dogrula: A.google_dogrula });
     if (!d.gonder) { // atlandı: tekrar denenmez (gorulen'de), tavana sayılmaz
       D.gonderimler.push({ id: it.id, kullanici: it.kullanici, yorum: String(it.metin || "").slice(0, 120), tur: d.tur, mesaj: d.cevap, t: now, link: it.link || "", atlandi: true, neden: d.neden });
       if (d.kontrol) { D.kontrol = [{ id: it.id, kullanici: it.kullanici, yorum: String(it.metin || "").slice(0, 300), iddia: d.iddia, dogru_bilgi: d.dogru_bilgi, kaynak: d.kaynak, kaynak_url: d.kaynak_url, kim_hakli: d.kim_hakli, t: now }, ...(D.kontrol || [])].slice(0, 50); }

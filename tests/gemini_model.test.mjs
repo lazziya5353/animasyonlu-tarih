@@ -38,3 +38,9 @@ assert.deepEqual(await OC.modelListesi(KEY, { fetchFn: fetchFn("x"), onb: null }
 let govde = null; const ai = OC.geminiAi(KEY, { modeller: async () => ["gemini-2.5-flash", "gemini-2.5-flash-lite"], fetchFn: async (u, o) => { govde = JSON.parse(o.body); return fetchFn("gemini-2.5-flash-lite")(u, o); } });
 assert.deepEqual(await ai("x"), { ok: 1 }); assert.deepEqual(await ai("y", { arama: true }), { ok: 1 }); assert.deepEqual(govde.tools, [{ google_search: {} }]);
 console.log("gemini model testleri tamam");
+// 6) fetch istisnası → ad + cause kodu görünür, anahtar maskeli
+{ const hata = Object.assign(new TypeError("fetch failed"), { cause: Object.assign(new Error("getaddrinfo ENOTFOUND x AIzaSyAAAAAAAAAAAAAAAA"), { code: "ENOTFOUND" }) });
+  await assert.rejects(OC.geminiIstek(KEY, {}, { fetchFn: async () => { throw hata; } }), (e) => e.durum === 0 && /TypeError: fetch failed · cause: ENOTFOUND/.test(e.msj) && !/AIza/.test(e.msj));
+  const to = Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" });
+  await assert.rejects(OC.geminiIstek(KEY, {}, { fetchFn: async () => { throw to; } }), (e) => /^TimeoutError/.test(e.msj)); }
+console.log("gemini hata özeti OK");

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import * as OC from "../dashboard/otocevap.mjs";
 assert.equal(OC.KALIPLAR, undefined, "eski sabit kalıplar kaldırıldı");
-assert.deepEqual(OC.ayarTemizle({ oran: 90, saatlik: 50, gunluk: 999, bekleme_min: 0, bekleme_max: 99, acik: true }), { acik: false, oran: 35, saatlik: 15, gunluk: 120, bekleme_min: 1, bekleme_max: 10, gunluk_dk: 15 });
+assert.deepEqual(OC.ayarTemizle({ oran: 90, saatlik: 50, gunluk: 999, bekleme_min: 0, bekleme_max: 99, acik: true }), { acik: false, oran: 35, saatlik: 15, gunluk: 120, bekleme_min: 1, bekleme_max: 10, gunluk_dk: 15, google_dogrula: false });
 const T = (h, m = 0) => Date.parse(`2026-12-11T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00+03:00`);
 assert.ok(OC.sessizMi(T(2)) && OC.sessizMi(T(7)) && !OC.sessizMi(T(8)) && !OC.sessizMi(T(1)));
 const BANKA = ["ALPER GEZERAVCI", "ARTEMIS", "Fatih Sultan Mehmet"];
@@ -21,7 +21,7 @@ const mock = (over = {}) => async (p, o = {}) => { aiCagri++;
   if (/belki/.test(m)) return { tur: "tahmin", cevap: "Merak ettiysen sona kadar izle 😉", guven: 0.5 };
   if (/kötü/.test(m)) return { tur: "elestiri", cevap: "üzgünüz", guven: 0.9 };
   return { tur: "anlamsiz", cevap: "", guven: 0.9 }; };
-const D0 = async (metin, ai = mock(), aciklama = "Harflerden Bul #3") => OC.degerlendir({ metin, aciklama, kullanici: "u" }, { ai, yasakli: BANKA });
+const D0 = async (metin, ai = mock(), aciklama = "Harflerden Bul #3", dogrula = true) => OC.degerlendir({ metin, aciklama, kullanici: "u" }, { ai, yasakli: BANKA, dogrula });
 // 1) bilemedim → moral (eski hata: "teşekkürler")
 let d = await D0("A harfini bilemedim ya"); assert.equal(d.tur, "bilemedim"); assert.ok(d.gonder && /dahakine/.test(d.cevap) && !/teşekkür/i.test(d.cevap));
 assert.ok((await D0("çok harika video")).gonder);
@@ -48,6 +48,15 @@ d = await D0("yıl yanlış yazmışsınız"); assert.ok(!d.gonder && d.kontrol 
 d = await D0("hatalı bence bu"); assert.ok(!d.gonder && d.kontrol && d.kim_hakli === "belirsiz");
 d = await D0("kuşatma yanlış", async (p, o) => o.arama ? { kim_hakli: "biz", cevap: "Kaynaklara göre Fatih Sultan Mehmet idi (Britannica) 📚" } : { tur: "itiraz", cevap: "", guven: 0.9 }); assert.equal(d.neden, "cevap sızdırıyor", "itirazda da sızdırma yok");
 
+// 5b) Google doğrulama KAPALI (varsayılan): aramaya gitmez, cevap yok, Kontrol et'e düşer
+{ let arandi = 0; const ai = async (p, o = {}) => { if (o.arama) arandi++; return mock()(p, o); };
+  d = await OC.degerlendir({ metin: "kuşatma 1454'te oldu öyle değil", kullanici: "u" }, { ai, yasakli: BANKA });
+  assert.ok(d.tur === "itiraz" && !d.gonder && d.kontrol && !d.cevap && /1454/.test(d.iddia)); assert.equal(arandi, 0, "doğrulama kapalıyken arama yok");
+  // açıkken 429 → yine Kontrol et
+  const e429 = Object.assign(new Error("Gemini 429"), { durum: 429 });
+  d = await D0("kuşatma yanlış", async (p, o) => { if (o.arama) throw e429; return { tur: "itiraz", cevap: "", guven: 0.9 }; });
+  assert.ok(!d.gonder && d.kontrol && /429/.test(d.neden)); }
+
 // ── Tur: süreli oturum, yalnız en son Reels, kuru mod ──
 let gonderilen = [], cagri = 0, istenen = [];
 const yorumlar = (mid) => Array.from({ length: 30 }, (_, i) => ({ id: mid + "c" + i, username: i === 0 ? "ben" : "u" + i, text: ["A harfini bilemedim", "çok harika", "artemis mi", "çok kötü", "yıl yanlış yazmışsınız", "amk"][i % 6], replies: i === 1 ? { data: [{ username: "ben" }] } : undefined }));
@@ -55,7 +64,7 @@ const ig = { get: async (y, p) => { cagri++; if (y === "UID") return { username:
     if (y === "UID/media") return { data: [{ id: "p0", comments_count: 5, media_product_type: "FEED" }, { id: "m1", comments_count: 30, media_product_type: "REELS", caption: "Harflerden Bul" }, { id: "m2", comments_count: 30, media_product_type: "REELS" }] };
     istenen.push(y); return { data: yorumlar(y.split("/")[0]) }; },
   post: async (y, p) => { gonderilen.push([y, p.message]); return { id: "r" }; } };
-const D = OC.bosDurum(); D.ayar.oran = 35;
+const D = OC.bosDurum(); D.ayar.oran = 35; D.ayar.google_dogrula = true;
 assert.equal((await OC.tur(D, ig, { uid: "UID", now: T(12), ai: mock() })).durum, "kapali"); assert.equal(cagri, 0, "oturum yokken IG'ye dokunma");
 OC.oturumBaslat(D, { dk: 15, kapsam: 1, now: T(12) }); assert.equal(D.oturum.bitis, T(12, 15));
 let seed = 1; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -91,7 +100,7 @@ assert.equal((await OC.tur(D3, { get: async () => { throw new Error("Instagram 4
 assert.equal((await OC.tur(D3, ig, { uid: "UID", now: T(12, 30) })).durum, "durduruldu");
 const D4 = OC.bosDurum(); D4.ayar.gunluk_dk = 0; OC.oturumBaslat(D4, { dk: 60, now: T(3) }); assert.equal((await OC.tur(D4, ig, { uid: "UID", now: T(3, 1) })).durum, "sessiz");
 // önizleme: hiç gönderim yok
-gonderilen = []; const on = await OC.onizle({ ...ig, post: async () => { throw new Error("YASAK"); } }, { uid: "UID", ai: mock(), yasakli: BANKA, kapsam: 1 });
+gonderilen = []; const on = await OC.onizle({ ...ig, post: async () => { throw new Error("YASAK"); } }, { uid: "UID", ai: mock(), yasakli: BANKA, kapsam: 1, dogrula: true });
 assert.ok(on.length === 10 && on.every((x) => "tur" in x && "gonder" in x)); assert.equal(gonderilen.length, 0);
 assert.ok(on.some((x) => x.kim_hakli), "önizleme itiraz kararını gösterir");
 // günlük toplam oturum tavanı (İstanbul gece yarısı sıfırlanır)

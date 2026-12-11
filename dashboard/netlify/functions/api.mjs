@@ -680,32 +680,37 @@ export default async (req) => {
         if (yaz) await OCO.durumYaz(D);
         return json({ ok: true, ayar: OC.ayarTemizle(D.ayar), oturum: OC.oturumAktif(D) ? D.oturum : null, gonderimler: D.gonderimler.filter((g) => !g.atlandi).slice(-20).reverse(), atlananlar: D.gonderimler.filter((g) => g.atlandi).slice(-30).reverse(), kuyruk: D.kuyruk.length, durdur_kadar: D.durdur_kadar || 0, son_hata: D.son_hata || "", kontrol: (D.kontrol || []).slice(0, 20), gunluk_kalan_dk: (() => { const k = OC.gunlukKalanDk(D); return k === Infinity ? null : Math.floor(k); })() });
       }
-      case "oto_cevap_gemini_test": { // anahtar(lar)ı dener: düz metin + Google Search grounding. Anahtar asla döndürülmez/loglanmaz; yalnız kaynak adı.
-        const K = []; try { const enc = await getStore({ name: "ayar", consistency: "strong" }).get("gemini_anahtar"); if (enc) K.push(["panel anahtarı", igCoz(enc)]); } catch {}
+      case "oto_cevap_gemini_test": { // toplu-ekle gemini() ile aynı anahtar çözme/URL/header; ListModels YOK, toplam < 8 sn. Anahtar asla döndürülmez.
+        const t0 = Date.now(), kalan = () => 7500 - (Date.now() - t0);
+        const K = []; let pk = null; try { const enc = await getStore({ name: "ayar", consistency: "strong" }).get("gemini_anahtar"); if (enc) pk = igCoz(enc); } catch (e) { K.push(["panel anahtarı", null, "çözülemedi: " + OC.fetchHataOzet(e)]); }
+        if (pk) K.push(["panel anahtarı", pk]);
         for (const ad of ["GEMINI_API_KEY", "GEMINI_API_KEY_2"]) if (process.env[ad]) K.push([ad, process.env[ad]]);
         if (!K.length) return json({ ok: true, satirlar: ["❌ Hiç Gemini anahtarı yok"] });
-        const sat = [];
-        for (const [ad, key] of K) {
-          const modeller = await OC.modelListesi(key, { onb: OCO.modelOnb() }).catch(() => OC.METIN_MODELLER);
-          for (const [tip, ek] of [["düz metin", {}], ["Google Search grounding", { tools: [{ google_search: {} }] }]]) {
+        const dogrula = OC.ayarTemizle((await OCO.durumOku()).ayar).google_dogrula;
+        const sat = []; if (!dogrula) sat.push("ℹ️ Google doğrulama kapalı (ücretsiz hesapta kota yok) — itirazlar Kontrol et listesine düşer");
+        const tipler = [["düz metin", {}], ...(dogrula ? [["Google Search grounding", { tools: [{ google_search: {} }] }]] : [])];
+        for (const [ad, key, cozHata] of K) {
+          if (!key) { sat.push(`❌ ${ad} ${cozHata}`); continue; }
+          for (const [tip, ek] of tipler) {
+            const ms = Math.min(3500, kalan()); if (ms < 800) { sat.push(`⏭️ süre bitti · ${ad} · ${tip}`); continue; }
             try {
-              const { model, atlanan } = await OC.geminiIstek(key, { contents: [{ parts: [{ text: "Sadece 'tamam' yaz." }] }], generationConfig: { maxOutputTokens: 20 }, ...ek }, { modeller, ms: 15000 });
+              const { model, atlanan } = await OC.geminiIstek(key, { contents: [{ parts: [{ text: "Sadece 'tamam' yaz." }] }], generationConfig: { maxOutputTokens: 20 }, ...ek }, { modeller: ["gemini-flash-latest", "gemini-2.5-flash"], ms });
               sat.push(`✅ çalışıyor · ${ad} · ${model} · ${tip}${atlanan.length ? ` (yedeğe geçti: ${atlanan.map((x) => `${x.model} ${x.durum}`).join(", ")})` : ""}`);
             } catch (e) {
-              const st = e.durum, msj = e.msj || "";
+              const st = e.durum, msj = e.msj || String(e.message || "").replace(/AIza[\w-]{10,}/g, "***").slice(0, 160);
               const d = !st ? "❌ bağlanılamadı" : st === 429 ? "⚠️ kota doldu (429)" : (tip !== "düz metin" && st === 400 && /search|tool|ground/i.test(msj)) ? "❌ grounding desteklenmiyor" : [400, 401, 403].includes(st) && /key|api_key|permission|denied/i.test(msj) ? `❌ anahtar geçersiz (${st})` : `❌ hata ${st}`;
-              sat.push(`${d} · ${ad} · ${e.model || "?"} · ${tip}${msj ? " — " + msj : ""}${e.atlanan?.length ? ` (denenen: ${e.atlanan.map((x) => x.model).join(", ")})` : ""}`);
+              sat.push(`${d} · ${ad} · ${e.model || "?"} · ${tip}${msj ? " — " + msj : ""}`);
             }
           }
         }
-        return json({ ok: true, satirlar: sat });
+        return json({ ok: true, satirlar: sat, sure_ms: Date.now() - t0 });
       }
       case "oto_cevap_onizle": { // HİÇ gönderim yapmaz: son Reels'lerin son ~10 yorumu için tür + cevap + gönderilir/atlanır
         const I = await OCO.igHazirla(); if (I.hata) return json({ hata: I.hata }, 400);
         let yasakli = []; try { yasakli = OC.bankaCevaplari(await readJsonBuyuk(BANKA)); } catch {}
         const ai = (t, o = {}) => gemini(t, { ms: 20000, ...o });
         const ig = { get: I.ig.get, post: async () => { throw new Error("önizlemede gönderim yok"); } };
-        return json({ ok: true, liste: await OC.onizle(ig, { uid: I.uid, ai, yasakli, adet: 10, kapsam: Number(b.kapsam) === 1 ? 1 : 3 }) });
+        return json({ ok: true, liste: await OC.onizle(ig, { uid: I.uid, ai, yasakli, dogrula: OC.ayarTemizle((await OCO.durumOku()).ayar).google_dogrula, adet: 10, kapsam: Number(b.kapsam) === 1 ? 1 : 3 }) });
       }
       case "gemini_anahtar": { // Netlify'daki anahtar geçersizse panelden bir kez yapıştırılır (Blobs'ta şifreli; asla geri döndürülmez)
         const st = getStore({ name: "ayar", consistency: "strong" });
