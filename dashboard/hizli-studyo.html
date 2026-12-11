@@ -454,17 +454,29 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
     <h2>💬 Oto-cevap <small class="mut" id="oc-durum">yükleniyor…</small></h2>
     <div class="katla" data-katla="oc-govde">Ayarlar ve günlük</div>
     <div id="oc-govde">
-      <div class="mut" style="margin-bottom:8px">Yalnız <b>kendi</b> videolarımızdaki yorumlara kısa teşekkür cevabı verir (başka hesaplara asla yorum yok, quiz cevabı asla söylenmez). Sessiz saat 02:00–08:00, hata/429 gelirse 1 saat durur.</div>
-      <label><input type="checkbox" id="oc-acik"> <b>Açık</b> (varsayılan kapalı)</label>
+      <div class="mut" style="margin-bottom:8px">Yalnız <b>kendi</b> en son Reels'imizdeki yorumlara, Gemini'nin yorumu anlayıp yazdığı kısa cevapla döner (başka hesaplara asla yorum yok, quiz cevabı asla söylenmez; emin değilse ya da Gemini hata verirse cevap yazmaz). Sessiz saat 02:00–08:00, hata/429 gelirse 1 saat durur. Yalnız başlattığın süre boyunca çalışır.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <label>Süre <select id="oc-sure"><option value="5">5 dk</option><option value="15" selected>15 dk</option><option value="30">30 dk</option><option value="60">60 dk</option></select></label>
+        <label>Kapsam <select id="oc-kapsam"><option value="1" selected>En son Reels</option><option value="3">Son 3 Reels</option></select></label>
+        <button class="btn" id="oc-baslat" type="button">▶ Başlat</button>
+        <button class="btn" id="oc-durdur" type="button">■ Durdur</button>
+        <b id="oc-kalan"></b>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
         <label>Örnekleme %<input type="number" id="oc-oran" min="20" max="35" style="width:70px"></label>
         <label>Saatlik tavan<input type="number" id="oc-saatlik" min="1" max="15" style="width:70px"></label>
         <label>Günlük tavan<input type="number" id="oc-gunluk" min="1" max="120" style="width:70px"></label>
-        <label>Bekleme dk (min–max)<input type="number" id="oc-bmin" min="2" max="10" style="width:56px"><input type="number" id="oc-bmax" min="2" max="10" style="width:56px"></label>
+        <label>Bekleme dk (min–max)<input type="number" id="oc-bmin" min="1" max="10" style="width:56px"><input type="number" id="oc-bmax" min="1" max="10" style="width:56px"></label>
       </div>
       <button class="btn" id="oc-kaydet" type="button" style="margin-top:8px">Kaydet</button>
-      <div class="mut" style="margin-top:10px">Son 20 gönderim</div>
+      <button class="btn" id="oc-onizle" type="button" style="margin-top:8px">👁 Önizle (gönderim yok)</button>
+      <button class="btn" id="oc-gtest" type="button" style="margin-top:8px">🧪 Gemini'yi test et</button>
+      <div id="oc-gtest-sonuc" style="margin-top:6px;font-size:.9em"></div>
+      <div id="oc-onizle-sonuc" style="margin-top:8px;font-size:.9em"></div>
+      <div id="oc-kontrol-kutu" class="gizli" style="margin-top:10px"><b>⚠️ Kontrol et</b> <span class="mut">(itirazda haklı olabilirler — cevap yazılmadı)</span><ul id="oc-kontrol" style="margin:4px 0 0 18px;font-size:.9em"></ul></div>
+      <div style="margin-top:10px"><button type="button" class="kucuk" data-ocsekme="g">Gönderilenler</button> <button type="button" class="kucuk" data-ocsekme="a">Atlananlar</button> <span class="mut" id="oc-sekme-ad">Son 20 gönderim</span></div>
       <ol id="oc-gunluk-liste" style="margin:4px 0 0 18px;font-size:.9em"></ol>
+      <ol id="oc-atlanan-liste" class="gizli" style="margin:4px 0 0 18px;font-size:.85em"></ol>
     </div>
   </div>
 </div>
@@ -1693,13 +1705,35 @@ function sonGeriYukle() { // seçili sayfanın son projesi (eski tek anahtar hs_
 sonGeriYukle(); S.sonHazir = true;
 try { const kc = $('kutlama-ac'); if (window.PanelKutlama) { kc.checked = PanelKutlama.acikMi(); kc.onchange = () => PanelKutlama.ayarla(kc.checked); } else kc.parentNode.hidden = true; } catch {}
 // ───────── Oto-cevap kartı ─────────
+let ocOturum = null, ocSaat = null;
+function ocKalanCiz() { const k = ocOturum ? ocOturum.bitis - Date.now() : 0;
+  $('oc-kalan').textContent = k > 0 ? `⏱ ${Math.floor(k / 6e4)}:${String(Math.floor(k / 1e3) % 60).padStart(2, '0')} kaldı` : '';
+  if (ocOturum && k <= 0) { ocOturum = null; ocYukle(); } }
+const ocLink = (g) => /^https:\/\/(www\.)?instagram\.com\//.test(g.link || '') ? ` <a href="${esc(g.link)}" target="_blank" rel="noopener">post ↗</a>` : '';
+const ocSatir = (g) => `${g.tur ? '[' + esc(g.tur) + '] ' : ''}${g.yorum ? '“' + esc(g.yorum) + '” ' : ''}→ ${g.atlandi ? '<i>atlandı: ' + esc(g.neden || '') + '</i>' + (g.mesaj ? ' <span class="mut">(taslak: ' + esc(g.mesaj) + ')</span>' : '') : '<b>' + esc(g.mesaj) + '</b>'}${ocLink(g)}`;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ocsekme]'); if (!b) return; const a = b.dataset.ocsekme === 'a';
+  $('oc-gunluk-liste').classList.toggle('gizli', a); $('oc-atlanan-liste').classList.toggle('gizli', !a); $('oc-sekme-ad').textContent = a ? 'Son 30 atlanan (nedeniyle)' : 'Son 20 gönderim'; });
+let ocYenile = null;
 async function ocYukle() {
-  try { const d = await api('oto_cevap_ayar'); const a = d.ayar;
-    $('oc-acik').checked = a.acik; $('oc-oran').value = a.oran; $('oc-saatlik').value = a.saatlik; $('oc-gunluk').value = a.gunluk; $('oc-bmin').value = a.bekleme_min; $('oc-bmax').value = a.bekleme_max;
-    $('oc-durum').textContent = (a.acik ? 'AÇIK' : 'KAPALI') + (d.durdur_kadar > Date.now() ? ' · 1 saat durduruldu' : '') + (d.son_hata ? ' · son hata: ' + d.son_hata : '') + ` · kuyruk ${d.kuyruk}`;
-    $('oc-gunluk-liste').innerHTML = (d.gonderimler || []).map((g) => `<li>${esc(new Date(g.t).toLocaleString('tr-TR'))} · @${esc(g.kullanici)} → ${esc(g.mesaj)}${g.kuru ? ' (deneme)' : ''}</li>`).join('') || '<li class="mut">Henüz gönderim yok</li>';
+  try { const d = await api('oto_cevap_ayar'); const a = d.ayar; ocOturum = d.oturum;
+    $('oc-oran').value = a.oran; $('oc-saatlik').value = a.saatlik; $('oc-gunluk').value = a.gunluk; $('oc-bmin').value = a.bekleme_min; $('oc-bmax').value = a.bekleme_max;
+    $('oc-durum').textContent = (d.oturum ? `ÇALIŞIYOR (${d.oturum.kapsam === 3 ? 'son 3 Reels' : 'en son Reels'})` : 'KAPALI') + (d.durdur_kadar > Date.now() ? ' · 1 saat durduruldu' : '') + (d.son_hata ? ' · son hata: ' + d.son_hata : '') + ` · kuyruk ${d.kuyruk}`;
+    clearInterval(ocSaat); if (ocOturum) ocSaat = setInterval(ocKalanCiz, 1000); ocKalanCiz();
+    clearTimeout(ocYenile); if (ocOturum) ocYenile = setTimeout(ocYukle, 20000); // oturum sürerken ~20 sn'de bir yenile
+    $('oc-atlanan-liste').innerHTML = (d.atlananlar || []).map((g) => `<li>${esc(new Date(g.t).toLocaleTimeString('tr-TR'))} · @${esc(g.kullanici)} ${ocSatir(g)}</li>`).join('') || '<li class="mut">Atlanan yok</li>';
+    $('oc-gunluk-liste').innerHTML = (d.gonderimler || []).map((g) => `<li>${esc(new Date(g.t).toLocaleString('tr-TR'))} · @${esc(g.kullanici)} ${ocSatir(g)}${g.kuru ? ' (deneme)' : ''}</li>`).join('') || '<li class="mut">Henüz gönderim yok</li>';
+    const K = d.kontrol || []; $('oc-kontrol-kutu').classList.toggle('gizli', !K.length);
+    $('oc-kontrol').innerHTML = K.map((k) => `<li>@${esc(k.kullanici)}: “${esc(k.yorum)}” · iddia: ${esc(k.iddia)} · bulunan: ${esc(k.dogru_bilgi)} · kaynak: ${esc(k.kaynak)}${/^https?:\/\//.test(k.kaynak_url || '') ? ` <a href="${esc(k.kaynak_url)}" target="_blank" rel="noopener">link</a>` : ''} (${esc(k.kim_hakli)}) <button type="button" class="kucuk" data-ocsil="${esc(k.id)}">tamam</button></li>`).join('');
   } catch (e) { $('oc-durum').textContent = 'okunamadı: ' + e.message; } }
-$('oc-kaydet').onclick = async () => { try { await api('oto_cevap_ayar', { ayar: { acik: $('oc-acik').checked, oran: +$('oc-oran').value, saatlik: +$('oc-saatlik').value, gunluk: +$('oc-gunluk').value, bekleme_min: +$('oc-bmin').value, bekleme_max: +$('oc-bmax').value } }); await ocYukle(); } catch (e) { alert('Kaydedilemedi: ' + e.message); } };
+$('oc-kontrol').addEventListener('click', async (e) => { const b = e.target.closest('[data-ocsil]'); if (!b) return; try { await api('oto_cevap_ayar', { kontrol_sil: b.dataset.ocsil }); ocYukle(); } catch (er) { alert(er.message); } });
+$('oc-kaydet').onclick = async () => { try { await api('oto_cevap_ayar', { ayar: { oran: +$('oc-oran').value, saatlik: +$('oc-saatlik').value, gunluk: +$('oc-gunluk').value, bekleme_min: +$('oc-bmin').value, bekleme_max: +$('oc-bmax').value } }); await ocYukle(); } catch (e) { alert('Kaydedilemedi: ' + e.message); } };
+$('oc-baslat').onclick = async () => { try { await api('oto_cevap_ayar', { baslat: +$('oc-sure').value, kapsam: +$('oc-kapsam').value }); await ocYukle(); } catch (e) { alert('Başlatılamadı: ' + e.message); } };
+$('oc-durdur').onclick = async () => { try { await api('oto_cevap_ayar', { durdur: true }); await ocYukle(); } catch (e) { alert('Durdurulamadı: ' + e.message); } };
+$('oc-gtest').onclick = async () => { const o = $('oc-gtest-sonuc'); o.textContent = 'Test ediliyor…'; try { const d = await api('oto_cevap_gemini_test'); o.innerHTML = (d.satirlar || []).map((x) => `<div>${esc(x)}</div>`).join(''); } catch (e) { o.textContent = 'Test hatası: ' + e.message; } };
+$('oc-onizle').onclick = async () => { const o = $('oc-onizle-sonuc'); o.textContent = 'Önizleniyor… (gönderim yapılmaz)';
+  try { const d = await api('oto_cevap_onizle', { kapsam: +$('oc-kapsam').value });
+    o.innerHTML = '<ol style="margin:0 0 0 18px">' + (d.liste || []).map((x) => `<li>@${esc(x.kullanici)} · yorum: “${esc(x.yorum)}” · <b>${esc(x.tur)}</b> (${Math.round((x.guven || 0) * 100)}%) · cevap: ${x.cevap ? '“' + esc(x.cevap) + '”' : '<span class="mut">—</span>'} → ${x.gonder ? '✅ gönderilecek' : x.kontrol ? '⚠️ kontrol et: ' + esc(x.neden) : '⏭ atlanacak: ' + esc(x.neden)}${x.kim_hakli ? ` · haklı: ${esc(x.kim_hakli)}${x.dogru_bilgi ? ' · ' + esc(x.dogru_bilgi) : ''}${x.kaynak ? ' (' + esc(x.kaynak) + ')' : ''}` : ''}</li>`).join('') + '</ol>' || 'Yorum yok';
+  } catch (e) { o.textContent = 'Önizleme hatası: ' + e.message; } };
 ocYukle();
 </script>
 </body>

@@ -78,6 +78,7 @@ import QSEMA from "../../quiz/semalar.json" with { type: "json" };
 import * as BK from "../../banka.mjs";
 import * as CG from "../../cengel.mjs";
 import * as OC from "../../otocevap.mjs";
+import * as OCO from "../../oc_ortam.mjs";
 // Soru Bankası: data/soru_bankasi.json (repo); okuma/yazma bu fonksiyondan, video bitince kullanılanlar işaretlenir
 const BANKA = "data/soru_bankasi.json", BANKA_YEDEK = "data/soru_bankasi_yedek.json"; // panel yalnız BANKA'yı okur (400 soru); yedek 400 panelde yüklenmez
 const bankaMetin = (B) => JSON.stringify(B).replace(/\},\{/g, "},\n{");
@@ -669,11 +670,34 @@ export default async (req) => {
         const m = String(b.metin || "").trim().slice(0, 600); if (!m) return json({ hata: "Metin boş" }, 400);
         return json(await ttsSatir(m, b.ses));
       }
-      case "oto_cevap_ayar": { // Oto-cevap ayarı oku/yaz (Blobs ayar/oto_cevap); yanıtta son 20 gönderim
-        const st = getStore({ name: "ayar", consistency: "strong" });
-        const D = { ...OC.bosDurum(), ...((await st.get("oto_cevap", { type: "json" }).catch(() => null)) || {}) };
-        if (b.ayar && typeof b.ayar === "object") { D.ayar = OC.ayarTemizle(b.ayar); await st.setJSON("oto_cevap", D); }
-        return json({ ok: true, ayar: OC.ayarTemizle(D.ayar), gonderimler: D.gonderimler.slice(-20).reverse(), kuyruk: D.kuyruk.length, durdur_kadar: D.durdur_kadar || 0, son_hata: D.son_hata || "" });
+      case "oto_cevap_ayar": { // Oto-cevap ayarı/oturumu (Blobs ayar/oto_cevap); oturum: {baslat: dk, kapsam} | {durdur: true}
+        const D = await OCO.durumOku(); let yaz = false;
+        if (b.ayar && typeof b.ayar === "object") { D.ayar = OC.ayarTemizle(b.ayar); yaz = true; }
+        if (b.durdur) { OC.oturumDurdur(D); yaz = true; }
+        if (b.baslat) { const o = OC.oturumBaslat(D, { dk: b.baslat, kapsam: b.kapsam, id: crypto.randomUUID() }); D.durdur_kadar = 0; await OCO.durumYaz(D); await OCO.bgTetikle(o.id, new URL(req.url).origin); yaz = false; }
+        if (b.kontrol_sil) { D.kontrol = (D.kontrol || []).filter((k) => k.id !== b.kontrol_sil); yaz = true; }
+        if (yaz) await OCO.durumYaz(D);
+        return json({ ok: true, ayar: OC.ayarTemizle(D.ayar), oturum: OC.oturumAktif(D) ? D.oturum : null, gonderimler: D.gonderimler.filter((g) => !g.atlandi).slice(-20).reverse(), atlananlar: D.gonderimler.filter((g) => g.atlandi).slice(-30).reverse(), kuyruk: D.kuyruk.length, durdur_kadar: D.durdur_kadar || 0, son_hata: D.son_hata || "", kontrol: (D.kontrol || []).slice(0, 20) });
+      }
+      case "oto_cevap_gemini_test": { // anahtar(lar)ı dener: düz metin + Google Search grounding. Anahtar asla döndürülmez/loglanmaz; yalnız kaynak adı.
+        const K = []; try { const enc = await getStore({ name: "ayar", consistency: "strong" }).get("gemini_anahtar"); if (enc) K.push(["panel anahtarı", igCoz(enc)]); } catch {}
+        for (const ad of ["GEMINI_API_KEY", "GEMINI_API_KEY_2"]) if (process.env[ad]) K.push([ad, process.env[ad]]);
+        if (!K.length) return json({ ok: true, satirlar: ["❌ Hiç Gemini anahtarı yok"] });
+        const M = "gemini-2.5-flash", sat = [];
+        for (const [ad, key] of K) for (const [tip, ek] of [["düz metin", {}], ["Google Search grounding", { tools: [{ google_search: {} }] }]]) {
+          let r = null; try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${M}:generateContent`, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify({ contents: [{ parts: [{ text: "Sadece 'tamam' yaz." }] }], generationConfig: { maxOutputTokens: 20 }, ...ek }) }); } catch {}
+          let msj = ""; if (r && !r.ok) { try { msj = String((await r.json()).error?.message || ""); } catch {} }
+          const d = !r ? "❌ bağlanılamadı" : r.ok ? "✅ çalışıyor" : r.status === 429 ? "⚠️ kota doldu (429)" : (tip !== "düz metin" && r.status === 400 && /search|tool|ground/i.test(msj)) ? "❌ grounding desteklenmiyor" : [400, 401, 403].includes(r.status) ? `❌ anahtar geçersiz (${r.status})` : `❌ hata ${r.status}`;
+          sat.push(`${d} · ${ad} · ${M} · ${tip}`);
+        }
+        return json({ ok: true, satirlar: sat });
+      }
+      case "oto_cevap_onizle": { // HİÇ gönderim yapmaz: son Reels'lerin son ~10 yorumu için tür + cevap + gönderilir/atlanır
+        const I = await OCO.igHazirla(); if (I.hata) return json({ hata: I.hata }, 400);
+        let yasakli = []; try { yasakli = OC.bankaCevaplari(await readJsonBuyuk(BANKA)); } catch {}
+        const ai = (t, o = {}) => gemini(t, { ms: 20000, ...o });
+        const ig = { get: I.ig.get, post: async () => { throw new Error("önizlemede gönderim yok"); } };
+        return json({ ok: true, liste: await OC.onizle(ig, { uid: I.uid, ai, yasakli, adet: 10, kapsam: Number(b.kapsam) === 1 ? 1 : 3 }) });
       }
       case "gemini_anahtar": { // Netlify'daki anahtar geçersizse panelden bir kez yapıştırılır (Blobs'ta şifreli; asla geri döndürülmez)
         const st = getStore({ name: "ayar", consistency: "strong" });
