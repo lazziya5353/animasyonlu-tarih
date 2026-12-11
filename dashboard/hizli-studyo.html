@@ -449,6 +449,24 @@ C - Soru: Kupayı kaldıran kaleci kim?Cevap: Claudio Taffarel"></textarea>
     <div id="sq-ic"><div id="sq-toplu" class="sq-toplu"></div><div id="gecmis" class="gecmis mut">Yükleniyor…</div>
     <div class="mut" style="margin-top:6px">Hepsi panelde <b>Tüm quizler</b> listesinde de görünür.</div></div>
   </div>
+
+  <div class="kart" id="oc-kart">
+    <h2>💬 Oto-cevap <small class="mut" id="oc-durum">yükleniyor…</small></h2>
+    <div class="katla" data-katla="oc-govde">Ayarlar ve günlük</div>
+    <div id="oc-govde">
+      <div class="mut" style="margin-bottom:8px">Yalnız <b>kendi</b> videolarımızdaki yorumlara kısa teşekkür cevabı verir (başka hesaplara asla yorum yok, quiz cevabı asla söylenmez). Sessiz saat 02:00–08:00, hata/429 gelirse 1 saat durur.</div>
+      <label><input type="checkbox" id="oc-acik"> <b>Açık</b> (varsayılan kapalı)</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        <label>Örnekleme %<input type="number" id="oc-oran" min="20" max="35" style="width:70px"></label>
+        <label>Saatlik tavan<input type="number" id="oc-saatlik" min="1" max="15" style="width:70px"></label>
+        <label>Günlük tavan<input type="number" id="oc-gunluk" min="1" max="120" style="width:70px"></label>
+        <label>Bekleme dk (min–max)<input type="number" id="oc-bmin" min="2" max="10" style="width:56px"><input type="number" id="oc-bmax" min="2" max="10" style="width:56px"></label>
+      </div>
+      <button class="btn" id="oc-kaydet" type="button" style="margin-top:8px">Kaydet</button>
+      <div class="mut" style="margin-top:10px">Son 20 gönderim</div>
+      <ol id="oc-gunluk-liste" style="margin:4px 0 0 18px;font-size:.9em"></ol>
+    </div>
+  </div>
 </div>
 
 <button class="on-ac" id="on-ac" type="button">💡 Önerilen sorular<i id="on-say" hidden>0</i></button>
@@ -1674,6 +1692,15 @@ function sonGeriYukle() { // seçili sayfanın son projesi (eski tek anahtar hs_
 }
 sonGeriYukle(); S.sonHazir = true;
 try { const kc = $('kutlama-ac'); if (window.PanelKutlama) { kc.checked = PanelKutlama.acikMi(); kc.onchange = () => PanelKutlama.ayarla(kc.checked); } else kc.parentNode.hidden = true; } catch {}
+// ───────── Oto-cevap kartı ─────────
+async function ocYukle() {
+  try { const d = await api('oto_cevap_ayar'); const a = d.ayar;
+    $('oc-acik').checked = a.acik; $('oc-oran').value = a.oran; $('oc-saatlik').value = a.saatlik; $('oc-gunluk').value = a.gunluk; $('oc-bmin').value = a.bekleme_min; $('oc-bmax').value = a.bekleme_max;
+    $('oc-durum').textContent = (a.acik ? 'AÇIK' : 'KAPALI') + (d.durdur_kadar > Date.now() ? ' · 1 saat durduruldu' : '') + (d.son_hata ? ' · son hata: ' + d.son_hata : '') + ` · kuyruk ${d.kuyruk}`;
+    $('oc-gunluk-liste').innerHTML = (d.gonderimler || []).map((g) => `<li>${esc(new Date(g.t).toLocaleString('tr-TR'))} · @${esc(g.kullanici)} → ${esc(g.mesaj)}${g.kuru ? ' (deneme)' : ''}</li>`).join('') || '<li class="mut">Henüz gönderim yok</li>';
+  } catch (e) { $('oc-durum').textContent = 'okunamadı: ' + e.message; } }
+$('oc-kaydet').onclick = async () => { try { await api('oto_cevap_ayar', { ayar: { acik: $('oc-acik').checked, oran: +$('oc-oran').value, saatlik: +$('oc-saatlik').value, gunluk: +$('oc-gunluk').value, bekleme_min: +$('oc-bmin').value, bekleme_max: +$('oc-bmax').value } }); await ocYukle(); } catch (e) { alert('Kaydedilemedi: ' + e.message); } };
+ocYukle();
 </script>
 </body>
 </html>

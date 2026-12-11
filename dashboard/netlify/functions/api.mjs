@@ -77,6 +77,7 @@ const validSlug = (s) => /^[a-z0-9-]{1,60}$/.test(s || "");
 import QSEMA from "../../quiz/semalar.json" with { type: "json" };
 import * as BK from "../../banka.mjs";
 import * as CG from "../../cengel.mjs";
+import * as OC from "../../otocevap.mjs";
 // Soru Bankası: data/soru_bankasi.json (repo); okuma/yazma bu fonksiyondan, video bitince kullanılanlar işaretlenir
 const BANKA = "data/soru_bankasi.json", BANKA_YEDEK = "data/soru_bankasi_yedek.json"; // panel yalnız BANKA'yı okur (400 soru); yedek 400 panelde yüklenmez
 const bankaMetin = (B) => JSON.stringify(B).replace(/\},\{/g, "},\n{");
@@ -667,6 +668,12 @@ export default async (req) => {
       case "tts_satir": {
         const m = String(b.metin || "").trim().slice(0, 600); if (!m) return json({ hata: "Metin boş" }, 400);
         return json(await ttsSatir(m, b.ses));
+      }
+      case "oto_cevap_ayar": { // Oto-cevap ayarı oku/yaz (Blobs ayar/oto_cevap); yanıtta son 20 gönderim
+        const st = getStore({ name: "ayar", consistency: "strong" });
+        const D = { ...OC.bosDurum(), ...((await st.get("oto_cevap", { type: "json" }).catch(() => null)) || {}) };
+        if (b.ayar && typeof b.ayar === "object") { D.ayar = OC.ayarTemizle(b.ayar); await st.setJSON("oto_cevap", D); }
+        return json({ ok: true, ayar: OC.ayarTemizle(D.ayar), gonderimler: D.gonderimler.slice(-20).reverse(), kuyruk: D.kuyruk.length, durdur_kadar: D.durdur_kadar || 0, son_hata: D.son_hata || "" });
       }
       case "gemini_anahtar": { // Netlify'daki anahtar geçersizse panelden bir kez yapıştırılır (Blobs'ta şifreli; asla geri döndürülmez)
         const st = getStore({ name: "ayar", consistency: "strong" });
