@@ -125,15 +125,59 @@ export const bosDurum = () => ({ ayar: { ...VARSAYILAN }, gorulen: [], kuyruk: [
 export function istSaat(now) { return Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", hour: "2-digit", hourCycle: "h23" }).format(new Date(now))); }
 export const sessizMi = (now) => { const h = istSaat(now); return h >= 2 && h < 8; };
 
-// Gemini JSON çağrısı (api.mjs gemini() ile aynı uç; anahtar asla loglanmaz). arama=true → Google Search grounding.
-export function geminiAi(key, { ms = 20000, fetchFn = fetch } = {}) {
+// ---- Gemini ortak yardımcı (api.mjs gemini(), oto-cevap ve test eylemi aynı listeyi kullanır; anahtar asla loglanmaz) ----
+// Sıra: panelde çalışan gemini-flash-latest önce; 404 (model yok) gelirse sıradakine geçilir.
+export const METIN_MODELLER = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-flash-lite-latest"];
+const GURL = "https://generativelanguage.googleapis.com/v1beta/models";
+// ListModels cevabından generateContent destekleyen metin flash modellerini sırala (latest > yüksek sürüm > lite olmayan)
+export function modelleriSec(liste = []) {
+  const ad = (m) => String(m.name || "").replace(/^models\//, "");
+  const uygun = liste.filter((m) => (m.supportedGenerationMethods || []).includes("generateContent") && /flash/.test(ad(m)) && !/tts|image|live|audio|embed|thinking|exp|8b/.test(ad(m))).map(ad);
+  const ver = (n) => Number((n.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1] || 0);
+  const puan = (n) => (n === "gemini-flash-latest" ? 1e6 : 0) + ver(n) * 100 - (/lite/.test(n) ? 50 : 0) - (/preview/.test(n) ? 20 : 0) - (/-\d{3}$/.test(n) ? 1 : 0);
+  return [...new Set(uygun)].sort((x, y) => puan(y) - puan(x));
+}
+// Model listesi: ListModels (1 gün önbellek; onb = {oku, yaz}) + sabit yedekler. Hata olursa sabit liste.
+export async function modelListesi(key, { fetchFn = fetch, onb = null, now = Date.now() } = {}) {
+  const h = key ? crypto.createHash("sha256").update(key).digest("hex").slice(0, 12) : "";
+  let kesif = null;
+  try { const c = onb && await onb.oku(); if (c && c.h === h && now - c.t < 864e5 && Array.isArray(c.modeller)) kesif = c.modeller; } catch {}
+  if (!kesif && key) {
+    try { const r = await fetchFn(`${GURL}?pageSize=200`, { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(6000) });
+      if (r.ok) { kesif = modelleriSec((await r.json()).models || []).slice(0, 4); if (onb) await onb.yaz({ t: now, h, modeller: kesif }).catch(() => {}); } } catch {}
+  }
+  return [...new Set([...(kesif || []), ...METIN_MODELLER])];
+}
+const hataOzet = (m) => String(m || "").replace(/AIza[\w-]{10,}/g, "***").replace(/\s+/g, " ").slice(0, 140);
+// Tek çağrı, model yedekli: 404 / "not found / not supported" → sıradaki model. Dönüş: { j, model, atlanan:[{model,durum,msj}] }
+export async function geminiIstek(key, body, { modeller = METIN_MODELLER, fetchFn = fetch, ms = 20000 } = {}) {
+  if (!key) throw new Error("anahtar yok");
+  const son = Date.now() + ms, atlanan = [];
+  for (const m of modeller) {
+    const kalan = son - Date.now(); if (kalan < 1000) break;
+    const b = { ...body, generationConfig: { ...(body.generationConfig || {}) } };
+    if (!/2\.5/.test(m)) delete b.generationConfig.thinkingConfig;
+    let r; try { r = await fetchFn(`${GURL}/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(kalan), headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(b) }); }
+    catch (e) { const er = new Error(`${m}: bağlanılamadı (${hataOzet(e.message)})`); Object.assign(er, { durum: 0, model: m, atlanan }); throw er; }
+    if (r.ok) return { j: await r.json(), model: m, atlanan };
+    let msj = ""; try { msj = hataOzet((await r.json()).error?.message); } catch {}
+    if (r.status === 404 || (r.status === 400 && /not found|not supported|is not found/i.test(msj))) { atlanan.push({ model: m, durum: r.status, msj }); continue; }
+    const er = new Error(`Gemini ${r.status} (${m})${msj ? ": " + msj : ""}`); Object.assign(er, { durum: r.status, model: m, msj, atlanan }); throw er;
+  }
+  const s = atlanan[atlanan.length - 1]; const er = new Error(`Gemini: uygun model bulunamadı (${atlanan.map((x) => x.model).join(", ")})`);
+  Object.assign(er, { durum: s?.durum || 404, model: s?.model, msj: s?.msj || "", atlanan }); throw er;
+}
+// Oto-cevap JSON çağrısı. arama=true → Google Search grounding (v1beta tools:[{google_search:{}}]). modeller: dizi ya da async fonksiyon.
+export function geminiAi(key, { ms = 20000, fetchFn = fetch, modeller = null } = {}) {
+  let liste = null;
   return async (text, { sema = null, arama = false } = {}) => {
     if (!key) throw new Error("anahtar yok");
+    liste ||= typeof modeller === "function" ? await modeller() : (modeller || METIN_MODELLER);
     const body = { contents: [{ parts: [{ text }] }], generationConfig: arama ? { temperature: 0.2 } : { temperature: 0.5, responseMimeType: "application/json", ...(sema ? { responseSchema: sema } : {}), thinkingConfig: { thinkingBudget: 0 } } };
     if (arama) body.tools = [{ google_search: {} }];
-    const r = await fetchFn("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", { method: "POST", signal: AbortSignal.timeout(ms), headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error(`Gemini ${r.status}`);
-    const j = await r.json(), t = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
+    const { j, model } = await geminiIstek(key, body, { modeller: liste, fetchFn, ms });
+    liste = [model, ...liste.filter((x) => x !== model)]; // çalışan modeli öne al
+    const t = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
     const a = t.indexOf("{"), z = t.lastIndexOf("}"); if (a < 0 || z < a) throw new Error("Gemini boş/JSON değil");
     return JSON.parse(t.slice(a, z + 1));
   };

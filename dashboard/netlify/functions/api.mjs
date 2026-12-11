@@ -115,7 +115,7 @@ function quizIstem(fmt, konu, adet, kar, tema) {
   return `Türkçe bir Instagram ${alan} quiz videosu için '${s.ad}' formatında ${adet} soru hazırla. Konu: ${konu}.\nZorluk dağılımı: ${kar.kolay} kolay, ${kar.orta} orta, ${kar.zor} zor; zorları başa/ortaya/sona dağıt.\nKurallar: ${s.kurallar} Her bilgi kesin doğru ve iki kaynakla doğrulanabilir olmalı; tartışmalı ya da rivayet bilgileri kullanma. Sorular kısa (en çok 14 kelime), alt_bilgi en çok 6 kelime. Türkçe karakterleri doğru yaz.\nSadece JSON döndür: {"sorular": [ ... ]}. Tek bir sorunun şeması (örnek): ${JSON.stringify(s.ornek)}`;
 }
 const quizKontrolIstem = (fmt, sorular) => "Aşağıdaki quiz sorularını tek tek doğruluk açısından denetle (Google araması kullan). Yanlış yıl, yanlış kişi, uydurma söz, birden fazla doğru cevabı olan soru, cevabı soruda ele veren ipucu ya da hatalı koordinat varsa DÜZELT; düzeltemiyorsan soruyu çıkar. Aynı şemayı koru. Sadece JSON döndür: {\"sorular\": [...], \"notlar\": [\"soru N: ne değişti ve neden (kaynak)\"]}.\n" + JSON.stringify({ format: fmt, sorular });
-const METIN_MODELLER = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"];
+const METIN_MODELLER = OC.METIN_MODELLER;
 // Gemini anahtarı: panelden kaydedilen (Blobs, şifreli) anahtar önceliklidir; yoksa Netlify ortam değişkeni
 let gKeyOnb = null;
 async function geminiKey() {
@@ -130,7 +130,8 @@ async function gemini(text, { arama = false, ms = 9000, sema = null, sicaklik = 
   if (sema && !arama) body.generationConfig.responseSchema = sema;
   if (sicaklik != null) body.generationConfig.temperature = sicaklik;
   const son = Date.now() + ms; let hata = "", ilkHata = "", kota = "";
-  for (const m of METIN_MODELLER) {
+  let modeller = METIN_MODELLER; try { modeller = await OC.modelListesi(key, { onb: OCO.modelOnb() }); } catch {}
+  for (const m of modeller) {
     const kalan = son - Date.now(); if (kalan < 1500) break;
     const b = { ...body, generationConfig: { ...body.generationConfig } };
     if (!/2\.5/.test(m)) delete b.generationConfig.thinkingConfig; else if (!arama) b.generationConfig.thinkingConfig = { thinkingBudget: 0 };
@@ -683,12 +684,19 @@ export default async (req) => {
         const K = []; try { const enc = await getStore({ name: "ayar", consistency: "strong" }).get("gemini_anahtar"); if (enc) K.push(["panel anahtarı", igCoz(enc)]); } catch {}
         for (const ad of ["GEMINI_API_KEY", "GEMINI_API_KEY_2"]) if (process.env[ad]) K.push([ad, process.env[ad]]);
         if (!K.length) return json({ ok: true, satirlar: ["❌ Hiç Gemini anahtarı yok"] });
-        const M = "gemini-2.5-flash", sat = [];
-        for (const [ad, key] of K) for (const [tip, ek] of [["düz metin", {}], ["Google Search grounding", { tools: [{ google_search: {} }] }]]) {
-          let r = null; try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${M}:generateContent`, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify({ contents: [{ parts: [{ text: "Sadece 'tamam' yaz." }] }], generationConfig: { maxOutputTokens: 20 }, ...ek }) }); } catch {}
-          let msj = ""; if (r && !r.ok) { try { msj = String((await r.json()).error?.message || ""); } catch {} }
-          const d = !r ? "❌ bağlanılamadı" : r.ok ? "✅ çalışıyor" : r.status === 429 ? "⚠️ kota doldu (429)" : (tip !== "düz metin" && r.status === 400 && /search|tool|ground/i.test(msj)) ? "❌ grounding desteklenmiyor" : [400, 401, 403].includes(r.status) ? `❌ anahtar geçersiz (${r.status})` : `❌ hata ${r.status}`;
-          sat.push(`${d} · ${ad} · ${M} · ${tip}`);
+        const sat = [];
+        for (const [ad, key] of K) {
+          const modeller = await OC.modelListesi(key, { onb: OCO.modelOnb() }).catch(() => OC.METIN_MODELLER);
+          for (const [tip, ek] of [["düz metin", {}], ["Google Search grounding", { tools: [{ google_search: {} }] }]]) {
+            try {
+              const { model, atlanan } = await OC.geminiIstek(key, { contents: [{ parts: [{ text: "Sadece 'tamam' yaz." }] }], generationConfig: { maxOutputTokens: 20 }, ...ek }, { modeller, ms: 15000 });
+              sat.push(`✅ çalışıyor · ${ad} · ${model} · ${tip}${atlanan.length ? ` (yedeğe geçti: ${atlanan.map((x) => `${x.model} ${x.durum}`).join(", ")})` : ""}`);
+            } catch (e) {
+              const st = e.durum, msj = e.msj || "";
+              const d = !st ? "❌ bağlanılamadı" : st === 429 ? "⚠️ kota doldu (429)" : (tip !== "düz metin" && st === 400 && /search|tool|ground/i.test(msj)) ? "❌ grounding desteklenmiyor" : [400, 401, 403].includes(st) && /key|api_key|permission|denied/i.test(msj) ? `❌ anahtar geçersiz (${st})` : `❌ hata ${st}`;
+              sat.push(`${d} · ${ad} · ${e.model || "?"} · ${tip}${msj ? " — " + msj : ""}${e.atlanan?.length ? ` (denenen: ${e.atlanan.map((x) => x.model).join(", ")})` : ""}`);
+            }
+          }
         }
         return json({ ok: true, satirlar: sat });
       }

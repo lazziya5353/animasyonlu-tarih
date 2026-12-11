@@ -12,9 +12,12 @@ export async function bgTetikle(id, taban) {
   const url = (taban || process.env.URL || "").replace(/\/$/, "") + "/.netlify/functions/otocevap-background";
   await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, imza: bgImza(id) }) }).catch(() => {});
 }
+// ListModels sonucu 1 gün Blobs'ta (anahtarın kısa özetiyle; anahtar saklanmaz)
+export const modelOnb = () => ({ oku: () => durumStore().get("gemini_modeller", { type: "json" }), yaz: (v) => durumStore().setJSON("gemini_modeller", v) });
 export async function aiHazirla() {
   let key = null; try { const enc = await durumStore().get("gemini_anahtar"); if (enc) key = OC.igCoz(enc); } catch {}
-  return OC.geminiAi(key || process.env.GEMINI_API_KEY || null);
+  key = key || process.env.GEMINI_API_KEY || null;
+  return OC.geminiAi(key, { modeller: () => OC.modelListesi(key, { onb: modelOnb() }) });
 }
 let bankaOnb = null;
 export async function yasakliYukle() {
