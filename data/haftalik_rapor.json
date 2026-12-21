@@ -1,6 +1,94 @@
 {
  "arsiv": [
   {
+   "zaman": "2026-12-21T14:58:27Z",
+   "hafta": "14.12 – 21.12.2026",
+   "ozet": "Bu hafta 5 gönderi, toplam 122.914 izlenme (geçen hafta 867.995, değişim %-86). Takipçi değişimi: +3144. En iyi format: Quiz.",
+   "oneriler": [
+    "Quiz formatından bu hafta en az 2 video daha paylaş.",
+    "Paylaşımları Salı 22:00 civarına planla.",
+    "En çok izlenen video (Ankette kazanan belli oldu: 22 harfte Fa) tarzında bir devam videosu çek."
+   ],
+   "kaynak": "şablon",
+   "bu_hafta": {
+    "gonderi": 5,
+    "izlenme": 122914,
+    "kaydetme": 683,
+    "paylasim": 546,
+    "begeni": 1305
+   },
+   "gecen_hafta": {
+    "gonderi": 11,
+    "izlenme": 867995,
+    "kaydetme": 5004,
+    "paylasim": 5423,
+    "begeni": 11290
+   },
+   "en_iyi_3": [
+    {
+     "baslik": "Ankette kazanan belli oldu: 22 harfte Fatih Sultan Mehmed! ",
+     "izlenme": 53702,
+     "kaydetme": 472,
+     "url": "https://www.instagram.com/reel/DhDmXZ9RV2b/",
+     "kapak": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958369838_1204211775388278_7904307433013246749_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ekAwM6byC5MQ7kNvwHtLA2z&_nc_oc=AdqO_vbx_4xTXjyAtk6aV9m5WqTztXfCtJkkdSE2i3GAJWMxbT87ED4DIpIJq--Iq7Q&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQLuXNBIZBX6Zpr3Wzd48vTx47D3dPFJBqc8-ftdn8HepZngcDhzV8oHwT5R1OVI5_VcVeFS4I2E1Q&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQVXWWYjVx3R9mWLr0oPjPvCnAB4RSCmus48SHJRbdU5AQ&oe=6B2DAEDE",
+     "format": "Quiz"
+    },
+    {
+     "baslik": "22 harfte tarih bilgini sınamaya hazır mısın? Bölüm 12 yayında! ",
+     "izlenme": 35285,
+     "kaydetme": 169,
+     "url": "https://www.instagram.com/reel/Dg-XGX7N6LL/",
+     "kapak": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/966320379_1185844164130830_197415231280068329_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=DCQg3WjiVQkQ7kNvwFttTpE&_nc_oc=Adpu0a1V3nZR_8HchgU6PoAyreWqi5AkRnkg6xW0MWezCAmpt_iw6OiiBFZWxIiTskU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQL2kV5PrkHGUImygEyYnn3SBqgjOKbHEwHi6c3R9kdM7pA2h3Tdgohn1sark0OynG_7cgwIIprECA&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQUVaSMdLP7HqhnZRwgZdmhjZigHeL0BCsswaKVwdFj2eQ&oe=6B2D8F8A",
+     "format": "Quiz"
+    },
+    {
+     "baslik": "1453 İstanbul kuşatmasında seçiminizle karanlık su kanalına daldık  2. Bölüm yayında! ",
+     "izlenme": 14473,
+     "kaydetme": 10,
+     "url": "https://www.instagram.com/reel/Dg7_3AKRrv4/",
+     "kapak": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/960686055_1181752760981160_1818463381115536366_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Q-o2FpFwc14Q7kNvwFFSu9J&_nc_oc=AdpYg_mb0VqoXEDY1Vb_EGDx_rFoprT5LUmYH6ENQPSVrUVolOFpC6weVR7DR_PL6vU&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQJbCPLmRgrbtEHQxNP4FrCKT-wc1LyZ9ybC7CaXHQPyWF7e2MG81tZi5opuNI43aA7epiLiPcWjSw&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQVFItPWwZARnVmkqVTbORRdgCnxVktNZ5CIr9cCBeBZ9w&oe=6B2D998D",
+     "format": "Diğer"
+    }
+   ],
+   "en_iyi_format": "Quiz",
+   "formatlar": [
+    {
+     "ad": "Quiz",
+     "ort_izlenme": 272139,
+     "adet": 20
+    },
+    {
+     "ad": "Diğer",
+     "ort_izlenme": 141689,
+     "adet": 22
+    },
+    {
+     "ad": "Harflerden Bul",
+     "ort_izlenme": 45764,
+     "adet": 1
+    },
+    {
+     "ad": "Harita/Gezi/Yer",
+     "ort_izlenme": 34648,
+     "adet": 2
+    },
+    {
+     "ad": "Padişah serisi",
+     "ort_izlenme": 32207,
+     "adet": 5
+    }
+   ],
+   "takipci": 48835,
+   "takipci_artisi": 3144,
+   "takipci_kaynak": "kendi kayıtlarımız",
+   "en_iyi_saatler": [
+    "22:00",
+    "18:00",
+    "15:00"
+   ],
+   "en_iyi_gun": "Salı"
+  },
+  {
    "zaman": "2026-12-15T01:24:54Z",
    "hafta": "08.12 – 15.12.2026",
    "ozet": "Bu hafta yine 10 içerik paylaştık ancak izlenmelerimiz 2.88 milyondan 678 bine, etkileşimlerimiz ise belirgin bir düşüşle (kaydetmeler 18.5 binden 4.2 bine) geriledi. Yine de 7.275 yeni takipçi kazanarak toplamda 45.691 kişiye ulaştık ve kitlemizin ilgisini diri tutmayı başardık.",
@@ -437,89 +525,89 @@
   }
  ],
  "son": {
-  "zaman": "2026-12-15T01:24:54Z",
-  "hafta": "08.12 – 15.12.2026",
-  "ozet": "Bu hafta yine 10 içerik paylaştık ancak izlenmelerimiz 2.88 milyondan 678 bine, etkileşimlerimiz ise belirgin bir düşüşle (kaydetmeler 18.5 binden 4.2 bine) geriledi. Yine de 7.275 yeni takipçi kazanarak toplamda 45.691 kişiye ulaştık ve kitlemizin ilgisini diri tutmayı başardık.",
+  "zaman": "2026-12-21T14:58:27Z",
+  "hafta": "14.12 – 21.12.2026",
+  "ozet": "Bu hafta 5 gönderi, toplam 122.914 izlenme (geçen hafta 867.995, değişim %-86). Takipçi değişimi: +3144. En iyi format: Quiz.",
   "oneriler": [
-   "Salı günü saat 18:00'de, haftanın en çok izlenen konsepti olan 'Quiz' formatında 'Kurtuluş Savaşı ve Cepheler' temalı 20-22 soruluk yeni bir seri paylaş.",
-   "Pazar günü saat 22:00'de, etkileşimi artırmak için 'Harita/Gezi/Yer' formatını güncel bir futbol veya popüler kültür konusuyla bağlayarak (örneğin derbilerin tarihi kökleri veya tarihi stadyumlar) kurgula.",
-   "Perşembe günü saat 18:00'de, ortalama izlenmesi düşük kalan Padişah serisini 'Quiz' dinamiğiyle harmanlayıp 'Hangi Padişah?' temalı interaktif bir video olarak test et."
+   "Quiz formatından bu hafta en az 2 video daha paylaş.",
+   "Paylaşımları Salı 22:00 civarına planla.",
+   "En çok izlenen video (Ankette kazanan belli oldu: 22 harfte Fa) tarzında bir devam videosu çek."
   ],
-  "kaynak": "gemini",
+  "kaynak": "şablon",
   "bu_hafta": {
-   "gonderi": 10,
-   "izlenme": 678546,
-   "kaydetme": 4233,
-   "paylasim": 4484,
-   "begeni": 9266
+   "gonderi": 5,
+   "izlenme": 122914,
+   "kaydetme": 683,
+   "paylasim": 546,
+   "begeni": 1305
   },
   "gecen_hafta": {
-   "gonderi": 10,
-   "izlenme": 2886213,
-   "kaydetme": 18506,
-   "paylasim": 20806,
-   "begeni": 33549
+   "gonderi": 11,
+   "izlenme": 867995,
+   "kaydetme": 5004,
+   "paylasim": 5423,
+   "begeni": 11290
   },
   "en_iyi_3": [
    {
-    "baslik": "Ankette en çok oyu II. Dünya Savaşı aldı, söz verdiğimiz gibi 22 harflik dev tarih quizi g",
-    "izlenme": 238611,
-    "kaydetme": 2126,
-    "url": "https://www.instagram.com/reel/DgxXgriNUVF/",
-    "kapak": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/945638634_1449624177338481_5672423167063519384_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=UGFMIqFem84Q7kNvwFzXp2N&_nc_oc=AdpQnzDbwVlcI8FkFca_jC8OAmWUmhvNjKyhttAYXukxz3TCO6Qipww-tuJzInFwn1U&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=TTcP-1xdLkHEOVZX5zV15w&_nc_tpa=Q5bMBQL1qQkvPsU16GutnCkR0fv8mR8wU68U-SdpPUvipc5-iZMPmk7ZA0bgnsfTqjilVZD_dPSxpQCZNg&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQWkWGMJoo8JkEp9Z4glVqFHAKC4VEmuOpirZVzBcBjEXQ&oe=6B24D41C",
+    "baslik": "Ankette kazanan belli oldu: 22 harfte Fatih Sultan Mehmed! ",
+    "izlenme": 53702,
+    "kaydetme": 472,
+    "url": "https://www.instagram.com/reel/DhDmXZ9RV2b/",
+    "kapak": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958369838_1204211775388278_7904307433013246749_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ekAwM6byC5MQ7kNvwHtLA2z&_nc_oc=AdqO_vbx_4xTXjyAtk6aV9m5WqTztXfCtJkkdSE2i3GAJWMxbT87ED4DIpIJq--Iq7Q&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQLuXNBIZBX6Zpr3Wzd48vTx47D3dPFJBqc8-ftdn8HepZngcDhzV8oHwT5R1OVI5_VcVeFS4I2E1Q&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQVXWWYjVx3R9mWLr0oPjPvCnAB4RSCmus48SHJRbdU5AQ&oe=6B2DAEDE",
     "format": "Quiz"
    },
    {
-    "baslik": "Soğuk Savaş ve yakın tarih bilgin 22’de kaç? 1945’ten 2000’lere kadar uzanan 22 harflik ta",
-    "izlenme": 222172,
-    "kaydetme": 1448,
-    "url": "https://www.instagram.com/reel/Dg0B3IdxqbB/",
-    "kapak": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958132485_2421027912057096_5812905865907424440_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=WMn4B28HssgQ7kNvwHCMxjs&_nc_oc=AdpXUnutzuRgp6UjwUkn2JmvWpll7E-vD5P2rI2dSeHKEWDN8L0lInca64C_4GOvvXo&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=TTcP-1xdLkHEOVZX5zV15w&_nc_tpa=Q5bMBQJ6beXNUzVkIzDRp6RzWewuPda8_llIuymAxmDWOkqTCPbnYwccYiqFd6eCL0pEoZozcs_6G08Jaw&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQUKyP1t53QEu_V3u_gfSLsOYXtQqy_cnUApprR0Qthdhg&oe=6B24F434",
+    "baslik": "22 harfte tarih bilgini sınamaya hazır mısın? Bölüm 12 yayında! ",
+    "izlenme": 35285,
+    "kaydetme": 169,
+    "url": "https://www.instagram.com/reel/Dg-XGX7N6LL/",
+    "kapak": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/966320379_1185844164130830_197415231280068329_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=DCQg3WjiVQkQ7kNvwFttTpE&_nc_oc=Adpu0a1V3nZR_8HchgU6PoAyreWqi5AkRnkg6xW0MWezCAmpt_iw6OiiBFZWxIiTskU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQL2kV5PrkHGUImygEyYnn3SBqgjOKbHEwHi6c3R9kdM7pA2h3Tdgohn1sark0OynG_7cgwIIprECA&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQUVaSMdLP7HqhnZRwgZdmhjZigHeL0BCsswaKVwdFj2eQ&oe=6B2D8F8A",
     "format": "Quiz"
    },
    {
-    "baslik": "Galatasaray’ın bu gece Atina’da karşılaşacağı AEK’nin aslında 1924’te Beyoğlu’ndan göç ede",
-    "izlenme": 52783,
-    "kaydetme": 94,
-    "url": "https://www.instagram.com/reel/DgryxPaIST6/",
-    "kapak": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/951923309_1648993009570468_5007060380662386480_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=0RuNMlQhXrEQ7kNvwHOyYXD&_nc_oc=AdoZheO2PJJoTLSWDZrjw_Dwa-Y_esaUY3f03kDrDPuVPu3rgaCtSDbp9rboVf22fTU&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=TTcP-1xdLkHEOVZX5zV15w&_nc_tpa=Q5bMBQKB4IGxgVqThMUaGVsDL3258xD7GaCQ-pvrAwslBdy-BjBbmNosZwPNZr-ViK_LxGhvYVowukobKw&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQUlBql7icvIr-nALWa3GjvdP-nNUJSXqULPRKf69tMs9A&oe=6B24FF9B",
-    "format": "Harita/Gezi/Yer"
+    "baslik": "1453 İstanbul kuşatmasında seçiminizle karanlık su kanalına daldık  2. Bölüm yayında! ",
+    "izlenme": 14473,
+    "kaydetme": 10,
+    "url": "https://www.instagram.com/reel/Dg7_3AKRrv4/",
+    "kapak": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/960686055_1181752760981160_1818463381115536366_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Q-o2FpFwc14Q7kNvwFFSu9J&_nc_oc=AdpYg_mb0VqoXEDY1Vb_EGDx_rFoprT5LUmYH6ENQPSVrUVolOFpC6weVR7DR_PL6vU&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQJbCPLmRgrbtEHQxNP4FrCKT-wc1LyZ9ybC7CaXHQPyWF7e2MG81tZi5opuNI43aA7epiLiPcWjSw&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQVFItPWwZARnVmkqVTbORRdgCnxVktNZ5CIr9cCBeBZ9w&oe=6B2D998D",
+    "format": "Diğer"
    }
   ],
   "en_iyi_format": "Quiz",
   "formatlar": [
    {
     "ad": "Quiz",
-    "ort_izlenme": 296171,
-    "adet": 17
+    "ort_izlenme": 272139,
+    "adet": 20
    },
    {
     "ad": "Diğer",
-    "ort_izlenme": 117040,
-    "adet": 24
+    "ort_izlenme": 141689,
+    "adet": 22
    },
    {
     "ad": "Harflerden Bul",
-    "ort_izlenme": 44924,
+    "ort_izlenme": 45764,
     "adet": 1
    },
    {
-    "ad": "Padişah serisi",
-    "ort_izlenme": 29865,
-    "adet": 5
+    "ad": "Harita/Gezi/Yer",
+    "ort_izlenme": 34648,
+    "adet": 2
    },
    {
-    "ad": "Harita/Gezi/Yer",
-    "ort_izlenme": 24309,
-    "adet": 3
+    "ad": "Padişah serisi",
+    "ort_izlenme": 32207,
+    "adet": 5
    }
   ],
-  "takipci": 45691,
-  "takipci_artisi": 7275,
+  "takipci": 48835,
+  "takipci_artisi": 3144,
   "takipci_kaynak": "kendi kayıtlarımız",
   "en_iyi_saatler": [
-   "18:00",
    "22:00",
+   "18:00",
    "15:00"
   ],
   "en_iyi_gun": "Salı"
