@@ -1,6 +1,94 @@
 {
  "arsiv": [
   {
+   "zaman": "2026-12-28T16:24:13Z",
+   "hafta": "21.12 – 28.12.2026",
+   "ozet": "Bu hafta paylaşım sayımızın 6'dan 3'e düşmesiyle birlikte toplam izlenmemiz 168.950'den 67.582'ye, kaydetmelerimiz ise 867'den 361'e geriledi. Yine de quiz formatımız ortalama 259 bin üzerindeki genel performansıyla haftanın en çok ilgi gören ve kaydedilen içeriği olmaya devam etti.",
+   "oneriler": [
+    "Çarşamba saat 20:00'de en çok etkileşim alan 'Quiz' formatında Osmanlı Tarihi odaklı bir video yayınla.",
+    "Pazar günü saat 22:00'de (en iyi gün ve saatinde) 'İslam Tarihi' veya 'Tarihi İcatlar' temalı yeni bir Quiz serisi paylaş.",
+    "Cuma günü saat 18:00'de izlenmeleri yüksek olan ikinci formatımız 'Diğer' (belgesel/hikaye anlatımı) tarzında merak uyandırıcı bir Türk tarihi olayı paylaş."
+   ],
+   "kaynak": "gemini",
+   "bu_hafta": {
+    "gonderi": 3,
+    "izlenme": 67582,
+    "kaydetme": 361,
+    "paylasim": 260,
+    "begeni": 858
+   },
+   "gecen_hafta": {
+    "gonderi": 6,
+    "izlenme": 168950,
+    "kaydetme": 867,
+    "paylasim": 856,
+    "begeni": 1673
+   },
+   "en_iyi_3": [
+    {
+     "baslik": "İslam tarihi bilgin ne kadar sağlam? Her harfe bir soru, toplam 22 soruluk bu quizde ilk 5",
+     "izlenme": 36759,
+     "kaydetme": 272,
+     "url": "https://www.instagram.com/reel/DhahRxLxjpA/",
+     "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/982953750_3102833726722214_4975168749918427094_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=mR9rzsAaYrAQ7kNvwH18_WF&_nc_oc=AdpzUEee07_agYS2c5ryVRu6fZ_8G2N6qy_I8ARgOz3TL5CQLQjbjHOUMHNHLjn3wg4&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=qN1lNBySQcSj2YlHyb8zJg&_nc_tpa=Q5bMBQJgxsI_N2HtFsHucXFOzDxGzA88JKov6enGNY6Q7aovPZK7woMWeS0PdQosaxAz6lBVGGoe8BZHQA&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQZrmzo0wkJgCugMQupTA5rZh8TK0eUFu5lKC7U7562NFA&oe=6B36E968",
+     "format": "Quiz"
+    },
+    {
+     "baslik": "Tarihi değiştiren icatlar 22 soruluk dev tarih quizinde! ",
+     "izlenme": 16883,
+     "kaydetme": 68,
+     "url": "https://www.instagram.com/reel/DhYHhqcRvUO/",
+     "kapak": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/983041023_1033898906442093_3987175375006477620_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=yMrCR1vV67kQ7kNvwFo6_An&_nc_oc=AdprmjoogUiWQHZMwe7bfBxiSo3vNpwNFCa9k5CVLAPKLPnQlfH35CsGQBeP6-MpTw4&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=qN1lNBySQcSj2YlHyb8zJg&_nc_tpa=Q5bMBQKaz3b9YVmpXAHO56otHa4m6X0vD_wfgYz261gUKICtPs00RQJK7e2t33tfnEamH45s4EAMgvks2g&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQb14pBxQBDqePQEvQooaTOw66gLzTqm2OSdodSiVvSJaA&oe=6B36E5EC",
+     "format": "Quiz"
+    },
+    {
+     "baslik": "22 Aralık 1914... Sarıkamış Harekâtı’nın 112. yılında, “90 bin asker tek kurşun atmadan do",
+     "izlenme": 13940,
+     "kaydetme": 21,
+     "url": "https://www.instagram.com/reel/DhQW_A2ROqK/",
+     "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/964010332_1179221858140069_5705912774569818155_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=y1eC1HAzkZsQ7kNvwFfV7XX&_nc_oc=Adrb8ydHB2lytKC-63eoj_F_iKoGCHgjwJpOFAc1fPa-PLMHKuTcYRhMpPKg4peou7A&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=qN1lNBySQcSj2YlHyb8zJg&_nc_tpa=Q5bMBQKlzdC73qJCgjBpDlddzGku2G-0pRh7its-eMqi9z9UPDjpVcOy5FhssGwOGU1mHzWJgeEhKxdlvw&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQYJIQzlVMrNuSfrVBujEoo9fUzHu0ZUwa1pMy0J0SB1ww&oe=6B36DC9F",
+     "format": "Diğer"
+    }
+   ],
+   "en_iyi_format": "Quiz",
+   "formatlar": [
+    {
+     "ad": "Quiz",
+     "ort_izlenme": 259382,
+     "adet": 22
+    },
+    {
+     "ad": "Diğer",
+     "ort_izlenme": 171205,
+     "adet": 19
+    },
+    {
+     "ad": "Harflerden Bul",
+     "ort_izlenme": 46191,
+     "adet": 1
+    },
+    {
+     "ad": "Harita/Gezi/Yer",
+     "ort_izlenme": 35521,
+     "adet": 2
+    },
+    {
+     "ad": "Padişah serisi",
+     "ort_izlenme": 29545,
+     "adet": 6
+    }
+   ],
+   "takipci": 50673,
+   "takipci_artisi": 1134,
+   "takipci_kaynak": "kendi kayıtlarımız",
+   "en_iyi_saatler": [
+    "22:00",
+    "15:00",
+    "18:00"
+   ],
+   "en_iyi_gun": "Pazar"
+  },
+  {
    "zaman": "2026-12-21T14:58:27Z",
    "hafta": "14.12 – 21.12.2026",
    "ozet": "Bu hafta 5 gönderi, toplam 122.914 izlenme (geçen hafta 867.995, değişim %-86). Takipçi değişimi: +3144. En iyi format: Quiz.",
@@ -525,52 +613,52 @@
   }
  ],
  "son": {
-  "zaman": "2026-12-21T14:58:27Z",
-  "hafta": "14.12 – 21.12.2026",
-  "ozet": "Bu hafta 5 gönderi, toplam 122.914 izlenme (geçen hafta 867.995, değişim %-86). Takipçi değişimi: +3144. En iyi format: Quiz.",
+  "zaman": "2026-12-28T16:24:13Z",
+  "hafta": "21.12 – 28.12.2026",
+  "ozet": "Bu hafta paylaşım sayımızın 6'dan 3'e düşmesiyle birlikte toplam izlenmemiz 168.950'den 67.582'ye, kaydetmelerimiz ise 867'den 361'e geriledi. Yine de quiz formatımız ortalama 259 bin üzerindeki genel performansıyla haftanın en çok ilgi gören ve kaydedilen içeriği olmaya devam etti.",
   "oneriler": [
-   "Quiz formatından bu hafta en az 2 video daha paylaş.",
-   "Paylaşımları Salı 22:00 civarına planla.",
-   "En çok izlenen video (Ankette kazanan belli oldu: 22 harfte Fa) tarzında bir devam videosu çek."
+   "Çarşamba saat 20:00'de en çok etkileşim alan 'Quiz' formatında Osmanlı Tarihi odaklı bir video yayınla.",
+   "Pazar günü saat 22:00'de (en iyi gün ve saatinde) 'İslam Tarihi' veya 'Tarihi İcatlar' temalı yeni bir Quiz serisi paylaş.",
+   "Cuma günü saat 18:00'de izlenmeleri yüksek olan ikinci formatımız 'Diğer' (belgesel/hikaye anlatımı) tarzında merak uyandırıcı bir Türk tarihi olayı paylaş."
   ],
-  "kaynak": "şablon",
+  "kaynak": "gemini",
   "bu_hafta": {
-   "gonderi": 5,
-   "izlenme": 122914,
-   "kaydetme": 683,
-   "paylasim": 546,
-   "begeni": 1305
+   "gonderi": 3,
+   "izlenme": 67582,
+   "kaydetme": 361,
+   "paylasim": 260,
+   "begeni": 858
   },
   "gecen_hafta": {
-   "gonderi": 11,
-   "izlenme": 867995,
-   "kaydetme": 5004,
-   "paylasim": 5423,
-   "begeni": 11290
+   "gonderi": 6,
+   "izlenme": 168950,
+   "kaydetme": 867,
+   "paylasim": 856,
+   "begeni": 1673
   },
   "en_iyi_3": [
    {
-    "baslik": "Ankette kazanan belli oldu: 22 harfte Fatih Sultan Mehmed! ",
-    "izlenme": 53702,
-    "kaydetme": 472,
-    "url": "https://www.instagram.com/reel/DhDmXZ9RV2b/",
-    "kapak": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958369838_1204211775388278_7904307433013246749_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ekAwM6byC5MQ7kNvwHtLA2z&_nc_oc=AdqO_vbx_4xTXjyAtk6aV9m5WqTztXfCtJkkdSE2i3GAJWMxbT87ED4DIpIJq--Iq7Q&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQLuXNBIZBX6Zpr3Wzd48vTx47D3dPFJBqc8-ftdn8HepZngcDhzV8oHwT5R1OVI5_VcVeFS4I2E1Q&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQVXWWYjVx3R9mWLr0oPjPvCnAB4RSCmus48SHJRbdU5AQ&oe=6B2DAEDE",
+    "baslik": "İslam tarihi bilgin ne kadar sağlam? Her harfe bir soru, toplam 22 soruluk bu quizde ilk 5",
+    "izlenme": 36759,
+    "kaydetme": 272,
+    "url": "https://www.instagram.com/reel/DhahRxLxjpA/",
+    "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/982953750_3102833726722214_4975168749918427094_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=mR9rzsAaYrAQ7kNvwH18_WF&_nc_oc=AdpzUEee07_agYS2c5ryVRu6fZ_8G2N6qy_I8ARgOz3TL5CQLQjbjHOUMHNHLjn3wg4&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=qN1lNBySQcSj2YlHyb8zJg&_nc_tpa=Q5bMBQJgxsI_N2HtFsHucXFOzDxGzA88JKov6enGNY6Q7aovPZK7woMWeS0PdQosaxAz6lBVGGoe8BZHQA&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQZrmzo0wkJgCugMQupTA5rZh8TK0eUFu5lKC7U7562NFA&oe=6B36E968",
     "format": "Quiz"
    },
    {
-    "baslik": "22 harfte tarih bilgini sınamaya hazır mısın? Bölüm 12 yayında! ",
-    "izlenme": 35285,
-    "kaydetme": 169,
-    "url": "https://www.instagram.com/reel/Dg-XGX7N6LL/",
-    "kapak": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/966320379_1185844164130830_197415231280068329_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=DCQg3WjiVQkQ7kNvwFttTpE&_nc_oc=Adpu0a1V3nZR_8HchgU6PoAyreWqi5AkRnkg6xW0MWezCAmpt_iw6OiiBFZWxIiTskU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQL2kV5PrkHGUImygEyYnn3SBqgjOKbHEwHi6c3R9kdM7pA2h3Tdgohn1sark0OynG_7cgwIIprECA&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQUVaSMdLP7HqhnZRwgZdmhjZigHeL0BCsswaKVwdFj2eQ&oe=6B2D8F8A",
+    "baslik": "Tarihi değiştiren icatlar 22 soruluk dev tarih quizinde! ",
+    "izlenme": 16883,
+    "kaydetme": 68,
+    "url": "https://www.instagram.com/reel/DhYHhqcRvUO/",
+    "kapak": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/983041023_1033898906442093_3987175375006477620_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=yMrCR1vV67kQ7kNvwFo6_An&_nc_oc=AdprmjoogUiWQHZMwe7bfBxiSo3vNpwNFCa9k5CVLAPKLPnQlfH35CsGQBeP6-MpTw4&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=qN1lNBySQcSj2YlHyb8zJg&_nc_tpa=Q5bMBQKaz3b9YVmpXAHO56otHa4m6X0vD_wfgYz261gUKICtPs00RQJK7e2t33tfnEamH45s4EAMgvks2g&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQb14pBxQBDqePQEvQooaTOw66gLzTqm2OSdodSiVvSJaA&oe=6B36E5EC",
     "format": "Quiz"
    },
    {
-    "baslik": "1453 İstanbul kuşatmasında seçiminizle karanlık su kanalına daldık  2. Bölüm yayında! ",
-    "izlenme": 14473,
-    "kaydetme": 10,
-    "url": "https://www.instagram.com/reel/Dg7_3AKRrv4/",
-    "kapak": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/960686055_1181752760981160_1818463381115536366_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Q-o2FpFwc14Q7kNvwFFSu9J&_nc_oc=AdpYg_mb0VqoXEDY1Vb_EGDx_rFoprT5LUmYH6ENQPSVrUVolOFpC6weVR7DR_PL6vU&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BNRBh9S3H1Eoi42ipKj3NA&_nc_tpa=Q5bMBQJbCPLmRgrbtEHQxNP4FrCKT-wc1LyZ9ybC7CaXHQPyWF7e2MG81tZi5opuNI43aA7epiLiPcWjSw&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQVFItPWwZARnVmkqVTbORRdgCnxVktNZ5CIr9cCBeBZ9w&oe=6B2D998D",
+    "baslik": "22 Aralık 1914... Sarıkamış Harekâtı’nın 112. yılında, “90 bin asker tek kurşun atmadan do",
+    "izlenme": 13940,
+    "kaydetme": 21,
+    "url": "https://www.instagram.com/reel/DhQW_A2ROqK/",
+    "kapak": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/964010332_1179221858140069_5705912774569818155_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=y1eC1HAzkZsQ7kNvwFfV7XX&_nc_oc=Adrb8ydHB2lytKC-63eoj_F_iKoGCHgjwJpOFAc1fPa-PLMHKuTcYRhMpPKg4peou7A&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=qN1lNBySQcSj2YlHyb8zJg&_nc_tpa=Q5bMBQKlzdC73qJCgjBpDlddzGku2G-0pRh7its-eMqi9z9UPDjpVcOy5FhssGwOGU1mHzWJgeEhKxdlvw&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQYJIQzlVMrNuSfrVBujEoo9fUzHu0ZUwa1pMy0J0SB1ww&oe=6B36DC9F",
     "format": "Diğer"
    }
   ],
@@ -578,38 +666,38 @@
   "formatlar": [
    {
     "ad": "Quiz",
-    "ort_izlenme": 272139,
-    "adet": 20
-   },
-   {
-    "ad": "Diğer",
-    "ort_izlenme": 141689,
+    "ort_izlenme": 259382,
     "adet": 22
    },
    {
+    "ad": "Diğer",
+    "ort_izlenme": 171205,
+    "adet": 19
+   },
+   {
     "ad": "Harflerden Bul",
-    "ort_izlenme": 45764,
+    "ort_izlenme": 46191,
     "adet": 1
    },
    {
     "ad": "Harita/Gezi/Yer",
-    "ort_izlenme": 34648,
+    "ort_izlenme": 35521,
     "adet": 2
    },
    {
     "ad": "Padişah serisi",
-    "ort_izlenme": 32207,
-    "adet": 5
+    "ort_izlenme": 29545,
+    "adet": 6
    }
   ],
-  "takipci": 48835,
-  "takipci_artisi": 3144,
+  "takipci": 50673,
+  "takipci_artisi": 1134,
   "takipci_kaynak": "kendi kayıtlarımız",
   "en_iyi_saatler": [
    "22:00",
-   "18:00",
-   "15:00"
+   "15:00",
+   "18:00"
   ],
-  "en_iyi_gun": "Salı"
+  "en_iyi_gun": "Pazar"
  }
 }
